@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (2013) &mdash; From CS &amp; MA 2013 PYQ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS + MA 2013</span>
+      <span>(30 CS + 22 MA = 52 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 2013 &bull; CS + MA &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Sources: <code>PYQ/CS/CS2013.pdf (Q.1&ndash;Q.65, Code A)</code> &amp; <code>PYQ/MA/MA2013.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 52 question(s) extracted from GATE CS 2013 (30) and GATE MA 2013 (22) strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>CS General Aptitude:</strong> 9</span> <span><strong>CS General Aptitude / Sec 1: Probability:</strong> 1</span> <span><strong>CS Sec 1: Probability &amp; Statistics:</strong> 2</span> <span><strong>CS Sec 2: Linear Algebra:</strong> 1</span> <span><strong>CS Sec 3: Calculus &amp; Optimization:</strong> 1</span> <span><strong>CS Sec 4: PDSA:</strong> 10</span> <span><strong>CS Sec 5: DBMS:</strong> 4</span> <span><strong>CS Sec 7: Artificial Intelligence:</strong> 2</span> <span><strong>MA General Aptitude:</strong> 10</span> <span><strong>MA Sec 1: Probability &amp; Statistics:</strong> 5</span> <span><strong>MA Sec 2: Linear Algebra:</strong> 6</span> <span><strong>MA Sec 3: Calculus &amp; Optimization:</strong> 1</span></div>
+    </div>
+
+    <div class="sec-heading">Section A: One Mark Technical Questions (Q.1 – Q.25)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Suppose <em>p</em> is the number of cars per minute passing through a certain road junction between 5 PM and 6 PM, and <em>p</em> has a Poisson distribution with mean 3. What is the probability of observing fewer than 3 cars during any given minute in this interval?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(8/(2e^3)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(9/(2e^3)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(17/(2e^3)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(26/(2e^3)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Poisson Distribution</span> <strong>Key:</strong> (C) \(17/(2e^3)\) (\(P(p &lt; 3) = e^{-3}(1 + 3 + 9/2) = \frac{17}{2e^3}\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 4.7 The Poisson Random Variable (pp. 142–154).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which one of the following does NOT equal \(\begin{vmatrix} 1 &amp; x &amp; x^2 \\ 1 &amp; y &amp; y^2 \\ 1 &amp; z &amp; z^2 \end{vmatrix}\)?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\begin{vmatrix} 1 &amp; x(x+1) &amp; x+1 \\ 1 &amp; y(y+1) &amp; y+1 \\ 1 &amp; z(z+1) &amp; z+1 \end{vmatrix}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\begin{vmatrix} 1 &amp; x+1 &amp; x^2+1 \\ 1 &amp; y+1 &amp; y^2+1 \\ 1 &amp; z+1 &amp; z^2+1 \end{vmatrix}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\begin{vmatrix} 0 &amp; x-y &amp; x^2-y^2 \\ 0 &amp; y-z &amp; y^2-z^2 \\ 1 &amp; z &amp; z^2 \end{vmatrix}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\begin{vmatrix} 2 &amp; x+y &amp; x^2+y^2 \\ 2 &amp; y+z &amp; y^2+z^2 \\ 1 &amp; z &amp; z^2 \end{vmatrix}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Determinants</span> <strong>Key:</strong> (A) (swapping columns 2 and 3 negates the determinant). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Gilbert Strang, <em>Introduction to Linear Algebra</em>: Ch. 5.1 Properties of Determinants (pp. 247–258).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which one of the following is the tightest upper bound that represents the number of swaps required to sort \(n\) numbers using selection sort?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(O(\log n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(O(n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(O(n \log n)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(O(n^2)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Sorting</span> <strong>Key:</strong> (B) \(O(n)\). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 9.4 Selection-Sort (pp. 381–382).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which one of the following is the tightest upper bound that represents the time complexity of inserting an object into a binary search tree of \(n\) nodes?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(O(1)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(O(\log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(O(n)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(O(n \log n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Binary Search Trees</span> <strong>Key:</strong> (C) \(O(n)\) (worst case for a skewed binary search tree). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 12.3 Insertion and Deletion in BSTs (pp. 294–299).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.15<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>An index is clustered, if</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">it is on a set of fields that form a candidate key.</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">it is on a set of fields that include the primary key.</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">the data records of the file are organized in the same order as the data entries of the index.</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">the data records of the file are organized not in the same order as the data entries of the index.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — File Organization &amp; Indexing</span> <strong>Key:</strong> (C). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 12.2 Ordered Indices (pp. 474–483).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.19<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>What is the time complexity of Bellman-Ford single-source shortest path algorithm on a complete graph of \(n\) vertices?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\Theta(n^2)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\Theta(n^2 \log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\Theta(n^3)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\Theta(n^3 \log n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Single-Source Shortest Path (Bellman-Ford)</span> <strong>Key:</strong> (C) \(\Theta(n^3)\) (\(\Theta(|V||E|) = \Theta(n \cdot n^2) = \Theta(n^3)\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 24.1 The Bellman-Ford Algorithm (pp. 651–654).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.22<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which one of the following functions is continuous at \(x = 3\)?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(f(x) = \begin{cases} 2, &amp; \text{if } x = 3 \\ x - 1, &amp; \text{if } x &gt; 3 \\ \dfrac{x + 3}{3}, &amp; \text{if } x &lt; 3 \end{cases}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(f(x) = \begin{cases} 4, &amp; \text{if } x = 3 \\ 8 - x, &amp; \text{if } x \neq 3 \end{cases}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(f(x) = \begin{cases} x + 3, &amp; \text{if } x \le 3 \\ x - 4, &amp; \text{if } x &gt; 3 \end{cases}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(f(x) = \dfrac{1}{x^3 - 27}, \quad \text{if } x \neq 3\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus &amp; Optimization — Continuity</span> <strong>Key:</strong> (A) (\(\lim_{x \to 3^-} f(x) = \lim_{x \to 3^+} f(x) = f(3) = 2\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas &amp; Finney, <em>Thomas' Calculus</em>: Ch. 2.5 Continuity (pp. 88–98).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.24<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider an undirected random graph of eight vertices. The probability that there is an edge between a pair of vertices is 1/2. What is the expected number of unordered cycles of length three?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">1/8</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">1</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">7</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">8</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Expectation / Sec 4: Graph Theory</span> <strong>Key:</strong> (C) 7 (\(\binom{8}{3} \cdot (1/2)^3 = 56/8 = 7\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 4.4–4.5 Linearity of Expectation (pp. 122–130).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.25<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which of the following statements is/are TRUE for undirected graphs?</p>
+<p style="margin-left:18px;">P: Number of odd degree vertices is even.<br>
+Q: Sum of degrees of all vertices is even.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">P only</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Q only</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Both P and Q</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Neither P nor Q</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> (C) Both P and Q (Handshaking Theorem). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em>: Ch. 10.2 Handshaking Theorem (pp. 683–685).</td></tr>
+</table>
+<div class="sec-heading">Section B: Two Marks Technical Questions (Q.26 – Q.55)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.26<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The line graph \(L(G)\) of a simple graph \(G\) is defined as follows:</p>
+<ul style="margin:4px 0 4px 20px;">
+<li>There is exactly one vertex \(v(e)\) in \(L(G)\) for each edge \(e\) in \(G\).</li>
+<li>For any two edges \(e\) and \(e'\) in \(G\), \(L(G)\) has an edge between \(v(e)\) and \(v(e')\), if and only if \(e\) and \(e'\) are incident with the same vertex in \(G\).</li>
+</ul>
+<p>Which of the following statements is/are TRUE?</p>
+<p style="margin-left:18px;">(P) The line graph of a cycle is a cycle.<br>
+(Q) The line graph of a clique is a clique.<br>
+(R) The line graph of a planar graph is planar.<br>
+(S) The line graph of a tree is a tree.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">P only</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">P and R only</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">R only</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">P, Q and S only</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> (A) P only (counterexamples: \(L(K_4)\) is not a clique, \(L(K_{1,5}) = K_5\) is non-planar, \(L(K_{1,3}) = K_3\) is not a tree). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em>: Ch. 10.1–10.7 Graphs &amp; Planarity.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.27<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>What is the logical translation of the following statement?</p>
+<p style="margin-left:18px;">&ldquo;None of my friends are perfect.&rdquo;</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\exists x(F(x) \land \neg P(x))\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\exists x(\neg F(x) \land P(x))\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\exists x(\neg F(x) \land \neg P(x))\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\neg \exists x(F(x) \land P(x))\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — First-Order Logic</span> <strong>Key:</strong> (D) \(\neg \exists x(F(x) \land P(x))\). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em>: Ch. 8.2 First-Order Logic (pp. 290–305).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.30<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The number of elements that can be sorted in \(\Theta(\log n)\) time using heap sort is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\Theta(1)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\Theta(\sqrt{\log n})\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\Theta\left(\dfrac{\log n}{\log \log n}\right)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\Theta(\log n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Heapsort &amp; Asymptotics</span> <strong>Key:</strong> (C) \(\Theta\left(\frac{\log n}{\log \log n}\right)\) (\(k \log k = \Theta(\log n)\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 3 &amp; Ch. 6 Heapsort.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.31<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following function:</p>
+<pre class="code-block">int unknown(int n){
+    int i, j, k=0;
+    for (i=n/2; i&lt;=n; i++)
+        for (j=2; j&lt;=n; j=j*2)
+            k = k + n/2;
+    return (k);
+}</pre>
+<p>The return value of the function is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\Theta(n^2)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\Theta(n^2 \log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\Theta(n^3)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\Theta(n^3 \log n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Loops &amp; Asymptotic Complexity</span> <strong>Key:</strong> (B) \(\Theta(n^2 \log n)\). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 3.1 Asymptotic Notation (pp. 43–53).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.35<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following relational schema.<br>
+<code>Students(rollno: integer, sname: string)</code><br>
+<code>Courses(courseno: integer, cname: string)</code><br>
+<code>Registration(rollno: integer, courseno: integer, percent: real)</code><br>
+Which of the following queries are equivalent to this query in English?<br>
+&ldquo;<em>Find the distinct names of all students who score more than 90% in the course numbered 107</em>&rdquo;</p>
+<p style="margin-left:12px;">
+(I) <code>SELECT DISTINCT S.sname FROM Students as S, Registration as R WHERE R.rollno=S.rollno AND R.courseno=107 AND R.percent &gt;90</code><br>
+(II) \(\Pi_{\text{sname}}(\sigma_{\text{courseno}=107 \land \text{percent}&gt;90}(\text{Registration} \bowtie \text{Students}))\)<br>
+(III) \(\{ T \mid \exists S \in \text{Students}, \exists R \in \text{Registration} (S.\text{rollno} = R.\text{rollno} \land R.\text{courseno} = 107 \land R.\text{percent} &gt; 90 \land T.\text{sname} = S.\text{sname}) \}\)<br>
+(IV) \(\{ \langle S_N \rangle \mid \exists S_R \exists R_P (\langle S_R, S_N \rangle \in \text{Students} \land \langle S_R, 107, R_P \rangle \in \text{Registration} \land R_P &gt; 90) \}\)
+</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">I, II, III and IV</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">I, II and III only</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">I, II and IV only</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">II, III and IV only</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL, Relational Algebra &amp; Calculi</span> <strong>Key:</strong> (A) I, II, III and IV. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 3 &amp; Ch. 4 Relational Languages.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.42<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>What is the return value of <code>f(p,p)</code>, if the value of <code>p</code> is initialized to 5 before the call? Note that the first parameter is passed by reference, whereas the second parameter is passed by value.</p>
+<pre class="code-block">int f (int &amp;x, int c) {
+   c = c - 1;
+   if (c==0) return 1;
+   x = x + 1;
+   return f(x,c) * x;
+}</pre></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">3024</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">6561</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">55440</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">161051</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recursion &amp; Parameter Passing</span> <strong>Key:</strong> (B) 6561 (all 4 increments run before unwinding, leaving shared reference \(x = 9\); returns \(1 \times 9^4 = 6561\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 4 Recursion (pp. 148–182).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.43<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The preorder traversal sequence of a binary search tree is <code>30, 20, 10, 15, 25, 23, 39, 35, 42</code>. Which one of the following is the postorder traversal sequence of the same tree?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">10, 20, 15, 23, 25, 35, 42, 39, 30</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">15, 10, 25, 23, 20, 42, 35, 39, 30</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">15, 20, 10, 23, 25, 42, 35, 39, 30</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">15, 10, 23, 25, 20, 35, 42, 39, 30</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Binary Search Trees</span> <strong>Key:</strong> (D) 15, 10, 23, 25, 20, 35, 42, 39, 30. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 11.1 Binary Search Trees (pp. 460–471).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.44<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following operation along with Enqueue and Dequeue operations on queues, where \(k\) is a global parameter.</p>
+<pre class="code-block">MultiDequeue(Q){
+    m = k
+    while (Q is not empty) and (m &gt; 0) {
+        Dequeue(Q)
+        m = m - 1
+    }
+}</pre>
+<p>What is the worst case time complexity of a sequence of \(n\) queue operations on an initially empty queue?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\Theta(n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\Theta(n + k)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\Theta(nk)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\Theta(n^2)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Queues &amp; Amortized Complexity</span> <strong>Key:</strong> (A) \(\Theta(n)\) (total <code>Dequeue</code> calls cannot exceed total <code>Enqueue</code> calls \(\le n\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 17.1 Aggregate Analysis — Multipop Stack (pp. 452–455).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.47<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Which one of the following is NOT logically equivalent to \(\neg\exists x (\forall y(\alpha) \land \forall z(\beta))\)?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\forall x(\exists z(\neg\beta) \to \forall y(\alpha))\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\forall x(\forall z(\beta) \to \exists y(\neg\alpha))\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\forall x(\forall y(\alpha) \to \exists z(\neg\beta))\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\forall x(\exists y(\neg\alpha) \to \exists z(\neg\beta))\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — First-Order Logic</span> <strong>Key:</strong> (A) and (D) (Marks to All in GATE 2013: target equals \(\forall x(\exists y(\neg\alpha) \lor \exists z(\neg\beta))\), which matches (B) and (C) only). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em>: Ch. 8.2 First-Order Logic (pp. 290–305).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.54<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><strong>Statement for Linked Answer Questions 54 and 55:</strong> Relation R has eight attributes <code>ABCDEFGH</code>. Fields of R contain only atomic values.<br>
+\(F = \{CH \to G,\; A \to BC,\; B \to CFH,\; E \to A,\; F \to EG\}\) is a set of functional dependencies (FDs) so that \(F^+\) is exactly the set of FDs that hold for R.</p>
+<p>How many candidate keys does the relation R have?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">3</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">4</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">5</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">6</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Functional Dependencies &amp; Candidate Keys</span> <strong>Key:</strong> (B) 4 (`D` appears on no RHS, and `{AD, BD, ED, FD}` each determine all 8 attributes). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 7.3–7.4 Functional-Dependency Theory (pp. 270–290).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.55<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><em>[Linked to Q.54]</em> The relation R is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">in 1NF, but not in 2NF.</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">in 2NF, but not in 3NF.</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">in 3NF, but not in BCNF.</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">in BCNF.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Normalization (1NF / 2NF / 3NF / BCNF)</span> <strong>Key:</strong> (A) in 1NF, but not in 2NF (e.g., \(A \to C\) partially depends non-prime \(C\) on proper subset \(A\) of candidate key \(AD\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 7.5–7.7 Normal Forms (pp. 290–302).</td></tr>
+</table>
+<div class="sec-heading">Section C: General Aptitude (Q.56 – Q.65)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.56<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which one of the following options is the closest in meaning to the word given below?</p>
+<p style="margin-left:18px;"><strong>Nadir</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Highest</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Lowest</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Medium</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Integration</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (B) Lowest. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Norman Lewis, <em>Word Power Made Easy</em>.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.57<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Complete the sentence:</p>
+<p style="margin-left:18px;">Universalism is to particularism as diffuseness is to _______________.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">specificity</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">neutrality</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">generality</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">adaptation</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Analogy</span> <strong>Key:</strong> (A) specificity. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Reasoning.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.58<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>What will be the maximum sum of 44, 42, 40, &hellip;&hellip; ?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">502</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">504</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">506</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">500</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (C) 506 (22 positive terms 44 + 42 + ... + 2 = 22 * 23 = 506). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Arithmetic Progressions.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.59<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Were you a bird, you ___________________ in the sky.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">would fly</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">shall fly</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">should fly</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">shall have flown</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (A) would fly. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Aptitude.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.60<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the grammatically INCORRECT sentence:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">He is of Asian origin.</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">They belonged to Africa.</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">She is an European.</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">They migrated from India to Australia.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (C) She is an European (should be 'a European'). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Aptitude.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.61<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Find the sum of the expression \(\dfrac{1}{\sqrt{1}+\sqrt{2}} + \dfrac{1}{\sqrt{2}+\sqrt{3}} + \dfrac{1}{\sqrt{3}+\sqrt{4}} + \dots + \dfrac{1}{\sqrt{80}+\sqrt{81}}\)</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">7</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">8</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">9</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">10</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (B) 8 (telescoping sum \(\sqrt{81} - \sqrt{1} = 9 - 1 = 8\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Surds &amp; Simplification.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.62<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Out of all the 2-digit integers between 1 and 100, a 2-digit number has to be selected at random. What is the probability that the selected number is not divisible by 7?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">13/90</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">12/90</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">78/90</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">77/90</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude / Sec 1: Probability</span> <strong>Key:</strong> (D) 77/90 (13 multiples of 7 among 90 two-digit numbers => 77/90). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 2; R.S. Aggarwal.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.63<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>After several defeats in wars, Robert Bruce went in exile and wanted to commit suicide. Just before committing suicide, he came across a spider attempting tirelessly to have its net. Time and again, the spider failed but that did not deter it to refrain from making attempts. Such attempts by the spider made Bruce curious. Thus, Bruce started observing the near-impossible goal of the spider to have the net. Ultimately, the spider succeeded in having its net despite several failures. Such act of the spider encouraged Bruce not to commit suicide. And then, Bruce went back again and won many a battle, and the rest is history.</p><p>Which one of the following assertions is best supported by the above information?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Failure is the pillar of success.</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Honesty is the best policy.</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Life begins and ends with adventures.</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">No adversity justifies giving up hope.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Reading Comprehension</span> <strong>Key:</strong> (D) No adversity justifies giving up hope. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Reasoning.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.64<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A tourist covers half of his journey by train at 60 km/h, half of the remainder by bus at 30 km/h and the rest by cycle at 10 km/h. The average speed of the tourist in km/h during his entire journey is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">36</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">30</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">24</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">18</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (C) 24 (\(\frac{1}{0.5/60 + 0.25/30 + 0.25/10} = \frac{120}{1+1+3} = 24\) km/h). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Time and Distance.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.65<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The current erection cost of a structure is Rs. 13,200. If the labour wages per day increase by 1/5 of the current wages and the working hours decrease by 1/24 of the current period, then the new cost of erection in Rs. is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">16,500</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">15,180</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">11,000</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">10,120</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (B) 15,180 (\(13200 \times \frac{6}{5} \times \frac{23}{24} = 15180\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Ratio &amp; Proportion.</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2013 — 1-MARK TECHNICAL QUESTIONS (Q.1–Q.25)</div>
+    <div class="sec-sub">Multiple-Choice &amp; Numerical Answer Questions (5 DA-relevant 1-mark questions from <code>MA2013.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The possible set of eigen values of a $4 \times 4$ skew-symmetric orthogonal real matrix is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$\{\pm i\}$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$\{\pm i,\; \pm 1\}$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$\{\pm 1\}$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$\{0, \pm i\}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues, Skew-Symmetric &amp; Orthogonal Matrices</span> <strong>Key:</strong> (A) $\{\pm i\}$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 4.4 &amp; Ch 6.1, 6.4: Orthogonal Matrices &amp; Eigenvalues</em> (pp. 241&ndash;254, 294&ndash;308, 341&ndash;352).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $f : \mathbb{R} \to \mathbb{R}$ be a continuous function with $f(1) = 5$ and $f(3) = 11$. If $g(x) = \displaystyle\int_1^3 f(x + t)\,dt$ then $g'(0)$ is equal to <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus &amp; Optimization — Differentiability &amp; Fundamental Theorem</span> <strong>Key:</strong> $6$ ($g'(0) = f(3) - f(1) = 11 - 5 = 6$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas (14th Ed.) &rarr; <em>Ch 3.2 &amp; Ch 5.4: Derivatives &amp; The Fundamental Theorem of Calculus</em> (pp. 128&ndash;135, 326&ndash;337).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.11<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Suppose the random variable $U$ has uniform distribution on $[0, 1]$ and $X = -2\log U$. The density of $X$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$f(x) = \begin{cases} e^{-x} &amp; \text{if } x &gt; 0 \\ 0 &amp; \text{otherwise} \end{cases}$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$f(x) = \begin{cases} 2e^{-2x} &amp; \text{if } x &gt; 0 \\ 0 &amp; \text{otherwise} \end{cases}$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$f(x) = \begin{cases} \dfrac{1}{2} e^{-\frac{x}{2}} &amp; \text{if } x &gt; 0 \\ 0 &amp; \text{otherwise} \end{cases}$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$f(x) = \begin{cases} 1/2 &amp; \text{if } x \in [0, 2] \\ 0 &amp; \text{otherwise} \end{cases}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Uniform &amp; Exponential Distributions</span> <strong>Key:</strong> (C). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.2, 5.5 &amp; 5.7: Uniform, Exponential &amp; Function of a RV</em> (pp. 197&ndash;201, 216&ndash;233).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.16<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Suppose $X$ is a random variable with $P(X = k) = (1 - p)^k p$ for $k \in \{0, 1, 2, \dots\}$ and some $p \in (0, 1)$. For the hypothesis testing problem<br>
+$$H_0 : p = \frac{1}{2}, \quad H_1 : p \neq \frac{1}{2}$$<br>
+consider the test &ldquo;Reject $H_0$ if $X \le A$ or if $X \ge B$&rdquo;, where $A &lt; B$ are given positive integers. The type-I error of this test is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$1 + 2^{-B} - 2^{-A}$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$1 - 2^{-B} + 2^{-A}$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$1 + 2^{-B} - 2^{-A-1}$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$1 - 2^{-B} + 2^{-A-1}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Discrete RVs &amp; Hypothesis Testing</span> <strong>Key:</strong> (C) $1 + 2^{-B} - 2^{-A-1}$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 4.8.1: Geometric RVs</em> (pp. 171&ndash;176); Devore, <em>Hypothesis Testing</em>.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.22<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>For each $\lambda &gt; 0$, let $X_\lambda$ be a random variable with exponential density $\lambda e^{-\lambda x}$ on $(0, \infty)$. Then, $\operatorname{Var}(\log X_\lambda)$</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">is strictly increasing in $\lambda$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">is strictly decreasing in $\lambda$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">does not depend on $\lambda$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">first increases and then decreases in $\lambda$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Exponential Distribution &amp; Variance</span> <strong>Key:</strong> (C) does not depend on $\lambda$ ($\log X_\lambda = \log X_1 - \log \lambda$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.5: Exponential Random Variables</em> (pp. 216&ndash;224).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2013 — 2-MARK TECHNICAL QUESTIONS (Q.26–Q.55)</div>
+    <div class="sec-sub">Multiple-Choice &amp; Numerical Answer Questions (7 DA-relevant 2-mark questions from <code>MA2013.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.26<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $V$ be the real vector space of all polynomials in one variable with real coefficients and having degree at most $20$. Define the subspaces<br>
+$$W_1 = \left\{p \in V : p(1) = 0,\quad p\!\left(\frac{1}{2}\right) = 0,\quad p(5) = 0,\quad p(7) = 0\right\},$$
+$$W_2 = \left\{p \in V : p\!\left(\frac{1}{2}\right) = 0,\quad p(3) = 0,\quad p(4) = 0,\quad p(7) = 0\right\}.$$<br>
+Then the dimension of $W_1 \cap W_2$ is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Vector Spaces, Subspaces &amp; Dimension</span> <strong>Key:</strong> $15$ ($21 - 6 = 15$ since $6$ distinct roots are imposed). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.1, 3.5: Subspaces &amp; Dimensions</em> (pp. 131&ndash;142, 179&ndash;194).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.29<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Suppose $X$ is a real-valued random variable. Which of the following values CANNOT be attained by $E[X]$ and $E[X^2]$, respectively?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$0$ and $1$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$2$ and $3$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$\dfrac{1}{2}$ and $\dfrac{1}{3}$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$2$ and $5$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Expectation &amp; Variance</span> <strong>Key:</strong> (B) $2$ and $3$ ($E[X^2] - (E[X])^2 = 3 - 4 = -1 &lt; 0$ is impossible). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 4.3, 4.5: Expected Value &amp; Variance</em> (pp. 138&ndash;151).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.31<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $M$ be the real vector space of $2 \times 3$ matrices with real entries. Let $T : M \to M$ be defined by<br>
+$$T\!\left(\begin{bmatrix} x_1 &amp; x_2 &amp; x_3 \\ x_4 &amp; x_5 &amp; x_6 \end{bmatrix}\right) = \begin{bmatrix} -x_6 &amp; x_4 &amp; x_1 \\ x_3 &amp; x_5 &amp; x_2 \end{bmatrix}.$$<br>
+The determinant of $T$ is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Transformations &amp; Determinants</span> <strong>Key:</strong> $-1$ (signed permutation of 6 basis elements with sign $-1$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 5.1 &amp; Ch 7.2: Determinants &amp; Matrix of a Linear Transformation</em> (pp. 255&ndash;265, 396&ndash;406).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.35<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The matrix $A = \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 1 &amp; 3 &amp; 1 \\ 0 &amp; 1 &amp; 3 \end{bmatrix}$ can be decomposed uniquely into the product $A = LU$, where<br>
+$L = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ l_{21} &amp; 1 &amp; 0 \\ l_{31} &amp; l_{32} &amp; 1 \end{bmatrix}$ and $U = \begin{bmatrix} u_{11} &amp; u_{12} &amp; u_{13} \\ 0 &amp; u_{22} &amp; u_{23} \\ 0 &amp; 0 &amp; u_{33} \end{bmatrix}$. The solution of the system $LX = [1\;\; 2\;\; 2]^t$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$[1\;\; 1\;\; 1]^t$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$[1\;\; 1\;\; 0]^t$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$[0\;\; 1\;\; 1]^t$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$[1\;\; 0\;\; 1]^t$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — LU Decomposition &amp; Systems of Linear Equations</span> <strong>Key:</strong> (A) $[1\;\; 1\;\; 1]^t$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 2.6: Elimination = Factorization: $A = LU$</em> (pp. 107&ndash;118).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.39<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $B$ be a real symmetric positive-definite $n \times n$ matrix. Consider the inner product on $\mathbb{R}^n$ defined by $\langle X, Y \rangle = Y^t B X$. Let $A$ be an $n \times n$ real matrix and let $T : \mathbb{R}^n \to \mathbb{R}^n$ be the linear operator defined by $T(X) = AX$ for all $X \in \mathbb{R}^n$. If $S$ is the adjoint of $T$, then $S(X) = CX$ for all $X \in \mathbb{R}^n$, where $C$ is the matrix</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$B^{-1} A^t B$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$B A^t B^{-1}$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$B^{-1} A B$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$A^t$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Inner Products, Positive Definite Matrices &amp; Adjoint</span> <strong>Key:</strong> (A) $B^{-1} A^t B$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 4.1 &amp; Ch 6.5: Inner Products &amp; Positive Definite Matrices</em> (pp. 206&ndash;215, 353&ndash;364).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.40<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $X$ be an arbitrary random variable that takes values in $\{0, 1, \dots, 10\}$. The minimum and maximum possible values of the variance of $X$ are</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$0$ and $30$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$1$ and $30$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$0$ and $25$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$1$ and $25$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Discrete Random Variables &amp; Variance</span> <strong>Key:</strong> (C) $0$ and $25$ (min $0$ at degenerate RV; max $25$ when $P(X=0)=P(X=10)=1/2$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 4.5: Variance</em> (pp. 148&ndash;151).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.42<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $V$ be a vector space of dimension $m \ge 2$. Let $T : V \to V$ be a linear transformation such that $T^{n+1} = 0$ and $T^n \neq 0$ for some $n \ge 1$. Then which of the following is necessarily TRUE?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$\operatorname{Rank}(T^n) \le \operatorname{Nullity}(T^n)$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$\operatorname{trace}(T) \neq 0$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$T$ is diagonalizable</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$n = m$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Transformations, Rank &amp; Nullity</span> <strong>Key:</strong> (A) $\operatorname{Rank}(T^n) \le \operatorname{Nullity}(T^n)$ ($T^{2n} = 0 \implies \operatorname{Range}(T^n) \subseteq \operatorname{Null}(T^n)$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.2, 3.5 &amp; Ch 7.1: Rank-Nullity &amp; Linear Transformations</em> (pp. 143&ndash;154, 179&ndash;194, 386&ndash;395).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2013 — GENERAL APTITUDE (Q.56–Q.65)</div>
+    <div class="sec-sub">10 unique GA questions from <code>MA2013.pdf</code> (distinct from CS 2013 GA)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.56<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A number is as much greater than $75$ as it is smaller than $117$. The number is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$91$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$93$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$89$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$96$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (D) $96$ ($\frac{75 + 117}{2} = 96$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Problems on Numbers.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.57<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p style="margin-left:12px;"><u>The professor</u><sub>(I)</sub> &nbsp; <u>ordered to</u><sub>(II)</sub> &nbsp; <u>the students to go</u><sub>(III)</sub> &nbsp; <u>out of the class.</u><sub>(IV)</sub></p>
+<p>Which of the above underlined parts of the sentence is grammatically incorrect?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">I</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">II</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">III</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">IV</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (B) II (should be &ldquo;ordered&rdquo;, without &ldquo;to&rdquo;). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Aptitude.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.58<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which of the following options is the closest in meaning to the word given below:</p>
+<p style="margin-left:18px;"><strong>Primeval</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Modern</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Historic</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Primitive</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Antique</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (C) Primitive. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Norman Lewis, <em>Word Power Made Easy</em>.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.59<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p style="margin-left:12px;">Friendship, no matter how _______________ it is, has its limitations.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">cordial</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">intimate</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">secret</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">pleasant</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (B) intimate. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Norman Lewis, <em>Word Power Made Easy</em>.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.60<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Select the pair that best expresses a relationship similar to that expressed in the pair:</p>
+<p style="margin-left:18px;"><strong>Medicine: Health</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Science: Experiment</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Wealth: Peace</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Education: Knowledge</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Money: Happiness</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Analogy</span> <strong>Key:</strong> (C) Education: Knowledge. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Verbal &amp; Non-Verbal Reasoning</em>: Analogy.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.61<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>$X$ and $Y$ are two positive real numbers such that $2X + Y \le 6$ and $X + 2Y \le 8$. For which of the following values of $(X, Y)$ the function $f(X, Y) = 3X + 6Y$ will give maximum value?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$(4/3,\; 10/3)$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$(8/3,\; 20/3)$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$(8/3,\; 10/3)$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$(4/3,\; 20/3)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (A) $(4/3,\; 10/3)$ (intersection of $2X + Y = 6$ and $X + 2Y = 8$ gives $f = 24$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Linear Inequalities.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.62<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>If $|4X - 7| = 5$ then the values of $2|X| - |-X|$ is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$2,\; 1/3$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$1/2,\; 3$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$3/2,\; 9$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$2/3,\; 9$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (B) $1/2,\; 3$ ($X = 3$ or $X = 1/2$, and $2|X| - |-X| = |X|$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Algebra.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.63<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Following table provides figures (in rupees) on annual expenditure of a firm for two years - 2010 and 2011.</p>
+<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse; margin:6px 0; text-align:left; font-size:9pt;">
+  <tr><th style="padding:4px 12px;">Category</th><th style="padding:4px 12px; text-align:right;">2010</th><th style="padding:4px 12px; text-align:right;">2011</th></tr>
+  <tr><td style="padding:3px 12px;">Raw material</td><td style="padding:3px 12px; text-align:right;">$5200$</td><td style="padding:3px 12px; text-align:right;">$6240$</td></tr>
+  <tr><td style="padding:3px 12px;">Power &amp; fuel</td><td style="padding:3px 12px; text-align:right;">$7000$</td><td style="padding:3px 12px; text-align:right;">$9450$</td></tr>
+  <tr><td style="padding:3px 12px;">Salary &amp; wages</td><td style="padding:3px 12px; text-align:right;">$9000$</td><td style="padding:3px 12px; text-align:right;">$12600$</td></tr>
+  <tr><td style="padding:3px 12px;">Plant &amp; machinery</td><td style="padding:3px 12px; text-align:right;">$20000$</td><td style="padding:3px 12px; text-align:right;">$25000$</td></tr>
+  <tr><td style="padding:3px 12px;">Advertising</td><td style="padding:3px 12px; text-align:right;">$15000$</td><td style="padding:3px 12px; text-align:right;">$19500$</td></tr>
+  <tr><td style="padding:3px 12px;">Research &amp; Development</td><td style="padding:3px 12px; text-align:right;">$22000$</td><td style="padding:3px 12px; text-align:right;">$26400$</td></tr>
+</table>
+<p>In 2011, which of the following two categories have registered increase by same percentage?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Raw material and Salary &amp; wages</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Salary &amp; wages and Advertising</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Power &amp; fuel and Advertising</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Raw material and Research &amp; Development</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Data Interpretation</span> <strong>Key:</strong> (D) Raw material and Research &amp; Development (both increased by $20\%$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Data Interpretation.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.64<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A firm is selling its product at Rs. $60$ per unit. The total cost of production is Rs. $100$ and firm is earning total profit of Rs. $500$. Later, the total cost increased by $30\%$. By what percentage the price should be increased to maintained <em>[sic]</em> the same profit level.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$5$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$10$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$15$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$30$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (A) $5$ ($10$ units sold; cost rises by Rs. $30$ $\implies$ Rs. $3$/unit increase $= 5\%$ of $60$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Profit and Loss.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.65<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Abhishek is elder to Savar.<br>
+Savar is younger to Anshul.</p>
+<p>Which of the given conclusions is logically valid and is inferred from the above statements?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Abhishek is elder to Anshul</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Anshul is elder to Abhishek</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Abhishek and Anshul are of the same age</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">No conclusion follows</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Analytical Reasoning</span> <strong>Key:</strong> (D) No conclusion follows. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Verbal &amp; Non-Verbal Reasoning</em>: Deductive Logic.</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 2013 &amp; GATE MA 2013 Question Papers</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

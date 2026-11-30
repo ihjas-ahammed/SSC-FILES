@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (2001) &mdash; From CS &amp; MA 2001 PYQs</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS + MA 2001</span>
+      <span>(21 CS + 11 MA = 32 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 2001 &bull; CS + MA &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Source: <code>PYQ/CS/CS2001.pdf</code> + <code>PYQ/MA/MA2001.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 32 question(s) extracted strictly matching the official GATE DA syllabus &mdash; <strong>21</strong> from GATE CS 2001 + <strong>11</strong> from GATE MA 2001.</div>
+      <div class="summary-counts"><span><strong>CS 2001:</strong> Sec 1 (2), Sec 2 (1), Sec 4 (9), Sec 5 (8), Sec 7 (1)</span> &bull; <span><strong>MA 2001:</strong> Sec 1: Prob &amp; Stats (4), Sec 2: Linear Algebra (7)</span></div>
+    </div>
+
+    <div class="sec-heading">Section A — Multiple Choice Questions (1 Mark Each)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the following statements:<br>
+S1: The sum of two singular \(n \times n\) matrices may be non-singular<br>
+S2: The sum of two \(n \times n\) non-singular matrices may be singular.<br>
+Which of the following statements is correct?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">S1 and S2 are both true</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">S1 is true, S2 is false</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">S1 is false, S2 is true</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">S1 and S2 are both false</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Matrices &amp; Singularity</span> <strong>Key:</strong> (A) S1 and S2 are both true (e.g., diag(1,0)+diag(0,1)=I; I+(-I)=0). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Gilbert Strang, <em>Introduction to Linear Algebra</em> (4th Ed.): Ch. 2.5 Inverse Matrices &amp; Singularity (pp. 83–96).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider two well-formed formulas in propositional logic<br>
+\(F_1: P \Rightarrow \neg P\)<br>
+\(F_2: (P \Rightarrow \neg P) \lor (\neg P \Rightarrow P)\)<br>
+Which of the following statements is correct?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(F_1\) is satisfiable, \(F_2\) is valid</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(F_1\) unsatisfiable, \(F_2\) is satisfiable</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(F_1\) is unsatisfiable, \(F_2\) is valid</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(F_1\) and \(F_2\) are both satisfiable</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — Propositional Logic</span> <strong>Key:</strong> (A) F1 is satisfiable (True when P = F), F2 is valid (equivalent to (~P v ~P) v (P v P) = T). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em> (4th Ed.): Ch. 7 Logical Agents — Propositional Logic (pp. 221–263); Kenneth Rosen, <em>Discrete Mathematics</em> Ch. 1.1–1.3.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Randomized quicksort is an extension of quicksort where the pivot is chosen randomly. What is the worst case complexity of sorting \(n\) numbers using randomized quicksort?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(O(n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(O(n \log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(O(n^2)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(O(n!)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Sorting (Randomized Quicksort)</span> <strong>Key:</strong> (C) \(O(n^2)\). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 7.3 A Randomized Version of Quicksort (pp. 179–184); Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 12.2 (pp. 567–580).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.15<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider any array representation of an \(n\) element binary heap where the elements are stored from index \(1\) to index \(n\) of the array. For the element stored at index \(i\) of the array (\(i \le n\)), the index of the parent is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(i - 1\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\left\lfloor \dfrac{i}{2} \right\rfloor\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\left\lceil \dfrac{i}{2} \right\rceil\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\dfrac{(i + 1)}{2}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees &amp; Binary Heaps</span> <strong>Key:</strong> (B) \(\lfloor i/2 \rfloor\). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 6.1 Heaps (pp. 151–153); Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 9.3.2 Array-Based Representation of a Complete Binary Tree (p. 397).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.16<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(f(n) = n^2 \log n\) and \(g(n) = n (\log n)^{10}\) be two positive functions of \(n\). Which of the following statements is correct?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(f(n) = O(g(n))\) and \(g(n) \neq O(f(n))\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(g(n) = O(f(n))\) and \(f(n) \neq O(g(n))\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(f(n) \neq O(g(n))\) and \(g(n) \neq O(f(n))\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(f(n) = O(g(n))\) and \(g(n) = O(f(n))\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Asymptotic Complexity</span> <strong>Key:</strong> (B) \(g(n) = O(f(n))\) and \(f(n) \neq O(g(n))\) (since \(\lim_{n\to\infty} (\log n)^9 / n = 0\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 3 Growth of Functions (pp. 43–64); Goodrich et al. Ch. 3 Algorithm Analysis (pp. 127–168).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.23<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider a schema \(R(A, B, C, D)\) and functional dependencies \(A \to B\) and \(C \to D\). Then the decomposition of \(R\) into \(R_1(AB)\) and \(R_2(CD)\) is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">dependency preserving and lossless join</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">lossless join but not dependency preserving</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">dependency preserving but not lossless join</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">not dependency preserving and not lossless join</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Normalization &amp; Decomposition Properties</span> <strong>Key:</strong> (C) dependency preserving but not lossless join (since \(R_1 \cap R_2 = \emptyset\) is not a key of either \(R_1\) or \(R_2\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 7.4 Decomposition &amp; Lossless-Join / Dependency Preservation (pp. 281–291).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.24<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Suppose the adjacency relation of vertices in a graph is represented in a table <code>Adj(X, Y)</code>. Which of the following queries cannot be expressed by a relational algebra expression of constant length?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">List of all vertices adjacent to a given vertex</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">List all vertices which have self loops</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">List all vertices which belong to cycles of less than three vertices</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">List all vertices reachable from a given vertex</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra Expressive Power / Graphs</span> <strong>Key:</strong> (D) List all vertices reachable from a given vertex (transitive closure of arbitrary length cannot be expressed in fixed-length first-order relational algebra). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 3.2 Relational Algebra (pp. 98–118) &amp; Ch. 9.4 Recursive Queries.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.25<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(r\) and \(s\) be two relations over the relation schemes \(R\) and \(S\) respectively, and let \(A\) be an attribute in \(R\). Then the relational algebra expression \(\sigma_{A=a}(r \bowtie s)\) is always equal to</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\sigma_{A=a}(r)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(r\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\sigma_{A=a}(r) \bowtie s\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra Equivalences</span> <strong>Key:</strong> (C) \(\sigma_{A=a}(r) \bowtie s\) (selection on attributes of \(R\) distributes over natural join). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 3.2 Relational Algebra &amp; Ch. 14.2 Equivalence of Expressions (pp. 533–542).</td></tr>
+</table>
+<div class="sec-heading">Section A — Multiple Choice Questions (2 Marks Each)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>How many 4-digit even numbers have all 4 digits distinct?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">2240</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">2296</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">2620</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">4536</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting (Permutations &amp; Combinations)</span> <strong>Key:</strong> (B) 2296 (Case 1: units digit 0 → 9×8×7 = 504; Case 2: units digit in {2,4,6,8} → 4 × 8 × 8 × 7 = 1792; Total = 504 + 1792 = 2296). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em> (10th Ed.): Ch. 1 Combinatorial Analysis (pp. 16–39).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Seven (distinct) car accidents occurred in a week. What is the probability that they all occurred on the same day?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\dfrac{1}{7^7}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\dfrac{1}{7^6}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\dfrac{1}{2^7}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\dfrac{7}{2^7}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Sample Space &amp; Probability Axioms</span> <strong>Key:</strong> (B) \(\dfrac{1}{7^6}\) (7 choices of common day out of \(7^7\) total assignments). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em> (10th Ed.): Ch. 2.5 Sample Spaces Having Equally Likely Outcomes (pp. 54–65).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider an undirected unweighted graph \(G\). Let a breadth-first traversal of \(G\) be done starting from a node \(r\). Let \(d(r, u)\) and \(d(r, v)\) be the lengths of the shortest paths from \(r\) to \(u\) and \(v\) respectively in \(G\). If \(u\) is visited before \(v\) during the breadth-first traversal, which of the following statements is correct?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(d(r, u) < d(r, v)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(d(r, u) > d(r, v)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(d(r, u) \le d(r, v)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Algorithms (Breadth-First Search &amp; Shortest Path)</span> <strong>Key:</strong> (C) \(d(r, u) \le d(r, v)\) (BFS visits vertices in non-decreasing order of shortest-path distance from the source \(r\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 22.2 Breadth-First Search (pp. 594–602); Goodrich et al. Ch. 14.3.3 Breadth-First Search (pp. 669–672).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.15<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>How many undirected graphs (not necessarily connected) can be constructed out of a given set \(V = \{v_1, v_2, \dots, v_n\}\) of \(n\) vertices?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\dfrac{n(n-1)}{2}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(2^n\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(n!\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(2^{\frac{n(n-1)}{2}}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Theory / Sec 1: Counting</span> <strong>Key:</strong> (D) \(2^{n(n-1)/2}\) (each of the \(\binom{n}{2}\) unordered vertex pairs may or may not have an edge). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em> Ch. 10.1–10.2 Graphs (pp. 673–695); Goodrich et al. Ch. 14.1 Graphs (pp. 642–648).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.16<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>What is the minimum number of stacks of size \(n\) required to implement a queue of size \(n\)?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">One</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Two</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Three</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Four</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Stacks &amp; Queues</span> <strong>Key:</strong> (B) Two (classic two-stack queue implementation). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 6 Stacks, Queues, and Deques (pp. 265–279); CLRS Ch. 10.1 (Ex. 10.1-6).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.17<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>What is printed by the print statements in the program <code>P1</code> assuming call by reference parameter passing?</p>
+<pre class="code-block">Program P1()
+{
+    x = 10;
+    y = 3;
+    func1(y, x, x);
+    print x;
+    print y;
+}
+func1(x, y, z)
+{
+    y = y + 4;
+    z = x + y + z;
+}</pre></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">10, 3</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">31, 3</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">27, 7</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming (Functions &amp; Reference Aliasing)</span> <strong>Key:</strong> (B) 31, 3 (`x` aliases main's `y=3`, while `y` and `z` both alias main's `x=10`: `y=14`, then `z=3+14+14=31`; main's `x=31`, `y=3`). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 1.5 Functions &amp; Object References (pp. 26–33).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.23<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>\(R(A, B, C, D)\) is a relation. Which of the following does not have a lossless join, dependency preserving BCNF decomposition?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(A \to B,\; B \to CD\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(A \to B,\; B \to C,\; C \to D\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(AB \to C,\; C \to AD\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(A \to BCD\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — BCNF Decomposition</span> <strong>Key:</strong> (C) \(AB \to C,\; C \to AD\) (candidate keys are \(AB, BC\); \(C \to AD\) violates BCNF since \(C\) is not a superkey, and decomposing into \(ACD\) and \(BC\) loses \(AB \to C\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 7.4–7.5 Boyce-Codd Normal Form &amp; Decomposition (pp. 281–299).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.24<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Which of the following relational calculus expressions is not safe?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\{ t \mid \exists u \in R_1\,(t[A] = u[A]) \land \neg\exists s \in R_2\,(t[A] = s[A]) \}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\{ t \mid \forall u \in R_1\,(u[A] = \text{"x"} \Rightarrow \exists s \in R_2\,(t[A] = s[A] \land s[A] = u[A])) \}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\{ t \mid \neg(t \in R_1) \}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\{ t \mid \exists u \in R_1\,(t[A] = u[A]) \land \exists s \in R_2\,(t[A] = s[A]) \}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Tuple Relational Calculus (Safety)</span> <strong>Key:</strong> (C) \(\{ t \mid \neg(t \in R_1) \}\) (domain-dependent / infinite result over an infinite domain). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 3.3 The Tuple Relational Calculus — Safety of Expressions (pp. 125–127).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.25<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider a relation <code>geq</code> which represents &ldquo;greater than or equal to&rdquo;, that is, \((x, y) \in \text{geq}\) only if \(y \ge x\).</p>
+<pre class="code-block">create table geq
+( lb integer not null,
+  ub integer not null,
+  primary key lb,
+  foreign key (ub) references geq on delete cascade )</pre>
+<p>Which of the following is possible if a tuple \((x, y)\) is deleted?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">A tuple \((z, w)\) with \(z > y\) is deleted</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">A tuple \((z, w)\) with \(z > x\) is deleted</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">A tuple \((z, w)\) with \(w < x\) is deleted</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">The deletion of \((x, y)\) is prohibited</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL &amp; Referential Integrity Constraints</span> <strong>Key:</strong> (C) A tuple \((z, w)\) with \(w < x\) is deleted (deleting \((x, y)\) cascades to tuples \((x', x)\) with \(x' \le x\); if \(x' < x\), cascading further deletes \((z, x')\) where \(w = x' < x\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 6.3 Referential Integrity &amp; Cascading Actions in SQL (pp. 239–243).</td></tr>
+</table>
+<div class="sec-heading">Section B — Descriptive Questions (5 Marks Each, Any 15 in Original Paper)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.13<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[5 Marks]</span></td><td class="q-stem"><p>Consider the following C program:</p>
+<pre class="code-block">void abc(char *s)
+{
+    if (s[0] == '\0') return;
+    abc(s + 1);
+    abc(s + 1);
+    printf("%c", s[0]);
+}
+main()
+{
+    abc("123");
+}</pre>
+<p>(a) What will be the output of the program?</p>
+<p>(b) If <code>abc(s)</code> is called with a null-terminated string <code>s</code> of length \(n\) characters (not counting the null (<code>'\0'</code>) character), how many characters will be printed by <code>abc(s)</code>?</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recursion &amp; Tree Recursion Analysis</span> <strong>Key:</strong> Descriptive: (a) `3323321`. (b) \(2^n - 1\) characters (recurrence \(C(n) = 2C(n-1) + 1,\; C(0)=0\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 4 Recursion (binary recursion, pp. 170–211); CLRS Ch. 4 Recurrences.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[5 Marks]</span></td><td class="q-stem"><p>(a) Insert the following keys one by one into a binary search tree in the order specified.</p>
+<p style="text-align:center; font-family:monospace;">15, 32, 20, 9, 3, 25, 12, 1</p>
+<p>Show the final binary search tree after the insertions.</p>
+<p>(b) Draw the binary search tree after deleting 15 from it.</p>
+<p>(c) Complete the statements S1, S2 and S3 in the following function so that the function computes the depth of a binary tree rooted at <code>t</code>.</p>
+<pre class="code-block">typedef struct tnode {
+    int key;
+    struct tnode *left, *right;
+} *Tree;
+int depth(Tree t)
+{
+    int x, y;
+    if (t == NULL) return 0;
+    x = depth(t -&gt; left);
+S1: ______________________;
+S2: if (x &gt; y) return __________;
+S3: else return __________;
+}</pre></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Binary Search Trees &amp; Tree Algorithms</span> <strong>Key:</strong> Descriptive: (a) Root 15; left subtree 9(3(1,-), 12); right subtree 32(20(-, 25), -). (b) Replacing root 15 with inorder predecessor 12 (or inorder successor 20). (c) `S1: y = depth(t->right);`, `S2: (x + 1);`, `S3: (y + 1);` (note: base `depth(NULL)=0` counts nodes on longest path, matching `1+max(x,y)`; if edge-depth is desired for non-empty trees, `return -1` at NULL would be used, whereas here `if (t==NULL) return 0` forces `x+1` / `y+1`). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 8.3–8.4 Trees (depth/height, pp. 320–366) &amp; Ch. 11.1 Binary Search Trees (pp. 475–494); CLRS Ch. 12 Binary Search Trees.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.21<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[5 Marks]</span></td><td class="q-stem"><p>Consider the relation <code>examinee(regno, name, score)</code>, where <code>regno</code> is the primary key and <code>score</code> is a real number.</p>
+<p>(a) Write a relational algebra expression using \((\Pi, \sigma, \rho, \times)\) to find the list of names which appear more than once in <code>examinee</code>.</p>
+<p>(b) Write an SQL query to list the <code>regno</code> of examinees who have a score greater than the average score.</p>
+<p>(c) Suppose the relation <code>appears(regno, centr_code)</code> specifies the center where an examinee appears. Write an SQL query to list the <code>centr_code</code> having an examinee of score greater than 80.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra &amp; SQL Queries</span> <strong>Key:</strong> Descriptive: (a) \(\Pi_{E_1.\text{name}}\!\left(\sigma_{E_1.\text{name}=E_2.\text{name} \land E_1.\text{regno} \neq E_2.\text{regno}}\!\left(\rho_{E_1}(\text{examinee}) \times \rho_{E_2}(\text{examinee})\right)\right)\). (b) `SELECT regno FROM examinee WHERE score > (SELECT AVG(score) FROM examinee);` (c) `SELECT DISTINCT A.centr_code FROM appears A, examinee E WHERE A.regno = E.regno AND E.score > 80;` &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 3 Relational Algebra (pp. 98–118) &amp; Ch. 4 SQL — Nested Subqueries &amp; Aggregates (pp. 145–197).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.22<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[5 Marks]</span></td><td class="q-stem"><p>We wish to construct a \(B^+\)-tree with fan-out (the number of pointers per node) equal to 3 for the following set of key values:</p>
+<p style="text-align:center; font-family:monospace;">80, 50, 10, 70, 30, 100, 90</p>
+<p>Assume that the tree is initially empty and the values are added in the order given.</p>
+<p>(a) Show the tree after insertion of 10, after insertion of 30, and after insertion of 90. Intermediate trees need not be shown.</p>
+<p>(b) The key values 30 and 10 are now deleted from the tree in that order. Show the tree after each deletion.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Indexing (B+-Trees)</span> <strong>Key:</strong> Descriptive: With fan-out 3 (max 2 keys/node): After 10 (50,80,10): root `[50]`, leaves `[10]` and `[50,80]` (or split `[10,50]|[80]` depending on left/right bias for 3-key overflow). Standard Silberschatz convention (right-biased 2-key+1-key split for odd max): after `10` → root `[80]` (`[10,50]|[80]`); after `30` → root `[50,80]` (`[10,30]|[50]|[80]`); after `90` (`70,30,100,90`) → root `[70]`, internal `[50]` & `[90]`, leaves `[10,30]|[50]|[70]|[80]|[90,100]` (check exact split bias!). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 12 Indexing and Hashing — Sec. 12.3 \(B^+\)-Tree Index Files (pp. 460–473).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2001 — SECTION A (Q.1: 1 Mark, Q.2: 2 Marks)</div>
+    <div class="sec-sub">Multiple-Choice Questions (7 DA-relevant questions from <code>MA2001.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.1.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The eigenvalues of a $3 \times 3$ real matrix $P$ are $1, -2, 3$. Then</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$P^{-1} = \dfrac{1}{6}(5I + 2P - P^2)$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$P^{-1} = \dfrac{1}{6}(5I - 2P + P^2)$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$P^{-1} = \dfrac{1}{6}(5I - 2P - P^2)$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$P^{-1} = \dfrac{1}{6}(5I + 2P + P^2)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues &amp; Inverse Matrices</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 2.5 &amp; Ch 6.1: Inverse Matrices &amp; Eigenvalues</em> (pp. 93&ndash;106, 294&ndash;308).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.1.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $T : \mathbb{C}^n \to \mathbb{C}^n$ be a linear operator having $n$ distinct eigenvalues. Then</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$T$ is invertible</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$T$ is invertible as well as diagonalizable</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$T$ is not diagonalizable</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$T$ is diagonalizable</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues &amp; Diagonalization</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.2: Diagonalizing a Matrix</em> (pp. 309&ndash;322).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.2.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $A$ be an $n \times n$ complex matrix whose characteristic polynomial is given by<br>
+$$f(t) = t^n + c_{n-1}t^{n-1} + \dots + c_1 t + c_0.$$<br>
+Then</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$\det(A) = c_{n-1}$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$\det(A) = c_0$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\det(A) = (-1)^n c_{n-1}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\det(A) = (-1)^n c_0$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Determinant &amp; Eigenvalues</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 5.1 &amp; Ch 6.1: Determinants &amp; Characteristic Polynomial</em> (pp. 255&ndash;265, 294&ndash;308).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.2.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $A$ be any $n \times n$ non-singular complex matrix and let $B = (\overline{A})^t A$, where $(\overline{A})^t$ is the conjugate transpose of $A$. If $\lambda$ is an eigenvalue of $B$, then</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$\lambda$ is real and $\lambda &lt; 0$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$\lambda$ is real and $\lambda \le 0$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\lambda$ is real and $\lambda \ge 0$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\lambda$ is real and $\lambda &gt; 0$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues, Positive Definite Matrices &amp; SVD</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.5 &amp; 6.7: Positive Definite Matrices &amp; SVD</em> (pp. 353&ndash;385).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.2.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $T : \mathbb{C}^n \to \mathbb{C}^n$ be a linear operator of rank $n - 2$. Then</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$0$ is not an eigenvalue of $T$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$0$ must be an eigenvalue of $T$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$1$ can never be an eigenvalue of $T$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$1$ must be an eigenvalue of $T$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Rank, Nullity &amp; Eigenvalues</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.3 &amp; Ch 6.1: Rank &amp; Eigenvalues</em> (pp. 155&ndash;165, 294&ndash;308).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.2.23<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $(X, Y)$ be the co-ordinates of a point chosen at random inside the disc $x^2 + y^2 \le r^2$ where $r &gt; 0$. The probability that $Y &gt; mX$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$\dfrac{1}{2^r}$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$\dfrac{1}{2}$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\dfrac{1}{2^m}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\dfrac{1}{2^{m+r}}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Uniform Distribution &amp; Joint PDF</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 6.1: Joint Distribution Functions</em> (pp. 246&ndash;253).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.2.24<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $(X, Y)$ be a two-dimensional random variable such that<br>
+$$E(X) = E(Y) = 3, \quad \operatorname{Var}(X) = \operatorname{Var}(Y) = 1 \quad \text{and} \quad \operatorname{Cov}(X, Y) = \dfrac{1}{2}.$$<br>
+Then $P(|X - Y| &gt; 6)$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">less than $\dfrac{1}{6}$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">equal to $\dfrac{1}{2}$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">equal to $\dfrac{1}{3}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">greater than $\dfrac{1}{2}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Variance, Covariance &amp; Chebyshev Inequality</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 7.4 &amp; Ch 8.2: Covariance &amp; Chebyshev&#x27;s Inequality</em> (pp. 331&ndash;335, 392&ndash;394).</td></tr>
+</table>
+
+    <div class="sec-heading">GATE MA 2001 — SECTION B (5 Marks Each)</div>
+    <div class="sec-sub">Subjective Questions (4 DA-relevant questions)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[5 Marks]</span></td><td class="q-stem"><p>Let $T : V \to V$ be a linear transformation on a vector space $V$ over a field $K$ satisfying the property $Tx = 0 \Rightarrow x = 0$. If $x_1, x_2, \dots, x_n$ are linearly independent elements in $V$, show that $Tx_1, Tx_2, \dots, Tx_n$ are also linearly independent.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Independence, Nullspace &amp; Linear Maps</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.2, 3.5 &amp; Ch 7.1: Nullspace, Independence &amp; Linear Transformations</em> (pp. 143&ndash;154, 179&ndash;194, 386&ndash;394).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[5 Marks]</span></td><td class="q-stem"><p>Let $T : V \to V$ be a linear operator on a finite dimensional vector space $V$ over a field $K$ and let $p(t)$ be the minimal polynomial of $T$. If $T$ is diagonalizable, show that<br>
+$$p(t) = (t - \lambda_1)(t - \lambda_2)\dots(t - \lambda_r)$$<br>
+for some distinct scalars $\lambda_1, \lambda_2, \dots, \lambda_r$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues &amp; Diagonalization</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.2: Diagonalizing a Matrix</em> (pp. 309&ndash;322).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.18<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[5 Marks]</span></td><td class="q-stem"><p>The number $N$ of persons getting injured in a bomb blast at a busy market place is a random variable having a Poisson distribution with parameter $\lambda$ ($\ge 1$). A person injured in the explosion may either suffer a minor injury requiring first aid or suffer a major injury requiring hospitalisation. Let the number of persons with minor injury be $N_1$ and the conditional distribution of $N_1$ given $N$ be<br>
+$$P(N_1 = i \mid N) = \dfrac{1}{N}, \quad i = 1, 2, \dots, N$$<br>
+<em>[printed as $P(N_1 = \frac{i}{N}) = \frac{1}{N},\; t = 1, 2 \dots, N$ in PDF]</em>. Find the expected number of persons requiring hospitalisation in a bomb blast.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Poisson Distribution &amp; Conditional Expectation</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 4.7 &amp; Ch 7.5: Poisson RV &amp; Conditional Expectation</em> (pp. 156&ndash;162, 336&ndash;348).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.19<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[5 Marks]</span></td><td class="q-stem"><p>Let $X_1, X_2, \dots, X_{200}$ be identically and independently distributed random variables each with mean $0$ and variance $1$. Show that<br>
+$$\sqrt{\dfrac{\pi}{2}}\, P\big(|X_1 X_2 + X_3 X_4 + \dots + X_{199} X_{200}| &lt; 10\big)$$<br>
+is approximately equal to $\displaystyle\int_0^1 e^{-\frac{x^2}{2}}\,dx$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Central Limit Theorem &amp; Standard Normal</span> <strong>Key:</strong> Not included in <code>MA2001.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.4 &amp; Ch 8.3: Normal Distribution &amp; Central Limit Theorem</em> (pp. 207&ndash;215, 395&ndash;400).</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 2001 &amp; GATE MA 2001 Question Papers</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

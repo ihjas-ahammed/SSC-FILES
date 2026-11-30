@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (2011) &mdash; From CS &amp; MA 2011 PYQ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS + MA 2011</span>
+      <span>(27 CS + 22 MA = 49 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 2011 &bull; CS + MA &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Sources: <code>PYQ/CS/CS2011.pdf (Q.1&ndash;Q.65, Code A)</code> &amp; <code>PYQ/MA/MA2011.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 49 question(s) extracted from GATE CS 2011 (27) and GATE MA 2011 (22) strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>CS General Aptitude:</strong> 9</span> <span><strong>CS General Aptitude / Sec 3: Single-Variable Optimization:</strong> 1</span> <span><strong>CS Sec 1: Probability &amp; Statistics:</strong> 4</span> <span><strong>CS Sec 2: Linear Algebra:</strong> 1</span> <span><strong>CS Sec 4: PDSA:</strong> 7</span> <span><strong>CS Sec 5: DBMS:</strong> 4</span> <span><strong>CS Sec 7: Artificial Intelligence:</strong> 1</span> <span><strong>MA General Aptitude:</strong> 10</span> <span><strong>MA Sec 1: Probability &amp; Statistics:</strong> 6</span> <span><strong>MA Sec 2: Linear Algebra:</strong> 6</span></div>
+    </div>
+
+    <div class="sec-heading">Section A: One Mark Technical Questions (Q.1 – Q.25)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>If two fair coins are flipped and at least one of the outcomes is known to be a head, what is the probability that both outcomes are heads?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">1/3</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">1/4</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">1/2</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">2/3</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Conditional Probability</span> <strong>Key:</strong> (A) 1/3 (sample space {HH, HT, TH} has 1 favourable outcome HH out of 3). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 3.2 Conditional Probabilities (pp. 80–90).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.12<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider a relational table with a single record for each registered student with the following attributes.</p>
+<ol style="margin:4px 0 6px 20px;">
+<li><em>Registration_Num</em>: Unique registration number of each registered student</li>
+<li><em>UID</em>: Unique identity number, unique at the national level for each citizen</li>
+<li><em>BankAccount_Num</em>: Unique account number at the bank. A student can have multiple accounts or joint accounts. This attribute stores the primary account number.</li>
+<li><em>Name</em>: Name of the student</li>
+<li><em>Hostel_Room</em>: Room number of the hostel</li>
+</ol>
+<p>Which of the following options is INCORRECT?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem"><em>BankAccount_Num</em> is a candidate key</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem"><em>Registration_Num</em> can be a primary key</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem"><em>UID</em> is a candidate key if all students are from the same country</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">If \(S\) is a superkey such that \(S \cap UID\) is NULL then \(S \cup UID\) is also a superkey</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Model &amp; Keys</span> <strong>Key:</strong> (A) BankAccount_Num is a candidate key (incorrect since students may share a joint account). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 2.1–2.3 Keys &amp; Relational Model.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.17<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>K4 and Q3 are graphs with the following structures.</p>
+<div class="q-figure"><img src="src/2011/q17.png" alt="Graphs K4 and Q3"/></div>
+<p>Which one of the following statements is TRUE in relation to these graphs?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">K4 is planar while Q3 is not</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Both K4 and Q3 are planar</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Q3 is planar while K4 is not</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Neither K4 nor Q3 is planar</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> (B) Both K4 and Q3 are planar. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em>: Ch. 10.7 Planar Graphs (pp. 743–751).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.18<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>If the difference between the expectation of the square of a random variable \(\left(E[X^2]\right)\) and the square of the expectation of the random variable \(\left(E[X]\right)^2\) is denoted by \(R\), then</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(R = 0\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(R &lt; 0\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(R \ge 0\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(R &gt; 0\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Variance &amp; Expectation</span> <strong>Key:</strong> (C) \(R \ge 0\) (\(R = \text{Var}(X) = E[(X - E[X])^2] \ge 0\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 4.5 Expectation of a Function &amp; Variance (pp. 127–135).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.23<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A max-heap is a heap where the value of each parent is greater than or equal to the value of its children. Which of the following is a max-heap?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem"><img src="src/2011/q23_a.png" style="max-height:145px;" alt="Option A tree"/></td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem"><img src="src/2011/q23_b.png" style="max-height:145px;" alt="Option B tree"/></td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem"><img src="src/2011/q23_c.png" style="max-height:145px;" alt="Option C tree"/></td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem"><img src="src/2011/q23_d.png" style="max-height:145px;" alt="Option D tree"/></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Heaps</span> <strong>Key:</strong> (B) (satisfies both complete binary tree shape property and heap order; (A) violates completeness). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 6.1 Heaps (pp. 151–154).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.25<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>An algorithm to find the length of the longest monotonically increasing sequence of numbers in an array \(A[0:n-1]\) is given below.</p>
+<p>Let \(L_i\) denote the length of the longest monotonically increasing sequence starting at index \(i\) in the array.<br>
+Initialize \(L_{n-1} = 1\).<br>
+For all \(i\) such that \(0 \le i \le n-2\)<br>
+\(L_i = \begin{cases} 1 + L_{i+1} &amp; \text{if } A[i] &lt; A[i+1] \\ 1 &amp; \text{Otherwise} \end{cases}\)</p>
+<p>Finally the length of the longest monotonically increasing sequence is \(\text{Max}(L_0, L_1, \dots, L_{n-1})\).<br>Which of the following statements is TRUE?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">The algorithm uses dynamic programming paradigm</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">The algorithm has a linear complexity and uses branch and bound paradigm</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">The algorithm has a non-linear polynomial complexity and uses branch and bound paradigm</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">The algorithm uses divide and conquer paradigm.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Arrays &amp; Algorithm Design</span> <strong>Key:</strong> (A) The algorithm uses dynamic programming paradigm. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 15 Dynamic Programming; Goodrich Ch. 5.</td></tr>
+</table>
+<div class="sec-heading">Section B: Two Marks Technical Questions (Q.26 – Q.55)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.29<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>We are given a set of \(n\) distinct elements and an unlabeled binary tree with \(n\) nodes. In how many ways can we populate the tree with the given set so that it becomes a binary search tree?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">0</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">1</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(n!\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\frac{1}{n+1} \cdot {}^{2n}C_n\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Binary Search Trees</span> <strong>Key:</strong> (B) 1 (inorder traversal of a BST must produce the unique sorted sequence). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 11.1 Binary Search Trees (pp. 460–471).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.30<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Which one of the following options is CORRECT given three positive integers \(x, y\) and \(z\), and a predicate</p>
+<p style="text-align:center;">\(P(x) = \neg(x = 1) \land \forall y (\exists z(x = y * z) \Rightarrow (y = x) \lor (y = 1))\)</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(P(x)\) being true means that \(x\) is a prime number</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(P(x)\) being true means that \(x\) is a number other than 1</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(P(x)\) is always true irrespective of the value of \(x\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(P(x)\) being true means that \(x\) has exactly two factors other than 1 and \(x\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — First-Order Logic</span> <strong>Key:</strong> (A) \(P(x)\) being true means that \(x\) is a prime number. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em>: Ch. 8.2 First-Order Logic (pp. 290–305).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.32<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider a database table <code>T</code> containing two columns <code>X</code> and <code>Y</code> each of type <em>integer</em>. After the creation of the table, one record <code>(X=1, Y=1)</code> is inserted in the table.</p>
+<p>Let MX and MY denote the respective maximum values of X and Y among all records in the table at any point in time. Using MX and MY, new records are inserted in the table 128 times with X and Y values being <code>MX+1</code>, <code>2*MY+1</code> respectively. It may be noted that each time after the insertion, values of MX and MY change.</p>
+<p>What will be the output of the following SQL query after the steps mentioned above are carried out?</p>
+<pre class="code-block">SELECT Y FROM T WHERE X=7;</pre></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">127</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">255</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">129</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">257</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL</span> <strong>Key:</strong> (A) 127 (\(Y = 2^X - 1 \implies 2^7 - 1 = 127\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 4 SQL (pp. 143–178).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.33<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider a finite sequence of random values \(X = [x_1, x_2, \dots, x_n]\). Let \(\mu_x\) be the mean and \(\sigma_x\) be the standard deviation of \(X\). Let another finite sequence \(Y\) of equal length be derived from this as \(y_i = a * x_i + b\), where \(a\) and \(b\) are positive constants. Let \(\mu_y\) be the mean and \(\sigma_y\) be the standard deviation of this sequence. Which one of the following statements is INCORRECT?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Index position of mode of X in X is the same as the index position of mode of Y in Y.</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Index position of median of X in X is the same as the index position of median of Y in Y.</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\mu_y = a \mu_x + b\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\sigma_y = a \sigma_x + b\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Mean, Median, Mode &amp; Standard Deviation</span> <strong>Key:</strong> (D) \(\sigma_y = a \sigma_x + b\) (incorrect: adding constant \(b\) does not change standard deviation; \(\sigma_y = a \sigma_x\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 4.5 Properties of Variance (pp. 131–135).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.34<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A deck of 5 cards (each carrying a distinct number from 1 to 5) is shuffled thoroughly. Two cards are then removed one at a time from the deck. What is the probability that the two cards are selected with the number on the first card being one higher than the number on the second card?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">1/5</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">4/25</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">1/4</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">2/5</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Probability</span> <strong>Key:</strong> (A) 1/5 (4 pairs {(5,4),(4,3),(3,2),(2,1)} out of 5*4 = 20 ordered draws). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 2.5 Equally Likely Outcomes (pp. 34–42).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.37<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Which of the given options provides the increasing order of asymptotic complexity of functions \(f_1, f_2, f_3\) and \(f_4\)?</p>
+<p style="text-align:center;">\(f_1(n) = 2^n \qquad f_2(n) = n^{3/2} \qquad f_3(n) = n \log_2 n \qquad f_4(n) = n^{\log_2 n}\)</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(f_3, f_2, f_4, f_1\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(f_3, f_2, f_1, f_4\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(f_2, f_3, f_1, f_4\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(f_2, f_3, f_4, f_1\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Asymptotic Worst-Case Complexity</span> <strong>Key:</strong> (A) \(f_3, f_2, f_4, f_1\) (\(n\log n \ll n^{3/2} \ll 2^{(\log n)^2} \ll 2^n\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 3.1 Asymptotic Notation (pp. 43–53).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.39<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider a relational table \(r\) with sufficient number of records, having attributes \(A_1, A_2, \dots, A_n\) and let \(1 \le p \le n\). Two queries Q1 and Q2 are given below.</p>
+<p style="margin-left:18px;">Q1: \(\pi_{A_1, \dots, A_p}\left(\sigma_{A_p = c}(r)\right)\) where \(c\) is a constant<br>
+Q2: \(\pi_{A_1, \dots, A_p}\left(\sigma_{c_1 \le A_p \le c_2}(r)\right)\) where \(c_1\) and \(c_2\) are constants</p>
+<p>The database can be configured to do ordered indexing on \(A_p\) or hashing on \(A_p\). Which of the following statements is TRUE?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Ordered indexing will always outperform hashing for both queries</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Hashing will always outperform ordered indexing for both queries</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Hashing will outperform ordered indexing on Q1, but not on Q2</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Hashing will outperform ordered indexing on Q2, but not on Q1</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — File Organization, Indexing &amp; Hashing</span> <strong>Key:</strong> (C) Hashing will outperform ordered indexing on Q1, but not on Q2 (O(1) equality lookup vs ordered range scan). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 12 Indexing and Hashing (pp. 471–520).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.40<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the matrix as given below.</p>
+<p style="margin-left:30px;">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 4 &amp; 7 \\ 0 &amp; 0 &amp; 3 \end{bmatrix}\)</p>
+<p>Which one of the following options provides the CORRECT values of the eigenvalues of the matrix?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">1, 4, 3</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">3, 7, 3</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">7, 3, 2</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">1, 2, 3</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues &amp; Eigenvectors</span> <strong>Key:</strong> (A) 1, 4, 3 (diagonal entries of an upper triangular matrix). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Gilbert Strang, <em>Introduction to Linear Algebra</em>: Ch. 6.1 Introduction to Eigenvalues (pp. 288–300).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.46<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Database table by name <code>Loan_Records</code> is given below.</p>
+<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse;margin:6px 0;font-size:9pt;">
+<tr><th>Borrower</th><th>Bank_Manager</th><th>Loan_Amount</th></tr>
+<tr><td>Ramesh</td><td>Sunderajan</td><td>10000.00</td></tr>
+<tr><td>Suresh</td><td>Ramgopal</td><td>5000.00</td></tr>
+<tr><td>Mahesh</td><td>Sunderajan</td><td>7000.00</td></tr>
+</table>
+<p>What is the output of the following SQL query?</p>
+<pre class="code-block">SELECT count(*)
+FROM (
+      (SELECT Borrower, Bank_Manager FROM Loan_Records) AS S
+      NATURAL JOIN
+      (SELECT Bank_Manager, Loan_Amount FROM Loan_Records) AS T
+);</pre></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">3</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">9</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">5</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">6</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL &amp; Joins</span> <strong>Key:</strong> (C) 5 (Sunderajan matches 2*2=4 pairs; Ramgopal matches 1*1=1 pair). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 4 SQL Joins (pp. 155–165).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.48<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><strong>Common Data for Questions 48 and 49:</strong> Consider the following recursive C function that takes two arguments.</p>
+<pre class="code-block">unsigned int foo(unsigned int n, unsigned int r) {
+    if (n&gt;0) return ((n%r) + foo(n/r, r));
+    else return 0;
+}</pre>
+<p>What is the return value of the function <code>foo</code> when it is called as <code>foo(345, 10)</code>?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">345</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">12</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">5</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">3</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recursion</span> <strong>Key:</strong> (B) 12 (sum of base-10 digits: 3 + 4 + 5 = 12). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 4 Recursion (pp. 148–182).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.49<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><em>[Common Data Q.48–Q.49]</em> What is the return value of the function <code>foo</code> when it is called as <code>foo(513, 2)</code>?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">9</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">8</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">5</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">2</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recursion</span> <strong>Key:</strong> (D) 2 (513 = 2^9 + 1 has 2 ones in binary). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 4 Recursion (pp. 148–182).</td></tr>
+</table>
+<div class="sec-heading">Section C: General Aptitude (Q.56 – Q.65)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.56<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which of the following options is the closest in meaning to the word below:</p>
+<p style="margin-left:18px;"><strong>Inexplicable</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Incomprehensible</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Indelible</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Inextricable</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Infallible</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (A) Incomprehensible. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Norman Lewis, <em>Word Power Made Easy</em>.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.57<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>If \(\text{Log}(P) = (1/2)\text{Log}(Q) = (1/3)\text{Log}(R)\), then which of the following options is TRUE?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(P^2 = Q^3 R^2\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(Q^2 = PR\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(Q^2 = R^3 P\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(R = P^2 Q^2\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (B) \(Q^2 = PR\) (\(Q = P^2, R = P^3 \implies Q^2 = P^4 = P \cdot P^3 = PR\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Logarithms.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.58<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the most appropriate word(s) from the options given below to complete the following sentence.</p>
+<p style="margin-left:18px;"><strong>I contemplated ___________________ Singapore for my vacation but decided against it.</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">to visit</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">having to visit</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">visiting</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">for a visit</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (C) visiting. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Aptitude.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.59<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the most appropriate word from the options given below to complete the following sentence.</p>
+<p style="margin-left:18px;"><strong>If you are trying to make a strong impression on your audience, you cannot do so by being understated, tentative or ___________________.</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">hyperbolic</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">restrained</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">argumentative</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">indifferent</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (B) restrained. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Norman Lewis, <em>Word Power Made Easy</em>.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.60<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the word from the options given below that is most nearly opposite in meaning to the given word:</p>
+<p style="margin-left:18px;"><strong>Amalgamate</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">merge</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">split</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">collect</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">separate</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (D) separate (or (B) split — official key (D) separate). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Norman Lewis, <em>Word Power Made Easy</em>.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.61<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><strong>Few school curricula include a unit on how to deal with bereavement and grief, and yet all students at some point in their lives suffer from losses through death and parting.</strong></p>
+<p>Based on the above passage which topic would not be included in a unit on bereavement?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">how to write a letter of condolence</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">what emotional stages are passed through in the healing process</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">what the leading causes of death are</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">how to give support to a grieving friend</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Reading Comprehension</span> <strong>Key:</strong> (C) what the leading causes of death are. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Reasoning.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.62<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>P, Q, R and S are four types of dangerous microbes recently found in a human habitat. The area of each circle with its diameter printed in brackets represents the growth of a single microbe surviving human immunity system within 24 hours of entering the body. The danger to human beings varies proportionately with the toxicity, potency and growth attributed to a microbe shown in the figure below:</p>
+<div class="q-figure"><img src="src/2011/q62.png" alt="Toxicity vs Potency bubble chart"/></div>
+<p>A pharmaceutical company is contemplating the development of a vaccine against the most dangerous microbe. Which microbe should the company target in its first attempt?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">P</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Q</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">R</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">S</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Data Interpretation</span> <strong>Key:</strong> (A) P (highest product of toxicity, potency, and circle area: \(800 \times 0.4 \times 625\pi\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Data Interpretation.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.63<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The variable cost (\(V\)) of manufacturing a product varies according to the equation \(V = 4q\), where \(q\) is the quantity produced. The fixed cost (\(F\)) of production of same product reduces with \(q\) according to the equation \(F = 100/q\). How many units should be produced to minimize the total cost (\(V + F\))?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">5</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">4</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">7</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">6</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude / Sec 3: Single-Variable Optimization</span> <strong>Key:</strong> (A) 5 (\(\frac{d}{dq}(4q + 100/q) = 4 - 100/q^2 = 0 \implies q = 5\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas &amp; Finney, <em>Thomas' Calculus</em>: Ch. 4.6 Applied Optimization; R.S. Aggarwal.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.64<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A transporter receives the same number of orders each day. Currently, he has some pending orders (backlog) to be shipped. If he uses 7 trucks, then at the end of the 4th day he can clear all the orders. Alternatively, if he uses only 3 trucks, then all the orders are cleared at the end of the 10th day. What is the minimum number of trucks required so that there will be no pending order at the end of the 5th day?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">4</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">5</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">6</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">7</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (C) 6 (B + 4r = 28, B + 10r = 30 => r = 1/3, B = 80/3; (80/3 + 5/3)/5 = 17/3 = 5.67 => 6 trucks). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Linear Equations / Work.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.65<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A container originally contains 10 litres of pure spirit. From this container 1 litre of spirit is replaced with 1 litre of water. Subsequently, 1 litre of the mixture is again replaced with 1 litre of water and this process is repeated one more time. How much spirit is now left in the container?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">7.58 litres</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">7.84 litres</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">7 litres</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">7.29 litres</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (D) 7.29 litres (\(10 \times (9/10)^3 = 7.29\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Alligation and Mixture.</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2011 — 1-MARK TECHNICAL QUESTIONS (Q.1–Q.25)</div>
+    <div class="sec-sub">Multiple-Choice Questions (5 DA-relevant 1-mark questions from <code>MA2011.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The distinct eigenvalues of the matrix $\begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$ are</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$0$ and $1$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$1$ and $-1$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$1$ and $2$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$0$ and $2$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues</span> <strong>Key:</strong> (D) $0$ and $2$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.1: Introduction to Eigenvalues</em> (pp. 294&ndash;308).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The minimal polynomial of the matrix $\begin{bmatrix} 3 &amp; 3 &amp; 0 \\ 3 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 6 \end{bmatrix}$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$x(x - 1)(x - 6)$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$x(x - 3)$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$(x - 3)(x - 6)$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$x(x - 6)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues &amp; Minimal Polynomial</span> <strong>Key:</strong> (D) $x(x - 6)$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.1&ndash;6.2, 6.4: Eigenvalues &amp; Symmetric Matrices</em> (pp. 294&ndash;322, 341&ndash;352).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.11<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which of the following functions is a probability density function of a random variable $X$?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$f(x) = \begin{cases} x(2 - x), &amp; 0 &lt; x &lt; 2 \\ 0, &amp; \text{elsewhere} \end{cases}$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$f(x) = \begin{cases} x(1 - x), &amp; 0 &lt; x &lt; 1 \\ 0, &amp; \text{elsewhere} \end{cases}$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$f(x) = \begin{cases} 2xe^{-x^2}, &amp; -1 &lt; x &lt; 1 \\ 0, &amp; \text{elsewhere} \end{cases}$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$f(x) = \begin{cases} 2xe^{-x^2}, &amp; x &gt; 0 \\ 0, &amp; \text{elsewhere} \end{cases}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Continuous Random Variables &amp; PDF</span> <strong>Key:</strong> (D) $f(x) = 2xe^{-x^2}$ for $x &gt; 0$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.1: Introduction to Continuous Random Variables</em> (pp. 194&ndash;197).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.12<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $X_1, X_2, X_3$ and $X_4$ be independent standard normal random variables. The distribution of<br>
+$$W = \frac{1}{2}\{(X_1 - X_2)^2 + (X_3 - X_4)^2\}$$<br>
+is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$N(0, 1)$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$N(0, 2)$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$\chi_2^2$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$\chi_4^2$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Standard Normal &amp; Chi-Squared Distributions</span> <strong>Key:</strong> (C) $\chi_2^2$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.4 &amp; Ch 5.8.1: Normal RVs &amp; Chi-Square Distribution</em> (pp. 206&ndash;215, 233&ndash;236).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.13<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>For $n \ge 1$, let $\{X_n\}$ be a sequence of independent random variables with<br>
+$$P(X_n = n) = P(X_n = -n) = \frac{1}{2n^2}, \qquad P(X_n = 0) = 1 - \frac{1}{n^2}.$$<br>
+Then, which of the following statements is TRUE for the sequence $\{X_n\}$?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Weak Law of Large Numbers holds but Strong Law of Large Numbers does not hold</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Weak Law of Large Numbers does not hold but Strong Law of Large Numbers holds</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Both Weak Law of Large Numbers and Strong Law of Large Numbers hold</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Both Weak Law of Large Numbers and Strong Law of Large Numbers do not hold</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Limit Theorems</span> <strong>Key:</strong> (C) Both WLLN and SLLN hold. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 8.2 &amp; 8.4: Weak and Strong Laws of Large Numbers</em> (pp. 390&ndash;395, 405&ndash;410).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2011 — 2-MARK TECHNICAL QUESTIONS (Q.26–Q.55)</div>
+    <div class="sec-sub">Multiple-Choice, Common Data &amp; Linked-Answer Questions (7 DA-relevant 2-mark questions from <code>MA2011.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.26<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The application of Gram-Schmidt process of orthonormalization to<br>
+$u_1 = (1, 1, 0)$, &nbsp; $u_2 = (1, 0, 0)$, &nbsp; $u_3 = (1, 1, 1)$ &nbsp; yields</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$\dfrac{1}{\sqrt{2}}(1, 1, 0),\; (1, 0, 0),\; (0, 0, 1)$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$\dfrac{1}{\sqrt{2}}(1, 1, 0),\; \dfrac{1}{\sqrt{2}}(1, -1, 0),\; \dfrac{1}{\sqrt{2}}(1, 1, 1)$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$(0, 1, 0),\; (1, 0, 0),\; (0, 0, 1)$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$\dfrac{1}{\sqrt{2}}(1, 1, 0),\; \dfrac{1}{\sqrt{2}}(1, -1, 0),\; (0, 0, 1)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Orthogonality &amp; Gram-Schmidt</span> <strong>Key:</strong> (C/D) (official GATE key accepts C or D). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 4.4: Orthogonal Bases and Gram-Schmidt</em> (pp. 241&ndash;254).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.32<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $T : \mathbb{R}^4 \to \mathbb{R}^4$ be defined by<br>
+$T(x, y, z, w) = (x + y + 5w,\; x + 2y + w,\; -z + 2w,\; 5x + y + 2z)$.<br>
+The dimension of the eigenspace of $T$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$1$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$2$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$3$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$4$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Transformations &amp; Eigenspaces</span> <strong>Key:</strong> Marks to All (official GATE 2011 key: eigenvalue not specified). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.1 &amp; Ch 7.1: Eigenvalues &amp; Linear Transformations</em> (pp. 294&ndash;308, 386&ndash;395).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.41<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The time to failure (in hours) of a component is a continuous random variable $T$ with the probability density function<br>
+$$f(t) = \begin{cases} \dfrac{1}{10} e^{-t/10}, &amp; t &gt; 0, \\ 0, &amp; t \le 0. \end{cases}$$<br>
+Ten of these components are installed in a system and they work independently. Then, the probability that NONE of these fail before ten hours, is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$e^{-10}$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$1 - e^{-10}$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$10e^{-10}$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$1 - 10e^{-10}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Exponential Distribution &amp; Independence</span> <strong>Key:</strong> (A) $e^{-10}$ ($(e^{-1})^{10} = e^{-10}$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.5: Exponential Random Variables</em> (pp. 216&ndash;224).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:16px; border-top:1px dashed #666666; padding-top:8px;">GATE MA 2011 — COMMON DATA &amp; LINKED ANSWER QUESTIONS (Q.48–Q.55)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.48<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><strong>Common Data for Questions 48 and 49:</strong> Let $X$ and $Y$ be two continuous random variables with the joint probability density function<br>
+$$f(x, y) = \begin{cases} 2, &amp; 0 &lt; x + y &lt; 1,\; x &gt; 0,\; y &gt; 0, \\ 0, &amp; \text{elsewhere.} \end{cases}$$<br>
+<strong>48.</strong> $P\!\left(X + Y &lt; \dfrac{1}{2}\right)$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$\dfrac{1}{4}$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$\dfrac{1}{2}$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$\dfrac{3}{4}$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$1$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Joint Continuous Random Variables</span> <strong>Key:</strong> (A) $1/4$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 6.1: Joint Distribution Functions</em> (pp. 245&ndash;255).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.49<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><em>[Common Data with MA Q.48]</em> $E\!\left(X \;\middle|\; Y = \dfrac{1}{2}\right)$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$\dfrac{1}{4}$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$\dfrac{1}{2}$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$1$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$2$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Conditional Distribution &amp; Expectation</span> <strong>Key:</strong> (A) $1/4$ ($X \mid Y=1/2 \sim U(0, 1/2)$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 6.4 &amp; Ch 7.5: Conditional Distributions &amp; Conditional Expectation</em> (pp. 273&ndash;278, 347&ndash;360).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.54<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><strong>Statement for Linked Answer Questions 54 and 55:</strong> The matrix $A = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 2 &amp; 1 &amp; 2 \\ 1 &amp; 3 &amp; 2 \end{bmatrix}$ can be decomposed into the product of a lower triangular matrix $L$ and an upper triangular matrix $U$ as $A = LU$ where<br>
+$L = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ l_{21} &amp; 1 &amp; 0 \\ l_{31} &amp; l_{32} &amp; 1 \end{bmatrix}$ and $U = \begin{bmatrix} u_{11} &amp; u_{12} &amp; u_{13} \\ 0 &amp; u_{22} &amp; u_{23} \\ 0 &amp; 0 &amp; u_{33} \end{bmatrix}$.<br>
+Let $x, z \in \mathbb{R}^3$ and $b = [1,\; 1,\; 1]^T$.<br>
+<strong>54.</strong> The solution $z = [z_1, z_2, z_3]^T$ of the system $Lz = b$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$[-1, -1, -2]^T$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$[1, -1, 2]^T$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$[1, -1, -2]^T$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$[-1, 1, 2]^T$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — LU Decomposition &amp; Systems of Linear Equations</span> <strong>Key:</strong> (C) $[1, -1, -2]^T$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 2.6: Elimination = Factorization: $A = LU$</em> (pp. 107&ndash;118).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.55<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><em>[Linked to MA Q.54]</em> The solution $x = [x_1, x_2, x_3]^T$ of the system $Ux = z$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$[2, 1, -2]^T$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$[2, 1, 2]^T$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$[-2, -1, -2]^T$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$[-2, 1, -2]^T$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — LU Decomposition &amp; Back Substitution</span> <strong>Key:</strong> (A) $[2, 1, -2]^T$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 2.6: Elimination = Factorization: $A = LU$</em> (pp. 107&ndash;118).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2011 — GENERAL APTITUDE (Q.56–Q.65)</div>
+    <div class="sec-sub">10 unique GA questions from <code>MA2011.pdf</code> (distinct from CS 2011 GA)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.56<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the most appropriate word from the options given below to complete the following sentence:</p>
+<p style="margin-left:18px;"><strong>It was her view that the country&rsquo;s problems had been _______________ by foreign technocrats, so that to invite them to come back would be counter-productive.</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">identified</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">ascertained</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">exacerbated</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">analysed</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (C) exacerbated. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Norman Lewis, <em>Word Power Made Easy</em>: Vocabulary in Context.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.57<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>There are two candidates P and Q in an election. During the campaign, $40\%$ of the voters promised to vote for P, and rest for Q. However, on the day of election $15\%$ of the voters went back on their promise to vote for P and instead voted for Q. $25\%$ of the voters went back on their promise to vote for Q and instead voted for P. Suppose, P lost by $2$ votes, then what was the total number of voters?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$100$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$110$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$90$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$95$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (A) $100$ ($0.49N$ for P vs $0.51N$ for Q $\implies 0.02N = 2$). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Percentage.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.58<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original pair:</p>
+<p style="margin-left:18px;"><strong>Gladiator : Arena</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">dancer : stage</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">commuter : train</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">teacher : classroom</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">lawyer : courtroom</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Analogy</span> <strong>Key:</strong> (D) lawyer : courtroom. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Verbal and Non-Verbal Reasoning</em>: Analogy.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.59<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the most appropriate word from the options given below to complete the following sentence:</p>
+<p style="margin-left:18px;"><strong>Under ethical guidelines recently adopted by the Indian Medical Association, human genes are to be manipulated only to correct diseases for which _______________ treatments are unsatisfactory.</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">similar</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">most</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">uncommon</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">available</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (D) available. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Aptitude.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.60<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the word from the options given below that is most nearly opposite in meaning to the given word:</p>
+<p style="margin-left:18px;"><strong>Frequency</strong></p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">periodicity</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">rarity</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">gradualness</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">persistency</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Aptitude</span> <strong>Key:</strong> (B) rarity. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Norman Lewis, <em>Word Power Made Easy</em>.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.61<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Three friends, R, S and T shared toffee from a bowl. R took $1/3^{\text{rd}}$ of the toffees, but returned four to the bowl. S took $1/4^{\text{th}}$ of what was left but returned three toffees to the bowl. T took half of the remainder but returned two back into the bowl. If the bowl had $17$ toffees left, how many toffees were originally there in the bowl?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$38$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$31$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$48$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$41$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (C) $48$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Problems on Numbers.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.62<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The fuel consumed by a motorcycle during a journey while traveling at various speeds is indicated in the graph below.</p>
+<div class="q-figure"><img src="src/2011/ma_q62.png" alt="Fuel consumption vs speed graph"/></div>
+<p>The distances covered during four laps of the journey are listed in the table below</p>
+<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse; margin:6px 0; text-align:center; font-size:9pt;">
+  <tr><th style="padding:4px 12px;">Lap</th><th style="padding:4px 12px;">Distance<br>(kilometres)</th><th style="padding:4px 12px;">Average speed<br>(kilometres per hour)</th></tr>
+  <tr><td><strong>P</strong></td><td>$15$</td><td>$15$</td></tr>
+  <tr><td><strong>Q</strong></td><td>$75$</td><td>$45$</td></tr>
+  <tr><td><strong>R</strong></td><td>$40$</td><td>$75$</td></tr>
+  <tr><td><strong>S</strong></td><td>$10$</td><td>$10$</td></tr>
+</table>
+<p>From the given data, we can conclude that the fuel consumed per kilometre was least during the lap</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">P</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Q</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">R</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">S</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Data Interpretation</span> <strong>Key:</strong> (B) Q (highest mileage $90\text{ km/L}$ at $45\text{ km/h}$ $\implies$ least fuel per km). &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Data Interpretation.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.63<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><strong>The horse has played a little known but very important role in the field of medicine. Horses were injected with toxins of diseases until their blood built up immunities. Then a serum was made from their blood. Serums to fight with diphtheria and tetanus were developed this way.</strong></p>
+<p>It can be inferred from the passage, that horses were</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">given immunity to diseases</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">generally quite immune to diseases</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">given medicines to fight toxins</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">given diphtheria and tetanus serums</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Reading Comprehension</span> <strong>Key:</strong> (A) given immunity to diseases. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, Verbal Reasoning.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.64<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The sum of $n$ terms of the series $4 + 44 + 444 + \dots$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$(4/81)\,[10^{n+1} - 9n - 1]$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$(4/81)\,[10^{n-1} - 9n - 1]$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$(4/81)\,[10^{n+1} - 9n - 10]$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$(4/81)\,[10^n - 9n - 10]$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (C) $(4/81)\,[10^{n+1} - 9n - 10]$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em>: Geometric Progressions &amp; Series.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.65<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Given that $f(y) = |y| / y$, and $q$ is any non-zero real number, the value of $|f(q) - f(-q)|$ is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">$0$</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">$-1$</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">$1$</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">$2$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (D) $2$. &nbsp;|&nbsp; <strong>Textbook Index:</strong> R.S. Aggarwal, <em>Quantitative Aptitude</em> / Functions.</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 2011 &amp; GATE MA 2011 Question Papers</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

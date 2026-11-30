@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introduction to AI (CSC3MN202) - Module III</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  startup: { typeset: true, ready() {
+    MathJax.startup.defaultReady();
+    MathJax.startup.promise.then(() => { document.body.setAttribute('data-math', 'done'); });
+  } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+:root { --ink:#1b1f24; --muted:#5a6470; --accent:#0b4f8a; --soft:#eef4fb; --line:#c9d4e0; --warn:#8a4b00; --warnbg:#fff6e6; }
+html, body { background:#fff; color:var(--ink); }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.3pt; line-height: 1.5; margin:0; }
+header.cover { border-bottom: 3px solid var(--accent); padding-bottom: 8px; margin-bottom: 14px; }
+header.cover .course { font-size: 9pt; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+header.cover h1 { font-size: 19pt; margin: 4px 0 2px; color: var(--accent); }
+header.cover .sub { font-size: 10pt; color: var(--muted); }
+h2 { font-size: 14pt; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 5px; color: var(--ink); page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 10px 0 3px; color: var(--accent); page-break-after: avoid; }
+p { margin: 5px 0 7px; }
+ul, ol { margin: 4px 0 8px 1.2em; padding: 0; }
+li { margin: 2px 0; }
+.unit { page-break-before: auto; }
+.unit-title { background: var(--accent); color:#fff; padding: 5px 9px; font-weight: bold; font-size: 11pt; margin: 18px 0 8px; page-break-after: avoid; }
+.unit-hrs { font-weight: normal; font-size: 9pt; opacity: .9; }
+.def { border-left: 4px solid var(--accent); background: var(--soft); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.def b.term { color: var(--accent); }
+.example { border: 1px solid var(--line); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.example .label { font-weight: bold; color: var(--accent); font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; }
+.exam { background: var(--warnbg); border-left: 4px solid var(--warn); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.exam .label { font-weight: bold; color: var(--warn); font-size: 9.5pt; text-transform: uppercase; }
+pre { background:#f5f7fa; border:1px solid var(--line); padding: 7px 9px; font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; margin: 6px 0 10px; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background:#f0f3f7; padding: 0 2px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.3pt; page-break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: var(--soft); color: var(--accent); }
+.note { color: var(--muted); font-size: 9pt; }
+.mjx-display, mjx-container[display="true"] { margin: 6px 0 !important; }
+.keep { page-break-inside: avoid; }
+footer.end { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="course">Introduction to AI (CSC3MN202) &middot; B. Sc. Computer Science &middot; Semester III</div>
+  <h1>Module III: Python Packages for AI</h1>
+  <div class="sub">15 hours &middot; 20 marks &middot; Units 10 to 13: Pandas, Matplotlib, Keras, Scikit-learn</div>
+</header>
+
+<h2>How to Use This Module</h2>
+<p>This module teaches four Python packages. Each package has one job in an AI project:</p>
+<ul>
+  <li><b>Pandas</b> loads and cleans data.</li>
+  <li><b>Matplotlib</b> draws graphs of data and results.</li>
+  <li><b>Keras</b> builds and trains neural networks.</li>
+  <li><b>Scikit-learn</b> trains and tests classic machine learning models.</li>
+</ul>
+<p>Read each unit in this order: definition, explanation, example. Run each example in Python before you move on.</p>
+<p class="note">Source note: the three reference books do not teach these packages in detail. The content below follows the syllabus and standard library documentation.</p>
+
+<h2>Before You Start: Setup</h2>
+<div class="def"><b class="term">Package:</b> a set of ready-made Python code. You install a package once. Then you import it in each program.</div>
+<pre><code>pip install pandas matplotlib scikit-learn tensorflow
+</code></pre>
+<p>Keras is included in TensorFlow. In each program, import the packages at the top:</p>
+<pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.model_selection import train_test_split
+from tensorflow import keras
+</code></pre>
+
+<h2>Unit 10: Pandas (3 hours)</h2>
+<div class="def"><b class="term">Pandas:</b> a Python package for tables of data. Its main object is the <b>DataFrame</b>. A DataFrame has named columns and numbered rows.</div>
+<div class="def"><b class="term">Series:</b> one column of a DataFrame.</div>
+
+<h3>10.1 Create a DataFrame</h3>
+<p>You can create a DataFrame from a dictionary. Each key is a column name. Each value is a list of row values.</p>
+<pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    "name":  ["Ana", "Ben", "Chen", "Dia"],
+    "score": [71, 88, 93, 64],
+})
+print(df)
+</code></pre>
+
+<h3>10.2 Read a file</h3>
+<p>Most data comes from files. Pandas reads CSV files with one function call.</p>
+<pre><code>df = pd.read_csv("students.csv")
+print(df.head())      # first 5 rows
+print(df.shape)       # (rows, columns)
+print(df.dtypes)      # type of each column
+</code></pre>
+
+<h3>10.3 Select data</h3>
+<ul>
+  <li><code>df["score"]</code> selects one column as a Series.</li>
+  <li><code>df[["name", "score"]]</code> selects two or more columns.</li>
+  <li><code>df[df["score"] &gt;= 80]</code> selects the rows that match a condition.</li>
+  <li><code>df.loc[2]</code> selects the row with label 2. <code>df.iloc[2]</code> selects the third row by position.</li>
+</ul>
+
+<h3>10.4 Clean data</h3>
+<div class="def"><b class="term">Missing value:</b> an empty entry in a table. Pandas shows it as <code>NaN</code>.</div>
+<pre><code>df.isna().sum()                 # count missing values per column
+df["score"] = df["score"].fillna(df["score"].mean())   # replace with the mean
+df = df.dropna()                # remove rows that still have missing values
+df = df.drop_duplicates()       # remove repeated rows
+</code></pre>
+
+<h3>10.5 Summarise and group</h3>
+<pre><code>df["score"].mean()              # average score
+df.describe()                   # count, mean, std, min, max, quartiles
+df.groupby("class")["score"].mean()   # average score for each class
+</code></pre>
+
+<div class="example"><div class="label">Example 10.1</div>
+Find the students who passed. A score of 80 or more is a pass.
+<pre><code>df["passed"] = df["score"] &gt;= 80
+passed = df[df["passed"]]
+print(passed["name"].tolist())    # ['Ben', 'Chen']
+</code></pre></div>
+
+<div class="exam"><div class="label">Exam point</div>
+Know these five tasks: create a DataFrame, read a CSV file, select rows with a condition, handle missing values, and group and summarise data.
+</div>
+
+<h2>Unit 11: Matplotlib (3 hours)</h2>
+<div class="def"><b class="term">Matplotlib:</b> a Python package that draws graphs. The module <code>pyplot</code> gives simple functions for most graphs.</div>
+<div class="def"><b class="term">Figure:</b> the whole picture. A figure contains one or more <b>axes</b>. An axes is one graph area with its own x-axis and y-axis.</div>
+
+<h3>11.1 Line plot</h3>
+<pre><code>import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4, 5]
+y = [1, 4, 9, 16, 25]
+plt.plot(x, y, marker="o", color="blue", label="x squared")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("A line plot")
+plt.legend()
+plt.grid(True)
+plt.show()
+</code></pre>
+
+<h3>11.2 Scatter plot and histogram</h3>
+<p>A <b>scatter plot</b> shows one point for each pair of values. It shows relations between two features.</p>
+<p>A <b>histogram</b> shows how often values fall in each range. It shows the spread of one feature.</p>
+<pre><code>plt.scatter(df["hours"], df["score"])
+plt.xlabel("Study hours")
+plt.ylabel("Score")
+plt.show()
+
+plt.hist(df["score"], bins=5)
+plt.show()
+</code></pre>
+
+<h3>11.3 Save a figure and use subplots</h3>
+<pre><code>fig, axes = plt.subplots(1, 2, figsize=(10, 4))   # 1 row, 2 graphs
+axes[0].plot(x, y)
+axes[1].scatter(x, y)
+fig.savefig("results.png", dpi=150)
+plt.close(fig)
+</code></pre>
+
+<h3>11.4 Plot training results</h3>
+<p>During training, a model records a loss value for each epoch. A graph of the loss shows if training works.</p>
+<pre><code>plt.plot(history.history["loss"], label="training loss")
+plt.plot(history.history["val_loss"], label="validation loss")
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.legend()
+plt.show()
+</code></pre>
+
+<div class="exam"><div class="label">Exam point</div>
+Name the parts of a figure: figure, axes, x-label, y-label, title, legend. Know when to use a line plot, a scatter plot, and a histogram.
+</div>
+
+<h2>Unit 12: Keras (3 hours)</h2>
+<div class="def"><b class="term">Keras:</b> a high-level Python interface for neural networks. Keras runs on top of TensorFlow. You build a model from layers.</div>
+<div class="def"><b class="term">Layer:</b> one group of neurons. A <b>Dense</b> layer connects every input to every neuron in the layer.</div>
+<div class="def"><b class="term">Model:</b> a stack of layers. The model learns the weights during training.</div>
+
+<h3>12.1 The four steps of Keras</h3>
+<ol>
+  <li><b>Define</b> the model: stack the layers.</li>
+  <li><b>Compile</b> the model: choose the optimizer, the loss function, and the metrics.</li>
+  <li><b>Fit</b> the model: train it on the data for a number of epochs.</li>
+  <li><b>Evaluate</b> and <b>predict</b>: test the model on new data.</li>
+</ol>
+
+<h3>12.2 A small classifier</h3>
+<pre><code>from tensorflow import keras
+from tensorflow.keras import layers
+
+model = keras.Sequential([
+    layers.Input(shape=(2,)),              # two input features
+    layers.Dense(4, activation="relu"),    # hidden layer, 4 neurons
+    layers.Dense(1, activation="sigmoid"), # output between 0 and 1
+])
+
+model.compile(optimizer="adam",
+              loss="binary_crossentropy",
+              metrics=["accuracy"])
+
+history = model.fit(X_train, y_train,
+                    epochs=50, batch_size=8,
+                    validation_split=0.2, verbose=0)
+
+loss, acc = model.evaluate(X_test, y_test, verbose=0)
+print("Test accuracy:", acc)
+probs = model.predict(X_test[:3])     # probabilities for 3 samples
+</code></pre>
+
+<h3>12.3 Terms to know</h3>
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td>Activation function</td><td>A rule that sets the output of a neuron. Examples: <code>relu</code>, <code>sigmoid</code>.</td></tr>
+  <tr><td>Optimizer</td><td>The method that changes the weights to lower the loss. Example: <code>adam</code>, <code>sgd</code>.</td></tr>
+  <tr><td>Loss function</td><td>A measure of error. Training tries to make it smaller.</td></tr>
+  <tr><td>Epoch</td><td>One full pass through the training data.</td></tr>
+  <tr><td>Batch size</td><td>The number of samples used before the weights change once.</td></tr>
+</table>
+
+<div class="exam"><div class="label">Exam point</div>
+Give the four Keras steps in order. Choose <code>sigmoid</code> with one output neuron for a yes-or-no output. Choose <code>softmax</code> with one neuron for each class for many classes.
+</div>
+
+<h2>Unit 13: Scikit-learn (3 hours)</h2>
+<div class="def"><b class="term">Scikit-learn:</b> a Python package for classic machine learning. It gives models, data tools, and evaluation tools. All models use the same three methods: <code>fit</code>, <code>predict</code>, and <code>score</code>.</div>
+
+<h3>13.1 Train and test split</h3>
+<p>A model must be tested on data it did not see in training. Split the data first.</p>
+<pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+</code></pre>
+
+<h3>13.2 Scale the features</h3>
+<div class="def"><b class="term">Scaling:</b> changes each feature to a common range. It helps models that use distances.</div>
+<pre><code>from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)   # learn the scale from training data only
+X_test_s = scaler.transform(X_test)         # apply the same scale to test data
+</code></pre>
+
+<h3>13.3 Fit and evaluate a model</h3>
+<pre><code>from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+model = DecisionTreeClassifier(max_depth=3, random_state=0)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+</code></pre>
+
+<h3>13.4 Common models in this course</h3>
+<table>
+  <tr><th>Model</th><th>Class in scikit-learn</th><th>Use</th></tr>
+  <tr><td>Linear regression</td><td><code>LinearRegression</code></td><td>Predict a number</td></tr>
+  <tr><td>Decision tree</td><td><code>DecisionTreeClassifier</code></td><td>Predict a class</td></tr>
+  <tr><td>K-means clustering</td><td><code>KMeans</code></td><td>Group unlabelled data</td></tr>
+  <tr><td>Principal component analysis</td><td><code>PCA</code></td><td>Reduce the number of features</td></tr>
+</table>
+
+<div class="exam"><div class="label">Exam point</div>
+Explain why the test set is kept apart. Explain why the scaler is fitted on training data only. Name the three methods that every scikit-learn model has.
+</div>
+
+<footer class="end">Module III ends here. Units 10 to 13 are covered. The books do not cover these packages; the content follows the syllabus and library documentation.</footer>
+
+</body>
+</html>

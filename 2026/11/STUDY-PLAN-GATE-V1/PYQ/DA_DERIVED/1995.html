@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (1995) &mdash; From CS 1995 PYQ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS 1995</span>
+      <span>(25 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 1995 &bull; CS &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Source: <code>PYQ/CS/CS1995.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 25 question(s) extracted from GATE CS 1995 strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>General Aptitude (Quant) &amp; Sec 3: Calculus (Limits):</strong> 1</span> <span><strong>Sec 1: Probability &amp; Statistics:</strong> 3</span> <span><strong>Sec 2: Linear Algebra:</strong> 1</span> <span><strong>Sec 3: Calculus &amp; Optimization:</strong> 1</span> <span><strong>Sec 3: Calculus (Extrema) &amp; Sec 1: Counting (Inclusion-Exclusion):</strong> 1</span> <span><strong>Sec 4: PDSA:</strong> 14</span> <span><strong>Sec 5: DBMS:</strong> 2</span> <span><strong>Sec 7: AI:</strong> 2</span></div>
+    </div>
+
+    <div class="sec-heading">SECTION A — Q.1 (1 Mark Each)</div>
+<div class="sec-sub">Multiple-Choice Questions</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>In the following Pascal program segment, what is the value of <code>X</code> after the execution of the program segment?</p><pre class="code">X := -10; Y := 20;
+if X &gt; Y then if X &lt; 0 then X := abs(X) else X := 2*X;</pre></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">10</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">-20</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">-10</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">None</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming (Control Flow)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 1.4: Control Flow</em> (pp. 40&ndash;44).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Merge sort uses:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">Divide and conquer strategy</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">Backtracking approach</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">Heuristic search</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">Greedy approach</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Divide &amp; Conquer (Mergesort)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 2.3: Designing algorithms</em> (pp. 50&ndash;63); Goodrich &rarr; <em>Ch 12.2: Merge-Sort</em> (pp. 560&ndash;571).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.16<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>For merging two sorted lists of sizes $m$ and $n$ into a sorted list of size $m + n$, we require comparisons of:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$O(m)$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$O(n)$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$O(m + n)$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$O(\log m + \log n)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Divide &amp; Conquer (Mergesort)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 2.3: Designing algorithms</em> (pp. 50&ndash;63); Goodrich &rarr; <em>Ch 12.2: Merge-Sort</em> (pp. 560&ndash;571).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.17<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A binary tree $T$ has $n$ leaf nodes. The number of nodes of degree $2$ in $T$ is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$\log_2 n$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$n - 1$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$n$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$2^n$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Binary Trees)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 8.2: Binary Trees</em> (pp. 333&ndash;338); Rosen (7th Ed.) &rarr; <em>Ch 11.1: Introduction to Trees</em> (pp. 452&ndash;460).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.18<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The probability that a number selected at random between $100$ and $999$ (both inclusive) will not contain the digit $7$ is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$\dfrac{16}{25}$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$\left(\dfrac{9}{10}\right)^3$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\dfrac{27}{75}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\dfrac{18}{25}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Sample Space &amp; Counting</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 2.5: Sample Spaces Having Equally Likely Outcomes</em> (pp. 56&ndash;64).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.20<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The number of elements in the power set $P(S)$ of the set $S = \{(\phi), 1, (2, 3)\}$ is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">2</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">4</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">8</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting &amp; Sets</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 2.1: Sets</em> (pp. 59&ndash;61) &amp; <em>Ch 6.1: The Basics of Counting</em> (pp. 210&ndash;219).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.21<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>In the interval $[0, \pi]$ the equation $x = \cos x$ has:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">No solution</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">Exactly one solution</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">Exactly two solutions</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">An infinite number of solutions</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus &amp; Optimization — Continuity</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus (14th Ed.) &rarr; <em>Ch 2.5: Continuity (Intermediate Value Theorem)</em> (pp. 91&ndash;101).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.24<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The rank of the following $(n+1) \times (n+1)$ matrix, where $a$ is a real number, is:<br>$$\begin{bmatrix} 1 &amp; a &amp; a^2 &amp; \cdots &amp; a^n \\ 1 &amp; a &amp; a^2 &amp; \cdots &amp; a^n \\ \vdots &amp; \vdots &amp; \vdots &amp; &amp; \vdots \\ 1 &amp; a &amp; a^2 &amp; \cdots &amp; a^n \end{bmatrix}$$</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">1</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">2</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$n$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">Depends on the value of $a$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Rank</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.3: The Rank and the Row Reduced Form</em> (pp. 155&ndash;165).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.25<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The minimum number of edges in a connected cyclic graph on $n$ vertices is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$n - 1$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$n$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$n + 1$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 10.4: Connectivity</em> (pp. 408&ndash;417) &amp; <em>Ch 11.1: Introduction to Trees</em> (pp. 452&ndash;460).</td></tr>
+</table>
+<div class="sec-heading">SECTION A — Q.2 (2 Marks Each)</div>
+<div class="sec-sub">Multiple-Choice Questions</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Assume that $X$ and $Y$ are non-zero positive integers. What does the following Pascal program segment do?</p><pre class="code">while X &lt;&gt; Y do
+    if X &gt; Y then
+        X := X - Y
+    else
+        Y := Y - X;
+write(X);</pre></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">Computes the LCM of two numbers</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">Divides the larger number by the smaller number</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">Computes the GCD of two numbers</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming (Loops &amp; Iteration)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 1.4: Control Flow</em> (pp. 40&ndash;44); Rosen (7th Ed.) &rarr; <em>Ch 4.3: Primes and Greatest Common Divisors</em> (pp. 136&ndash;145).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>What is the value of <code>X</code> printed by the following program?</p><pre class="code">program COMPUTE (input, output);
+var X: integer;
+procedure FIND (X: real);
+begin
+    X := sqrt(X);
+end;
+begin
+    X := 2;
+    FIND(X);
+    Writeln(X)
+end</pre></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">2</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$\sqrt{2}$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">Run time error</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming (Functions &amp; Scope)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 1.5 &amp; 1.10: Functions &amp; Scopes and Namespaces</em> (pp. 45&ndash;51, 68&ndash;69).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.9<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A language with string manipulation facilities uses the following operations:<br><code>head(s)</code>: first character of a string<br><code>tail(s)</code>: all but the first character of a string<br><code>concat(s1, s2)</code>: $s_1 s_2$<br>For the string <code>acbc</code> what will be the output of <code>concat(head(s), head(tail(tail(s))))</code>?</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem"><code>ac</code></td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem"><code>bc</code></td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem"><code>ab</code></td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem"><code>cc</code></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming (Strings)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 1.2 &amp; 5.1: Python Sequence Types</em> (pp. 26&ndash;33, 206).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A bag contains $10$ white balls and $15$ black balls. Two balls are drawn in succession. The probability that one of them is black and the other is white is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$\dfrac{2}{3}$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$\dfrac{4}{5}$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\dfrac{1}{2}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\dfrac{2}{1}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Conditional &amp; Joint Probability</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 3.2: Conditional Probabilities</em> (pp. 82&ndash;84).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.19<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>If the proposition $\neg p \implies q$ <em>[printed as $\neg p \Rightarrow v$]</em> is true, then the truth value of the proposition $\neg p \lor (p \implies q)$, where $\neg$ is negation, $\lor$ is inclusive or and $\Rightarrow$ is implication, is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">true</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">multiple valued</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">false</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">cannot be determined</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: AI — Propositional Logic</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig (AIMA 4th Ed.) &rarr; <em>Ch 7.4: Propositional Logic</em> (pp. 230&ndash;234); Rosen (7th Ed.) &rarr; <em>Ch 1.1&ndash;1.3</em> (pp. 10&ndash;25).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.21<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The postfix expression for the infix expression $A + B * (C + D) / F + D * E$ is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem"><code>AB + CD + *F/D + E*</code></td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem"><code>ABCD + *F/DE*++</code></td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem"><code>A *B + CD/F *DE++</code></td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem"><code>A + *BCD/F* DE++</code></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Stacks &amp; Expression Evaluation</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 6.1: Stacks</em> (pp. 251&ndash;260) &amp; <em>Ch 8.5: Expression Tree</em> (pp. 370&ndash;373).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.22<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Which of the following statements is true?<br>I. As the number of entries in a hash table increases, the number of collisions increases.<br>II. Recursive programs are efficient.<br>III. The worst case complexity for Quicksort is $O(n^2)$.<br>IV. Binary search using a linear linked list is efficient.</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">I and II</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">II and III</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">I and IV</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">I and III</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Hash Tables, Quicksort &amp; Binary Search</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 7.2: Quicksort</em> (pp. 195&ndash;199) &amp; <em>Ch 11.2: Hash tables</em> (pp. 277&ndash;282); Goodrich &rarr; <em>Ch 10.2</em> (pp. 432&ndash;448).</td></tr>
+</table>
+<div class="sec-heading">SECTION A (Q.4–Q.7) &amp;amp; SECTION B</div>
+<div class="sec-sub">Short-Answer &amp; Subjective Questions</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.4</td><td class="q-stem"><p><strong>(a)</strong> Consider the following Pascal function where $A$ and $B$ are non-zero positive integers. What is the value of <code>GET(3, 2)</code>?</p><pre class="code">function GET(A, B: integer): integer;
+begin
+    if B = 0 then GET := 1
+    else if A &lt; B then GET := 0
+    else GET := GET(A - 1, B) + GET(A - 1, B - 1)
+end;</pre><p><strong>(b)</strong> The Pascal procedure given for computing the transpose of an $N \times N$ ($N &gt; 1$) matrix $A$ of integers has an error. Find the error and correct it.</p><pre class="code">const MAXSIZE = 20;
+type INTARR = array [1..MAXSIZE, 1..MAXSIZE] of integer;
+Procedure TRANSPOSE (var A: INTARR; N: integer);
+var I, J, TMP: integer;
+begin
+    for I := 1 to N - 1 do
+        for J := 1 to N do
+        begin
+            TMP := A[I, J];
+            A[I, J] := A[J, I];
+            A[J, I] := TMP
+        end
+end;</pre></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recursion &amp; Arrays / Sec 2: Linear Algebra</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 4.1: Recursion</em> (pp. 172&ndash;182) &amp; <em>Ch 5.6: Multidimensional Data Sets</em> (pp. 241&ndash;245); Strang (4th Ed.) &rarr; <em>Ch 2.7: Transposes</em> (pp. 119&ndash;130).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.6</td><td class="q-stem"><p>What is the number of binary trees with $3$ nodes which when traversed in post-order give the sequence $A, B, C$? Draw all these binary trees.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Traversals)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 8.4: Tree Traversal Algorithms</em> (pp. 350&ndash;369); Rosen (7th Ed.) &rarr; <em>Ch 11.3: Tree Traversal</em> (pp. 472&ndash;481).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.7</td><td class="q-stem"><p><strong>(a)</strong> Determine the number of divisors of $600$.<br><strong>(b)</strong> Compute without using power series expansion: $\displaystyle \lim_{x \to 0} \frac{\sin x}{x}$ <em>[printed as $\frac{\sin x}{0}$ in PDF]</em>.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quant) &amp; Sec 3: Calculus (Limits)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Dinesh Khattar (4th Ed.) &rarr; <em>Ch 1: Numbers</em> (pp. 20&ndash;35); Thomas' Calculus (14th Ed.) &rarr; <em>Ch 2.2 &amp; 2.4: Limits</em> (pp. 64&ndash;90).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.12</td><td class="q-stem"><p>Consider the following sequence of numbers:<br><code>92, 37, 52, 12, 11, 25</code><br>Use bubblesort to arrange the sequence in ascending order. Give the sequence at the end of each of the first five passes.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Basic Sorting Algorithms (Bubble Sort)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 2.2 / Ch 2 Problems: Bubble sort</em> (pp. 44&ndash;63); Goodrich &rarr; <em>Ch 12.5: Comparing Sorting Algorithms</em> (pp. 589&ndash;590).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.13</td><td class="q-stem"><p>Obtain the principal (canonical) conjunctive normal form of the propositional formula:</p><p>$$(p \land q) \lor (\neg q \land r)$$</p><p>where $\land$ is logical AND, $\lor$ is inclusive OR and $\neg$ is negation.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: AI — Propositional Logic (Normal Forms)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig (AIMA 4th Ed.) &rarr; <em>Ch 7.5: Propositional Theorem Proving</em> (pp. 235&ndash;244); Rosen (7th Ed.) &rarr; <em>Ch 1.3: Propositional Equivalences</em> (pp. 20&ndash;25).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.24</td><td class="q-stem"><p>Prove that in a finite graph, the number of vertices of odd degree is always even.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 10.2: Graph Terminology and Special Types of Graphs</em> (pp. 389&ndash;400).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.25</td><td class="q-stem"><p><strong>(a)</strong> Find the minimum value of $3 - 4x + 2x^2$.<br><strong>(b)</strong> Determine the number of positive integers ($\le 720$) which are not divisible by any of the numbers $2, 3$, and $5$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus (Extrema) &amp; Sec 1: Counting (Inclusion-Exclusion)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus (14th Ed.) &rarr; <em>Ch 4.1 &amp; 4.3: Extrema</em> (pp. 202&ndash;220); Rosen (7th Ed.) &rarr; <em>Ch 8.5&ndash;8.6: Inclusion-Exclusion</em> (pp. 323&ndash;335).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.26</td><td class="q-stem"><p><strong>(a)</strong> Consider the relation scheme $R(A, B, C)$ with the following functional dependencies:</p><pre class="code">A, B &rarr; C
+C &rarr; A</pre><p>Show that the scheme $R$ is in Third Normal Form (3NF) but not in Boyce-Codd Normal Form (BCNF).<br><strong>(b)</strong> Determine the minimal keys of relation $R$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Normal Forms (3NF vs BCNF)</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 7.3, 7.6&ndash;7.7: Functional Dependencies, BCNF &amp; 3NF</em> (pp. 267&ndash;277, 286&ndash;295).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.27</td><td class="q-stem"><p>Consider the relation scheme:</p><pre class="code">AUTHOR    (ANAME, INSTITUTION, ACITY, AGE)
+PUBLISHER (PNAME, PCITY)
+BOOK      (TITLE, ANAME, PNAME)</pre><p>Express the following queries using (one or more of) <code>SELECT</code>, <code>PROJECT</code>, <code>JOIN</code> and <code>DIVIDE</code> operations:<br><strong>(a)</strong> Get the names of all publishers.<br><strong>(b)</strong> Get values of all attributes of all authors who have published a book for the publisher with <code>PNAME = 'TECHNICAL PUBLISHERS'</code>.<br><strong>(c)</strong> Get the names of all authors who have published a book for any publisher located in Madras.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra</span> <strong>Key:</strong> Not included in <code>CS1995.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 3.2: The Relational Algebra</em> (pp. 101&ndash;114).</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 1995 Question Paper</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

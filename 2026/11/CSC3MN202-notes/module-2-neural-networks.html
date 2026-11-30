@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introduction to AI (CSC3MN202) - Module II</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  startup: { typeset: true, ready() {
+    MathJax.startup.defaultReady();
+    MathJax.startup.promise.then(() => { document.body.setAttribute('data-math', 'done'); });
+  } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+:root { --ink:#1b1f24; --muted:#5a6470; --accent:#0b4f8a; --soft:#eef4fb; --line:#c9d4e0; --warn:#8a4b00; --warnbg:#fff6e6; }
+html, body { background:#fff; color:var(--ink); }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.3pt; line-height: 1.5; margin:0; }
+header.cover { border-bottom: 3px solid var(--accent); padding-bottom: 8px; margin-bottom: 14px; }
+header.cover .course { font-size: 9pt; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+header.cover h1 { font-size: 19pt; margin: 4px 0 2px; color: var(--accent); }
+header.cover .sub { font-size: 10pt; color: var(--muted); }
+h2 { font-size: 14pt; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 5px; color: var(--ink); page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 10px 0 3px; color: var(--accent); page-break-after: avoid; }
+p { margin: 5px 0 7px; }
+ul, ol { margin: 4px 0 8px 1.2em; padding: 0; }
+li { margin: 2px 0; }
+.unit { page-break-before: auto; }
+.unit-title { background: var(--accent); color:#fff; padding: 5px 9px; font-weight: bold; font-size: 11pt; margin: 18px 0 8px; page-break-after: avoid; }
+.unit-hrs { font-weight: normal; font-size: 9pt; opacity: .9; }
+.def { border-left: 4px solid var(--accent); background: var(--soft); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.def b.term { color: var(--accent); }
+.example { border: 1px solid var(--line); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.example .label { font-weight: bold; color: var(--accent); font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; }
+.exam { background: var(--warnbg); border-left: 4px solid var(--warn); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.exam .label { font-weight: bold; color: var(--warn); font-size: 9.5pt; text-transform: uppercase; }
+pre { background:#f5f7fa; border:1px solid var(--line); padding: 7px 9px; font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; margin: 6px 0 10px; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background:#f0f3f7; padding: 0 2px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.3pt; page-break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: var(--soft); color: var(--accent); }
+.note { color: var(--muted); font-size: 9pt; }
+.mjx-display, mjx-container[display="true"] { margin: 6px 0 !important; }
+.keep { page-break-inside: avoid; }
+footer.end { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="course">Introduction to AI (CSC3MN202) &middot; B. Sc. Computer Science &middot; Semester III</div>
+  <h1>Module II: Introduction to Neural Networks</h1>
+  <div class="sub">8 hours &middot; 15 marks &middot; Units 6 to 9</div>
+</header>
+
+<h2>How to Use This Module</h2>
+<p>A neural network is a model built from simple units. The units are connected by weights. The network learns by changing the weights. This module moves from one unit (the perceptron) to a layered network (the multi-layer perceptron).</p>
+<p class="note">Source key: <b>Alpaydin</b> = Ethem Alpaydin, <i>Introduction to Machine Learning</i>, 2nd edition, 2010 (section numbers below). <b>Mitchell</b> = Tom M. Mitchell, <i>Machine Learning</i>, 1997, Chapter 4.</p>
+
+<h2>Unit 6: Introduction to Artificial Neural Networks (2 hours)</h2>
+<div class="def"><b class="term">Artificial neural network (ANN):</b> a model made of connected processing units. The units are called neurons or nodes. The units are arranged in layers.</div>
+<div class="def"><b class="term">Weight:</b> a number on a connection. It sets how strongly one unit affects the next unit.</div>
+<p>An ANN has four main properties:</p>
+<ul>
+  <li><b>Parallel processing:</b> many simple units work at the same time.</li>
+  <li><b>Distributed representation:</b> the knowledge sits in many weights, not in one place.</li>
+  <li><b>Learning from data:</b> training changes the weights.</li>
+  <li><b>Graceful degradation:</b> the output gets worse slowly when some units fail.</li>
+</ul>
+<p>Alpaydin (Sec. 11.1) explains that neural network models use parallel processing. A neural network is a model of the brain. It is not a copy of the brain.</p>
+
+<h2>Unit 7: Understanding the Brain and the Perceptron Model (2 hours)</h2>
+
+<h3>7.1 The biological neuron</h3>
+<p>A biological neuron receives signals through its dendrites. It adds the signals in its cell body. If the total is large enough, it sends a signal along its axon. Synapses connect one neuron to the next. Learning changes the strength of the synapses.</p>
+
+<h3>7.2 The perceptron</h3>
+<div class="def"><b class="term">Perceptron:</b> the basic processing unit. It has inputs, one weight for each input, and one output. It is a weighted sum of its inputs.</div>
+<div class="def"><b class="term">Bias:</b> a weight \(w_0\) that is not linked to an input. It is the input \(x_0 = +1\) times \(w_0\).</div>
+<p>The output of a perceptron is:</p>
+\[ y = \sum_{j=1}^{d} w_j x_j + w_0 = \mathbf{w}^{T}\mathbf{x} \]
+<p>where \(\mathbf{w} = [w_0, w_1, \ldots, w_d]^T\) and \(\mathbf{x} = [1, x_1, \ldots, x_d]^T\). (Alpaydin, Eq. 11.1 and 11.2)</p>
+
+<h3>7.3 Turn the output into a class</h3>
+<p>A threshold function gives a class. If \(\mathbf{w}^{T}\mathbf{x} > 0\), the output is class \(C_1\). Otherwise, the output is class \(C_2\). (Alpaydin, Eq. 11.3)</p>
+<p>A sigmoid gives a number between 0 and 1. It is used when the probability of a class is needed. (Alpaydin, Eq. 11.4)</p>
+\[ \mathrm{sigmoid}(o) = \frac{1}{1 + \exp(-o)}, \qquad o = \mathbf{w}^{T}\mathbf{x} \]
+<div class="def"><b class="term">Linear discriminant:</b> a rule that splits the input space with a straight line in two dimensions. It splits with a plane in three dimensions. The line or plane is \(\mathbf{w}^{T}\mathbf{x} = 0\).</div>
+<div class="example"><div class="label">Example 7.1</div>
+A perceptron has \(w_0 = -1.5\), \(w_1 = 1\), and \(w_2 = 1\). For input \((1, 1)\), the sum is \(-1.5 + 1 + 1 = 0.5 > 0\). The output is class \(C_1\). For input \((0, 1)\), the sum is \(-0.5\). The output is class \(C_2\).</div>
+<div class="exam"><div class="label">Exam point</div>
+Write the perceptron output equation. Name the role of the bias. Explain the threshold rule in one sentence.
+</div>
+
+<h2>Unit 8: Single Layer Perceptron and Learning (2 hours)</h2>
+<div class="def"><b class="term">Single layer perceptron:</b> one layer of output units. Each output unit takes the inputs directly.</div>
+
+<h3>8.1 What a single layer perceptron can learn</h3>
+<ul>
+  <li>It can learn a <b>linearly separable</b> function. Examples: AND and OR.</li>
+  <li>It cannot learn a function that is not linearly separable. Example: XOR. (Alpaydin, Sec. 11.5)</li>
+</ul>
+<div class="def"><b class="term">Linearly separable:</b> two classes can be split by one straight line, or one plane, with no errors.</div>
+
+<h3>8.2 Learning by online updates</h3>
+<p>Training means finding weights that give the right output for each training example. Alpaydin uses online learning. The weights change after each example. (Alpaydin, Sec. 11.3)</p>
+<div class="def"><b class="term">Learning rate \(\eta\):</b> a small positive number. It sets how large each weight change is.</div>
+<p>The general update rule has this form:</p>
+\[ \text{Update} = \eta \cdot (\text{Desired output} - \text{Actual output}) \cdot \text{Input} \]
+<p>For regression, and for a sigmoid classifier, the rule is:</p>
+\[ \Delta w_j = \eta\,(r^t - y^t)\,x^t_j \]
+<p>where \(r^t\) is the desired output and \(y^t\) is the actual output. (Alpaydin, Eq. 11.7 and 11.8)</p>
+<ul>
+  <li>If the output is correct, the change is zero.</li>
+  <li>If the output is too small, the weight grows for a positive input.</li>
+  <li>A large learning rate changes the weights too much. A small learning rate needs many updates.</li>
+</ul>
+
+<h3>8.3 The perceptron training rule</h3>
+<p>The perceptron training rule uses a threshold output. It changes the weights only on a mistake.</p>
+<ol>
+  <li>Compute the output \(o\) with the threshold.</li>
+  <li>If \(o\) equals the target \(t\), do nothing.</li>
+  <li>If \(o\) differs from \(t\), change each weight: \(\Delta w_j = \eta\,(t - o)\,x_j\).</li>
+</ol>
+<div class="example"><div class="label">Example 8.1: one update by hand</div>
+Start with \(\mathbf{w} = (0, 0, 0)\). The learning rate is \(\eta = 0.5\). Take the input \(\mathbf{x} = (1, 1, 1)\), where the first 1 is the bias input. The target is \(t = 1\).
+<ul>
+  <li>Output: \(\mathbf{w}^{T}\mathbf{x} = 0\). It is not greater than 0, so \(o = 0\).</li>
+  <li>Error: \(t - o = 1\).</li>
+  <li>Change: \(\Delta \mathbf{w} = 0.5 \times 1 \times (1, 1, 1) = (0.5, 0.5, 0.5)\).</li>
+  <li>New weights: \((0.5, 0.5, 0.5)\). The same input now gives \(1.5\), so the output is 1.</li>
+</ul></div>
+<p>If the training data is linearly separable, the rule finds a correct set of weights after a finite number of updates. (Mitchell, Ch. 4)</p>
+
+<h3>8.4 Gradient descent (delta rule)</h3>
+<div class="def"><b class="term">Gradient descent:</b> a method that moves the weights in the direction that lowers the error.</div>
+<div class="def"><b class="term">Delta rule:</b> the update rule from gradient descent on the squared error. It is the same as the rule in 8.2 for a linear unit.</div>
+<div class="example"><div class="label">Example 8.2</div>
+A linear unit has \(\mathbf{w} = (0, 0)\), input \(\mathbf{x} = (1, 2)\), target \(r = 3\), and \(\eta = 0.1\). The output is \(y = 0\). The change is \(\Delta w_j = 0.1 \times (3 - 0) \times x_j\). So \(\Delta \mathbf{w} = (0.3, 0.6)\).</div>
+<div class="exam"><div class="label">Exam point</div>
+Give the perceptron training rule and the delta rule. Say what the learning rate does. Explain why a single layer perceptron fails on XOR.
+</div>
+
+<h2>Unit 9: Multi-Layer Perceptron and Learning (2 hours)</h2>
+<div class="def"><b class="term">Multi-layer perceptron (MLP):</b> a network with one or more hidden layers. The hidden layers sit between the input and the output.</div>
+<div class="def"><b class="term">Hidden unit:</b> a unit in a hidden layer. Its output is not seen directly. The network uses it as input to the next layer.</div>
+
+<h3>9.1 Why hidden layers help</h3>
+<p>A hidden layer applies a non-linear function to its inputs. A linear combination of linear units is still linear. A sigmoid hidden layer makes the model non-linear. So an MLP can learn XOR. (Alpaydin, Sec. 11.5)</p>
+
+<h3>9.2 Forward pass</h3>
+<p>Each hidden unit \(h\) computes:</p>
+\[ z_h = \mathrm{sigmoid}\!\left(\mathbf{w}_h^{T}\mathbf{x}\right) = \frac{1}{1 + \exp\!\left(-\sum_{j=1}^{d} w_{hj} x_j - w_{h0}\right)} \]
+<p>The output unit computes:</p>
+\[ y_i = \sum_{h=1}^{H} v_{ih} z_h + v_{i0} \]
+<p>(Alpaydin, Eq. 11.11 and 11.12)</p>
+
+<h3>9.3 Backpropagation</h3>
+<div class="def"><b class="term">Backpropagation:</b> a method that finds the change of each weight. It uses the chain rule. It sends the output error backwards through the network.</div>
+<p>The second-layer weights change with the error and the hidden outputs:</p>
+\[ \Delta v_h = \eta \sum_t (r^t - y^t)\, z^t_h \]
+<p>The first-layer weights use the error that reaches each hidden unit:</p>
+\[ \Delta w_{hj} = \eta \sum_t (r^t - y^t)\, v_h\, z^t_h (1 - z^t_h)\, x^t_j \]
+<p>(Alpaydin, Eq. 11.15 and 11.16)</p>
+<ul>
+  <li>Start the weights at small random values, for example in \([-0.01, 0.01]\).</li>
+  <li>Normalise the inputs to mean 0 and variance 1.</li>
+  <li>One pass over the training set is one <b>epoch</b>. Training uses many epochs.</li>
+</ul>
+
+<h3>9.4 Training steps</h3>
+<ol>
+  <li>Set the network size and the learning rate.</li>
+  <li>Compute the forward pass for one example.</li>
+  <li>Compute the output error.</li>
+  <li>Use backpropagation to change the weights.</li>
+  <li>Repeat for all examples. Stop after a set number of epochs, or when the error stops falling.</li>
+</ol>
+<div class="exam"><div class="label">Exam point</div>
+Explain why hidden layers need a non-linear function. Name the rule that finds the weight changes in an MLP. Say what one epoch means.
+</div>
+
+<footer class="end">Module II ends here. Units 6 to 9 are covered.</footer>
+
+</body>
+</html>

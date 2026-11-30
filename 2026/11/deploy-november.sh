@@ -9,6 +9,7 @@
 #   /STUDY-PLAN-GATE-V1/PYQ/DA20xx*.pdf       the PYQ PDFs the V2 page links to
 # The V2 page reaches the PDFs with ../STUDY-PLAN-GATE-V1/..., so the layout is kept.
 #   /study-plan-gate-v3/                      STUDY-PLAN-GATE-V3/index.html + pyq/ (question images)
+#   /week2-day1/                              week2/DAY1/prototype/day1.html (build it with make_day1.py)
 # V3 loads its PDFs from GitHub raw (main), so push STUDY-PLAN-GATE-V3 before deploying.
 #
 # Usage:  ./deploy-november.sh            stage and deploy
@@ -43,6 +44,12 @@ mkdir -p "$PUB/study-plan-gate-v3"
 cp "$V3/index.html" "$PUB/study-plan-gate-v3/index.html"
 cp -r "$V3/pyq" "$PUB/study-plan-gate-v3/pyq"
 rm -f "$PUB/study-plan-gate-v3/pyq/index.json"
+
+# Week 2 Day 1 study page (one self-contained HTML file).
+DAY1="$HERE/week2/DAY1/prototype/day1.html"
+[ -f "$DAY1" ] || { echo "missing $DAY1 (run week2/DAY1/prototype/make_day1.py)" >&2; exit 1; }
+mkdir -p "$PUB/week2-day1"
+cp "$DAY1" "$PUB/week2-day1/index.html"
 
 # Copy every V1 file the page links to, keeping its folder layout.
 # The links are percent-encoded (e.g. "calculus%20and%20optimization"), so decode them.
@@ -88,3 +95,4 @@ firebase deploy --only hosting --project "$PROJECT"
 echo ""
 echo "Study plan GATE V2: https://$PROJECT.web.app/study-plan-gate-v2/"
 echo "Study plan GATE V3: https://$PROJECT.web.app/study-plan-gate-v3/"
+echo "Week 2 Day 1:       https://$PROJECT.web.app/week2-day1/"

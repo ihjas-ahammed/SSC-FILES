@@ -1,91 +1,339 @@
-# Pattern Recognition and Machine Learning - Christopher M. Bishop
+# Pattern Recognition and Machine Learning — Christopher M. Bishop
 
-Chapter 1. Introduction  - 19-84
-   - 1.1 Example: Polynomial Curve Fitting - 22-29
-   - 1.2 Probability Theory - 30-49
-   - 1.3 Model Selection - 50-50
-   - 1.4 The Curse of Dimensionality - 51-55
-   - 1.5 Decision Theory - 56-65
-   - 1.6 Information Theory - 66-84
+> **PDF:** `Pattern Recognition and Machine Learning (Christopher M. Bishop) (z-library.sk, 1lib.sk, z-lib.sk)(1).pdf` (803 pages)  
+> **Scope:** 13 Chapters present (Ch. 1–11, 13–14; *note: Ch. 12 Continuous Latent Variables, printed pp. 559–604, is omitted from this PDF*) · 64 Sections · 402 Chapter Exercises + Full Solutions Manual (`pp. 704–803`)  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter 2. Probability Distributions  - 85-154
-   - 2.1 Binary Variables - 86-91
-   - 2.2 Multinomial Variables - 92-95
-   - 2.3 The Gaussian Distribution - 96-130
-   - 2.4 The Exponential Family - 131-137
-   - 2.5 Nonparametric Methods - 138-154
+---
 
-Chapter 3. Linear Models for Regression  - 155-195
-   - 3.1 Linear Basis Function Models - 156-164
-   - 3.2 The Bias-Variance Decomposition - 165-169
-   - 3.3 Bayesian Linear Regression - 170-178
-   - 3.4 Bayesian Model Comparison - 179-182
-   - 3.5 The Evidence Approximation - 183-189
-   - 3.6 Limitations of Fixed Basis Functions - 190-195
+## Front Matter (`pp. 1–18`)
+- **Title, Dedication & Preface** (`pp. 1–8`)
+- **Mathematical Notation** (`pp. 9–10`)
+- **Contents** (`pp. 11–18`)
 
-Chapter 4. Linear Models for Classification  - 196-241
-   - 4.1 Discriminant Functions - 198-212
-   - 4.2 Probabilistic Generative Models - 213-219
-   - 4.3 Probabilistic Discriminative Models - 220-229
-   - 4.4 The Laplace Approximation - 230-233
-   - 4.5 Bayesian Logistic Regression - 234-241
+---
 
-Chapter 5. Neural Networks  - 242-307
-   - 5.1 Feed-forward Network Functions - 244-248
-   - 5.2 Network Training - 249-257
-   - 5.3 Error Backpropagation - 258-265
-   - 5.4 The Hessian Matrix - 266-272
-   - 5.5 Regularization in Neural Networks - 273-288
-   - 5.6 Mixture Density Networks - 289-293
-   - 5.7 Bayesian Neural Networks - 294-307
+## Chapter 1. Introduction (`pp. 19–84`)
+- **1.1 Example: Polynomial Curve Fitting** (`pp. 22–29`)
+  - **1.1.1** Polynomial Regression, Sum-of-Squares Error & Overfitting (`pp. 22–29`)
+- **1.2 Probability Theory** (`pp. 30–49`)
+  - **1.2.1** Probability densities (`pp. 35–36`)
+  - **1.2.2** Expectations and covariances (`pp. 37–38`)
+  - **1.2.3** Bayesian probabilities (`pp. 39–41`)
+  - **1.2.4** The Gaussian distribution (`pp. 42–45`)
+  - **1.2.5** Curve fitting re-visited (`pp. 46–47`)
+  - **1.2.6** Bayesian curve fitting (`pp. 48–49`)
+- **1.3 Model Selection** (`p. 50`)
+  - **1.3.1** Validation Sets & Cross-Validation (`p. 50`)
+- **1.4 The Curse of Dimensionality** (`pp. 51–55`)
+  - **1.4.1** Volume of High-Dimensional Spheres & Decision Boundaries (`pp. 51–55`)
+- **1.5 Decision Theory** (`pp. 56–65`)
+  - **1.5.1** Minimizing the misclassification rate (`pp. 57–58`)
+  - **1.5.2** Minimizing the expected loss (`p. 59`)
+  - **1.5.3** The reject option (`p. 60`)
+  - **1.5.4** Inference and decision (`pp. 60–63`)
+  - **1.5.5** Loss functions for regression (`pp. 64–65`)
+- **1.6 Information Theory** (`pp. 66–75`)
+  - **1.6.1** Relative entropy and mutual information (`pp. 73–75`)
+- **Chapter 1 Exercises** (`pp. 76–84`) — **41 questions**
 
-Chapter 6. Kernel Methods  - 308-340
-   - 6.1 Dual Representations - 310-310
-   - 6.2 Constructing Kernels - 311-315
-   - 6.3 Radial Basis Function Networks - 316-319
-   - 6.4 Gaussian Processes - 320-340
+---
 
-Chapter 7. Sparse Kernel Machines  - 341-374
-   - 7.1 Maximum Margin Classifiers - 343-361
-   - 7.2 Relevance Vector Machines - 362-374
+## Chapter 2. Probability Distributions (`pp. 85–154`)
+- **2.1 Binary Variables** (`pp. 86–91`)
+  - **2.1.1** The beta distribution (`pp. 89–91`)
+- **2.2 Multinomial Variables** (`pp. 92–95`)
+  - **2.2.1** The Dirichlet distribution (`pp. 94–95`)
+- **2.3 The Gaussian Distribution** (`pp. 96–130`)
+  - **2.3.1** Conditional Gaussian distributions (`pp. 103–105`)
+  - **2.3.2** Marginal Gaussian distributions (`pp. 106–107`)
+  - **2.3.3** Bayes’ theorem for Gaussian variables (`pp. 108–110`)
+  - **2.3.4** Maximum likelihood for the Gaussian (`p. 111`)
+  - **2.3.5** Sequential estimation (`pp. 112–114`)
+  - **2.3.6** Bayesian inference for the Gaussian (`pp. 115–119`)
+  - **2.3.7** Student’s t-distribution (`pp. 120–122`)
+  - **2.3.8** Periodic variables (`pp. 123–127`)
+  - **2.3.9** Mixtures of Gaussians (`pp. 128–130`)
+- **2.4 The Exponential Family** (`pp. 131–137`)
+  - **2.4.1** Maximum likelihood and sufficient statistics (`p. 134`)
+  - **2.4.2** Conjugate priors (`p. 135`)
+  - **2.4.3** Noninformative priors (`pp. 135–137`)
+- **2.5 Nonparametric Methods** (`pp. 138–144`)
+  - **2.5.1** Kernel density estimators (`pp. 140–141`)
+  - **2.5.2** Nearest-neighbour methods (`pp. 142–144`)
+- **Chapter 2 Exercises** (`pp. 145–154`) — **61 questions**
 
-Chapter 8. Graphical Models  - 375-438
-   - 8.1 Bayesian Networks - 377-388
-   - 8.2 Conditional Independence - 389-399
-   - 8.3 Markov Random Fields - 400-409
-   - 8.4 Inference in Graphical Models - 410-438
+---
 
-Chapter 9. Mixture Models and EM  - 439-475
-   - 9.1 K-means Clustering - 441-446
-   - 9.2 Mixtures of Gaussians - 447-455
-   - 9.3 An Alternative View of EM - 456-466
-   - 9.4 The EM Algorithm in General - 467-475
+## Chapter 3. Linear Models for Regression (`pp. 155–195`)
+- **3.1 Linear Basis Function Models** (`pp. 156–164`)
+  - **3.1.1** Maximum likelihood and least squares (`pp. 158–160`)
+  - **3.1.2** Geometry of least squares (`p. 161`)
+  - **3.1.3** Sequential learning (`p. 161`)
+  - **3.1.4** Regularized least squares (`pp. 162–163`)
+  - **3.1.5** Multiple outputs (`p. 164`)
+- **3.2 The Bias-Variance Decomposition** (`pp. 165–169`)
+  - **3.2.1** Bias-Squared, Variance & Regularization Tradeoff (`pp. 165–169`)
+- **3.3 Bayesian Linear Regression** (`pp. 170–178`)
+  - **3.3.1** Parameter distribution (`pp. 170–173`)
+  - **3.3.2** Predictive distribution (`pp. 174–176`)
+  - **3.3.3** Equivalent kernel (`pp. 177–178`)
+- **3.4 Bayesian Model Comparison** (`pp. 179–182`)
+  - **3.4.1** Marginal Likelihood & Occam Factor for Model Selection (`pp. 179–182`)
+- **3.5 The Evidence Approximation** (`pp. 183–189`)
+  - **3.5.1** Evaluation of the evidence function (`pp. 184–185`)
+  - **3.5.2** Maximizing the evidence function (`pp. 186–187`)
+  - **3.5.3** Effective number of parameters (`pp. 188–189`)
+- **3.6 Limitations of Fixed Basis Functions** (`p. 190`)
+  - **3.6.1** Basis Function Curse of Dimensionality (`p. 190`)
+- **Chapter 3 Exercises** (`pp. 191–195`) — **24 questions**
 
-Chapter 10. Approximate Inference  - 476-537
-   - 10.1 Variational Inference - 479-490
-   - 10.2 Illustration: Variational Mixture of Gaussians - 491-502
-   - 10.3 Variational Linear Regression - 503-506
-   - 10.4 Exponential Family Distributions - 507-509
-   - 10.5 Local Variational Methods - 510-514
-   - 10.6 Variational Logistic Regression - 515-521
-   - 10.7 Expectation Propagation - 522-537
+---
 
-Chapter 11. Sampling Methods  - 538-573
-   - 11.1 Basic Sampling Algorithms - 543-553
-   - 11.2 Markov Chain Monte Carlo - 554-558
-   - 11.3 Gibbs Sampling - 559-562
-   - 11.4 Slice Sampling - 563-564
-   - 11.5 The Hybrid Monte Carlo Algorithm - 565-570
-   - 11.6 Estimating the Partition Function - 571-573
+## Chapter 4. Linear Models for Classification (`pp. 196–241`)
+- **4.1 Discriminant Functions** (`pp. 198–212`)
+  - **4.1.1** Two classes (`p. 198`)
+  - **4.1.2** Multiple classes (`pp. 199–200`)
+  - **4.1.3** Least squares for classification (`pp. 201–202`)
+  - **4.1.4** Fisher’s linear discriminant (`pp. 203–205`)
+  - **4.1.5** Relation to least squares (`pp. 206–207`)
+  - **4.1.6** Fisher’s discriminant for multiple classes (`p. 208`)
+  - **4.1.7** The perceptron algorithm (`pp. 209–212`)
+- **4.2 Probabilistic Generative Models** (`pp. 213–219`)
+  - **4.2.1** Continuous inputs (`pp. 215–216`)
+  - **4.2.2** Maximum likelihood solution (`pp. 217–218`)
+  - **4.2.3** Discrete features (`p. 219`)
+  - **4.2.4** Exponential family (`p. 219`)
+- **4.3 Probabilistic Discriminative Models** (`pp. 220–229`)
+  - **4.3.1** Fixed basis functions (`p. 221`)
+  - **4.3.2** Logistic regression (`pp. 222–223`)
+  - **4.3.3** Iterative reweighted least squares (`pp. 224–225`)
+  - **4.3.4** Multiclass logistic regression (`p. 226`)
+  - **4.3.5** Probit regression (`pp. 227–228`)
+  - **4.3.6** Canonical link functions (`p. 229`)
+- **4.4 The Laplace Approximation** (`pp. 230–233`)
+  - **4.4.1** Model comparison and BIC (`p. 233`)
+- **4.5 Bayesian Logistic Regression** (`pp. 234–236`)
+  - **4.5.1** Laplace approximation (`p. 234`)
+  - **4.5.2** Predictive distribution (`pp. 235–236`)
+- **Chapter 4 Exercises** (`pp. 237–241`) — **26 questions**
 
-Chapter 13. Sequential Data  - 574-621
-   - 13.1 Markov Models - 624-626
-   - 13.2 Hidden Markov Models - 627-651
-   - 13.3 Linear Dynamical Systems - 652-621
+---
 
-Chapter 14. Combining Models  - 622-803
-   - 14.1 Bayesian Model Averaging - 671-671
-   - 14.2 Committees - 672-673
-   - 14.3 Boosting - 674-679
-   - 14.4 Tree-based Models - 680-682
-   - 14.5 Conditional Mixture Models - 683-803
+## Chapter 5. Neural Networks (`pp. 242–307`)
+- **5.1 Feed-forward Network Functions** (`pp. 244–248`)
+  - **5.1.1** Weight-space symmetries (`p. 248`)
+- **5.2 Network Training** (`pp. 249–257`)
+  - **5.2.1** Parameter optimization (`p. 253`)
+  - **5.2.2** Local quadratic approximation (`pp. 254–255`)
+  - **5.2.3** Use of gradient information (`p. 256`)
+  - **5.2.4** Gradient descent optimization (`p. 257`)
+- **5.3 Error Backpropagation** (`pp. 258–265`)
+  - **5.3.1** Evaluation of error-function derivatives (`pp. 259–261`)
+  - **5.3.2** A simple example (`p. 262`)
+  - **5.3.3** Efficiency of backpropagation (`p. 263`)
+  - **5.3.4** The Jacobian matrix (`pp. 264–265`)
+- **5.4 The Hessian Matrix** (`pp. 266–272`)
+  - **5.4.1** Diagonal approximation (`p. 267`)
+  - **5.4.2** Outer product approximation (`p. 268`)
+  - **5.4.3** Inverse Hessian (`p. 269`)
+  - **5.4.4** Finite differences (`p. 269`)
+  - **5.4.5** Exact evaluation of the Hessian (`p. 270`)
+  - **5.4.6** Fast multiplication by the Hessian (`pp. 271–272`)
+- **5.5 Regularization in Neural Networks** (`pp. 273–288`)
+  - **5.5.1** Consistent Gaussian priors (`pp. 274–275`)
+  - **5.5.2** Early stopping (`pp. 276–277`)
+  - **5.5.3** Invariances (`pp. 278–279`)
+  - **5.5.4** Tangent propagation (`pp. 280–281`)
+  - **5.5.5** Training with transformed data (`pp. 282–283`)
+  - **5.5.6** Convolutional networks (`pp. 284–285`)
+  - **5.5.7** Soft weight sharing (`pp. 286–288`)
+- **5.6 Mixture Density Networks** (`pp. 289–293`)
+  - **5.6.1** Conditional Gaussian Mixtures & Heteroscedastic Regression (`pp. 289–293`)
+- **5.7 Bayesian Neural Networks** (`pp. 294–300`)
+  - **5.7.1** Posterior parameter distribution (`pp. 295–296`)
+  - **5.7.2** Hyperparameter optimization (`p. 297`)
+  - **5.7.3** Bayesian neural networks for classification (`pp. 298–300`)
+- **Chapter 5 Exercises** (`pp. 301–307`) — **41 questions**
+
+---
+
+## Chapter 6. Kernel Methods (`pp. 308–340`)
+- **6.1 Dual Representations** (`p. 310`)
+  - **6.1.1** Dual Formulation of Regularized Linear Regression (`p. 310`)
+- **6.2 Constructing Kernels** (`pp. 311–315`)
+  - **6.2.1** Kernel Construction Rules & Mercer Conditions (`pp. 311–315`)
+- **6.3 Radial Basis Function Networks** (`pp. 316–319`)
+  - **6.3.1** Nadaraya-Watson model (`pp. 318–319`)
+- **6.4 Gaussian Processes** (`pp. 320–336`)
+  - **6.4.1** Linear regression revisited (`pp. 321–322`)
+  - **6.4.2** Gaussian processes for regression (`pp. 323–327`)
+  - **6.4.3** Learning the hyperparameters (`p. 328`)
+  - **6.4.4** Automatic relevance determination (`p. 329`)
+  - **6.4.5** Gaussian processes for classification (`pp. 330–331`)
+  - **6.4.6** Laplace approximation (`pp. 332–335`)
+  - **6.4.7** Connection to neural networks (`p. 336`)
+- **Chapter 6 Exercises** (`pp. 337–340`) — **27 questions**
+
+---
+
+## Chapter 7. Sparse Kernel Machines (`pp. 341–374`)
+- **7.1 Maximum Margin Classifiers** (`pp. 342–360`)
+  - **7.1.1** Overlapping class distributions (`pp. 347–351`)
+  - **7.1.2** Relation to logistic regression (`pp. 352–353`)
+  - **7.1.3** Multiclass SVMs (`p. 354`)
+  - **7.1.4** SVMs for regression (`pp. 355–359`)
+  - **7.1.5** Computational learning theory (`p. 360`)
+- **7.2 Relevance Vector Machines** (`pp. 361–372`)
+  - **7.2.1** RVM for regression (`pp. 361–364`)
+  - **7.2.2** Analysis of sparsity (`pp. 365–368`)
+  - **7.2.3** RVM for classification (`pp. 369–372`)
+- **Chapter 7 Exercises** (`pp. 373–374`) — **19 questions**
+
+---
+
+## Chapter 8. Graphical Models (`pp. 375–438`)
+- **8.1 Bayesian Networks** (`pp. 376–387`)
+  - **8.1.1** Example: Polynomial regression (`pp. 378–380`)
+  - **8.1.2** Generative models (`p. 381`)
+  - **8.1.3** Discrete variables (`pp. 382–385`)
+  - **8.1.4** Linear-Gaussian models (`pp. 386–387`)
+- **8.2 Conditional Independence** (`pp. 388–398`)
+  - **8.2.1** Three example graphs (`pp. 389–393`)
+  - **8.2.2** D-separation (`pp. 394–398`)
+- **8.3 Markov Random Fields** (`pp. 399–408`)
+  - **8.3.1** Conditional independence properties (`p. 399`)
+  - **8.3.2** Factorization properties (`pp. 400–402`)
+  - **8.3.3** Illustration: Image de-noising (`pp. 403–405`)
+  - **8.3.4** Relation to directed graphs (`pp. 406–408`)
+- **8.4 Inference in Graphical Models** (`pp. 409–434`)
+  - **8.4.1** Inference on a chain (`pp. 410–413`)
+  - **8.4.2** Trees (`p. 414`)
+  - **8.4.3** Factor graphs (`pp. 415–417`)
+  - **8.4.4** The sum-product algorithm (`pp. 418–426`)
+  - **8.4.5** The max-sum algorithm (`pp. 427–431`)
+  - **8.4.6** Exact inference in general graphs (`p. 432`)
+  - **8.4.7** Loopy belief propagation (`p. 433`)
+  - **8.4.8** Learning the graph structure (`p. 434`)
+- **Chapter 8 Exercises** (`pp. 434–438`) — **29 questions**
+
+---
+
+## Chapter 9. Mixture Models and EM (`pp. 439–475`)
+- **9.1 K-means Clustering** (`pp. 440–445`)
+  - **9.1.1** Image segmentation and compression (`pp. 444–445`)
+- **9.2 Mixtures of Gaussians** (`pp. 446–454`)
+  - **9.2.1** Maximum likelihood (`pp. 448–450`)
+  - **9.2.2** EM for Gaussian mixtures (`pp. 451–454`)
+- **9.3 An Alternative View of EM** (`pp. 455–465`)
+  - **9.3.1** Gaussian mixtures revisited (`pp. 457–458`)
+  - **9.3.2** Relation to K-means (`p. 459`)
+  - **9.3.3** Mixtures of Bernoulli distributions (`pp. 460–463`)
+  - **9.3.4** EM for Bayesian linear regression (`pp. 464–465`)
+- **9.4 The EM Algorithm in General** (`pp. 466–470`)
+  - **9.4.1** General EM Algorithm, Lower Bound & Variational View (`pp. 466–470`)
+- **Chapter 9 Exercises** (`pp. 471–475`) — **27 questions**
+
+---
+
+## Chapter 10. Approximate Inference (`pp. 476–537`)
+- **10.1 Variational Inference** (`pp. 477–488`)
+  - **10.1.1** Factorized distributions (`pp. 479–480`)
+  - **10.1.2** Properties of factorized approximations (`pp. 481–484`)
+  - **10.1.3** Example: The univariate Gaussian (`pp. 485–487`)
+  - **10.1.4** Model comparison (`p. 488`)
+- **10.2 Illustration: Variational Mixture of Gaussians** (`pp. 489–500`)
+  - **10.2.1** Variational distribution (`pp. 490–495`)
+  - **10.2.2** Variational lower bound (`p. 496`)
+  - **10.2.3** Predictive density (`p. 497`)
+  - **10.2.4** Determining the number of components (`pp. 498–499`)
+  - **10.2.5** Induced factorizations (`p. 500`)
+- **10.3 Variational Linear Regression** (`pp. 501–504`)
+  - **10.3.1** Variational distribution (`pp. 501–502`)
+  - **10.3.2** Predictive distribution (`p. 503`)
+  - **10.3.3** Lower bound (`p. 504`)
+- **10.4 Exponential Family Distributions** (`pp. 505–507`)
+  - **10.4.1** Variational message passing (`pp. 506–507`)
+- **10.5 Local Variational Methods** (`pp. 508–512`)
+  - **10.5.1** Convex Duality & Variational Bounds (Jaakkola-Jordan) (`pp. 508–512`)
+- **10.6 Variational Logistic Regression** (`pp. 513–519`)
+  - **10.6.1** Variational posterior distribution (`pp. 513–514`)
+  - **10.6.2** Optimizing the variational parameters (`pp. 515–516`)
+  - **10.6.3** Inference of hyperparameters (`pp. 517–519`)
+- **10.7 Expectation Propagation** (`pp. 520–531`)
+  - **10.7.1** Example: The clutter problem (`pp. 526–527`)
+  - **10.7.2** Expectation propagation on graphs (`pp. 528–531`)
+- **Chapter 10 Exercises** (`pp. 532–537`) — **39 questions**
+
+---
+
+## Chapter 11. Sampling Methods (`pp. 538–573`)
+- **11.1 Basic Sampling Algorithms** (`pp. 541–551`)
+  - **11.1.1** Standard distributions (`pp. 541–542`)
+  - **11.1.2** Rejection sampling (`pp. 543–544`)
+  - **11.1.3** Adaptive rejection sampling (`pp. 545–546`)
+  - **11.1.4** Importance sampling (`pp. 547–548`)
+  - **11.1.5** Sampling-importance-resampling (`pp. 549–550`)
+  - **11.1.6** Sampling and the EM algorithm (`p. 551`)
+- **11.2 Markov Chain Monte Carlo** (`pp. 552–556`)
+  - **11.2.1** Markov chains (`pp. 554–555`)
+  - **11.2.2** The Metropolis-Hastings algorithm (`p. 556`)
+- **11.3 Gibbs Sampling** (`pp. 557–560`)
+  - **11.3.1** Single-Variable Conditional Updates & Gibbs Sampling (`pp. 557–560`)
+- **11.4 Slice Sampling** (`pp. 561–562`)
+  - **11.4.1** Auxiliary Variable Slice Sampling (`pp. 561–562`)
+- **11.5 The Hybrid Monte Carlo Algorithm** (`pp. 563–568`)
+  - **11.5.1** Dynamical systems (`pp. 563–566`)
+  - **11.5.2** Hybrid Monte Carlo (`pp. 567–568`)
+- **11.6 Estimating the Partition Function** (`pp. 569–570`)
+  - **11.6.1** Annealed Importance Sampling & Partition Function (`pp. 569–570`)
+- **Chapter 11 Exercises** (`pp. 571–573`) — **17 questions**
+
+---
+
+## Chapter 13. Sequential Data (`pp. 574–621`)
+- **13.1 Markov Models** (`pp. 576–578`)
+  - **13.1.1** First-Order & Higher-Order Markov Chains (`pp. 576–578`)
+- **13.2 Hidden Markov Models** (`pp. 579–603`)
+  - **13.2.1** Maximum likelihood for the HMM (`pp. 584–586`)
+  - **13.2.2** The forward-backward algorithm (`pp. 587–593`)
+  - **13.2.3** The sum-product algorithm for the HMM (`pp. 594–595`)
+  - **13.2.4** Scaling factors (`pp. 596–597`)
+  - **13.2.5** The Viterbi algorithm (`pp. 598–599`)
+  - **13.2.6** Extensions of the hidden Markov model (`pp. 600–603`)
+- **13.3 Linear Dynamical Systems** (`pp. 604–614`)
+  - **13.3.1** Inference in LDS (`pp. 607–610`)
+  - **13.3.2** Learning in LDS (`pp. 611–612`)
+  - **13.3.3** Extensions of LDS (`p. 613`)
+  - **13.3.4** Particle filters (`p. 614`)
+- **Chapter 13 Exercises** (`pp. 615–621`) — **34 questions**
+
+---
+
+## Chapter 14. Combining Models (`pp. 622–645`)
+- **14.1 Bayesian Model Averaging** (`p. 623`)
+  - **14.1.1** Posterior Model Probabilities & Model Averaging (`p. 623`)
+- **14.2 Committees** (`pp. 624–625`)
+  - **14.2.1** Bagging & Variance Reduction in Committees (`pp. 624–625`)
+- **14.3 Boosting** (`pp. 626–631`)
+  - **14.3.1** Minimizing exponential error (`pp. 628–629`)
+  - **14.3.2** Error functions for boosting (`pp. 630–631`)
+- **14.4 Tree-based Models** (`pp. 632–634`)
+  - **14.4.1** Classification and Regression Trees (CART) (`pp. 632–634`)
+- **14.5 Conditional Mixture Models** (`pp. 635–642`)
+  - **14.5.1** Mixtures of linear regression models (`pp. 636–638`)
+  - **14.5.2** Mixtures of logistic models (`pp. 639–640`)
+  - **14.5.3** Mixtures of experts (`pp. 641–642`)
+- **Chapter 14 Exercises** (`pp. 643–645`) — **17 questions**
+
+---
+
+## Back Matter & Solutions Manual (`pp. 646–803`)
+- **Appendix A. Data Sets** (`pp. 646–652`)
+- **Appendix B. Probability Distributions** (`pp. 653–661`)
+- **Appendix C. Properties of Matrices** (`pp. 662–668`)
+- **Appendix D. Calculus of Variations** (`pp. 669–671`)
+- **Appendix E. Lagrange Multipliers** (`pp. 672–675`)
+- **References** (`pp. 676–693`)
+- **Index** (`pp. 694–703`)
+- **Solutions to Exercises (Chapters 1–14)** (`pp. 704–803`)

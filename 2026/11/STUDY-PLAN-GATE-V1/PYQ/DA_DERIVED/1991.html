@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (1991) &mdash; From CS 1991 PYQ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS 1991</span>
+      <span>(19 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 1991 &bull; CS &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Source: <code>PYQ/CS/CS1991.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 19 question(s) extracted from GATE CS 1991 strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>General Aptitude:</strong> 1</span> <span><strong>Sec 1: Counting &amp; Sec 4: Trees:</strong> 1</span> <span><strong>Sec 1: Probability &amp; Statistics:</strong> 2</span> <span><strong>Sec 4: PDSA:</strong> 11</span> <span><strong>Sec 5: DBMS:</strong> 1</span> <span><strong>Sec 7: AI:</strong> 3</span></div>
+    </div>
+
+    <div class="sec-heading">SECTION A</div>
+<div class="sec-sub">Fill in the blanks / Match the pairs / Multiple-Choice / Short Answers</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1(vii)</td><td class="q-stem"><p>The minimum number of comparisons required to sort 5 elements is _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Sorting &amp; Comparison Bounds</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 8.1: Lower bounds for sorting</em> (pp. 212&ndash;214); Goodrich &rarr; <em>Ch 12.4: Studying Sorting through an Algorithmic Lens</em> (pp. 584&ndash;588).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1(viii)</td><td class="q-stem"><p>The weighted external path length of the binary tree in figure is _________.</p><div class="diagram"><img src="src/1991/q1_viii.png" alt="Binary tree with external weights 2, 4, 5, 7, 10, 9, 15"></div></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Weighted External Path Length)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 8.2: Binary Trees</em> (pp. 333&ndash;338); Rosen (7th Ed.) &rarr; <em>Ch 11.1&ndash;11.2: Introduction to Trees &amp; Applications</em> (pp. 452&ndash;471).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1(ix)</td><td class="q-stem"><p>If the binary tree in figure is traversed in inorder, then the order in which the nodes will be visited is _________.</p><div class="diagram"><img src="src/1991/q1_ix.png" alt="Binary tree with nodes 7, 1, 3, 4, 6, 5, 2, 8"></div></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Inorder Traversal)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 8.4: Tree Traversal Algorithms</em> (pp. 350&ndash;369); Rosen (7th Ed.) &rarr; <em>Ch 11.3: Tree Traversal</em> (pp. 472&ndash;481).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1(x)</td><td class="q-stem"><p>Consider the following recursive definition of <code>fib</code>:</p><pre class="code">fib (n) := if n = 0 then 1
+           else if n = 1 then 1
+           else fib (n - 1) + fib (n - 2)</pre><p>The number of times <code>fib</code> is called (including the first call) for an evaluation of <code>fib(7)</code> is _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming &amp; Recursion</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 4.2&ndash;4.3: Analyzing Recursive Algorithms &amp; Recursion Run Amok</em> (pp. 183&ndash;190); Rosen (7th Ed.) &rarr; <em>Ch 5.4: Recursive Algorithms</em> (pp. 197&ndash;204).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1(xiii)</td><td class="q-stem"><p>The number of integer-triples $(i, j, k)$ with $1 \le i, j, k \le 300$ such that $i + j + k$ is divisible by $3$ is _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 1.2: The Basic Principle of Counting</em> (pp. 18&ndash;19); Rosen (7th Ed.) &rarr; <em>Ch 6.1: The Basics of Counting</em> (pp. 210&ndash;219).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1(xv)</td><td class="q-stem"><p>The maximum number of possible edges in an undirected graph with $n$ <em>[printed as <code>a</code> in PDF]</em> vertices and $k$ components is _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 10.4: Connectivity</em> (pp. 408&ndash;417); Goodrich &rarr; <em>Ch 14.1: Graphs</em> (pp. 642&ndash;648).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2(iv)</td><td class="q-stem"><p>Match the pairs by writing the corresponding letters only:</p><table class="inner-table"><tr><th>Column I</th><th>Column II</th></tr><tr><td>(A) The number of distinct binary trees with $n$ nodes</td><td>(P) $\dfrac{n!}{2}$</td></tr><tr><td>(B) The number of binary strings of length $2n$ with an equal number of $0$'s and $1$'s</td><td>(Q) $\dbinom{3n}{n}$</td></tr><tr><td>(C) The number of even permutations of $n$ objects</td><td>(R) $\dbinom{2n}{n}$</td></tr><tr><td>(D) The number of binary strings of length $6m$ which are palindromes with $2n$ $0$'s</td><td>(S) $\dfrac{1}{n+1}\dbinom{2n}{n}$</td></tr></table></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Counting &amp; Sec 4: Trees — Match the Pairs</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 1.3&ndash;1.4: Permutations &amp; Combinations</em> (pp. 20&ndash;24); Rosen (7th Ed.) &rarr; <em>Ch 6.3</em> (pp. 225&ndash;230) &amp; <em>Ch 8.1: Recurrence Relations</em> (pp. 284&ndash;293).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3(vii)</td><td class="q-stem"><p>Choose the correct alternatives (more than one may be correct). The following sequence of operations is performed on a stack:<br><code>PUSH(10), PUSH(20), POP, PUSH(10), PUSH(20), POP, POP, POP, PUSH(20), POP</code><br>The sequence of values popped out is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">20, 10, 20, 10, 20</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">20, 20, 10, 10, 20</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">10, 20, 20, 10, 20</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">20, 20, 10, 20, 10</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Basic Data Structures (Stacks)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 6.1: Stacks</em> (pp. 251&ndash;260); CLRS (3rd Ed.) &rarr; <em>Ch 10.1: Stacks and queues</em> (pp. 253&ndash;256).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3(viii)</td><td class="q-stem"><p>Consider the following Pascal function:</p><pre class="code">function X (M: integer) : integer;
+var i: integer;
+begin
+    i := 0;
+    while i*i &lt; M do i := i + 1;
+    X := i
+end</pre><p>The function call $X(N)$, if $N$ is positive, will return:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$(\sqrt{N})$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$(\sqrt{N}) + 1$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\lceil \sqrt{N} \rceil$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\lceil \sqrt{N} \rceil + 1$</td></tr>
+<tr><td class="q-opt-label">(e)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming (Loop Tracing)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 1.4: Control Flow</em> (pp. 40&ndash;44).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3(xii)</td><td class="q-stem"><p>If $F_1, F_2$ and $F_3$ are propositional formulae such that $F_1 \land F_2 \to F_3$ and $F_1 \land F_1 \to \sim F_2$ <em>[exact PDF print]</em> are both tautologies, then which of the following is true:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">Both $F_1$ and $F_2$ are tautologies</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">The conjunction $F_1 \land F_2$ is not satisfiable</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">Neither is tautologous</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">Neither is satisfiable</td></tr>
+<tr><td class="q-opt-label">(e)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: AI — Propositional Logic</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig (AIMA 4th Ed.) &rarr; <em>Ch 7.4&ndash;7.5: Propositional Logic &amp; Theorem Proving</em> (pp. 230&ndash;244); Rosen (7th Ed.) &rarr; <em>Ch 1.1&ndash;1.3</em> (pp. 10&ndash;25).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.4(iii)</td><td class="q-stem"><p>Obtain the optimal binary search tree with equal probabilities for the identifier set $(a_1, a_2, a_3) = (\text{if}, \text{stop}, \text{while})$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Binary Search Trees)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 11.1: Binary Search Trees</em> (pp. 482&ndash;496); CLRS (3rd Ed.) &rarr; <em>Ch 12.1: What is a binary search tree?</em> (pp. 307&ndash;309).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.4(iv)</td><td class="q-stem"><p>If a finite axiom system $A$ for a theory is complete and consistent, then is every subsystem of $A$ complete and consistent? Explain briefly.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: AI — Logic (Consistency &amp; Completeness)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig (AIMA 4th Ed.) &rarr; <em>Ch 7.3 &amp; 7.5: Logic &amp; Theorem Proving</em> (pp. 227&ndash;244); Rosen (7th Ed.) &rarr; <em>Ch 1.6: Rules of Inference</em> (pp. 41&ndash;44).</td></tr>
+</table>
+<div class="sec-heading">SECTION B</div>
+<div class="sec-sub">Subjective / Long-Answer Questions</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.12</td><td class="q-stem"><p>Suppose a database consists of the following relations:</p><pre class="code">SUPPLIER (SCODE, SNAME, CITY)
+PART     (PCODE, PNAME, PDESC, CITY)
+PROJECTS (PRCODE, PRNAME, CITY)
+SPRR     (SCODE, PCODE, PRCODE, QTY)</pre><p><strong>(a)</strong> Write SQL programs corresponding to the following queries:<br>(i) Print <code>PCODE</code> value for parts supplied to any project in <code>DELHI</code> by a supplier in <code>DELHI</code>.<br>(ii) Print all triples <code>(CITY, PCODE, CITY)</code>, such that a supplier in the first city supplies the specified part to a project in the second city, but do not print triples in which the two <code>CITY</code> values are the same.</p><p><strong>(b)</strong> Write algebraic solutions to the following:<br>(i) Get <code>SCODE</code> values for suppliers who supply to both projects <code>PR1</code> and <code>PR2</code>.<br>(ii) Get <code>PRCODE</code> values for projects supplied by at least one supplier not in the same city.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL &amp; Relational Algebra</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 3.2: The Relational Algebra</em> (pp. 101&ndash;114) &amp; <em>Ch 4.2&ndash;4.6: SQL Basic Structure &amp; Subqueries</em> (pp. 147&ndash;163).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.13</td><td class="q-stem"><p>Give an optimal algorithm in pseudo-code for sorting a sequence of $n$ numbers which has only $k$ distinct numbers ($k$ is not known a priori). Give a brief analysis for the time-complexity of your algorithm.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Sorting &amp; Hashing / Trees</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 12.1&ndash;12.2: Binary Search Trees</em> (pp. 307&ndash;319) &amp; <em>Ch 11.2: Hash tables</em> (pp. 277&ndash;282); Goodrich &rarr; <em>Ch 11.3: AVL Trees</em> (pp. 503&ndash;509) &amp; <em>Ch 12.2&ndash;12.3: Merge-Sort &amp; Quick-Sort</em> (pp. 560&ndash;583).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.14</td><td class="q-stem"><p>Consider the binary tree in Figure:</p><div class="diagram"><img src="src/1991/q14.png" alt="Min-heap binary tree with nodes 1, 5, 18, 7, 13, 25, 20, 11, 9, 15, 17, 27"></div><p><strong>(a)</strong> What structure is represented by the binary tree?<br><strong>(b)</strong> Give the different steps for deleting the node with key $5$ so that the structure is preserved.<br><strong>(c)</strong> Outline a procedure in pseudo-code to delete an arbitrary node from such a binary tree with $n$ nodes that preserves the structure. What is the worst-case time-complexity of your procedure?</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Binary Heap)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 9.3: Heaps</em> (pp. 392&ndash;406); CLRS (3rd Ed.) &rarr; <em>Ch 6.1&ndash;6.5: Heaps &amp; Priority Queues</em> (pp. 172&ndash;190).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.15(a)</td><td class="q-stem"><p>Show that the product of the least common multiple and the greatest common divisor of two positive integers $a$ and $b$ is $a \times b$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative (HCF &amp; LCM)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Dinesh Khattar (4th Ed.) &rarr; <em>Ch 2: H.C.F. and L.C.M. of Numbers</em> (pp. 48&ndash;65); Rosen (7th Ed.) &rarr; <em>Ch 4.3: Primes and Greatest Common Divisors</em> (pp. 136&ndash;145).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.15(b)</td><td class="q-stem"><p>Consider the following first-order formula ($A$ &mdash; universal quantifier and $E$ &mdash; existential quantifier):</p><p>$$(Ax)(Ey)\,R(x,y) \;\land\; (Ax)(Ay)\big(R(x,y) \to \sim R(y,x)\big) \;\land\; (Ax)(Ay)(Az)\big(R(x,y) \land R(y,z) \to R(x,z)\big) \;\land\; (Ax)\,\sim R(x,x)$$</p><p>Does it have finite models? Is it satisfiable? If so, give a countable model for it.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: AI — Predicate (First-Order) Logic</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig (AIMA 4th Ed.) &rarr; <em>Ch 8.2: Syntax and Semantics of First-Order Logic</em> (pp. 269&ndash;277); Rosen (7th Ed.) &rarr; <em>Ch 1.4&ndash;1.5: Predicates and Quantifiers</em> (pp. 26&ndash;40).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.16(a)</td><td class="q-stem"><p>Find the number of binary strings $w$ of length $2n$ with an equal number of $1$'s and $0$'s, and the property that every prefix of $w$ has at least as many $0$'s as $1$'s.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting (Catalan)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 6.3: Permutations and Combinations</em> (pp. 225&ndash;230) &amp; <em>Ch 8.1: Recurrence Relations</em> (pp. 284&ndash;293); Ross (10th Ed.) &rarr; <em>Ch 1.4: Combinations</em> (pp. 22&ndash;24).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.16(b)</td><td class="q-stem"><p>Show that all vertices in an undirected finite graph cannot have distinct degrees, if the graph has at least two vertices.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Theory (Vertex Degrees)</span> <strong>Key:</strong> Not included in <code>CS1991.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 6.2: The Pigeonhole Principle</em> (pp. 220&ndash;224) &amp; <em>Ch 10.2: Graph Terminology and Special Types of Graphs</em> (pp. 389&ndash;400).</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 1991 Question Paper</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

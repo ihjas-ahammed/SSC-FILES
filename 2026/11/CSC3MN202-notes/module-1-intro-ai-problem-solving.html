@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introduction to AI (CSC3MN202) - Module I</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  startup: { typeset: true, ready() {
+    MathJax.startup.defaultReady();
+    MathJax.startup.promise.then(() => { document.body.setAttribute('data-math', 'done'); });
+  } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+:root { --ink:#1b1f24; --muted:#5a6470; --accent:#0b4f8a; --soft:#eef4fb; --line:#c9d4e0; --warn:#8a4b00; --warnbg:#fff6e6; }
+html, body { background:#fff; color:var(--ink); }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.3pt; line-height: 1.5; margin:0; }
+header.cover { border-bottom: 3px solid var(--accent); padding-bottom: 8px; margin-bottom: 14px; }
+header.cover .course { font-size: 9pt; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+header.cover h1 { font-size: 19pt; margin: 4px 0 2px; color: var(--accent); }
+header.cover .sub { font-size: 10pt; color: var(--muted); }
+h2 { font-size: 14pt; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 5px; color: var(--ink); page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 10px 0 3px; color: var(--accent); page-break-after: avoid; }
+p { margin: 5px 0 7px; }
+ul, ol { margin: 4px 0 8px 1.2em; padding: 0; }
+li { margin: 2px 0; }
+.unit { page-break-before: auto; }
+.unit-title { background: var(--accent); color:#fff; padding: 5px 9px; font-weight: bold; font-size: 11pt; margin: 18px 0 8px; page-break-after: avoid; }
+.unit-hrs { font-weight: normal; font-size: 9pt; opacity: .9; }
+.def { border-left: 4px solid var(--accent); background: var(--soft); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.def b.term { color: var(--accent); }
+.example { border: 1px solid var(--line); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.example .label { font-weight: bold; color: var(--accent); font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; }
+.exam { background: var(--warnbg); border-left: 4px solid var(--warn); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.exam .label { font-weight: bold; color: var(--warn); font-size: 9.5pt; text-transform: uppercase; }
+pre { background:#f5f7fa; border:1px solid var(--line); padding: 7px 9px; font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; margin: 6px 0 10px; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background:#f0f3f7; padding: 0 2px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.3pt; page-break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: var(--soft); color: var(--accent); }
+.note { color: var(--muted); font-size: 9pt; }
+.mjx-display, mjx-container[display="true"] { margin: 6px 0 !important; }
+.keep { page-break-inside: avoid; }
+footer.end { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="course">Introduction to AI (CSC3MN202) &middot; B. Sc. Computer Science &middot; Semester III</div>
+  <h1>Module I: Introduction to Artificial Intelligence and Problem Solving</h1>
+  <div class="sub">15 hours &middot; 20 marks &middot; Units 1 to 5</div>
+</header>
+
+<h2>How to Use This Module</h2>
+<p>This module answers one question: what is artificial intelligence, and how do programs solve problems with it? Read each unit in order. Each unit has definitions, an explanation, and an example.</p>
+<p class="note"><b>Sources used.</b> <b>Rich</b> = Elaine Rich and Kevin Knight, <i>Artificial Intelligence</i>, from the scanned copy in the course folder. The title page was not read, so the edition is not confirmed. Printed page numbers are given. Printed pages 2, 3, 5, 6, 17, 19, 26, 27, 35, 75, 94, 95, 113, 115, 117, 119, and 203 were read as page images. Page 1 and pages 4 and 5 (hypothesis) were checked as OCR text. Other Rich pages are cited from the contents page only. <b>Mitchell</b> = Tom M. Mitchell, <i>Machine Learning</i>, 1997. <b>Alpaydin</b> = Ethem Alpaydin, <i>Introduction to Machine Learning</i>, 2nd ed., 2010.</p>
+<p class="note"><b>Source limit.</b> Simulated annealing does not appear in the Rich chapters on search and problem solving that were read. Machine learning for problem solving is covered only lightly in Rich's contents. Parts of Units 2 and 5 use the course draft text and general knowledge. Each such part is marked.</p>
+
+<h2>Unit 1: Introduction to AI (4 hours)</h2>
+<h3>1.1 Definition of AI</h3>
+<div class="def"><b class="term">Artificial intelligence (AI):</b> the study of how to make computers do things at which, at the moment, people are better. (Rich, p. 1)</div>
+<p>Rich says that a precise definition of AI is hard to write. The definition changes over time. Rich draws an approximate boundary around the field instead.</p>
+<div class="def"><b class="term">Physical symbol system hypothesis:</b> "A physical symbol system has the necessary and sufficient means for general intelligent action." (Newell and Simon, quoted in Rich, pp. 4 to 5)</div>
+<p>Rich says the hypothesis is only a hypothesis. It must be tested by evidence. It may turn out to be only partly true. (Rich, p. 5)</p>
+
+<h3>1.2 Evolution of AI</h3>
+<p>Early AI work used symbols to solve problems. Rich gives four early programs and areas:</p>
+<ul>
+  <li><b>Game playing and theorem proving:</b> the programs were fast. They searched many paths and picked the best one. Rich notes that this did not need much knowledge. This assumption later proved false. (Rich, p. 2)</li>
+  <li><b>General Problem Solver (GPS):</b> built by Newell, Shaw, and Simon. It solved tasks such as symbolic logic manipulation. It used little knowledge of any one domain. (Rich, p. 2)</li>
+  <li><b>Perception and language:</b> vision, speech, and natural language understanding. These need much world knowledge. (Rich, p. 2)</li>
+  <li><b>Expert problem solving:</b> medical diagnosis, chemical analysis, and engineering design. (Rich, p. 3)</li>
+</ul>
+<p>Later milestones, from general knowledge and the course draft text: the Dartmouth Workshop of 1956 gave the field its name. Expert systems such as MYCIN appeared in the 1970s. Interest in neural networks grew again in the 1980s. The field has had periods of high hope and periods of low funding.</p>
+
+<h3>1.3 AI problems</h3>
+<p>Rich lists the problems that fall within AI (Rich, p. 3):</p>
+<table>
+  <tr><th>Problem area</th><th>Examples in Rich</th></tr>
+  <tr><td>Game playing</td><td>Chess, checkers, tic-tac-toe</td></tr>
+  <tr><td>Theorem proving</td><td>Proving theorems in logic</td></tr>
+  <tr><td>General problem solving</td><td>GPS</td></tr>
+  <tr><td>Perception</td><td>Vision and speech</td></tr>
+  <tr><td>Natural language understanding</td><td>Reading and answering questions about text</td></tr>
+  <tr><td>Expert problem solving</td><td>Symbolic mathematics, medical diagnosis, chemical analysis, engineering design</td></tr>
+</table>
+
+<h3>1.4 AI techniques</h3>
+<div class="def"><b class="term">AI technique:</b> a method that exploits knowledge. The knowledge must be represented so that it has these properties (Rich, pp. 5 and 6):
+  <ul>
+    <li>It captures generalisations. Situations that share important properties are grouped together.</li>
+    <li>People can understand it. Most knowledge must come from people in terms they understand.</li>
+    <li>It can be changed to correct errors and to show changes in the world.</li>
+    <li>It can be used even when it is not fully accurate or complete.</li>
+    <li>It helps to narrow the range of possibilities that must be considered.</li>
+  </ul>
+</div>
+<p>Rich says that knowledge is large, hard to describe exactly, and always changing. He also says that intelligence needs knowledge. (Rich, p. 5)</p>
+<div class="example"><div class="label">Example 1.1: tic-tac-toe</div>
+Rich shows three programs for tic-tac-toe (Rich, pp. 6 to 16). Each one uses more general knowledge than the one before. The last program looks like an AI technique. It can be extended to other games. (Rich, p. 6)</div>
+
+<h3>1.5 AI applications</h3>
+<p>Rich lists expert problem solving as a main application area (Rich, p. 3). The course draft text and general knowledge add these applications:</p>
+<ul>
+  <li><b>Healthcare:</b> medical diagnosis and drug discovery.</li>
+  <li><b>Finance:</b> fraud detection and credit scoring.</li>
+  <li><b>Transport:</b> route planning and autonomous vehicles.</li>
+  <li><b>Entertainment and commerce:</b> game programs and recommendation systems.</li>
+</ul>
+<div class="exam"><div class="label">Exam point</div>
+Define AI in one sentence. Name the four early areas of AI. Give the properties of a good AI technique. Name two applications.
+</div>
+
+<h2>Unit 2: Various AI Domains (2 hours)</h2>
+<p class="note">Source note: the books read here do not organise the field into these domains. The list below follows the course draft text and general knowledge.</p>
+<table>
+  <tr><th>Domain</th><th>Main aim</th></tr>
+  <tr><td>Machine learning</td><td>Learn rules or models from data (Units 15 to 22)</td></tr>
+  <tr><td>Natural language processing</td><td>Read, understand, and produce human language</td></tr>
+  <tr><td>Computer vision</td><td>Find objects and patterns in images</td></tr>
+  <tr><td>Robotics</td><td>Sense, plan, and act in the physical world</td></tr>
+  <tr><td>Expert systems</td><td>Copy the decisions of an expert in a narrow field</td></tr>
+  <tr><td>Planning and scheduling</td><td>Order actions or resources to reach a goal</td></tr>
+  <tr><td>Knowledge representation and reasoning</td><td>Store facts formally and derive new facts (Unit 3)</td></tr>
+</table>
+<p>Rich's table of contents gives chapters on planning (Chapter 8), natural language, and perception (Chapter 10, including the Waltz algorithm). Those chapters were not read for this module.</p>
+<div class="exam"><div class="label">Exam point</div>
+Name four AI domains. For each domain, give one example task.
+</div>
+
+<h2>Unit 3: Problem Solving: Search and Knowledge Representation (3 hours)</h2>
+
+<h3>3.1 Problem solving as search</h3>
+<div class="def"><b class="term">State:</b> one configuration of the problem.</div>
+<div class="def"><b class="term">Initial state:</b> the starting configuration.</div>
+<div class="def"><b class="term">Goal state:</b> a configuration that solves the problem.</div>
+<div class="def"><b class="term">Operator:</b> a rule that changes one state into another.</div>
+<div class="def"><b class="term">State space:</b> the set of all states that can be reached from the initial state. A solution is a path from the initial state to a goal state.</div>
+<p>Rich defines a problem as a state-space search (Rich, p. 25 to 27). He uses the chess board and a water jug problem as examples. In the water jug problem, the state is a pair of integers (x, y). Here x is the water in the 4-gallon jug and y is the water in the 3-gallon jug. (Rich, p. 27)</p>
+<div class="example"><div class="label">Example 3.1: water jugs</div>
+A 4-gallon jug and a 3-gallon jug have no markings. Get exactly 2 gallons into the 4-gallon jug. A state is (x, y). Operators include filling a jug, emptying a jug, and pouring one jug into the other. The solution is a path of states from (0, 0) to a state with x = 2. (Rich, p. 27)</div>
+
+<h3>3.2 Production systems</h3>
+<div class="def"><b class="term">Production rule:</b> an IF-THEN rule. The left side is a pattern to match with the current state. The right side changes the state.</div>
+<div class="def"><b class="term">Production system:</b> a set of production rules, a state, and a control strategy that chooses which rule to apply.</div>
+<p>Rich uses rules to describe legal chess moves. Writing one rule for each board position is not possible. The roughly 10<sup>120</sup> positions are too many. (Rich, p. 26)</p>
+
+<h3>3.3 Search strategies</h3>
+<div class="def"><b class="term">Uninformed search:</b> search that uses only the states and operators.</div>
+<div class="def"><b class="term">Heuristic search:</b> search that uses knowledge about the problem to choose the next state. A heuristic may miss the best answer. It is often much faster.</div>
+<p>Rich notes that a heuristic sacrifices some claim to completeness. It is like a tour guide. It points in useful directions but can lead to dead ends. (Rich, p. 35)</p>
+<div class="example"><div class="label">Example 3.2: nearest-neighbour heuristic</div>
+In the travelling salesman problem, choose a start city. Then visit the closest unvisited city, one step at a time. The method is fast. It does not always find the shortest tour. (Rich, p. 35)</div>
+
+<h3>3.4 Common search methods</h3>
+<table>
+  <tr><th>Method</th><th>Idea</th><th>Source</th></tr>
+  <tr><td>Breadth-first search</td><td>Expand all states at one depth before the next depth</td><td>Rich, Chapter 3 (contents only)</td></tr>
+  <tr><td>Depth-first search</td><td>Follow one path as deep as possible, then go back</td><td>General knowledge and the course draft</td></tr>
+  <tr><td>Hill climbing</td><td>Move to the neighbour with the best value. Stop when no neighbour is better.</td><td>Rich, Sec. 3.6.2 (read as image)</td></tr>
+  <tr><td>Best-first search</td><td>Expand the most promising state first, using a heuristic value</td><td>Rich, Sec. 3.6.4 (contents only)</td></tr>
+  <tr><td>A* search</td><td>Use f = g + h, where g is the cost so far and h is the estimate to the goal</td><td>General knowledge and the course draft</td></tr>
+</table>
+<p>Rich describes hill climbing as generate-and-test with feedback. The test function gives a measure of how close a state is to the goal. The generator uses this measure to choose the next move. (Rich, p. 75)</p>
+
+<h3>3.5 Knowledge representation and reasoning (concepts)</h3>
+<p>An AI system stores knowledge in a formal form. Then it draws new conclusions from that knowledge. Rich's chapters on knowledge representation cover these forms:</p>
+<ul>
+  <li><b>Predicate logic (Rich, Chapter 5):</b> facts and rules written with predicates, variables, and quantifiers. Resolution proves a fact from the rules. Unification finds the variable values that make two expressions match.</li>
+  <li><b>Semantic network (Rich, Chapter 7):</b> nodes are objects or concepts. Links show relations between them.</li>
+  <li><b>Frame (Rich, Chapter 7):</b> a structure of slots for one kind of object. Each slot holds an attribute and its value. A frame describes a stereotyped situation.</li>
+  <li><b>Script (Rich, Chapter 7):</b> a frame for a common sequence of events, such as going to a restaurant.</li>
+</ul>
+<div class="def"><b class="term">Schema:</b> an organised description of past experience that people and programs use to predict typical events. (Rich, p. 203, quoting Bartlett, 1932)</div>
+<div class="exam"><div class="label">Exam point</div>
+Define state, initial state, goal state, operator, and state space. Solve a small water jug problem by listing states. Compare breadth-first and depth-first search. Name two knowledge representation schemes.
+</div>
+
+<h2>Unit 4: Problem Solving: Constraint Satisfaction and Game Playing (3 hours)</h2>
+
+<h3>4.1 Constraint satisfaction problems</h3>
+<div class="def"><b class="term">Constraint satisfaction problem (CSP):</b> a problem in which the goal is a state that satisfies a set of constraints. Rich's contents list it as a search method (Sec. 3.6.7).</div>
+<p>Rich lists examples such as cryptarithmetic puzzles and perception labelling. Design tasks with fixed limits on time, cost, and materials are also CSPs. (Rich, p. 94)</p>
+<p>A CSP solver keeps a list of constraints. The list changes as parts of the problem are solved. The solver uses constraint inference rules to add new constraints. If the list has a contradiction, the path is a dead end. If the list describes a full solution, the solver reports success. Otherwise it generates more partial solutions. (Rich, pp. 94 and 95)</p>
+<div class="def"><b class="term">Variables, domains, and constraints (general form):</b> each variable has a set of possible values, called its domain. A constraint limits which combinations of values are allowed. A solution gives one value to each variable so that all constraints hold. Examples: map colouring and Sudoku. (General knowledge and the course draft text)</div>
+<div class="example"><div class="label">Example 4.1: cryptarithmetic</div>
+Rich's example is a cryptarithmetic puzzle (Figure 3-22, p. 95). Each letter stands for one digit. Different letters need different digits. A common version is SEND + MORE = MONEY. Each column of the sum adds a constraint. The solver assigns digits and removes those that break a constraint. The SEND + MORE version is an illustration from general knowledge, not Rich's own puzzle.</div>
+
+<h3>4.2 Game playing</h3>
+<div class="def"><b class="term">Game tree:</b> a tree in which each node is a board position. Each branch is a legal move.</div>
+<div class="def"><b class="term">Ply:</b> one move by one player. A search three ply deep looks at three moves.</div>
+<div class="def"><b class="term">Static evaluation function:</b> a function that gives a number to a board position. A high value means the position is good for the player who is to move. (Rich, p. 115)</div>
+<p>Full search of a game tree is usually impossible. The tree is too large. A program searches to a fixed depth. Then it uses the static evaluation function on the positions at that depth. (Rich, p. 115)</p>
+<p>Rich describes Samuel's checkers program. Its static evaluation function is a linear combination of simple terms. The terms include piece advantage, advancement, and centre control. Samuel gave more weight to the terms in moves that led to wins. (Rich, p. 115)</p>
+
+<h3>4.3 The minimax procedure</h3>
+<div class="def"><b class="term">Minimax:</b> a method for a two-player game. The first player picks the move with the largest value. The opponent picks the move with the smallest value. Values are passed up the tree.</div>
+<p>In Rich's procedure, the static evaluation function is called at the leaves. Each level reverses the sign of the value. The result is that the maximum value is always chosen. (Rich, p. 119)</p>
+<div class="example"><div class="label">Example 4.2: one-ply search</div>
+Position A has three moves: B, C, and D. Their static values are 8, 3, and minus 2. The first player chooses B. The value of A is 8. (Rich, p. 117, Figure 4-1)</div>
+
+<h3>4.4 Alpha-beta pruning</h3>
+<div class="def"><b class="term">Alpha-beta pruning:</b> a change to minimax. It stops searching a branch when the branch cannot change the final choice.</div>
+<p class="note">Source note: the alpha-beta pages (Rich, Sec. 4.2 after p. 119) were not read as images. The statement above follows the course draft text and general knowledge.</p>
+
+<div class="exam"><div class="label">Exam point</div>
+Explain a constraint satisfaction problem in one sentence. Name the parts of a game tree. Explain why a static evaluation function is needed. Explain minimax in four lines.
+</div>
+
+<h2>Unit 5: Problem Solving: Machine Learning and Simulated Annealing (3 hours)</h2>
+
+<h3>5.1 Machine learning in problem solving</h3>
+<p>Machine learning lets a program improve its problem-solving ability from experience. Mitchell gives a checkers example. The task T is playing checkers. The experience E is games played against itself. The performance measure P is the percentage of games won. (Mitchell, Ch. 1)</p>
+<p>Samuel's checkers program adjusted the weights of its evaluation function after each game (Rich, p. 115). This is an early example of learning inside a search program.</p>
+<div class="def"><b class="term">Learning an evaluation function:</b> the program adjusts the numbers that the evaluation function uses. The adjustments come from the results of past games.</div>
+
+<h3>5.2 Simulated annealing (concept)</h3>
+<div class="def"><b class="term">Simulated annealing:</b> a search method that starts with a high "temperature". At high temperature, it accepts worse moves with some chance. This helps it leave local maxima. The temperature is lowered step by step. Then the method accepts fewer worse moves.</div>
+<p>The method is named after annealing in metal. A metal is heated and then cooled slowly to reach a low-energy state.</p>
+<p class="note">Source note: simulated annealing is not in the Rich chapters on search and problem solving that were read. It is mentioned in Alpaydin (2nd ed., Sec. 2.8) as one optimisation method for fitting models. The description above follows the course draft text and general knowledge.</p>
+<div class="example"><div class="label">Example 5.1</div>
+A program searches for a set of weights with low error. At first it accepts a random change that makes the error worse. Later, the change is accepted less often. The search then settles near a low-error set of weights.</div>
+
+<div class="exam"><div class="label">Exam point</div>
+Define machine learning in terms of task, experience, and performance. Give the idea of simulated annealing in three sentences. Say what the temperature controls.
+</div>
+
+<footer class="end">Module I ends here. Units 1 to 5 are covered. Items marked "general knowledge" or "contents only" do not come from pages that were read as images.</footer>
+
+</body>
+</html>

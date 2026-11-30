@@ -1,53 +1,411 @@
-# Data Mining: Concepts and Techniques (3rd Edition) - Jiawei Han, Micheline Kamber, Jian Pei
+# Data Mining: Concepts and Techniques (3rd Edition) — Jiawei Han, Micheline Kamber & Jian Pei
 
-Chapter 1. Introduction  - 23-60
-   - 1.3 Define each of the following data mining functionalities: characterization, discrimi- nation, association and correlation analysis, classification, regression, clustering, and - 56-56
-   - 1.10 Bibliographic Notes - 57-60
+> **PDF:** `Data Mining (Jiawei Han etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (718 pages)  
+> **Scope:** 13 Chapters · 70 Sections · 174 Chapter Exercises  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter 2. Getting to Know Your Data  - 61-104
-   - 2.5 Briefly outline how to compute the dissimilarity between objects described by the following: - 102-102
-   - 2.7 Bibliographic Notes - 103-104
+---
 
-Chapter 3. Data Preprocessing  - 105-146
-   - 3.1 Data Preprocessing: An Overview - 106-109
-   - 3.2 Data Cleaning - 110-141
-   - 3.6 Summary - 142-143
-   - 3.10 Use a flowchart to summarize the following procedures for attribute subset selection: - 144-144
-   - 3.13 Propose an algorithm, in pseudocode or in your favorite programming language, for the following: - 144-144
-   - 3.8 Bibliographic Notes - 145-146
+## Front Matter (`pp. 1–22`)
+- **Title & Copyright** (`pp. 1–7`)
+- **Forewords** (`pp. 8–11`)
+- **Preface & Acknowledgments** (`pp. 12–21`)
+- **About the Authors** (`p. 22`)
 
-Chapter 4. Data Warehousing and Online Analytical Processing  - 147-208
-   - 4.2 Data Warehouse Modeling: Data Cube and OLAP - 157-171
-   - 4.3 Data Warehouse Design and Usage - 172-177
-   - 4.4 Data Warehouse Implementation - 178-187
-   - 4.5 Data Generalization by Attribute-Oriented Induction - 188-201
-   - 4.7 Exercises - 202-203
-   - 4.9 Regarding the computation of measures in a data cube: - 204-208
+---
 
-Chapter 5. Data Cube Technology  - 209-264
+## Chapter 1. Introduction (`pp. 23–60`)
+- **1.1 Why Data Mining?** (`pp. 23–27`)
+  - **1.1.1** Moving toward the Information Age (`pp. 23–24`)
+  - **1.1.2** Data Mining as the Evolution of Information Technology (`pp. 24–27`)
+- **1.2 What Is Data Mining?** (`pp. 27–30`)
+  - **1.2.1** Knowledge Discovery from Data (KDD) Process & Architecture (`pp. 27–30`)
+- **1.3 What Kinds of Data Can Be Mined?** (`pp. 30–37`)
+  - **1.3.1** Database Data (`pp. 31–32`)
+  - **1.3.2** Data Warehouses (`pp. 32–35`)
+  - **1.3.3** Transactional Data (`p. 35`)
+  - **1.3.4** Other Kinds of Data (`pp. 36–37`)
+- **1.4 What Kinds of Patterns Can Be Mined?** (`pp. 37–44`)
+  - **1.4.1** Class/Concept Description: Characterization and Discrimination (`pp. 37–38`)
+  - **1.4.2** Mining Frequent Patterns, Associations, and Correlations (`pp. 39–40`)
+  - **1.4.3** Classification and Regression for Predictive Analysis (`pp. 40–41`)
+  - **1.4.4** Cluster Analysis (`pp. 41–42`)
+  - **1.4.5** Outlier Analysis (`pp. 42–43`)
+  - **1.4.6** Are All Patterns Interesting? (`pp. 43–44`)
+- **1.5 Which Technologies Are Used?** (`pp. 45–49`)
+  - **1.5.1** Statistics (`pp. 45–46`)
+  - **1.5.2** Machine Learning (`pp. 46–48`)
+  - **1.5.3** Database Systems and Data Warehouses (`p. 48`)
+  - **1.5.4** Information Retrieval (`pp. 48–49`)
+- **1.6 Which Kinds of Applications Are Targeted?** (`pp. 49–50`)
+  - **1.6.1** Business Intelligence (`p. 49`)
+  - **1.6.2** Web Search Engines (`p. 50`)
+- **1.7 Major Issues in Data Mining** (`pp. 51–55`)
+  - **1.7.1** Mining Methodology (`pp. 51–52`)
+  - **1.7.2** User Interaction (`pp. 52–53`)
+  - **1.7.3** Efficiency and Scalability (`p. 53`)
+  - **1.7.4** Diversity of Database Types (`p. 54`)
+  - **1.7.5** Data Mining and Society (`pp. 54–55`)
+- *1.8 Summary* (`pp. 55–56`)
+- **1.9 Exercises** (`pp. 56–57`) — **10 questions**
+- *1.10 Bibliographic Notes* (`pp. 57–60`)
 
-Chapter 6. Mining Frequent Patterns, Associations, and Correlations  - 265-314
-   - 6.2 Frequent Itemset Mining Methods - 269-314
+---
 
-Chapter 7. Advanced Pattern Mining  - 315-348
-   - 7.9 Bibliographic Notes - 344-348
+## Chapter 2. Getting to Know Your Data (`pp. 61–104`)
+- **2.1 Data Objects and Attribute Types** (`pp. 62–66`)
+  - **2.1.1** What Is an Attribute? (`pp. 62–63`)
+  - **2.1.2** Nominal Attributes (`p. 63`)
+  - **2.1.3** Binary Attributes (`pp. 63–64`)
+  - **2.1.4** Ordinal Attributes (`p. 64`)
+  - **2.1.5** Numeric Attributes (`p. 65`)
+  - **2.1.6** Discrete versus Continuous Attributes (`p. 66`)
+- **2.2 Basic Statistical Descriptions of Data** (`pp. 66–78`)
+  - **2.2.1** Measuring the Central Tendency: Mean, Median, and Mode (`pp. 67–69`)
+  - **2.2.2** Measuring the Dispersion of Data: Range, Quartiles, Variance, Standard Deviation, and Interquartile Range (`pp. 70–73`)
+  - **2.2.3** Graphic Displays of Basic Statistical Descriptions of Data (`pp. 73–78`)
+- **2.3 Data Visualization** (`pp. 78–87`)
+  - **2.3.1** Pixel-Oriented Visualization Techniques (`pp. 79–80`)
+  - **2.3.2** Geometric Projection Visualization Techniques (`pp. 80–82`)
+  - **2.3.3** Icon-Based Visualization Techniques (`pp. 82–85`)
+  - **2.3.4** Hierarchical Visualization Techniques (`pp. 85–86`)
+  - **2.3.5** Visualizing Complex Data and Relations (`pp. 86–87`)
+- **2.4 Measuring Data Similarity and Dissimilarity** (`pp. 87–100`)
+  - **2.4.1** Data Matrix versus Dissimilarity Matrix (`pp. 89–90`)
+  - **2.4.2** Proximity Measures for Nominal Attributes (`pp. 90–92`)
+  - **2.4.3** Proximity Measures for Binary Attributes (`pp. 92–94`)
+  - **2.4.4** Dissimilarity of Numeric Data: Minkowski Distance (`pp. 94–96`)
+  - **2.4.5** Proximity Measures for Ordinal Attributes (`pp. 96–97`)
+  - **2.4.6** Dissimilarity for Attributes of Mixed Types (`pp. 97–99`)
+  - **2.4.7** Cosine Similarity (`pp. 99–100`)
+- *2.5 Summary* (`p. 101`)
+- **2.6 Exercises** (`pp. 101–103`) — **8 questions**
+- *2.7 Bibliographic Notes* (`pp. 103–104`)
 
-Chapter 8. Classification: Basic Concepts  - 349-414
-   - 8.5 Model Evaluation and Selection - 384-405
-   - 8.8 Exercises - 406-414
+---
 
-Chapter 9. Classification: Advanced Methods  - 415-464
-   - 9.2 Classification by Backpropagation - 417-464
+## Chapter 3. Data Preprocessing (`pp. 105–146`)
+- **3.1 Data Preprocessing: An Overview** (`pp. 106–109`)
+  - **3.1.1** Data Quality: Why Preprocess the Data? (`pp. 106–107`)
+  - **3.1.2** Major Tasks in Data Preprocessing (`pp. 107–109`)
+- **3.2 Data Cleaning** (`pp. 110–115`)
+  - **3.2.1** Missing Values (`pp. 110–111`)
+  - **3.2.2** Noisy Data (`pp. 111–113`)
+  - **3.2.3** Data Cleaning as a Process (`pp. 113–115`)
+- **3.3 Data Integration** (`pp. 115–121`)
+  - **3.3.1** Entity Identification Problem (`p. 116`)
+  - **3.3.2** Redundancy and Correlation Analysis (`pp. 116–120`)
+  - **3.3.3** Tuple Duplication (`pp. 120–121`)
+  - **3.3.4** Data Value Conflict Detection and Resolution (`p. 121`)
+- **3.4 Data Reduction** (`pp. 121–133`)
+  - **3.4.1** Overview of Data Reduction Strategies (`pp. 121–122`)
+  - **3.4.2** Wavelet Transforms (`pp. 122–124`)
+  - **3.4.3** Principal Components Analysis (`pp. 124–125`)
+  - **3.4.4** Attribute Subset Selection (`pp. 125–127`)
+  - **3.4.5** Regression and Log-Linear Models: Parametric Data Reduction (`pp. 127–128`)
+  - **3.4.6** Histograms (`pp. 128–130`)
+  - **3.4.7** Clustering (`p. 130`)
+  - **3.4.8** Sampling (`pp. 130–132`)
+  - **3.4.9** Data Cube Aggregation (`pp. 132–133`)
+- **3.5 Data Transformation and Data Discretization** (`pp. 133–141`)
+  - **3.5.1** Data Transformation Strategies Overview (`pp. 134–135`)
+  - **3.5.2** Data Transformation by Normalization (`pp. 135–137`)
+  - **3.5.3** Discretization by Binning (`p. 137`)
+  - **3.5.4** Discretization by Histogram Analysis (`pp. 137–138`)
+  - **3.5.5** Discretization by Cluster, Decision Tree, and Correlation Analyses (`pp. 138–139`)
+  - **3.5.6** Concept Hierarchy Generation for Nominal Data (`pp. 139–141`)
+- *3.6 Summary* (`p. 142`)
+- **3.7 Exercises** (`pp. 143–145`) — **14 questions**
+- *3.8 Bibliographic Notes* (`pp. 145–146`)
 
-Chapter 10. Cluster Analysis: Basic Concepts and Methods  - 465-508
+---
 
-Chapter 11. Advanced Cluster Analysis  - 509-564
-   - 11.4 Clustering with Constraints - 550-557
-   - 11.8 Consider partitioning clustering and the following constraint on clusters: The number of objects in each cluster must be between n - 558-564
+## Chapter 4. Data Warehousing and Online Analytical Processing (`pp. 147–207`)
+- **4.1 Data Warehouse: Basic Concepts** (`pp. 147–157`)
+  - **4.1.1** What Is a Data Warehouse? (`pp. 148–150`)
+  - **4.1.2** Differences between Operational Database Systems and Data Warehouses (`pp. 150–151`)
+  - **4.1.3** But, Why Have a Separate Data Warehouse? (`pp. 151–152`)
+  - **4.1.4** Data Warehousing: A Multitiered Architecture (`pp. 152–154`)
+  - **4.1.5** Data Warehouse Models: Enterprise Warehouse, Data Mart, and Virtual Warehouse (`pp. 154–156`)
+  - **4.1.6** Extraction, Transformation, and Loading (`p. 156`)
+  - **4.1.7** Metadata Repository (`pp. 156–157`)
+- **4.2 Data Warehouse Modeling: Data Cube and OLAP** (`pp. 157–172`)
+  - **4.2.1** Data Cube: A Multidimensional Data Model (`pp. 158–161`)
+  - **4.2.2** Stars, Snowflakes, and Fact Constellations: Schemas for Multidimensional Data Models (`pp. 161–164`)
+  - **4.2.3** Dimensions: The Role of Concept Hierarchies (`pp. 164–166`)
+  - **4.2.4** Measures: Their Categorization and Computation (`pp. 166–168`)
+  - **4.2.5** Typical OLAP Operations (`pp. 168–171`)
+  - **4.2.6** A Starnet Query Model for Querying Multidimensional Databases (`pp. 171–172`)
+- **4.3 Data Warehouse Design and Usage** (`pp. 172–178`)
+  - **4.3.1** A Business Analysis Framework for Data Warehouse Design (`pp. 172–173`)
+  - **4.3.2** Data Warehouse Design Process (`pp. 173–175`)
+  - **4.3.3** Data Warehouse Usage for Information Processing (`pp. 175–176`)
+  - **4.3.4** From Online Analytical Processing to Multidimensional Data Mining (`pp. 177–178`)
+- **4.4 Data Warehouse Implementation** (`pp. 178–187`)
+  - **4.4.1** Efficient Data Cube Computation: An Overview (`pp. 178–182`)
+  - **4.4.2** Indexing OLAP Data: Bitmap Index and Join Index (`pp. 182–185`)
+  - **4.4.3** Efficient Processing of OLAP Queries (`pp. 185–186`)
+  - **4.4.4** OLAP Server Architectures: ROLAP versus MOLAP versus HOLAP (`pp. 186–187`)
+- **4.5 Data Generalization by Attribute-Oriented Induction** (`pp. 188–200`)
+  - **4.5.1** Attribute-Oriented Induction for Data Characterization (`pp. 189–194`)
+  - **4.5.2** Efficient Implementation of Attribute-Oriented Induction (`pp. 194–196`)
+  - **4.5.3** Attribute-Oriented Induction for Class Comparisons (`pp. 197–200`)
+- *4.6 Summary* (`pp. 200–202`)
+- **4.7 Exercises** (`pp. 202–206`) — **17 questions**
+- *4.8 Bibliographic Notes* (`pp. 206–207`)
 
-Chapter 12. Outlier Detection  - 565-606
-   - 12.3 Statistical Approaches - 570-606
+---
 
-Chapter 13. Data Mining Trends and Research Frontiers  - 607-718
-   - 13.3 Data Mining Applications - 624-644
-   - 13.8 Bibliographic Notes - 645-718
+## Chapter 5. Data Cube Technology (`pp. 208–263`)
+- **5.1 Data Cube Computation: Preliminary Concepts** (`pp. 209–215`)
+  - **5.1.1** Cube Materialization: Full Cube, Iceberg Cube, Closed Cube, and Cube Shell (`pp. 209–213`)
+  - **5.1.2** General Strategies for Data Cube Computation (`pp. 213–215`)
+- **5.2 Data Cube Computation Methods** (`pp. 215–239`)
+  - **5.2.1** Multiway Array Aggregation for Full Cube Computation (`pp. 216–220`)
+  - **5.2.2** BUC: Computing Iceberg Cubes from the Apex Cuboid Downward (`pp. 221–225`)
+  - **5.2.3** Star-Cubing: Computing Iceberg Cubes Using a Dynamic Star-Tree Structure (`pp. 225–231`)
+  - **5.2.4** Precomputing Shell Fragments for Fast High-Dimensional OLAP (`pp. 231–239`)
+- **5.3 Processing Advanced Kinds of Queries by Exploring Cube Technology** (`pp. 239–248`)
+  - **5.3.1** Sampling Cubes: OLAP-Based Mining on Sampling Data (`pp. 239–246`)
+  - **5.3.2** Ranking Cubes: Efficient Computation of Top-k Queries (`pp. 246–248`)
+- **5.4 Multidimensional Data Analysis in Cube Space** (`pp. 248–255`)
+  - **5.4.1** Prediction Cubes: Prediction Mining in Cube Space (`pp. 248–251`)
+  - **5.4.2** Multifeature Cubes: Complex Aggregation at Multiple Granularities (`pp. 251–252`)
+  - **5.4.3** Exception-Based, Discovery-Driven Cube Space Exploration (`pp. 252–255`)
+- *5.5 Summary* (`pp. 255–256`)
+- **5.6 Exercises** (`pp. 256–261`) — **17 questions**
+- *5.7 Bibliographic Notes* (`pp. 261–263`)
+
+---
+
+## Chapter 6. Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods (`pp. 264–299`)
+- **6.1 Basic Concepts** (`pp. 264–269`)
+  - **6.1.1** Market Basket Analysis: A Motivating Example (`pp. 265–266`)
+  - **6.1.2** Frequent Itemsets, Closed Itemsets, and Association Rules (`pp. 267–269`)
+- **6.2 Frequent Itemset Mining Methods** (`pp. 269–285`)
+  - **6.2.1** Apriori Algorithm: Finding Frequent Itemsets by Confined Candidate Generation (`pp. 269–274`)
+  - **6.2.2** Generating Association Rules from Frequent Itemsets (`p. 275`)
+  - **6.2.3** Improving the Efficiency of Apriori (`pp. 275–277`)
+  - **6.2.4** A Pattern-Growth Approach for Mining Frequent Itemsets (`pp. 278–280`)
+  - **6.2.5** Mining Frequent Itemsets Using the Vertical Data Format (`pp. 280–283`)
+  - **6.2.6** Mining Closed and Max Patterns (`pp. 283–285`)
+- **6.3 Which Patterns Are Interesting?—Pattern Evaluation Methods** (`pp. 285–292`)
+  - **6.3.1** Strong Rules Are Not Necessarily Interesting (`pp. 285–286`)
+  - **6.3.2** From Association Analysis to Correlation Analysis (`pp. 286–288`)
+  - **6.3.3** A Comparison of Pattern Evaluation Measures (`pp. 288–292`)
+- *6.4 Summary* (`pp. 292–293`)
+- **6.5 Exercises** (`pp. 294–297`) — **15 questions**
+- *6.6 Bibliographic Notes* (`pp. 297–299`)
+
+---
+
+## Chapter 7. Advanced Pattern Mining (`pp. 300–346`)
+- **7.1 Pattern Mining: A Road Map** (`pp. 300–304`)
+  - **7.1.1** Pattern Mining Road Map & Advanced Applications (`pp. 300–304`)
+- **7.2 Pattern Mining in Multilevel, Multidimensional Space** (`pp. 304–315`)
+  - **7.2.1** Mining Multilevel Associations (`pp. 304–308`)
+  - **7.2.2** Mining Multidimensional Associations (`pp. 308–310`)
+  - **7.2.3** Mining Quantitative Association Rules (`pp. 310–312`)
+  - **7.2.4** Mining Rare Patterns and Negative Patterns (`pp. 312–315`)
+- **7.3 Constraint-Based Frequent Pattern Mining** (`pp. 315–322`)
+  - **7.3.1** Metarule-Guided Mining of Association Rules (`pp. 316–317`)
+  - **7.3.2** Constraint-Based Pattern Generation: Pruning Pattern Space and Pruning Data Space (`pp. 317–322`)
+- **7.4 Mining High-Dimensional Data and Colossal Patterns** (`pp. 322–328`)
+  - **7.4.1** Mining Colossal Patterns by Pattern-Fusion (`pp. 323–328`)
+- **7.5 Mining Compressed or Approximate Patterns** (`pp. 328–333`)
+  - **7.5.1** Mining Compressed Patterns by Pattern Clustering (`pp. 329–331`)
+  - **7.5.2** Extracting Redundancy-Aware Top-k Patterns (`pp. 331–333`)
+- **7.6 Pattern Exploration and Application** (`pp. 334–340`)
+  - **7.6.1** Semantic Annotation of Frequent Patterns (`pp. 334–338`)
+  - **7.6.2** Applications of Pattern Mining (`pp. 338–340`)
+- *7.7 Summary* (`pp. 340–342`)
+- **7.8 Exercises** (`pp. 342–344`) — **12 questions**
+- *7.9 Bibliographic Notes* (`pp. 344–346`)
+
+---
+
+## Chapter 8. Classification: Basic Concepts (`pp. 347–411`)
+- **8.1 Basic Concepts** (`pp. 347–350`)
+  - **8.1.1** What Is Classification? (`pp. 347–348`)
+  - **8.1.2** General Approach to Classification (`pp. 348–350`)
+- **8.2 Decision Tree Induction** (`pp. 350–370`)
+  - **8.2.1** Decision Tree Induction (`pp. 352–356`)
+  - **8.2.2** Attribute Selection Measures (`pp. 356–364`)
+  - **8.2.3** Tree Pruning (`pp. 364–367`)
+  - **8.2.4** Scalability and Decision Tree Induction (`pp. 367–368`)
+  - **8.2.5** Visual Mining for Decision Tree Induction (`pp. 368–370`)
+- **8.3 Bayes Classification Methods** (`pp. 370–375`)
+  - **8.3.1** Bayes’ Theorem (`pp. 370–371`)
+  - **8.3.2** Na¨ıve Bayesian Classification (`pp. 371–375`)
+- **8.4 Rule-Based Classification** (`pp. 375–383`)
+  - **8.4.1** Using IF-THEN Rules for Classification (`pp. 375–377`)
+  - **8.4.2** Rule Extraction from a Decision Tree (`pp. 377–379`)
+  - **8.4.3** Rule Induction Using a Sequential Covering Algorithm (`pp. 379–383`)
+- **8.5 Model Evaluation and Selection** (`pp. 384–397`)
+  - **8.5.1** Metrics for Evaluating Classifier Performance (`pp. 384–390`)
+  - **8.5.2** Holdout Method and Random Subsampling (`p. 390`)
+  - **8.5.3** Cross-Validation (`pp. 390–391`)
+  - **8.5.4** Bootstrap (`p. 391`)
+  - **8.5.5** Model Selection Using Statistical Tests of Significance (`pp. 392–393`)
+  - **8.5.6** Comparing Classifiers Based on Cost–Benefit and ROC Curves (`pp. 393–397`)
+- **8.6 Techniques to Improve Classification Accuracy** (`pp. 397–405`)
+  - **8.6.1** Introducing Ensemble Methods (`pp. 398–399`)
+  - **8.6.2** Bagging (`pp. 399–400`)
+  - **8.6.3** Boosting and AdaBoost (`pp. 400–402`)
+  - **8.6.4** Random Forests (`pp. 402–403`)
+  - **8.6.5** Improving Classification Accuracy of Class-Imbalanced Data (`pp. 403–405`)
+- *8.7 Summary* (`pp. 405–406`)
+- **8.8 Exercises** (`pp. 406–409`) — **16 questions**
+- *8.9 Bibliographic Notes* (`pp. 409–411`)
+
+---
+
+## Chapter 9. Classification: Advanced Methods (`pp. 412–461`)
+- **9.1 Bayesian Belief Networks** (`pp. 412–416`)
+  - **9.1.1** Concepts and Mechanisms (`pp. 413–415`)
+  - **9.1.2** Training Bayesian Belief Networks (`pp. 415–416`)
+- **9.2 Classification by Backpropagation** (`pp. 417–427`)
+  - **9.2.1** A Multilayer Feed-Forward Neural Network (`pp. 417–418`)
+  - **9.2.2** Defining a Network Topology (`p. 419`)
+  - **9.2.3** Backpropagation (`pp. 419–425`)
+  - **9.2.4** Inside the Black Box: Backpropagation and Interpretability (`pp. 425–427`)
+- **9.3 Support Vector Machines** (`pp. 427–434`)
+  - **9.3.1** The Case When the Data Are Linearly Separable (`pp. 427–432`)
+  - **9.3.2** The Case When the Data Are Linearly Inseparable (`pp. 432–434`)
+- **9.4 Classification Using Frequent Patterns** (`pp. 434–441`)
+  - **9.4.1** Associative Classification (`pp. 435–438`)
+  - **9.4.2** Discriminative Frequent Pattern–Based Classification (`pp. 438–441`)
+- **9.5 Lazy Learners (or Learning from Your Neighbors)** (`pp. 441–445`)
+  - **9.5.1** k-Nearest-Neighbor Classifiers (`pp. 442–444`)
+  - **9.5.2** Case-Based Reasoning (`pp. 444–445`)
+- **9.6 Other Classification Methods** (`pp. 445–448`)
+  - **9.6.1** Genetic Algorithms (`pp. 445–446`)
+  - **9.6.2** Rough Set Approach (`p. 446`)
+  - **9.6.3** Fuzzy Set Approaches (`pp. 447–448`)
+- **9.7 Additional Topics Regarding Classification** (`pp. 448–455`)
+  - **9.7.1** Multiclass Classification (`pp. 449–451`)
+  - **9.7.2** Semi-Supervised Classification (`pp. 451–452`)
+  - **9.7.3** Active Learning (`pp. 452–453`)
+  - **9.7.4** Transfer Learning (`pp. 453–455`)
+- *9.8 Summary* (`pp. 455–457`)
+- **9.9 Exercises** (`pp. 457–458`) — **10 questions**
+- *9.10 Bibliographic Notes* (`pp. 458–461`)
+
+---
+
+## Chapter 10. Cluster Analysis: Basic Concepts and Methods (`pp. 462–514`)
+- **10.1 Cluster Analysis** (`pp. 463–469`)
+  - **10.1.1** What Is Cluster Analysis? (`pp. 463–464`)
+  - **10.1.2** Requirements for Cluster Analysis (`pp. 464–467`)
+  - **10.1.3** Overview of Basic Clustering Methods (`pp. 467–469`)
+- **10.2 Partitioning Methods** (`pp. 470–476`)
+  - **10.2.1** k-Means: A Centroid-Based Technique (`pp. 470–473`)
+  - **10.2.2** k-Medoids: A Representative Object-Based Technique (`pp. 473–476`)
+- **10.3 Hierarchical Methods** (`pp. 476–489`)
+  - **10.3.1** Agglomerative versus Divisive Hierarchical Clustering (`pp. 478–480`)
+  - **10.3.2** Distance Measures in Algorithmic Methods (`pp. 480–481`)
+  - **10.3.3** BIRCH: Multiphase Hierarchical Clustering Using Clustering Feature Trees (`pp. 481–485`)
+  - **10.3.4** Chameleon: Multiphase Hierarchical Clustering Using Dynamic Modeling (`pp. 485–486`)
+  - **10.3.5** Probabilistic Hierarchical Clustering (`pp. 486–489`)
+- **10.4 Density-Based Methods** (`pp. 490–498`)
+  - **10.4.1** DBSCAN: Density-Based Clustering Based on Connected Regions with High Density (`pp. 490–492`)
+  - **10.4.2** OPTICS: Ordering Points to Identify the Clustering Structure (`pp. 492–495`)
+  - **10.4.3** DENCLUE: Clustering Based on Density Distribution Functions (`pp. 495–498`)
+- **10.5 Grid-Based Methods** (`pp. 498–502`)
+  - **10.5.1** STING: STatistical INformation Grid (`pp. 498–500`)
+  - **10.5.2** CLIQUE: An Apriori-like Subspace Clustering Method (`pp. 500–502`)
+- **10.6 Evaluation of Clustering** (`pp. 502–509`)
+  - **10.6.1** Assessing Clustering Tendency (`pp. 503–505`)
+  - **10.6.2** Determining the Number of Clusters (`pp. 505–506`)
+  - **10.6.3** Measuring Clustering Quality (`pp. 506–509`)
+- *10.7 Summary* (`pp. 509–510`)
+- **10.8 Exercises** (`pp. 510–513`) — **21 questions**
+- *10.9 Bibliographic Notes* (`pp. 513–514`)
+
+---
+
+## Chapter 11. Advanced Cluster Analysis (`pp. 515–559`)
+- **11.1 Probabilistic Model-Based Clustering** (`pp. 515–526`)
+  - **11.1.1** Fuzzy Clusters (`pp. 517–519`)
+  - **11.1.2** Probabilistic Model-Based Clusters (`pp. 519–522`)
+  - **11.1.3** Expectation-Maximization Algorithm (`pp. 523–526`)
+- **11.2 Clustering High-Dimensional Data** (`pp. 526–540`)
+  - **11.2.1** Clustering High-Dimensional Data: Problems, Challenges, and Major Methodologies (`pp. 526–528`)
+  - **11.2.2** Subspace Clustering Methods (`pp. 528–529`)
+  - **11.2.3** Biclustering (`pp. 530–537`)
+  - **11.2.4** Dimensionality Reduction Methods and Spectral Clustering (`pp. 537–540`)
+- **11.3 Clustering Graph and Network Data** (`pp. 540–550`)
+  - **11.3.1** Applications and Challenges (`pp. 541–543`)
+  - **11.3.2** Similarity Measures (`pp. 543–546`)
+  - **11.3.3** Graph Clustering Methods (`pp. 546–550`)
+- **11.4 Clustering with Constraints** (`pp. 550–556`)
+  - **11.4.1** Categorization of Constraints (`pp. 551–553`)
+  - **11.4.2** Methods for Clustering with Constraints (`pp. 553–556`)
+- *11.5 Summary* (`pp. 556–557`)
+- **11.6 Exercises** (`pp. 557–558`) — **8 questions**
+- *11.7 Bibliographic Notes* (`pp. 558–559`)
+
+---
+
+## Chapter 12. Outlier Detection (`pp. 560–601`)
+- **12.1 Outliers and Outlier Analysis** (`pp. 561–566`)
+  - **12.1.1** What Are Outliers? (`pp. 561–562`)
+  - **12.1.2** Types of Outliers (`pp. 562–565`)
+  - **12.1.3** Challenges of Outlier Detection (`pp. 565–566`)
+- **12.2 Outlier Detection Methods** (`pp. 566–570`)
+  - **12.2.1** Supervised, Semi-Supervised, and Unsupervised Methods (`pp. 566–568`)
+  - **12.2.2** Statistical Methods, Proximity-Based Methods, and Clustering-Based Methods (`pp. 568–570`)
+- **12.3 Statistical Approaches** (`pp. 570–577`)
+  - **12.3.1** Parametric Methods (`pp. 570–575`)
+  - **12.3.2** Nonparametric Methods (`pp. 575–577`)
+- **12.4 Proximity-Based Approaches** (`pp. 577–584`)
+  - **12.4.1** Distance-Based Outlier Detection and a Nested Loop Method (`pp. 578–579`)
+  - **12.4.2** A Grid-Based Method (`pp. 579–581`)
+  - **12.4.3** Density-Based Outlier Detection (`pp. 581–584`)
+- **12.5 Clustering-Based Approaches** (`pp. 584–588`)
+  - **12.5.1** Outlier Detection in High-Dimensional Data (`pp. 584–588`)
+- **12.6 Classification-Based Approaches** (`pp. 588–590`)
+  - **12.6.1** Outlier Detection via Clustering & Classification (`pp. 588–590`)
+- **12.7 Mining Contextual and Collective Outliers** (`pp. 590–593`)
+  - **12.7.1** Transforming Contextual Outlier Detection to Conventional Outlier Detection (`pp. 590–591`)
+  - **12.7.2** Modeling Normal Behavior with Respect to Contexts (`pp. 591–592`)
+  - **12.7.3** Mining Collective Outliers (`pp. 592–593`)
+- **12.8 Outlier Detection in High-Dimensional Data** (`pp. 593–597`)
+  - **12.8.1** Extending Conventional Outlier Detection (`pp. 594–595`)
+  - **12.8.2** Finding Outliers in Subspaces (`pp. 595–596`)
+  - **12.8.3** Modeling High-Dimensional Outliers (`pp. 596–597`)
+- *12.9 Summary* (`pp. 598–599`)
+- **12.10 Exercises** (`pp. 599–600`) — **11 questions**
+- *12.11 Bibliographic Notes* (`pp. 600–601`)
+
+---
+
+## Chapter 13. Data Mining Trends and Research Frontiers (`pp. 602–648`)
+- **13.1 Mining Complex Data Types** (`pp. 602–615`)
+  - **13.1.1** Mining Sequence Data: Time-Series, Symbolic Sequences, and Biological Sequences (`pp. 603–608`)
+  - **13.1.2** Mining Graphs and Networks (`pp. 608–611`)
+  - **13.1.3** Mining Other Kinds of Data (`pp. 612–615`)
+- **13.2 Other Methodologies of Data Mining** (`pp. 615–624`)
+  - **13.2.1** Statistical Data Mining (`pp. 615–617`)
+  - **13.2.2** Views on Data Mining Foundations (`pp. 617–618`)
+  - **13.2.3** Visual and Audio Data Mining (`pp. 619–624`)
+- **13.3 Data Mining Applications** (`pp. 624–635`)
+  - **13.3.1** Data Mining for Financial Data Analysis (`pp. 624–626`)
+  - **13.3.2** Data Mining for Retail and Telecommunication Industries (`pp. 626–628`)
+  - **13.3.3** Data Mining in Science and Engineering (`pp. 628–630`)
+  - **13.3.4** Data Mining for Intrusion Detection and Prevention (`pp. 631–632`)
+  - **13.3.5** Data Mining and Recommender Systems (`pp. 632–635`)
+- **13.4 Data Mining and Society** (`pp. 635–639`)
+  - **13.4.1** Ubiquitous and Invisible Data Mining (`pp. 635–637`)
+  - **13.4.2** Privacy, Security, and Social Impacts of Data Mining (`pp. 637–639`)
+- **13.5 Data Mining Trends** (`pp. 639–642`)
+  - **13.5.1** Emerging Trends & Future Directions in Data Mining (`pp. 639–642`)
+- *13.6 Summary* (`pp. 642–643`)
+- **13.7 Exercises** (`pp. 643–645`) — **15 questions**
+- *13.8 Bibliographic Notes* (`pp. 645–648`)
+
+---
+
+## Back Matter (`pp. 649–718`)
+- **Bibliography** (`pp. 649–687`)
+- **Index** (`pp. 688–718`)

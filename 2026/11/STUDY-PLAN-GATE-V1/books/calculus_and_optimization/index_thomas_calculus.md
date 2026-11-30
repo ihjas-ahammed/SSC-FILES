@@ -1,247 +1,904 @@
-# Thomas' Calculus (14th Edition) - Joel R. Hass, Christopher D. Heil, Maurice D. Weir
+# Thomas' Calculus (14th Edition) — Joel R. Hass, Christopher D. Heil & Maurice D. Weir
 
+> **PDF:** `Thomas Calculus (Joel R. Hass, Christopher D. Heil etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (1212 pages)  
+> **Scope:** 16 Chapters · 124 Sections (incl. 9 Appendices) · 9,343 Total Questions (Section Exercises + Chapter Review/Practice/Advanced)  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter Cover - PDF page 1
+---
 
-Chapter Title Page - PDF page 2
+## Front Matter (`pp. 1–19`)
+- **Cover, Title & Copyright** (`pp. 1–3`)
+- **Contents** (`pp. 4–9`)
+- **Preface** (`pp. 10–18`)
+- **Acknowledgments** (`p. 19`)
 
-Chapter Copyright Page - PDF page 3
+---
 
-Chapter Contents - PDF page 4
+## Chapter 1. Functions (`pp. 20–56`)
+- **1.1 Functions and Their Graphs** (`pp. 20–32`)
+  - **1.1.1** Functions; Domain and Range (`pp. 20–21`)
+  - **1.1.2** Graphs of Functions (`p. 22`)
+  - **1.1.3** Representing a Function Numerically (`p. 23`)
+  - **1.1.4** The Vertical Line Test for a Function (`p. 23`)
+  - **1.1.5** Piecewise-Defined Functions (`pp. 23–24`)
+  - **1.1.6** Increasing and Decreasing Functions (`pp. 24–25`)
+  - **1.1.7** Even Functions and Odd Functions: Symmetry (`pp. 25–26`)
+  - **1.1.8** Common Functions (`pp. 26–29`)
+  - **Exercises 1.1** (`pp. 30–32`) — **76 questions**
+- **1.2 Combining Functions; Shifting and Scaling Graphs** (`pp. 33–40`)
+  - **1.2.1** Sums, Differences, Products, and Quotients (`pp. 33–34`)
+  - **1.2.2** Composite Functions (`pp. 34–35`)
+  - **1.2.3** Shifting a Graph of a Function (`p. 35`)
+  - **1.2.4** Scaling and Reflecting a Graph of a Function (`pp. 35–36`)
+  - **Exercises 1.2** (`pp. 37–40`) — **82 questions**
+- **1.3 Trigonometric Functions** (`pp. 40–48`)
+  - **1.3.1** Angles (`pp. 40–41`)
+  - **1.3.2** The Six Basic Trigonometric Functions (`pp. 41–42`)
+  - **1.3.3** Periodicity and Graphs of the Trigonometric Functions (`p. 43`)
+  - **1.3.4** Trigonometric Identities (`pp. 43–44`)
+  - **1.3.5** The Law of Cosines (`pp. 44–45`)
+  - **1.3.6** Two Special Inequalities (`p. 45`)
+  - **1.3.7** Transformations of Trigonometric Graphs (`p. 45`)
+  - **Exercises 1.3** (`pp. 46–48`) — **74 questions**
+- **1.4 Graphing with Software** (`pp. 48–52`)
+  - **1.4.1** Graphing Windows (`pp. 48–51`)
+  - **1.4.2** Obtaining a Complete Graph (`p. 51`)
+  - **Exercises 1.4** (`p. 52`) — **36 questions**
+- **Questions to Guide Your Review** (`pp. 52–53`) — **16 questions**
+- **Practice Exercises** (`pp. 53–54`) — **72 questions**
+- **Additional and Advanced Exercises** (`pp. 54–55`) — **18 questions**
+- **Technology Application Projects** (`p. 56`)
 
-Chapter Preface - PDF page 10
+---
 
-Chapter Acknowledgments - PDF page 19
+## Chapter 2. Limits and Continuity (`pp. 57–120`)
+- **2.1 Rates of Change and Tangent Lines to Curves** (`pp. 57–64`)
+  - **2.1.1** Average and Instantaneous Speed (`pp. 57–59`)
+  - **2.1.2** Average Rates of Change and Secant Lines (`p. 59`)
+  - **2.1.3** Defining the Slope of a Curve (`pp. 59–61`)
+  - **2.1.4** Rates of Change and Tangent Lines (`p. 61`)
+  - **Exercises 2.1** (`pp. 62–64`) — **26 questions**
+- **2.2 Limit of a Function and Limit Laws** (`pp. 64–75`)
+  - **2.2.1** Limits of Function Values (`p. 64`)
+  - **2.2.2** An Informal Description of the Limit of a Function (`pp. 64–66`)
+  - **2.2.3** The Limit Laws (`pp. 67–68`)
+  - **2.2.4** Evaluating Limits of Polynomials and Rational Functions (`p. 68`)
+  - **2.2.5** Eliminating Common Factors from Zero Denominators (`pp. 68–69`)
+  - **2.2.6** Using Calculators and Computers to Estimate Limits (`pp. 69–70`)
+  - **2.2.7** The Sandwich Theorem (`pp. 70–71`)
+  - **Exercises 2.2** (`pp. 72–75`) — **88 questions**
+- **2.3 The Precise Definition of a Limit** (`pp. 75–83`)
+  - **2.3.1** Definition of Limit (`p. 76`)
+  - **2.3.2** Examples: Testing the Definition (`pp. 76–78`)
+  - **2.3.3** Finding Deltas Algebraically for Given Epsilons (`pp. 78–80`)
+  - **2.3.4** Using the Definition to Prove Theorems (`p. 80`)
+  - **Exercises 2.3** (`pp. 80–83`) — **66 questions**
+- **2.4 One-Sided Limits** (`pp. 84–91`)
+  - **2.4.1** Approaching a Limit from One Side (`pp. 84–85`)
+  - **2.4.2** Precise Definitions of One-Sided Limits (`pp. 86–87`)
+  - **2.4.3** Limits Involving (sin theta)/theta (`pp. 87–88`)
+  - **Exercises 2.4** (`pp. 89–91`) — **56 questions**
+- **2.5 Continuity** (`pp. 91–102`)
+  - **2.5.1** Continuity at a Point (`pp. 92–94`)
+  - **2.5.2** Continuous Functions (`pp. 94–95`)
+  - **2.5.3** Continuity of Compositions of Functions (`pp. 95–97`)
+  - **2.5.4** Intermediate Value Theorem for Continuous Functions (`pp. 97–99`)
+  - **2.5.5** Continuous Extension to a Point (`p. 99`)
+  - **Exercises 2.5** (`pp. 100–102`) — **70 questions**
+- **2.6 Limits Involving Infinity; Asymptotes of Graphs** (`pp. 102–115`)
+  - **2.6.1** Finite Limits as x -> +-infinity (`pp. 102–104`)
+  - **2.6.2** Limits at Infinity of Rational Functions (`p. 104`)
+  - **2.6.3** Horizontal Asymptotes (`pp. 104–107`)
+  - **2.6.4** Oblique Asymptotes (`p. 107`)
+  - **2.6.5** Infinite Limits (`pp. 108–109`)
+  - **2.6.6** Precise Definitions of Infinite Limits (`pp. 109–110`)
+  - **2.6.7** Vertical Asymptotes (`pp. 110–111`)
+  - **2.6.8** Dominant Terms (`p. 112`)
+  - **Exercises 2.6** (`pp. 112–115`) — **114 questions**
+- **Questions to Guide Your Review** (`pp. 115–116`) — **21 questions**
+- **Practice Exercises** (`pp. 116–117`) — **50 questions**
+- **Additional and Advanced Exercises** (`pp. 117–120`) — **40 questions**
+- **Technology Application Projects** (`p. 120`)
 
-Chapter 1. Functions - PDF page 20
-   - 1.1. Functions and Their Graphs - PDF page 20
-   - 1.2. Combining Functions; Shifting and Scaling Graphs - PDF page 33
-   - 1.3. Trigonometric Functions - PDF page 40
-   - 1.4. Graphing with Software - PDF page 48
-      * Questions to Guide Your Review - PDF page 52
-      * Practice Exercises - PDF page 53
-      * Additional and Advanced Exercises - PDF page 54
-      * Technology Application Projects - PDF page 56
+---
 
-Chapter 2. Limits and Continuity - PDF page 57
-   - 2.1. Rates of Change and Tangent Lines to Curves - PDF page 57
-   - 2.2. Limit of a Function and Limit Laws - PDF page 64
-   - 2.3. The Precise Definition of a Limit - PDF page 75
-   - 2.4. One-Sided Limits - PDF page 84
-   - 2.5. Continuity - PDF page 91
-   - 2.6. Limits Involving Infinity; Asymptotes of Graphs - PDF page 102
-      * Questions to Guide Your Review - PDF page 115
-      * Practice Exercises - PDF page 116
-      * Additional and Advanced Exercises - PDF page 117
-      * Technology Application Projects - PDF page 120
+## Chapter 3. Derivatives (`pp. 121–201`)
+- **3.1 Tangent Lines and the Derivative at a Point** (`pp. 121–125`)
+  - **3.1.1** Finding a Tangent Line to the Graph of a Function (`pp. 121–122`)
+  - **3.1.2** Rates of Change: Derivative at a Point (`pp. 122–123`)
+  - **3.1.3** Summary (`p. 123`)
+  - **Exercises 3.1** (`pp. 123–125`) — **52 questions**
+- **3.2 The Derivative as a Function** (`pp. 125–134`)
+  - **3.2.1** Calculating Derivatives from the Definition (`pp. 126–127`)
+  - **3.2.2** Notation (`p. 127`)
+  - **3.2.3** Graphing the Derivative (`pp. 127–128`)
+  - **3.2.4** Differentiable on an Interval; One-Sided Derivatives (`pp. 128–129`)
+  - **3.2.5** When Does a Function Not Have a Derivative at a Point? (`p. 129`)
+  - **3.2.6** Differentiable Functions Are Continuous (`p. 130`)
+  - **Exercises 3.2** (`pp. 130–134`) — **70 questions**
+- **3.3 Differentiation Rules** (`pp. 134–142`)
+  - **3.3.1** Powers, Multiples, Sums, and Differences (`pp. 134–137`)
+  - **3.3.2** Products and Quotients (`pp. 137–139`)
+  - **3.3.3** Second- and Higher-Order Derivatives (`p. 140`)
+  - **Exercises 3.3** (`pp. 140–142`) — **66 questions**
+- **3.4 The Derivative as a Rate of Change** (`pp. 143–153`)
+  - **3.4.1** Instantaneous Rates of Change (`p. 143`)
+  - **3.4.2** Motion Along a Line: Displacement, Velocity, Speed, (`p. 143`)
+  - **3.4.3** Acceleration, and Jerk (`pp. 143–147`)
+  - **3.4.4** Derivatives in Economics (`pp. 147–148`)
+  - **3.4.5** Sensitivity to Change (`p. 149`)
+  - **Exercises 3.4** (`pp. 149–153`) — **36 questions**
+- **3.5 Derivatives of Trigonometric Functions** (`pp. 153–159`)
+  - **3.5.1** Derivative of the Sine Function (`pp. 153–154`)
+  - **3.5.2** Derivative of the Cosine Function (`pp. 154–155`)
+  - **3.5.3** Simple Harmonic Motion (`pp. 155–156`)
+  - **3.5.4** Derivatives of the Other Basic Trigonometric Functions (`p. 156`)
+  - **Exercises 3.5** (`pp. 157–159`) — **72 questions**
+- **3.6 The Chain Rule** (`pp. 159–167`)
+  - **3.6.1** Derivative of a Composite Function (`pp. 160–162`)
+  - **3.6.2** “Outside-Inside” Rule (`p. 162`)
+  - **3.6.3** Repeated Use of the Chain Rule (`p. 162`)
+  - **3.6.4** The Chain Rule with Powers of a Function (`pp. 162–163`)
+  - **Exercises 3.6** (`pp. 164–167`) — **101 questions**
+- **3.7 Implicit Differentiation** (`pp. 167–172`)
+  - **3.7.1** Implicitly Defined Functions (`pp. 167–169`)
+  - **3.7.2** Derivatives of Higher Order (`p. 169`)
+  - **3.7.3** Lenses, Tangent Lines, and Normal Lines (`p. 169`)
+  - **Exercises 3.7** (`pp. 170–172`) — **62 questions**
+- **3.8 Related Rates** (`pp. 172–181`)
+  - **3.8.1** Related Rates Equations (`pp. 172–176`)
+  - **Exercises 3.8** (`pp. 177–181`) — **47 questions**
+- **3.9 Linearization and Differentials** (`pp. 181–192`)
+  - **3.9.1** Linearization (`pp. 181–184`)
+  - **3.9.2** Differentials (`pp. 184–185`)
+  - **3.9.3** Estimating with Differentials (`pp. 186–187`)
+  - **3.9.4** Error in Differential Approximation (`pp. 187–188`)
+  - **3.9.5** Sensitivity to Change (`pp. 188–190`)
+  - **3.9.6** Converting Mass to Energy (`p. 190`)
+  - **Exercises 3.9** (`pp. 190–192`) — **60 questions**
+- **Questions to Guide Your Review** (`p. 193`) — **25 questions**
+- **Practice Exercises** (`pp. 193–198`) — **124 questions**
+- **Additional and Advanced Exercises** (`pp. 198–200`) — **30 questions**
+- **Technology Application Projects** (`p. 201`)
 
-Chapter 3. Derivatives - PDF page 121
-   - 3.1. Tangent Lines and the Derivative at a Point - PDF page 121
-   - 3.2. The Derivative as a Function - PDF page 125
-   - 3.3. Differentiation Rules - PDF page 134
-   - 3.4. The Derivative as a Rate of Change - PDF page 143
-   - 3.5. Derivatives of Trigonometric Functions - PDF page 153
-   - 3.6. The Chain Rule - PDF page 159
-   - 3.7. Implicit Differentiation - PDF page 167
-   - 3.8. Related Rates - PDF page 172
-   - 3.9. Linearization and Differentials - PDF page 181
-      * Questions to Guide Your Review - PDF page 193
-      * Practice Exercises - PDF page 193
-      * Additional and Advanced Exercises - PDF page 198
-      * Technology Application Projects - PDF page 201
+---
 
-Chapter 4. Applications of Derivatives - PDF page 202
-   - 4.1. Extreme Values of Functions on Closed Intervals - PDF page 202
-   - 4.2. The Mean Value Theorem - PDF page 210
-   - 4.3. Monotonic Functions and the First Derivative Test - PDF page 216
-   - 4.4. Concavity and Curve Sketching - PDF page 221
-   - 4.5. Applied Optimization - PDF page 233
-   - 4.6. Newton’s Method - PDF page 245
-   - 4.7. Antiderivatives - PDF page 250
-      * Questions to Guide Your Review - PDF page 260
-      * Practice Exercises - PDF page 260
-      * Additional and Advanced Exercises - PDF page 263
-      * Technology Application Projects - PDF page 266
+## Chapter 4. Applications of Derivatives (`pp. 202–266`)
+- **4.1 Extreme Values of Functions on Closed Intervals** (`pp. 202–209`)
+  - **4.1.1** Local (Relative) Extreme Values (`pp. 204–205`)
+  - **4.1.2** Finding Extrema (`pp. 205–206`)
+  - **Exercises 4.1** (`pp. 207–209`) — **80 questions**
+- **4.2 The Mean Value Theorem** (`pp. 210–216`)
+  - **4.2.1** Rolle’s Theorem (`pp. 210–211`)
+  - **4.2.2** The Mean Value Theorem (`pp. 211–212`)
+  - **4.2.3** A Physical Interpretation (`p. 212`)
+  - **4.2.4** Mathematical Consequences (`pp. 212–213`)
+  - **4.2.5** Finding Velocity and Position from Acceleration (`p. 213`)
+  - **Exercises 4.2** (`pp. 214–216`) — **72 questions**
+- **4.3 Monotonic Functions and the First Derivative Test** (`pp. 216–221`)
+  - **4.3.1** Increasing Functions and Decreasing Functions (`pp. 216–217`)
+  - **4.3.2** First Derivative Test for Local Extrema (`pp. 217–219`)
+  - **Exercises 4.3** (`pp. 220–221`) — **72 questions**
+- **4.4 Concavity and Curve Sketching** (`pp. 221–233`)
+  - **4.4.1** Concavity (`pp. 221–222`)
+  - **4.4.2** Points of Inflection (`pp. 222–224`)
+  - **4.4.3** Second Derivative Test for Local Extrema (`pp. 224–228`)
+  - **4.4.4** Graphical Behavior of Functions from Derivatives (`p. 229`)
+  - **Exercises 4.4** (`pp. 229–233`) — **126 questions**
+- **4.5 Applied Optimization** (`pp. 233–245`)
+  - **4.5.1** Examples from Mathematics and Physics (`pp. 235–237`)
+  - **4.5.2** Examples from Economics (`pp. 237–238`)
+  - **Exercises 4.5** (`pp. 239–245`) — **72 questions**
+- **4.6 Newton’s Method** (`pp. 245–250`)
+  - **4.6.1** Procedure for Newton’s Method (`p. 246`)
+  - **4.6.2** Applying Newton’s Method (`pp. 246–248`)
+  - **4.6.3** Convergence of the Approximations (`p. 248`)
+  - **Exercises 4.6** (`pp. 248–250`) — **30 questions**
+- **4.7 Antiderivatives** (`pp. 250–260`)
+  - **4.7.1** Finding Antiderivatives (`pp. 250–253`)
+  - **4.7.2** Initial Value Problems and Differential Equations (`p. 253`)
+  - **4.7.3** Antiderivatives and Motion (`pp. 253–254`)
+  - **4.7.4** Indefinite Integrals (`p. 255`)
+  - **Exercises 4.7** (`pp. 256–260`) — **114 questions**
+- **Questions to Guide Your Review** (`p. 260`) — **22 questions**
+- **Practice Exercises** (`pp. 260–263`) — **92 questions**
+- **Additional and Advanced Exercises** (`pp. 263–266`) — **33 questions**
+- **Technology Application Projects** (`p. 266`)
 
-Chapter 5. Integrals - PDF page 267
-   - 5.1. Area and Estimating with Finite Sums - PDF page 267
-   - 5.2. Sigma Notation and Limits of Finite Sums - PDF page 277
-   - 5.3. The Definite Integral - PDF page 284
-   - 5.4. The Fundamental Theorem of Calculus - PDF page 297
-   - 5.5. Indefinite Integrals and the Substitution Method - PDF page 308
-   - 5.6. Definite Integral Substitutions and the Area Between Curves - PDF page 315
-      * Questions to Guide Your Review - PDF page 325
-      * Practice Exercises - PDF page 326
-      * Additional and Advanced Exercises - PDF page 329
-      * Technology Application Projects - PDF page 332
+---
 
-Chapter 6. Applications of Definite Integrals - PDF page 333
-   - 6.1. Volumes Using Cross-Sections - PDF page 333
-   - 6.2. Volumes Using Cylindrical Shells - PDF page 344
-   - 6.3. Arc Length - PDF page 352
-   - 6.4. Areas of Surfaces of Revolution - PDF page 357
-   - 6.5. Work and Fluid Forces - PDF page 363
-   - 6.6. Moments and Centers of Mass - PDF page 372
-      * Questions to Guide Your Review - PDF page 384
-      * Practice Exercises - PDF page 385
-      * Additional and Advanced Exercises - PDF page 387
-      * Technology Application Projects - PDF page 388
+## Chapter 5. Integrals (`pp. 267–332`)
+- **5.1 Area and Estimating with Finite Sums** (`pp. 267–277`)
+  - **5.1.1** Area (`pp. 267–270`)
+  - **5.1.2** Distance Traveled (`pp. 270–272`)
+  - **5.1.3** Displacement Versus Distance Traveled (`pp. 272–273`)
+  - **5.1.4** Average Value of a Nonnegative Continuous Function (`pp. 273–275`)
+  - **5.1.5** Summary (`p. 275`)
+  - **Exercises 5.1** (`pp. 275–277`) — **25 questions**
+- **5.2 Sigma Notation and Limits of Finite Sums** (`pp. 277–284`)
+  - **5.2.1** Finite Sums and Sigma Notation (`pp. 277–280`)
+  - **5.2.2** Limits of Finite Sums (`pp. 280–281`)
+  - **5.2.3** Riemann Sums (`pp. 281–282`)
+  - **Exercises 5.2** (`pp. 283–284`) — **50 questions**
+- **5.3 The Definite Integral** (`pp. 284–296`)
+  - **5.3.1** Definition of the Definite Integral (`pp. 284–286`)
+  - **5.3.2** Integrable and Nonintegrable Functions (`pp. 286–287`)
+  - **5.3.3** Properties of Definite Integrals (`pp. 287–290`)
+  - **5.3.4** Area Under the Graph of a Nonnegative Function (`pp. 290–292`)
+  - **5.3.5** Average Value of a Continuous Function Revisited (`p. 292`)
+  - **Exercises 5.3** (`pp. 293–296`) — **98 questions**
+- **5.4 The Fundamental Theorem of Calculus** (`pp. 297–308`)
+  - **5.4.1** Mean Value Theorem for Definite Integrals (`p. 297`)
+  - **5.4.2** Fundamental Theorem, Part 1 (`pp. 298–300`)
+  - **5.4.3** Fundamental Theorem, Part 2 (The Evaluation Theorem) (`pp. 301–302`)
+  - **5.4.4** The Integral of a Rate (`pp. 302–303`)
+  - **5.4.5** The Relationship Between Integration and Differentiation (`pp. 303–304`)
+  - **5.4.6** Total Area (`pp. 304–305`)
+  - **Exercises 5.4** (`pp. 306–308`) — **84 questions**
+- **5.5 Indefinite Integrals and the Substitution Method** (`pp. 308–315`)
+  - **5.5.1** Substitution: Running the Chain Rule Backwards (`pp. 309–313`)
+  - **5.5.2** Trying Different Substitutions (`p. 313`)
+  - **Exercises 5.5** (`pp. 314–315`) — **62 questions**
+- **5.6 Definite Integral Substitutions and the Area Between Curves** (`pp. 315–325`)
+  - **5.6.1** The Substitution Formula (`pp. 315–317`)
+  - **5.6.2** Definite Integrals of Symmetric Functions (`pp. 317–318`)
+  - **5.6.3** Areas Between Curves (`pp. 318–320`)
+  - **5.6.4** Integration with Respect to y (`pp. 320–321`)
+  - **Exercises 5.6** (`pp. 322–325`) — **94 questions**
+- **Questions to Guide Your Review** (`pp. 325–326`) — **16 questions**
+- **Practice Exercises** (`pp. 326–328`) — **84 questions**
+- **Additional and Advanced Exercises** (`pp. 329–331`) — **30 questions**
+- **Technology Application Projects** (`p. 332`)
 
-Chapter 7. Transcendental Functions - PDF page 389
-   - 7.1. Inverse Functions and Their Derivatives - PDF page 389
-   - 7.2. Natural Logarithms - PDF page 397
-   - 7.3. Exponential Functions - PDF page 405
-   - 7.4. Exponential Change and Separable Differential Equations - PDF page 416
-   - 7.5. Indeterminate Forms and L’Hôpital’s Rule - PDF page 426
-   - 7.6. Inverse Trigonometric Functions - PDF page 435
-   - 7.7. Hyperbolic Functions - PDF page 447
-   - 7.8. Relative Rates of Growth - PDF page 455
-      * Questions to Guide Your Review - PDF page 460
-      * Practice Exercises - PDF page 461
-      * Additional and Advanced Exercises - PDF page 464
+---
 
-Chapter 8. Techniques of Integration - PDF page 466
-   - 8.1. Using Basic Integration Formulas - PDF page 466
-   - 8.2. Integration by Parts - PDF page 471
-   - 8.3. Trigonometric Integrals - PDF page 479
-   - 8.4. Trigonometric Substitutions - PDF page 485
-   - 8.5. Integration of Rational Functions by Partial Fractions - PDF page 490
-   - 8.6. Integral Tables and Computer Algebra Systems - PDF page 498
-   - 8.7. Numerical Integration - PDF page 504
-   - 8.8. Improper Integrals - PDF page 513
-   - 8.9. Probability - PDF page 524
-      * Questions to Guide Your Review - PDF page 537
-      * Practice Exercises - PDF page 538
-      * Additional and Advanced Exercises - PDF page 541
-      * Technology Application Projects - PDF page 544
+## Chapter 6. Applications of Definite Integrals (`pp. 333–388`)
+- **6.1 Volumes Using Cross-Sections** (`pp. 333–344`)
+  - **6.1.1** Slicing by Parallel Planes (`pp. 334–335`)
+  - **6.1.2** Solids of Revolution: The Disk Method (`pp. 335–338`)
+  - **6.1.3** Solids of Revolution: The Washer Method (`pp. 338–339`)
+  - **Exercises 6.1** (`pp. 340–344`) — **62 questions**
+- **6.2 Volumes Using Cylindrical Shells** (`pp. 344–351`)
+  - **6.2.1** Slicing with Cylinders (`pp. 344–346`)
+  - **6.2.2** The Shell Method (`pp. 346–348`)
+  - **Exercises 6.2** (`pp. 349–351`) — **46 questions**
+- **6.3 Arc Length** (`pp. 352–357`)
+  - **6.3.1** Length of a Curve y = f(x) (`pp. 352–354`)
+  - **6.3.2** Dealing with Discontinuities in dy/dx (`pp. 354–355`)
+  - **6.3.3** The Differential Formula for Arc Length (`p. 355`)
+  - **Exercises 6.3** (`pp. 356–357`) — **40 questions**
+- **6.4 Areas of Surfaces of Revolution** (`pp. 357–362`)
+  - **6.4.1** Defining Surface Area (`pp. 358–360`)
+  - **6.4.2** Revolution About the y-Axis (`p. 360`)
+  - **Exercises 6.4** (`pp. 361–362`) — **32 questions**
+- **6.5 Work and Fluid Forces** (`pp. 363–372`)
+  - **6.5.1** Work Done by a Constant Force (`p. 363`)
+  - **6.5.2** Work Done by a Variable Force Along a Line (`pp. 363–364`)
+  - **6.5.3** Hooke’s Law for Springs: F = kx (`pp. 364–365`)
+  - **6.5.4** Lifting Objects and Pumping Liquids from Containers (`pp. 365–366`)
+  - **6.5.5** Fluid Pressure and Forces (`pp. 366–367`)
+  - **Exercises 6.5** (`pp. 368–372`) — **50 questions**
+- **6.6 Moments and Centers of Mass** (`pp. 372–384`)
+  - **6.6.1** Masses Along a Line (`pp. 372–373`)
+  - **6.6.2** Thin Wires (`pp. 373–374`)
+  - **6.6.3** Masses Distributed over a Plane Region (`p. 374`)
+  - **6.6.4** Thin, Flat Plates (`pp. 375–378`)
+  - **6.6.5** Plates Bounded by Two Curves (`pp. 378–379`)
+  - **6.6.6** Centroids (`p. 379`)
+  - **6.6.7** Fluid Forces and Centroids (`p. 380`)
+  - **6.6.8** The Theorems of Pappus (`pp. 380–381`)
+  - **Exercises 6.6** (`pp. 382–384`) — **52 questions**
+- **Questions to Guide Your Review** (`pp. 384–385`) — **10 questions**
+- **Practice Exercises** (`pp. 385–387`) — **46 questions**
+- **Additional and Advanced Exercises** (`pp. 387–388`) — **18 questions**
+- **Technology Application Projects** (`p. 388`)
 
-Chapter 9. First-Order Differential Equations - PDF page 545
-   - 9.1. Solutions, Slope Fields, and Euler’s Method - PDF page 545
-   - 9.2. First-Order Linear Equations - PDF page 553
-   - 9.3. Applications - PDF page 559
-   - 9.4. Graphical Solutions of Autonomous Equations - PDF page 565
-   - 9.5. Systems of Equations and Phase Planes - PDF page 572
-      * Questions to Guide Your Review - PDF page 578
-      * Practice Exercises - PDF page 578
-      * Additional and Advanced Exercises - PDF page 580
-      * Technology Application Projects - PDF page 581
+---
 
-Chapter 10. Infinite Sequences and Series - PDF page 582
-   - 10.1. Sequences - PDF page 582
-   - 10.2. Infinite Series - PDF page 595
-   - 10.3. The Integral Test - PDF page 605
-   - 10.4. Comparison Tests - PDF page 611
-   - 10.5. Absolute Convergence; The Ratio and Root Tests - PDF page 616
-   - 10.6. Alternating Series and Conditional Convergence - PDF page 623
-   - 10.7. Power Series - PDF page 630
-   - 10.8. Taylor and Maclaurin Series - PDF page 641
-   - 10.9. Convergence of Taylor Series - PDF page 646
-   - 10.10. Applications of Taylor Series - PDF page 653
-      * Questions to Guide Your Review - PDF page 662
-      * Practice Exercises - PDF page 663
-      * Additional and Advanced Exercises - PDF page 665
-      * Technology Application Projects - PDF page 667
+## Chapter 7. Transcendental Functions (`pp. 389–465`)
+- **7.1 Inverse Functions and Their Derivatives** (`pp. 389–397`)
+  - **7.1.1** One-to-One Functions (`pp. 389–390`)
+  - **7.1.2** Inverse Functions (`pp. 390–391`)
+  - **7.1.3** Finding Inverses (`pp. 391–392`)
+  - **7.1.4** Derivatives of Inverses of Differentiable Functions (`pp. 393–394`)
+  - **Exercises 7.1** (`pp. 395–397`) — **68 questions**
+- **7.2 Natural Logarithms** (`pp. 397–405`)
+  - **7.2.1** Definition of the Natural Logarithm Function (`pp. 397–399`)
+  - **7.2.2** The Derivative of y = ln x (`p. 399`)
+  - **7.2.3** Properties of Logarithms (`pp. 400–401`)
+  - **7.2.4** The Graph and Range of ln x (`p. 401`)
+  - **7.2.5** The Integral int (1/u) du (`pp. 401–402`)
+  - **7.2.6** The Integrals of tan x, cot x, sec x, and csc x (`pp. 402–403`)
+  - **7.2.7** Logarithmic Differentiation (`p. 403`)
+  - **Exercises 7.2** (`pp. 404–405`) — **92 questions**
+- **7.3 Exponential Functions** (`pp. 405–416`)
+  - **7.3.1** The Inverse of ln x and the Number e (`pp. 405–407`)
+  - **7.3.2** The Derivative and Integral of ex (`pp. 407–408`)
+  - **7.3.3** Laws of Exponents (`pp. 408–409`)
+  - **7.3.4** The General Exponential Function ax (`pp. 409–410`)
+  - **7.3.5** The Number e Expressed as a Limit (`pp. 410–411`)
+  - **7.3.6** The Derivative of au (`pp. 411–412`)
+  - **7.3.7** Logarithms with Base a (`p. 412`)
+  - **7.3.8** Derivatives and Integrals Involving loga x (`p. 413`)
+  - **Exercises 7.3** (`pp. 413–416`) — **156 questions**
+- **7.4 Exponential Change and Separable Differential Equations** (`pp. 416–426`)
+  - **7.4.1** Exponential Change (`pp. 416–417`)
+  - **7.4.2** Separable Differential Equations (`pp. 417–419`)
+  - **7.4.3** Unlimited Population Growth (`pp. 419–421`)
+  - **7.4.4** Radioactivity (`pp. 421–422`)
+  - **7.4.5** Heat Transfer: Newton’s Law of Cooling (`pp. 422–423`)
+  - **Exercises 7.4** (`pp. 424–426`) — **50 questions**
+- **7.5 Indeterminate Forms and L’Hôpital’s Rule** (`pp. 426–434`)
+  - **7.5.1** Indeterminate Form 0/0 (`pp. 426–430`)
+  - **7.5.2** Indeterminate Powers (`pp. 430–432`)
+  - **Exercises 7.5** (`pp. 433–434`) — **90 questions**
+- **7.6 Inverse Trigonometric Functions** (`pp. 435–447`)
+  - **7.6.1** Defining the Inverse Trigonometric Functions (`pp. 435–436`)
+  - **7.6.2** The Arcsine and Arccosine Functions (`pp. 436–437`)
+  - **7.6.3** Identities Involving Arcsine and Arccosine (`pp. 437–438`)
+  - **7.6.4** Inverses of tan x, cot x, sec x, and csc x (`pp. 438–439`)
+  - **7.6.5** The Derivative of y = arcsin u (`pp. 439–440`)
+  - **7.6.6** The Derivative of y = arctan u (`p. 440`)
+  - **7.6.7** The Derivative of y = arcsec u (`pp. 440–441`)
+  - **7.6.8** Derivatives of the Other Three Inverse Trigonometric (`p. 441`)
+  - **7.6.9** Functions (`pp. 441–442`)
+  - **7.6.10** Integration Formulas (`p. 442`)
+  - **Exercises 7.6** (`pp. 443–447`) — **140 questions**
+- **7.7 Hyperbolic Functions** (`pp. 447–455`)
+  - **7.7.1** Definitions and Identities (`pp. 447–448`)
+  - **7.7.2** Derivatives and Integrals of Hyperbolic Functions (`pp. 448–449`)
+  - **7.7.3** Inverse Hyperbolic Functions (`pp. 449–450`)
+  - **7.7.4** Useful Identities (`p. 450`)
+  - **7.7.5** Derivatives of Inverse Hyperbolic Functions (`pp. 450–451`)
+  - **Exercises 7.7** (`pp. 452–455`) — **86 questions**
+- **7.8 Relative Rates of Growth** (`pp. 455–460`)
+  - **7.8.1** Growth Rates of Functions (`pp. 455–457`)
+  - **7.8.2** Order and Oh-Notation (`pp. 457–458`)
+  - **7.8.3** Sequential vs. Binary Search (`p. 458`)
+  - **Exercises 7.8** (`pp. 459–460`) — **26 questions**
+- **Questions to Guide Your Review** (`pp. 460–461`) — **25 questions**
+- **Practice Exercises** (`pp. 461–463`) — **136 questions**
+- **Additional and Advanced Exercises** (`pp. 464–465`) — **23 questions**
 
-Chapter 11. Parametric Equations and Polar Coordinates - PDF page 668
-   - 11.1. Parametrizations of Plane Curves - PDF page 668
-   - 11.2. Calculus with Parametric Curves - PDF page 677
-   - 11.3. Polar Coordinates - PDF page 686
-   - 11.4. Graphing Polar Coordinate Equations - PDF page 690
-   - 11.5. Areas and Lengths in Polar Coordinates - PDF page 694
-   - 11.6. Conic Sections - PDF page 699
-   - 11.7. Conics in Polar Coordinates - PDF page 707
-      * Questions to Guide Your Review - PDF page 713
-      * Practice Exercises - PDF page 714
-      * Additional and Advanced Exercises - PDF page 716
-      * Technology Application Projects - PDF page 718
+---
 
-Chapter 12. Vectors and the Geometry of Space - PDF page 719
-   - 12.1. Three-Dimensional Coordinate Systems - PDF page 719
-   - 12.2. Vectors - PDF page 724
-   - 12.3. The Dot Product - PDF page 733
-   - 12.4. The Cross Product - PDF page 741
-   - 12.5. Lines and Planes in Space - PDF page 747
-   - 12.6. Cylinders and Quadric Surfaces - PDF page 756
-      * Questions to Guide Your Review - PDF page 762
-      * Practice Exercises - PDF page 762
-      * Additional and Advanced Exercises - PDF page 764
-      * Technology Application Projects - PDF page 767
+## Chapter 8. Techniques of Integration (`pp. 466–544`)
+- **8.1 Using Basic Integration Formulas** (`pp. 466–471`)
+  - **8.1.1** Basic Integration Formulas & Algebraic Techniques (`pp. 466–469`)
+  - **Exercises 8.1** (`pp. 470–471`) — **54 questions**
+- **8.2 Integration by Parts** (`pp. 471–479`)
+  - **8.2.1** Product Rule in Integral Form (`pp. 471–476`)
+  - **8.2.2** Evaluating Definite Integrals by Parts (`p. 476`)
+  - **Exercises 8.2** (`pp. 476–479`) — **84 questions**
+- **8.3 Trigonometric Integrals** (`pp. 479–485`)
+  - **8.3.1** Products of Powers of Sines and Cosines (`pp. 479–481`)
+  - **8.3.2** Eliminating Square Roots (`pp. 481–482`)
+  - **8.3.3** Integrals of Powers of tan x and sec x (`pp. 482–483`)
+  - **8.3.4** Products of Sines and Cosines (`p. 483`)
+  - **Exercises 8.3** (`pp. 484–485`) — **76 questions**
+- **8.4 Trigonometric Substitutions** (`pp. 485–490`)
+  - **8.4.1** Trigonometric Substitutions (a tan theta, a sin theta, a sec theta) (`pp. 485–488`)
+  - **Exercises 8.4** (`pp. 489–490`) — **64 questions**
+- **8.5 Integration of Rational Functions by Partial Fractions** (`pp. 490–498`)
+  - **8.5.1** General Description of the Method (`p. 491`)
+  - **8.5.2** Method of Partial Fractions When f(x)/g(x) Is Proper (`pp. 491–495`)
+  - **8.5.3** Other Ways to Determine the Coefficients (`p. 495`)
+  - **Exercises 8.5** (`pp. 496–498`) — **78 questions**
+- **8.6 Integral Tables and Computer Algebra Systems** (`pp. 498–504`)
+  - **8.6.1** Integral Tables (`pp. 498–499`)
+  - **8.6.2** Reduction Formulas (`pp. 499–500`)
+  - **8.6.3** Integration with a CAS (`pp. 500–502`)
+  - **8.6.4** Nonelementary Integrals (`p. 502`)
+  - **Exercises 8.6** (`pp. 502–504`) — **67 questions**
+- **8.7 Numerical Integration** (`pp. 504–513`)
+  - **8.7.1** Trapezoidal Approximations (`pp. 504–506`)
+  - **8.7.2** Simpson’s Rule: Approximations Using Parabolas (`pp. 506–507`)
+  - **8.7.3** Error Analysis (`pp. 508–510`)
+  - **Exercises 8.7** (`pp. 511–513`) — **40 questions**
+- **8.8 Improper Integrals** (`pp. 513–524`)
+  - **8.8.1** Infinite Limits of Integration (`pp. 514–516`)
+  - **8.8.2** The Integral (`p. 516`)
+  - **8.8.3** Integrands with Vertical Asymptotes (`pp. 517–518`)
+  - **8.8.4** Improper Integrals with a CAS (`pp. 518–519`)
+  - **8.8.5** Tests for Convergence and Divergence (`pp. 519–521`)
+  - **Exercises 8.8** (`pp. 522–524`) — **92 questions**
+- **8.9 Probability** (`pp. 524–537`)
+  - **8.9.1** Random Variables (`pp. 524–525`)
+  - **8.9.2** Probability Distributions (`pp. 525–527`)
+  - **8.9.3** Exponentially Decreasing Distributions (`p. 528`)
+  - **8.9.4** Expected Values, Means, and Medians (`pp. 529–531`)
+  - **8.9.5** Variance and Standard Deviation (`pp. 531–532`)
+  - **8.9.6** Uniform Distributions (`p. 532`)
+  - **8.9.7** Normal Distributions (`pp. 532–534`)
+  - **Exercises 8.9** (`pp. 535–537`) — **56 questions**
+- **Questions to Guide Your Review** (`pp. 537–538`) — **21 questions**
+- **Practice Exercises** (`pp. 538–540`) — **136 questions**
+- **Additional and Advanced Exercises** (`pp. 541–543`) — **44 questions**
+- **Technology Application Projects** (`p. 544`)
 
-Chapter 13. Vector-Valued Functions and Motion in Space - PDF page 768
-   - 13.1. Curves in Space and Their Tangents - PDF page 768
-   - 13.2. Integrals of Vector Functions; Projectile Motion - PDF page 777
-   - 13.3. Arc Length in Space - PDF page 786
-   - 13.4. Curvature and Normal Vectors of a Curve - PDF page 790
-   - 13.5. Tangential and Normal Components of Acceleration - PDF page 796
-   - 13.6. Velocity and Acceleration in Polar Coordinates - PDF page 802
-      * Questions to Guide Your Review - PDF page 806
-      * Practice Exercises - PDF page 807
-      * Additional and Advanced Exercises - PDF page 809
-      * Technology Application Projects - PDF page 810
+---
 
-Chapter 14. Partial Derivatives - PDF page 811
-   - 14.1. Functions of Several Variables - PDF page 811
-   - 14.2. Limits and Continuity in Higher Dimensions - PDF page 819
-   - 14.3. Partial Derivatives - PDF page 828
-   - 14.4. The Chain Rule - PDF page 840
-   - 14.5. Directional Derivatives and Gradient Vectors - PDF page 850
-   - 14.6. Tangent Planes and Differentials - PDF page 858
-   - 14.7. Extreme Values and Saddle Points - PDF page 868
-   - 14.8. Lagrange Multipliers - PDF page 877
-   - 14.9. Taylor’s Formula for Two Variables - PDF page 887
-   - 14.10. Partial Derivatives with Constrained Variables - PDF page 891
-      * Questions to Guide Your Review - PDF page 895
-      * Practice Exercises - PDF page 896
-      * Additional and Advanced Exercises - PDF page 899
-      * Technology Application Projects - PDF page 901
+## Chapter 9. First-Order Differential Equations (`pp. 545–581`)
+- **9.1 Solutions, Slope Fields, and Euler’s Method** (`pp. 545–553`)
+  - **9.1.1** General First-Order Differential Equations and Solutions (`pp. 545–547`)
+  - **9.1.2** Slope Fields: Viewing Solution Curves (`pp. 547–548`)
+  - **9.1.3** Euler’s Method (`pp. 548–550`)
+  - **Exercises 9.1** (`pp. 551–553`) — **46 questions**
+- **9.2 First-Order Linear Equations** (`pp. 553–559`)
+  - **9.2.1** Solving Linear Equations (`pp. 554–556`)
+  - **9.2.2** RL Circuits (`p. 557`)
+  - **Exercises 9.2** (`pp. 557–559`) — **32 questions**
+- **9.3 Applications** (`pp. 559–565`)
+  - **9.3.1** Motion with Resistance Proportional to Velocity (`pp. 559–560`)
+  - **9.3.2** Inaccuracy of the Exponential Population Growth Model (`pp. 560–561`)
+  - **9.3.3** Orthogonal Trajectories (`pp. 561–562`)
+  - **9.3.4** Mixture Problems (`pp. 562–563`)
+  - **Exercises 9.3** (`pp. 564–565`) — **16 questions**
+- **9.4 Graphical Solutions of Autonomous Equations** (`pp. 565–572`)
+  - **9.4.1** Equilibrium Values and Phase Lines (`pp. 565–567`)
+  - **9.4.2** Stable and Unstable Equilibria (`p. 567`)
+  - **9.4.3** Newton’s Law of Cooling (`p. 568`)
+  - **9.4.4** A Falling Body Encountering Resistance (`pp. 568–570`)
+  - **9.4.5** Logistic Population Growth (`p. 570`)
+  - **Exercises 9.4** (`pp. 571–572`) — **20 questions**
+- **9.5 Systems of Equations and Phase Planes** (`pp. 572–578`)
+  - **9.5.1** Phase Planes (`pp. 572–573`)
+  - **9.5.2** A Competitive-Hunter Model (`pp. 573–575`)
+  - **9.5.3** Limitations of the Phase-Plane Analysis Method (`p. 575`)
+  - **9.5.4** Another Type of Behavior (`p. 575`)
+  - **Exercises 9.5** (`pp. 575–578`) — **14 questions**
+- **Questions to Guide Your Review** (`p. 578`) — **10 questions**
+- **Practice Exercises** (`pp. 578–580`) — **44 questions**
+- **Additional and Advanced Exercises** (`p. 580`) — **10 questions**
+- **Technology Application Projects** (`p. 581`)
 
-Chapter 15. Multiple Integrals - PDF page 902
-   - 15.1. Double and Iterated Integrals over Rectangles - PDF page 902
-   - 15.2. Double Integrals over General Regions - PDF page 907
-   - 15.3. Area by Double Integration - PDF page 916
-   - 15.4. Double Integrals in Polar Form - PDF page 919
-   - 15.5. Triple Integrals in Rectangular Coordinates - PDF page 926
-   - 15.6. Applications - PDF page 936
-   - 15.7. Triple Integrals in Cylindrical and Spherical Coordinates - PDF page 946
-   - 15.8. Substitutions in Multiple Integrals - PDF page 958
-      * Questions to Guide Your Review - PDF page 968
-      * Practice Exercises - PDF page 968
-      * Additional and Advanced Exercises - PDF page 971
-      * Technology Application Projects - PDF page 973
+---
 
-Chapter 16. Integrals and Vector Fields - PDF page 974
-   - 16.1. Line Integrals of Scalar Functions - PDF page 974
-   - 16.2. Vector Fields and Line Integrals: Work, Circulation, and Flux - PDF page 981
-   - 16.3. Path Independence, Conservative Fields, and Potential Functions - PDF page 994
-   - 16.4. Green’s Theorem in the Plane - PDF page 1005
-   - 16.5. Surfaces and Area - PDF page 1017
-   - 16.6. Surface Integrals - PDF page 1027
-   - 16.7. Stokes’ Theorem - PDF page 1037
-   - 16.8. The Divergence Theorem and a Unified Theory - PDF page 1050
-      * Questions to Guide Your Review - PDF page 1063
-      * Practice Exercises - PDF page 1063
-      * Additional and Advanced Exercises - PDF page 1066
-      * Technology Application Projects - PDF page 1067
+## Chapter 10. Infinite Sequences and Series (`pp. 582–667`)
+- **10.1 Sequences** (`pp. 582–595`)
+  - **10.1.1** Representing Sequences (`pp. 583–584`)
+  - **10.1.2** Convergence and Divergence (`pp. 584–586`)
+  - **10.1.3** Calculating Limits of Sequences (`pp. 586–587`)
+  - **10.1.4** Using L’Hôpital’s Rule (`pp. 587–588`)
+  - **10.1.5** Commonly Occurring Limits (`p. 589`)
+  - **10.1.6** Recursive Definitions (`pp. 589–590`)
+  - **10.1.7** Bounded Monotonic Sequences (`p. 590`)
+  - **Exercises 10.1** (`pp. 591–595`) — **158 questions**
+- **10.2 Infinite Series** (`pp. 595–604`)
+  - **10.2.1** Geometric Series (`pp. 597–599`)
+  - **10.2.2** The nth-Term Test for a Divergent Series (`pp. 599–600`)
+  - **10.2.3** Combining Series (`pp. 600–601`)
+  - **10.2.4** Adding or Deleting Terms (`p. 601`)
+  - **10.2.5** Reindexing (`p. 601`)
+  - **Exercises 10.2** (`pp. 602–604`) — **105 questions**
+- **10.3 The Integral Test** (`pp. 605–611`)
+  - **10.3.1** Nondecreasing Partial Sums (`p. 605`)
+  - **10.3.2** The Integral Test (`pp. 605–608`)
+  - **10.3.3** Error Estimation (`p. 608`)
+  - **Exercises 10.3** (`pp. 609–611`) — **68 questions**
+- **10.4 Comparison Tests** (`pp. 611–616`)
+  - **10.4.1** The Limit Comparison Test (`pp. 613–614`)
+  - **Exercises 10.4** (`pp. 615–616`) — **74 questions**
+- **10.5 Absolute Convergence; The Ratio and Root Tests** (`pp. 616–622`)
+  - **10.5.1** The Ratio Test (`pp. 618–619`)
+  - **10.5.2** The Root Test (`p. 620`)
+  - **Exercises 10.5** (`pp. 621–622`) — **70 questions**
+- **10.6 Alternating Series and Conditional Convergence** (`pp. 623–629`)
+  - **10.6.1** Conditional Convergence (`pp. 625–626`)
+  - **10.6.2** Rearranging Series (`pp. 626–627`)
+  - **10.6.3** Summary of Tests to Determine Convergence or Divergence (`p. 627`)
+  - **Exercises 10.6** (`pp. 627–629`) — **96 questions**
+- **10.7 Power Series** (`pp. 630–641`)
+  - **10.7.1** Power Series and Convergence (`pp. 630–633`)
+  - **10.7.2** The Radius of Convergence of a Power Series (`pp. 633–635`)
+  - **10.7.3** Operations on Power Series (`pp. 635–637`)
+  - **Exercises 10.7** (`pp. 638–641`) — **65 questions**
+- **10.8 Taylor and Maclaurin Series** (`pp. 641–646`)
+  - **10.8.1** Series Representations (`pp. 641–642`)
+  - **10.8.2** Taylor and Maclaurin Series (`pp. 642–643`)
+  - **10.8.3** Taylor Polynomials (`pp. 643–644`)
+  - **Exercises 10.8** (`pp. 645–646`) — **50 questions**
+- **10.9 Convergence of Taylor Series** (`pp. 646–653`)
+  - **10.9.1** Estimating the Remainder (`pp. 648–649`)
+  - **10.9.2** Using Taylor Series (`pp. 649–650`)
+  - **10.9.3** A Proof of Taylor’s Theorem (`p. 651`)
+  - **Exercises 10.9** (`pp. 652–653`) — **62 questions**
+- **10.10 Applications of Taylor Series** (`pp. 653–662`)
+  - **10.10.1** The Binomial Series for Powers and Roots (`pp. 653–655`)
+  - **10.10.2** Evaluating Nonelementary Integrals (`pp. 655–656`)
+  - **10.10.3** Arctangents (`pp. 656–657`)
+  - **10.10.4** Evaluating Indeterminate Forms (`pp. 657–658`)
+  - **10.10.5** Euler’s Identity (`pp. 658–659`)
+  - **Exercises 10.10** (`pp. 660–662`) — **74 questions**
+- **Questions to Guide Your Review** (`p. 662`) — **31 questions**
+- **Practice Exercises** (`pp. 663–665`) — **102 questions**
+- **Additional and Advanced Exercises** (`pp. 665–667`) — **34 questions**
+- **Technology Application Projects** (`p. 667`)
 
-Chapter Appendices - PDF page 1068
-   - A.1. Real Numbers and the Real Line - PDF page 1068
-   - A.2. Mathematical Induction - PDF page 1073
-   - A.3. Lines, Circles, and Parabolas - PDF page 1076
-   - A.4. Proofs of Limit Theorems - PDF page 1086
-   - A.5. Commonly Occurring Limits - PDF page 1089
-   - A.6. Theory of the Real Numbers - PDF page 1090
-   - A.7. Complex Numbers - PDF page 1093
-   - A.8. The Distributive Law for Vector Cross Products - PDF page 1101
-   - A.9. The Mixed Derivative Theorem and the Increment Theorem - PDF page 1102
+---
 
-Chapter Answers to Odd-Numbered Exercises - PDF page 1108
+## Chapter 11. Parametric Equations and Polar Coordinates (`pp. 668–718`)
+- **11.1 Parametrizations of Plane Curves** (`pp. 668–677`)
+  - **11.1.1** Parametric Equations (`pp. 668–672`)
+  - **11.1.2** Cycloids (`p. 672`)
+  - **11.1.3** Brachistochrones and Tautochrones (`p. 673`)
+  - **Exercises 11.1** (`pp. 674–677`) — **58 questions**
+- **11.2 Calculus with Parametric Curves** (`pp. 677–686`)
+  - **11.2.1** Tangents and Areas (`p. 677`)
+  - **11.2.2** Parametric Formula for dy/dx (`p. 677`)
+  - **11.2.3** Parametric Formula for d^2y/dx^2 (`pp. 677–679`)
+  - **11.2.4** Length of a Parametrically Defined Curve (`pp. 679–682`)
+  - **11.2.5** Length of a Curve y = f(x ) (`p. 682`)
+  - **11.2.6** The Arc Length Differential (`pp. 682–683`)
+  - **11.2.7** Areas of Surfaces of Revolution (`p. 684`)
+  - **Exercises 11.2** (`pp. 685–686`) — **54 questions**
+- **11.3 Polar Coordinates** (`pp. 686–690`)
+  - **11.3.1** Definition of Polar Coordinates (`p. 687`)
+  - **11.3.2** Polar Equations and Graphs (`pp. 687–688`)
+  - **11.3.3** Relating Polar and Cartesian Coordinates (`p. 688`)
+  - **Exercises 11.3** (`pp. 689–690`) — **68 questions**
+- **11.4 Graphing Polar Coordinate Equations** (`pp. 690–694`)
+  - **11.4.1** Symmetry (`p. 691`)
+  - **11.4.2** Slope (`pp. 691–692`)
+  - **11.4.3** Converting a Graph from the r U- to xy-Plane (`p. 693`)
+  - **Exercises 11.4** (`pp. 693–694`) — **40 questions**
+- **11.5 Areas and Lengths in Polar Coordinates** (`pp. 694–699`)
+  - **11.5.1** Area in the Plane (`pp. 694–696`)
+  - **11.5.2** Length of a Polar Curve (`pp. 696–697`)
+  - **Exercises 11.5** (`pp. 698–699`) — **32 questions**
+- **11.6 Conic Sections** (`pp. 699–707`)
+  - **11.6.1** Parabolas (`pp. 700–701`)
+  - **11.6.2** Ellipses (`pp. 701–702`)
+  - **11.6.3** Hyperbolas (`pp. 702–704`)
+  - **Exercises 11.6** (`pp. 705–707`) — **81 questions**
+- **11.7 Conics in Polar Coordinates** (`pp. 707–713`)
+  - **11.7.1** Eccentricity (`pp. 707–709`)
+  - **11.7.2** Polar Equations (`pp. 709–711`)
+  - **11.7.3** Lines (`p. 711`)
+  - **11.7.4** Circles (`p. 711`)
+  - **Exercises 11.7** (`pp. 712–713`) — **76 questions**
+- **Questions to Guide Your Review** (`pp. 713–714`) — **19 questions**
+- **Practice Exercises** (`pp. 714–716`) — **88 questions**
+- **Additional and Advanced Exercises** (`pp. 716–718`) — **30 questions**
+- **Technology Application Projects** (`p. 718`)
 
-Chapter Applications Index - PDF page 1182
+---
 
-Chapter Subject Index - PDF page 1184
+## Chapter 12. Vectors and the Geometry of Space (`pp. 719–767`)
+- **12.1 Three-Dimensional Coordinate Systems** (`pp. 719–724`)
+  - **12.1.1** Distance and Spheres in Space (`p. 721`)
+  - **Exercises 12.1** (`pp. 722–724`) — **76 questions**
+- **12.2 Vectors** (`pp. 724–733`)
+  - **12.2.1** Component Form (`pp. 724–726`)
+  - **12.2.2** Vector Algebra Operations (`pp. 726–727`)
+  - **12.2.3** Unit Vectors (`pp. 728–729`)
+  - **12.2.4** Midpoint of a Line Segment (`p. 729`)
+  - **12.2.5** Applications (`p. 730`)
+  - **Exercises 12.2** (`pp. 731–733`) — **59 questions**
+- **12.3 The Dot Product** (`pp. 733–741`)
+  - **12.3.1** Angle Between Vectors (`pp. 733–735`)
+  - **12.3.2** Orthogonal Vectors (`pp. 735–736`)
+  - **12.3.3** Dot Product Properties and Vector Projections (`pp. 736–738`)
+  - **12.3.4** Work (`p. 738`)
+  - **Exercises 12.3** (`pp. 739–741`) — **52 questions**
+- **12.4 The Cross Product** (`pp. 741–747`)
+  - **12.4.1** The Cross Product of Two Vectors in Space (`pp. 741–742`)
+  - **12.4.2** |u x v| Is the Area of a Parallelogram (`p. 742`)
+  - **12.4.3** Determinant Formula for u x v (`pp. 743–744`)
+  - **12.4.4** Torque (`pp. 744–745`)
+  - **12.4.5** Triple Scalar or Box Product (`p. 745`)
+  - **Exercises 12.4** (`pp. 746–747`) — **57 questions**
+- **12.5 Lines and Planes in Space** (`pp. 747–756`)
+  - **12.5.1** Lines and Line Segments in Space (`pp. 748–750`)
+  - **12.5.2** The Distance from a Point to a Line in Space (`p. 750`)
+  - **12.5.3** An Equation for a Plane in Space (`pp. 750–751`)
+  - **12.5.4** Lines of Intersection (`pp. 751–752`)
+  - **12.5.5** The Distance from a Point to a Plane (`p. 753`)
+  - **12.5.6** Angles Between Planes (`p. 753`)
+  - **Exercises 12.5** (`pp. 754–756`) — **78 questions**
+- **12.6 Cylinders and Quadric Surfaces** (`pp. 756–761`)
+  - **12.6.1** Cylinders (`p. 756`)
+  - **12.6.2** Quadric Surfaces (`pp. 756–758`)
+  - **12.6.3** General Quadric Surfaces (`pp. 758–759`)
+  - **Exercises 12.6** (`pp. 760–761`) — **58 questions**
+- **Questions to Guide Your Review** (`p. 762`) — **17 questions**
+- **Practice Exercises** (`pp. 762–764`) — **76 questions**
+- **Additional and Advanced Exercises** (`pp. 764–766`) — **25 questions**
+- **Technology Application Projects** (`p. 767`)
 
-Chapter A Brief Table of Integrals - PDF page 1197
+---
 
-Chapter Credits - PDF page 1211
+## Chapter 13. Vector-Valued Functions and Motion in Space (`pp. 768–810`)
+- **13.1 Curves in Space and Their Tangents** (`pp. 768–777`)
+  - **13.1.1** Limits and Continuity (`pp. 769–770`)
+  - **13.1.2** Derivatives and Motion (`pp. 770–772`)
+  - **13.1.3** Differentiation Rules (`pp. 772–774`)
+  - **13.1.4** Vector Functions of Constant Length (`p. 774`)
+  - **Exercises 13.1** (`pp. 775–777`) — **54 questions**
+- **13.2 Integrals of Vector Functions; Projectile Motion** (`pp. 777–786`)
+  - **13.2.1** Integrals of Vector Functions (`pp. 777–779`)
+  - **13.2.2** The Vector and Parametric Equations for Ideal Projectile Motion (`pp. 779–781`)
+  - **13.2.3** Projectile Motion with Wind Gusts (`p. 781`)
+  - **Exercises 13.2** (`pp. 782–786`) — **48 questions**
+- **13.3 Arc Length in Space** (`pp. 786–790`)
+  - **13.3.1** Arc Length Along a Space Curve (`pp. 786–788`)
+  - **13.3.2** Speed on a Smooth Curve (`p. 788`)
+  - **13.3.3** Unit Tangent Vector (`p. 788`)
+  - **Exercises 13.3** (`pp. 789–790`) — **22 questions**
+- **13.4 Curvature and Normal Vectors of a Curve** (`pp. 790–796`)
+  - **13.4.1** Curvature of a Plane Curve (`pp. 790–793`)
+  - **13.4.2** Circle of Curvature for Plane Curves (`pp. 793–794`)
+  - **13.4.3** Curvature and Normal Vectors for Space Curves (`p. 794`)
+  - **Exercises 13.4** (`pp. 795–796`) — **38 questions**
+- **13.5 Tangential and Normal Components of Acceleration** (`pp. 796–802`)
+  - **13.5.1** The TNB Frame (`p. 797`)
+  - **13.5.2** Tangential and Normal Components of Acceleration (`pp. 797–798`)
+  - **13.5.3** Torsion (`pp. 798–799`)
+  - **13.5.4** Formulas for Computing Curvature and Torsion (`pp. 800–801`)
+  - **Exercises 13.5** (`p. 802`) — **30 questions**
+- **13.6 Velocity and Acceleration in Polar Coordinates** (`pp. 802–806`)
+  - **13.6.1** Motion in Polar and Cylindrical Coordinates (`p. 803`)
+  - **13.6.2** Planets Move in Planes (`pp. 803–804`)
+  - **13.6.3** Kepler’s First Law (Ellipse Law) (`p. 804`)
+  - **13.6.4** Kepler’s Second Law (Equal Area Law) (`pp. 804–805`)
+  - **13.6.5** Kepler’s Third Law (Time–Distance Law) (`p. 805`)
+  - **Exercises 13.6** (`p. 806`) — **18 questions**
+- **Questions to Guide Your Review** (`pp. 806–807`) — **13 questions**
+- **Practice Exercises** (`pp. 807–808`) — **32 questions**
+- **Additional and Advanced Exercises** (`p. 809`) — **9 questions**
+- **Technology Application Projects** (`p. 810`)
 
-Chapter Back Cover - PDF page 1212
+---
+
+## Chapter 14. Partial Derivatives (`pp. 811–901`)
+- **14.1 Functions of Several Variables** (`pp. 811–819`)
+  - **14.1.1** Domains and Ranges (`p. 812`)
+  - **14.1.2** Functions of Two Variables (`pp. 812–813`)
+  - **14.1.3** Graphs, Level Curves, and Contours of Functions of Two Variables (`p. 814`)
+  - **14.1.4** Functions of Three Variables (`pp. 814–816`)
+  - **14.1.5** Computer Graphing (`p. 816`)
+  - **Exercises 14.1** (`pp. 817–819`) — **80 questions**
+- **14.2 Limits and Continuity in Higher Dimensions** (`pp. 819–828`)
+  - **14.2.1** Limits for Functions of Two Variables (`pp. 819–823`)
+  - **14.2.2** Continuity (`pp. 823–825`)
+  - **14.2.3** Functions of More Than Two Variables (`p. 825`)
+  - **14.2.4** Extreme Values of Continuous Functions on Closed, Bounded Sets (`p. 825`)
+  - **Exercises 14.2** (`pp. 825–828`) — **84 questions**
+- **14.3 Partial Derivatives** (`pp. 828–840`)
+  - **14.3.1** Partial Derivatives of a Function of Two Variables (`pp. 828–830`)
+  - **14.3.2** Calculations (`pp. 831–832`)
+  - **14.3.3** Functions of More Than Two Variables (`pp. 832–833`)
+  - **14.3.4** Partial Derivatives and Continuity (`pp. 833–834`)
+  - **14.3.5** Second-Order Partial Derivatives (`p. 834`)
+  - **14.3.6** The Mixed Derivative Theorem (`p. 835`)
+  - **14.3.7** Partial Derivatives of Still Higher Order (`pp. 835–836`)
+  - **14.3.8** Differentiability (`p. 836`)
+  - **Exercises 14.3** (`pp. 837–840`) — **104 questions**
+- **14.4 The Chain Rule** (`pp. 840–849`)
+  - **14.4.1** Functions of Two Variables (`pp. 840–842`)
+  - **14.4.2** Functions of Three Variables (`pp. 842–843`)
+  - **14.4.3** Functions Defined on Surfaces (`pp. 843–845`)
+  - **14.4.4** Implicit Differentiation Revisited (`pp. 845–847`)
+  - **14.4.5** Functions of Many Variables (`p. 847`)
+  - **Exercises 14.4** (`pp. 847–849`) — **60 questions**
+- **14.5 Directional Derivatives and Gradient Vectors** (`pp. 850–858`)
+  - **14.5.1** Directional Derivatives in the Plane (`pp. 850–851`)
+  - **14.5.2** Interpretation of the Directional Derivative (`pp. 851–852`)
+  - **14.5.3** Calculation and Gradients (`pp. 852–853`)
+  - **14.5.4** Properties of the Directional Derivative Du f = ∇f # u = 0 ∇f0 cos u (`pp. 853–854`)
+  - **14.5.5** Gradients and Tangents to Level Curves (`pp. 854–855`)
+  - **14.5.6** Functions of Three Variables (`p. 856`)
+  - **14.5.7** The Chain Rule for Paths (`p. 857`)
+  - **Exercises 14.5** (`pp. 857–858`) — **44 questions**
+- **14.6 Tangent Planes and Differentials** (`pp. 858–868`)
+  - **14.6.1** Tangent Planes and Normal Lines (`pp. 858–860`)
+  - **14.6.2** Estimating Change in a Specific Direction (`p. 861`)
+  - **14.6.3** How to Linearize a Function of Two Variables (`pp. 861–863`)
+  - **14.6.4** Differentials (`pp. 863–864`)
+  - **14.6.5** Functions of More Than Two Variables (`p. 864`)
+  - **Exercises 14.6** (`pp. 865–868`) — **61 questions**
+- **14.7 Extreme Values and Saddle Points** (`pp. 868–877`)
+  - **14.7.1** Derivative Tests for Local Extreme Values (`pp. 868–872`)
+  - **14.7.2** Absolute Maxima and Minima on Closed Bounded Regions (`pp. 872–874`)
+  - **Exercises 14.7** (`pp. 875–877`) — **76 questions**
+- **14.8 Lagrange Multipliers** (`pp. 877–887`)
+  - **14.8.1** Constrained Maxima and Minima (`pp. 877–880`)
+  - **14.8.2** The Method of Lagrange Multipliers (`pp. 880–883`)
+  - **14.8.3** Lagrange Multipliers with Two Constraints (`p. 883`)
+  - **Exercises 14.8** (`pp. 884–887`) — **54 questions**
+- **14.9 Taylor’s Formula for Two Variables** (`pp. 887–891`)
+  - **14.9.1** Derivation of the Second Derivative Test (`pp. 887–888`)
+  - **14.9.2** The Error Formula for Linear Approximations (`p. 888`)
+  - **14.9.3** Taylor’s Formula for Functions of Two Variables (`pp. 889–890`)
+  - **Exercises 14.9** (`p. 891`) — **12 questions**
+- **14.10 Partial Derivatives with Constrained Variables** (`pp. 891–895`)
+  - **14.10.1** Decide Which Variables Are Dependent and Which Are Independent (`pp. 891–892`)
+  - **14.10.2** How to Find dw/dx When the Variables in w = f(x, y, z)... (`p. 892`)
+  - **14.10.3** Are Constrained by Another Equation (`pp. 892–893`)
+  - **14.10.4** Notation (`pp. 893–894`)
+  - **14.10.5** Arrow Diagrams (`p. 894`)
+  - **Exercises 14.10** (`p. 895`) — **12 questions**
+- **Questions to Guide Your Review** (`pp. 895–896`) — **26 questions**
+- **Practice Exercises** (`pp. 896–899`) — **102 questions**
+- **Additional and Advanced Exercises** (`pp. 899–901`) — **24 questions**
+- **Technology Application Projects** (`p. 901`)
+
+---
+
+## Chapter 15. Multiple Integrals (`pp. 902–973`)
+- **15.1 Double and Iterated Integrals over Rectangles** (`pp. 902–907`)
+  - **15.1.1** Double Integrals (`pp. 902–903`)
+  - **15.1.2** Double Integrals as Volumes (`pp. 903–904`)
+  - **15.1.3** Fubini’s Theorem for Calculating Double Integrals (`pp. 904–905`)
+  - **Exercises 15.1** (`pp. 906–907`) — **40 questions**
+- **15.2 Double Integrals over General Regions** (`pp. 907–916`)
+  - **15.2.1** Double Integrals over Bounded, Nonrectangular Regions (`pp. 907–908`)
+  - **15.2.2** Volumes (`pp. 908–911`)
+  - **15.2.3** Finding Limits of Integration (`pp. 911–912`)
+  - **15.2.4** Properties of Double Integrals (`pp. 912–913`)
+  - **Exercises 15.2** (`pp. 914–916`) — **94 questions**
+- **15.3 Area by Double Integration** (`pp. 916–919`)
+  - **15.3.1** Areas of Bounded Regions in the Plane (`pp. 916–918`)
+  - **15.3.2** Average Value (`p. 918`)
+  - **Exercises 15.3** (`p. 919`) — **30 questions**
+- **15.4 Double Integrals in Polar Form** (`pp. 919–926`)
+  - **15.4.1** Integrals in Polar Coordinates (`pp. 920–921`)
+  - **15.4.2** Finding Limits of Integration (`pp. 921–922`)
+  - **15.4.3** Changing Cartesian Integrals into Polar Integrals (`pp. 922–923`)
+  - **Exercises 15.4** (`pp. 924–926`) — **52 questions**
+- **15.5 Triple Integrals in Rectangular Coordinates** (`pp. 926–936`)
+  - **15.5.1** Triple Integrals (`pp. 926–927`)
+  - **15.5.2** Volume of a Region in Space (`p. 927`)
+  - **15.5.3** Finding Limits of Integration in the Order dz dy dx (`pp. 927–933`)
+  - **15.5.4** Average Value of a Function in Space (`p. 933`)
+  - **15.5.5** Properties of Triple Integrals (`p. 934`)
+  - **Exercises 15.5** (`pp. 934–936`) — **52 questions**
+- **15.6 Applications** (`pp. 936–946`)
+  - **15.6.1** Masses and First Moments (`pp. 937–938`)
+  - **15.6.2** Moments of Inertia (`pp. 939–941`)
+  - **15.6.3** Probability (`pp. 942–943`)
+  - **15.6.4** Means and Expected Values (`p. 943`)
+  - **Exercises 15.6** (`pp. 944–946`) — **44 questions**
+- **15.7 Triple Integrals in Cylindrical and Spherical Coordinates** (`pp. 946–958`)
+  - **15.7.1** Integration in Cylindrical Coordinates (`pp. 946–948`)
+  - **15.7.2** How to Integrate in Cylindrical Coordinates (`pp. 948–950`)
+  - **15.7.3** Spherical Coordinates and Integration (`pp. 950–952`)
+  - **15.7.4** How to Integrate in Spherical Coordinates (`pp. 952–953`)
+  - **Exercises 15.7** (`pp. 954–958`) — **108 questions**
+- **15.8 Substitutions in Multiple Integrals** (`pp. 958–968`)
+  - **15.8.1** Substitutions in Double Integrals (`pp. 958–963`)
+  - **15.8.2** Substitutions in Triple Integrals (`pp. 963–965`)
+  - **Exercises 15.8** (`pp. 966–968`) — **28 questions**
+- **Questions to Guide Your Review** (`p. 968`) — **11 questions**
+- **Practice Exercises** (`pp. 968–970`) — **54 questions**
+- **Additional and Advanced Exercises** (`pp. 971–972`) — **28 questions**
+- **Technology Application Projects** (`p. 973`)
+
+---
+
+## Chapter 16. Integrals and Vector Fields (`pp. 974–1067`)
+- **16.1 Line Integrals of Scalar Functions** (`pp. 974–981`)
+  - **16.1.1** Additivity (`pp. 976–977`)
+  - **16.1.2** Mass and Moment Calculations (`pp. 977–978`)
+  - **16.1.3** Line Integrals in the Plane (`p. 978`)
+  - **Exercises 16.1** (`pp. 979–981`) — **46 questions**
+- **16.2 Vector Fields and Line Integrals: Work, Circulation, and Flux** (`pp. 981–994`)
+  - **16.2.1** Vector Fields (`pp. 981–982`)
+  - **16.2.2** Gradient Fields (`pp. 982–983`)
+  - **16.2.3** Line Integrals of Vector Fields (`pp. 983–984`)
+  - **16.2.4** Line Integrals with Respect to dx, dy, or dz (`pp. 984–985`)
+  - **16.2.5** Work Done by a Force over a Curve in Space (`pp. 986–988`)
+  - **16.2.6** Flow Integrals and Circulation for Velocity Fields (`pp. 988–989`)
+  - **16.2.7** Flux Across a Simple Closed Plane Curve (`pp. 989–990`)
+  - **Exercises 16.2** (`pp. 991–994`) — **68 questions**
+- **16.3 Path Independence, Conservative Fields, and Potential Functions** (`pp. 994–1005`)
+  - **16.3.1** Path Independence (`pp. 994–995`)
+  - **16.3.2** Assumptions on Curves, Vector Fields, and Domains (`p. 995`)
+  - **16.3.3** Line Integrals in Conservative Fields (`pp. 996–999`)
+  - **16.3.4** Finding Potentials for Conservative Fields (`pp. 999–1001`)
+  - **16.3.5** Exact Differential Forms (`p. 1002`)
+  - **Exercises 16.3** (`pp. 1003–1005`) — **38 questions**
+- **16.4 Green’s Theorem in the Plane** (`pp. 1005–1017`)
+  - **16.4.1** Spin Around an Axis: The k-Component of Curl (`pp. 1005–1008`)
+  - **16.4.2** Divergence (`pp. 1008–1010`)
+  - **16.4.3** Two Forms for Green’s Theorem (`pp. 1010–1012`)
+  - **16.4.4** Using Green’s Theorem to Evaluate Line Integrals (`pp. 1012–1014`)
+  - **Exercises 16.4** (`pp. 1015–1017`) — **52 questions**
+- **16.5 Surfaces and Area** (`pp. 1017–1027`)
+  - **16.5.1** Parametrizations of Surfaces (`pp. 1017–1018`)
+  - **16.5.2** Surface Area (`pp. 1018–1022`)
+  - **16.5.3** Implicit Surfaces (`pp. 1022–1024`)
+  - **Exercises 16.5** (`pp. 1025–1027`) — **56 questions**
+- **16.6 Surface Integrals** (`pp. 1027–1037`)
+  - **16.6.1** Surface Integrals (`pp. 1027–1030`)
+  - **16.6.2** Orientation of a Surface (`p. 1031`)
+  - **16.6.3** Surface Integrals of Vector Fields (`p. 1031`)
+  - **16.6.4** Computing a Surface Integral for a Parametrized Surface (`pp. 1032–1033`)
+  - **16.6.5** Computing a Surface Integral for a Level Surface (`p. 1033`)
+  - **16.6.6** Moments and Masses of Thin Shells (`pp. 1033–1034`)
+  - **Exercises 16.6** (`pp. 1035–1037`) — **50 questions**
+- **16.7 Stokes’ Theorem** (`pp. 1037–1050`)
+  - **16.7.1** The Curl Vector Field (`pp. 1038–1039`)
+  - **16.7.2** Stokes’ Theorem (`pp. 1039–1043`)
+  - **16.7.3** Paddle Wheel Interpretation of ∇: F (`pp. 1043–1046`)
+  - **16.7.4** Stokes’ Theorem for Surfaces with Holes (`p. 1047`)
+  - **16.7.5** An Important Identity (`p. 1047`)
+  - **16.7.6** Conservative Fields and Stokes’ Theorem (`p. 1047`)
+  - **Exercises 16.7** (`pp. 1048–1050`) — **34 questions**
+- **16.8 The Divergence Theorem and a Unified Theory** (`pp. 1050–1062`)
+  - **16.8.1** Divergence in Three Dimensions (`pp. 1050–1051`)
+  - **16.8.2** Divergence Theorem (`pp. 1051–1053`)
+  - **16.8.3** Divergence and the Curl (`pp. 1054–1055`)
+  - **16.8.4** Divergence Theorem for Other Regions (`pp. 1056–1057`)
+  - **16.8.5** Gauss’s Law: One of the Four Great Laws (`p. 1057`)
+  - **16.8.6** of Electromagnetic Theory (`pp. 1057–1058`)
+  - **16.8.7** Continuity Equation of Hydrodynamics (`pp. 1058–1059`)
+  - **16.8.8** Unifying the Integral Theorems (`pp. 1059–1060`)
+  - **Exercises 16.8** (`pp. 1061–1062`) — **36 questions**
+- **Questions to Guide Your Review** (`p. 1063`) — **18 questions**
+- **Practice Exercises** (`pp. 1063–1065`) — **60 questions**
+- **Additional and Advanced Exercises** (`pp. 1066–1067`) — **21 questions**
+- **Technology Application Projects** (`p. 1067`)
+
+---
+
+## Appendices (`pp. 1068–1107`)
+- **A.1 Real Numbers and the Real Line** (`pp. 1068–1073`)
+  - **A.1.1** Real Numbers (`pp. 1068–1069`)
+  - **A.1.2** Intervals (`p. 1070`)
+  - **A.1.3** Solving Inequalities (`pp. 1070–1071`)
+  - **A.1.4** Absolute Value (`pp. 1071–1072`)
+  - **Exercises A.1** (`p. 1073`) — **29 questions**
+- **A.2 Mathematical Induction** (`pp. 1073–1076`)
+  - **A.2.1** Other Starting Integers (`p. 1075`)
+  - **A.2.2** Functions (`p. 1075`)
+  - **Exercises A.2** (`p. 1076`) — **12 questions**
+- **A.3 Lines, Circles, and Parabolas** (`pp. 1076–1085`)
+  - **A.3.1** Cartesian Coordinates in the Plane (`pp. 1076–1077`)
+  - **A.3.2** Increments and Straight Lines (`p. 1077`)
+  - **A.3.3** A.3 Lines, Circles, and Parabolas AP-11 (`pp. 1078–1079`)
+  - **A.3.4** A.3 Lines, Circles, and Parabolas AP-13 (`p. 1080`)
+  - **A.3.5** Parallel and Perpendicular Lines (`p. 1080`)
+  - **A.3.6** Distance and Circles in the Plane (`pp. 1080–1081`)
+  - **A.3.7** A.3 Lines, Circles, and Parabolas AP-15 (`p. 1082`)
+  - **A.3.8** Parabolas (`pp. 1082–1083`)
+  - **A.3.9** Ellipses (`p. 1083`)
+  - **A.3.10** A.3 Lines, Circles, and Parabolas AP-17 (`p. 1084`)
+  - **Exercises A.3** (`pp. 1084–1085`) — **52 questions**
+- **A.4 Proofs of Limit Theorems** (`pp. 1086–1089`)
+  - **A.4.1** A.4 Proofs of Limit Theorems AP-21 (`p. 1088`)
+  - **Exercises A.4** (`pp. 1088–1089`) — **6 questions**
+- **A.5 Commonly Occurring Limits** (`pp. 1089–1090`)
+  - **A.5.1** x n = 0 We need to show that to each e 7 0 there (`p. 1089`)
+  - **A.5.2** A.6 Theory of the Real Numbers AP-23 (`p. 1090`)
+- **A.6 Theory of the Real Numbers** (`pp. 1090–1093`)
+  - **A.6.1** A.6 Theory of the Real Numbers AP-25 (`pp. 1092–1093`)
+- **A.7 Complex Numbers** (`pp. 1093–1101`)
+  - **A.7.1** The Hierarchy of Numbers (`p. 1093`)
+  - **A.7.2** A.7 Complex Numbers AP-27 (`p. 1094`)
+  - **A.7.3** The Complex Numbers (`pp. 1094–1095`)
+  - **A.7.4** A.7 Complex Numbers AP-29 (`p. 1096`)
+  - **A.7.5** Argand Diagrams (`p. 1096`)
+  - **A.7.6** Euler’s Formula (`p. 1096`)
+  - **A.7.7** Products (`p. 1097`)
+  - **A.7.8** Quotients (`p. 1097`)
+  - **A.7.9** A.7 Complex Numbers AP-31 (`p. 1098`)
+  - **A.7.10** Powers (`p. 1098`)
+  - **A.7.11** Roots (`pp. 1098–1099`)
+  - **A.7.12** The Fundamental Theorem of Algebra (`p. 1099`)
+  - **A.7.13** A.7 Complex Numbers AP-33 (`p. 1100`)
+  - **Exercises A.7** (`pp. 1100–1101`) — **30 questions**
+- **A.8 The Distributive Law for Vector Cross Products** (`pp. 1101–1102`)
+  - **A.8.1** A.9 The Mixed Derivative Theorem and the Increment Theorem AP-35 (`p. 1102`)
+- **A.9 The Mixed Derivative Theorem and the Increment Theorem** (`pp. 1102–1107`)
+  - **A.9.1** A.9 The Mixed Derivative Theorem and the Increment Theorem AP-37 (`pp. 1104–1105`)
+  - **A.9.2** A.9 The Mixed Derivative Theorem and the Increment Theorem AP-39 (`pp. 1106–1107`)
+
+---
+
+## Back Matter (`pp. 1108–1212`)
+- **Answers to Odd-Numbered Exercises** (`pp. 1108–1181`)
+- **Applications Index** (`pp. 1182–1183`)
+- **Subject Index** (`pp. 1184–1196`)
+- **A Brief Table of Integrals** (`pp. 1197–1210`)
+- **Credits & Back Cover** (`pp. 1211–1212`)

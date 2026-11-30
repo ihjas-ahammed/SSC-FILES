@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (2014) &mdash; From CS &amp; MA 2014 PYQ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS + MA 2014</span>
+      <span>(100 CS + 17 MA = 117 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 2014 &bull; CS + MA &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Sources: <code>PYQ/CS/CS2014.pdf (Set 1, Set 2 &amp; Set 3)</code> &amp; <code>PYQ/MA/MA2014.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 117 question(s) extracted from GATE CS 2014 (100) and GATE MA 2014 (17) strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>CS Artificial Intelligence:</strong> 5</span> <span><strong>CS Calculus and Optimization:</strong> 6</span> <span><strong>CS Database Management:</strong> 11</span> <span><strong>CS General Aptitude:</strong> 30</span> <span><strong>CS Linear Algebra:</strong> 6</span> <span><strong>CS PDSA:</strong> 30</span> <span><strong>CS Probability and Statistics:</strong> 12</span> <span><strong>MA General Aptitude:</strong> 9</span> <span><strong>MA General Aptitude / Sec 3: Calculus:</strong> 1</span> <span><strong>MA Probability and Statistics:</strong> 3</span> <span><strong>MA Linear Algebra:</strong> 4</span></div>
+    </div>
+
+    <div class="sec-heading">Section 0: General Aptitude (Set 1, Set 2 &amp; Set 3)</div>
+<div class="sec-sub">Verbal Ability, Numerical Ability, and Data Interpretation (Official Syllabus: General Aptitude)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which of the following options is the closest in meaning to the phrase underlined in the sentence below?</p>
+<p>It is fascinating to see life forms <u>cope with</u> varied environmental conditions.</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">adopt to</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">adapt to</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">adept in</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">accept with</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Ability (Idioms & Phrasal Verbs)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the most appropriate word from the options given below to complete the following sentence.</p>
+<p>He could not understand the judges awarding her the first prize, because he thought that her performance was quite __________.</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">superb</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">medium</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">mediocre</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">exhilarating</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Ability (Vocabulary / Contextual Usage)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>In a press meet on the recent scam, the minister said, "The buck stops here". What did the minister convey by the statement?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">He wants all the money</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">He will return the money</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">He will assume final responsibility</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">He will resist all enquiries</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Ability (Idioms & Reading Comprehension)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>If \((z + 1/z)^2 = 98\), compute \((z^2 + 1/z^2)\).</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> 96 (96 to 96) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Algebra & Algebraic Identities</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The roots of \(ax^2 + bx + c = 0\) are real and positive. \(a\), \(b\) and \(c\) are real. Then \(ax^2 + b|x| + c = 0\) has</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">no roots</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">2 real roots</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">3 real roots</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">4 real roots</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Quadratic Equations</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The Palghat Gap (or Palakkad Gap), a region about 30 km wide in the southern part of the Western Ghats in India, is lower than the hilly terrain to its north and south. The exact reasons for the formation of this gap are not clear. It results in the neighbouring regions of Tamil Nadu getting more rainfall from the South West monsoon and the neighbouring regions of Kerala having higher summer temperatures.</p>
+<p>What can be inferred from this passage?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">The Palghat gap is caused by high rainfall and high temperatures in southern Tamil Nadu and Kerala</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">The regions in Tamil Nadu and Kerala that are near the Palghat Gap are low-lying</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">The low terrain of the Palghat Gap has a significant impact on weather patterns in neighbouring parts of Tamil Nadu and Kerala</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Higher summer temperatures result in higher rainfall near the Palghat Gap area</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal &amp; Analytical Aptitude</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Reasoning (Critical Inference)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently, that doctors will be able to eradicate these diseases through early identification and gene therapy.</p>
+<p>On which of the following assumptions does the statement above rely?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Strategies are now available for eliminating psychiatric illnesses</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Certain psychiatric illnesses have a genetic basis</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">All human diseases can be traced back to genes and how they are expressed</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">In the future, genetics will become the only relevant field for identifying psychiatric illnesses</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal &amp; Analytical Aptitude</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Critical Reasoning (Assumptions)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.8<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>Round-trip tickets to a tourist destination are eligible for a discount of 10% on the total fare. In addition, groups of 4 or more get a discount of 5% on the total fare. If the one way single person fare is Rs 100, a group of 5 tourists purchasing round-trip tickets will be charged Rs _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> 850 (850 to 850) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Percentages & Successive Discounts</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.9<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>In a survey, 300 respondents were asked whether they own a vehicle or not. If yes, they were further asked to mention whether they own a car or scooter or both. Their responses are tabulated below. What percent of respondents do not own a scooter?</p>
+<table>
+  <tr><th colspan="2"></th><th>Men</th><th>Women</th></tr>
+  <tr><td rowspan="3"><b>Own vehicle</b></td><td>Car</td><td>40</td><td>34</td></tr>
+  <tr><td>Scooter</td><td>30</td><td>20</td></tr>
+  <tr><td>Both</td><td>60</td><td>46</td></tr>
+  <tr><td colspan="2"><b>Do not own vehicle</b></td><td>20</td><td>50</td></tr>
+</table></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude &amp; Data Interpretation</span> <strong>Key:</strong> 48 (48 to 48) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Data Interpretation (Tabular Data & Sets)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · GA Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>When a point inside of a tetrahedron (a solid with four triangular surfaces) is connected by straight lines to its corners, how many (new) internal planes are created with these lines? _____________</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Spatial Aptitude</span> <strong>Key:</strong> 6 (6 to 6) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Spatial Geometry & Combinatorics</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the most appropriate phrase from the options given below to complete the following sentence.</p>
+<p>India is a post-colonial country because</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">it was a former British colony</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Indian Information Technology professionals have colonized the world</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">India does not follow any colonial practices</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">India has helped other countries gain freedom</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Ability (Sentence Completion)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Who ___________ was coming to see us this evening?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">you said</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">did you say</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">did you say that</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">had you said</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — English Grammar (Interrogative Clauses)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Match the columns.</p>
+<table>
+  <tr><th>Column 1</th><th>Column 2</th></tr>
+  <tr><td>1) eradicate</td><td>P) misrepresent</td></tr>
+  <tr><td>2) distort</td><td>Q) soak completely</td></tr>
+  <tr><td>3) saturate</td><td>R) use</td></tr>
+  <tr><td>4) utilize</td><td>S) destroy utterly</td></tr>
+</table></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">1:S, 2:P, 3:Q, 4:R</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">1:P, 2:Q, 3:R, 4:S</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">1:Q, 2:R, 3:S, 4:P</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">1:S, 2:P, 3:R, 4:Q</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Vocabulary (Synonyms Matching)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>What is the average of all multiples of 10 from 2 to 198?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">90</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">100</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">110</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">120</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Arithmetic Progressions & Averages</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The value of \(\sqrt{12 + \sqrt{12 + \sqrt{12 + \cdots}}}\) is</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">3.464</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">3.932</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">4.000</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">4.444</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Surds & Quadratic Equations</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad is now a Russian territory and has a predominantly Russian population. It is bordered by the Baltic Sea on the north and the countries of Poland to the south and west and Lithuania to the east respectively. Which of the statements below can be inferred from this passage?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Kaliningrad was historically Russian in its ethnic make up</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Kaliningrad is a part of Russia despite it not being contiguous with the rest of Russia</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Koenigsberg was renamed Kaliningrad, as that was its original Russian name</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Poland and Lithuania are on the route from Kaliningrad to the rest of Russia</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal &amp; Analytical Aptitude</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Reasoning (Critical Inference)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The number of people diagnosed with dengue fever (contracted from the bite of a mosquito) in north India is twice the number diagnosed last year. Municipal authorities have concluded that measures to control the mosquito population have failed in this region.</p>
+<p>Which one of the following statements, if true, does <u>not</u> contradict this conclusion?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">A high proportion of the affected population has returned from neighbouring countries where dengue is prevalent</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">More cases of dengue are now reported because of an increase in the Municipal Office’s administrative efficiency</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Many more cases of dengue are being diagnosed this year since the introduction of a new and effective diagnostic test</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">The number of people with malarial fever (also contracted from mosquito bites) has increased this year</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Analytical Aptitude</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Logical & Critical Reasoning</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.8<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>If \(x\) is real and \(|x^2 - 2x + 3| = 11\), then possible values of \(|-x^3 + x^2 - x|\) include</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">2, 4</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">2, 14</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">4, 52</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">14, 52</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Algebra (Absolute Value & Equations)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.9<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students doubled in 2009, by what percent did the number of male students increase in 2009?</p>
+<div class="diagram"><img src="src/2014/s2_ga_q9.png" alt="Set 2 GA Q.9 line graph"></div></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude &amp; Data Interpretation</span> <strong>Key:</strong> 140 (140 to 140) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Data Interpretation (Line Graphs & Ratios)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · GA Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>At what time between \(6\ a.m.\) and \(7\ a.m.\) will the minute hand and hour hand of a clock make an angle closest to \(60^\circ\)?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(6:22\ a.m.\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(6:27\ a.m.\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(6:38\ a.m.\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(6:45\ a.m.\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Clocks & Angular Speed</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>While trying to collect an envelope from under the table, Mr. X fell down and was losing consciousness.</p>
+<p style="margin-left:1.5em;"><u>While trying to collect</u> (I) &hellip; <u>from under</u> (II) &hellip; <u>fell down</u> (III) &hellip; <u>was losing</u> (IV)</p>
+<p>Which one of the above underlined parts of the sentence is NOT appropriate?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">I</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">II</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">III</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">IV</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — English Grammar (Tense & Aspect)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>If she _______________ how to calibrate the instrument, she _______________ done the experiment.</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">knows, will have</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">knew, had</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">had known, could have</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">should have known, would have</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — English Grammar (Conditionals)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the word that is opposite in meaning to the word “coherent”.</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">sticky</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">well-connected</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">rambling</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">friendly</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Vocabulary (Antonyms)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which number does not belong in the series below?</p>
+<p>2, 5, 10, 17, 26, 37, 50, 64</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">17</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">37</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">64</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">26</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Number Series</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The table below has question-wise data on the performance of students in an examination. The marks for each question are also listed. There is no negative or partial marking in the examination.</p>
+<table>
+  <tr><th>Q No.</th><th>Marks</th><th>Answered Correctly</th><th>Answered Wrongly</th><th>Not Attempted</th></tr>
+  <tr><td>1</td><td>2</td><td>21</td><td>17</td><td>6</td></tr>
+  <tr><td>2</td><td>3</td><td>15</td><td>27</td><td>2</td></tr>
+  <tr><td>3</td><td>2</td><td>23</td><td>18</td><td>3</td></tr>
+</table>
+<p>What is the average of the marks obtained by the class in the examination?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">1.34</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">1.74</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">3.02</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">3.91</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude &amp; Data Interpretation</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Data Interpretation & Averages</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A dance programme is scheduled for 10.00 a.m. Some students are participating in the programme and they need to come an hour earlier than the start of the event. These students should be accompanied by a parent. Other students and parents should come in time for the programme. The instruction you think that is appropriate for this is</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Students should come at 9.00 a.m. and parents should come at 10.00 a.m.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Participating students should come at 9.00 a.m. accompanied by a parent, and other parents and students should come by 10.00 a.m.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Students who are not participating should come by 10.00 a.m. and they should not bring their parents. Participating students should come at 9.00 a.m.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Participating students should come before 9.00 a.m. Parents who accompany them should come at 9.00 a.m. All others should come at 10.00 a.m.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal &amp; Analytical Aptitude</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Reasoning & Comprehension</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>By the beginning of the \(20^{\text{th}}\) century, several hypotheses were being proposed, suggesting a paradigm shift in our understanding of the universe. However, the clinching evidence was provided by experimental measurements of the position of a star which was directly behind our sun.</p>
+<p>Which of the following inference(s) may be drawn from the above passage?</p>
+<p>(i) Our understanding of the universe changes based on the positions of stars<br>
+(ii) Paradigm shifts usually occur at the beginning of centuries<br>
+(iii) Stars are important objects in the universe<br>
+(iv) Experimental evidence was important in confirming this paradigm shift</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">(i), (ii) and (iv)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">(iii) only</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">(i) and (iv)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">(iv) only</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal &amp; Analytical Aptitude</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Critical Reasoning (Inference)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.8<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after conversion based on the market exchange rate. During the period 2012-2013 the exchange rate for the USD increased from Rs. 50/ USD to Rs. 60/ USD. India’s GDP in USD during the period 2012-2013</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">increased by 5 %</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">decreased by 13%</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">decreased by 20%</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">decreased by 11%</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Percentages & Ratios</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.9<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students in 2011 and 2012 is equal, what is the ratio of male students in 2012 to male students in 2011?</p>
+<div class="diagram"><img src="src/2014/s3_ga_q9.png" alt="Set 3 GA Q.9 line graph"></div></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">1:1</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">2:1</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">1.5:1</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">2.5:1</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude &amp; Data Interpretation</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Data Interpretation (Line Graphs & Ratios)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · GA Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the equation: \((7526)_8 - (Y)_8 = (4364)_8\), where \((X)_N\) stands for \(X\) to the base \(N\). Find \(Y\).</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">1634</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">1737</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">3142</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">3162</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Number Systems & Base Arithmetic</td></tr>
+</table>
+<div class="sec-heading">Section 1: Probability and Statistics</div>
+<div class="sec-sub">Counting, permutations and combinations, probability, random variables, expectation, conditional probability</div>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>Suppose you break a stick of unit length at a point chosen uniformly at random. Then the expected length of the shorter stick is ________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Continuous Random Variables &amp; Expectation</span> <strong>Key:</strong> 0.24 to 0.27 (Exact: 0.25) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (A First Course in Probability): Ch. 5 Continuous Random Variables (Uniform Distribution & Expectation)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.48<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>Four fair six-sided dice are rolled. The probability that the sum of the results being 22 is \(X / 1296\). The value of \(X\) is ______________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Counting &amp; Discrete Probability</span> <strong>Key:</strong> 10 (10 to 10) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (Probability): Ch. 1–2 Combinatorics & Sample Spaces; Rosen: Ch. 6–8 Generating Functions</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.49<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>A pennant is a sequence of numbers, each number being 1 or 2. An \(n\)-pennant is a sequence of numbers with sum equal to \(n\). For example, \((1,1,2)\) is a 4-pennant. The set of all possible 1-pennants is \(\{(1)\}\), the set of all possible 2-pennants is \(\{(2), (1,1)\}\) and the set of all 3-pennants is \(\{(2,1), (1,1,1), (1,2)\}\). Note that the pennant \((1,2)\) is not the same as the pennant \((2,1)\). The number of 10-pennants is ______________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Counting &amp; Recurrences</span> <strong>Key:</strong> 89 (88.9 to 89.1) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Mathematics): Ch. 6 Counting, Ch. 8 Sec. 8.1–8.2 Recurrence Relations</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.50<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>Let \(S\) denote the set of all functions \(f: \{0,1\}^4 \to \{0,1\}\). Denote by \(N\) the number of functions from \(S\) to the set \(\{0,1\}\). The value of \(\log_2 \log_2 N\) is ______.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Counting &amp; Combinatorics</span> <strong>Key:</strong> 16 (16 to 16) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Mathematics): Ch. 2 Sec. 2.3 Functions & Ch. 6 Counting</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>The security system at an IT office is composed of 10 computers of which exactly four are working. To check whether the system is functional, the officials inspect four of the computers picked at random (without replacement). The system is deemed functional if at least three of the four computers inspected are working. Let the probability that the system is deemed functional be denoted by \(p\). Then \(100p =\) _____________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Discrete Probability &amp; Hypergeometric Distribution</span> <strong>Key:</strong> 11.90 (11.85 to 11.95) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (Probability): Ch. 4 Sec. 4.8.3 Hypergeometric Random Variables</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>Each of the nine words in the sentence <code>"The quick brown fox jumps over the lazy dog"</code> is written on a separate piece of paper. These nine pieces of paper are kept in a box. One of the pieces is drawn at random from the box. The <em>expected</em> length of the word drawn is _____________. (The answer should be rounded to one decimal place.)</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Discrete Random Variables &amp; Expectation</span> <strong>Key:</strong> 3.9 (3.8 to 3.9) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (Probability): Ch. 4 Sec. 4.3 Expected Value</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.48<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>The probability that a given positive integer lying between 1 and 100 (both inclusive) is NOT divisible by 2, 3 or 5 is ______.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Probability Axioms &amp; Inclusion-Exclusion</span> <strong>Key:</strong> 0.26 (0.259 to 0.261) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (Probability): Ch. 2 Axioms of Probability; Rosen: Ch. 8 Inclusion-Exclusion</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.49<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>The number of distinct positive integral factors of 2014 is ____________________________</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Counting</span> <strong>Key:</strong> 8 (8 to 8) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Mathematics): Ch. 4 Number Theory & Ch. 6 Product Rule</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(X\) and \(Y\) be finite sets and \(f: X \to Y\) be a function. Which one of the following statements is TRUE?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">For any subsets \(A\) and \(B\) of \(X\), \(|f(A \cup B)| = |f(A)| + |f(B)|\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">For any subsets \(A\) and \(B\) of \(X\), \(f(A \cap B) = f(A) \cap f(B)\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">For any subsets \(A\) and \(B\) of \(X\), \(|f(A \cap B)| = \min \{|f(A)|, |f(B)|\}\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">For any subsets \(S\) and \(T\) of \(Y\), \(f^{-1}(S \cap T) = f^{-1}(S) \cap f^{-1}(T)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Sets, Functions &amp; Events</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Mathematics): Ch. 2 Sec. 2.1–2.3 Sets and Functions</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.40<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider a hash table with 100 slots. Collisions are resolved using chaining. Assuming simple uniform hashing, what is the probability that the first 3 slots are unfilled after the first 3 insertions?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\((97 \times 97 \times 97)/100^3\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\((99 \times 98 \times 97)/100^3\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\((97 \times 96 \times 95)/100^3\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\((97 \times 96 \times 95)/(3! \times 100^3)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Discrete Probability (Uniform Hashing)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (Probability): Ch. 2–3 Independent Events; CLRS: Ch. 11 Sec. 11.2 Hashing</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.48<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>Let \(S\) be a sample space and two mutually exclusive events \(A\) and \(B\) be such that \(A \cup B = S\). If \(P(\cdot)\) denotes the probability of the event, the maximum value of \(P(A)P(B)\) is ______________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Probability Axioms</span> <strong>Key:</strong> 0.25 (0.25 to 0.25) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (Probability): Ch. 2 Axioms of Probability</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.49<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the set of all functions \(f: \{0,1, \dots ,2014\} \to \{0,1, \dots ,2014\}\) such that \(f\big(f(i)\big) = i\), for all \(0 \le i \le 2014\). Consider the following statements:</p>
+<p>\(P\). For each such function it must be the case that for every \(i\), \(f(i) = i\).<br>
+\(Q\). For each such function it must be the case that for some \(i\), \(f(i) = i\).<br>
+\(R\). Each such function must be onto.</p>
+<p>Which one of the following is CORRECT?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(P, Q\) and \(R\) are true</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Only \(Q\) and \(R\) are true</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Only \(P\) and \(Q\) are true</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Only \(R\) is true</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Probability and Statistics — Counting &amp; Bijections</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Mathematics): Ch. 2 Sec. 2.3 Functions & Ch. 6 Pigeonhole / Parity</td></tr>
+</table>
+<div class="sec-heading">Section 2: Linear Algebra</div>
+<div class="sec-sub">Vector spaces, subspaces, systems of linear equations, determinants, matrices, eigenvalues and eigenvectors</div>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>Consider the following system of equations:</p>
+<div class="code-block">3x + 2y = 1
+4x + 7z = 1
+x + y + z = 3
+x - 2y + 7z = 0</div>
+<p>The number of solutions for this system is __________________</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Linear Algebra — Systems of Linear Equations</span> <strong>Key:</strong> 1 (1 to 1) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (Introduction to Linear Algebra): Ch. 2–3 Elimination & Rank</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>The value of the dot product of the eigenvectors corresponding to any pair of different eigenvalues of a 4-by-4 symmetric positive definite matrix is _____________________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Linear Algebra — Symmetric Matrices &amp; Eigenvectors</span> <strong>Key:</strong> 0 (0 to 0) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (Linear Algebra): Ch. 6 Sec. 6.4–6.5 Symmetric & Positive Definite Matrices</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>If the matrix \(A\) is such that</p>
+<p>\[A = \begin{bmatrix} 2 \\ -4 \\ 7 \end{bmatrix} \begin{bmatrix} 1 & 9 & 5 \end{bmatrix}\]</p>
+<p>then the determinant of \(A\) is equal to ______.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Linear Algebra — Determinants &amp; Matrix Rank</span> <strong>Key:</strong> 0 (0 to 0) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (Linear Algebra): Ch. 5 Determinants & Ch. 3 Rank</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.47<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>The product of the non-zero eigenvalues of the matrix</p>
+<p>\[\begin{bmatrix} 1 & 0 & 0 & 0 & 1 \\ 0 & 1 & 1 & 1 & 0 \\ 0 & 1 & 1 & 1 & 0 \\ 0 & 1 & 1 & 1 & 0 \\ 1 & 0 & 0 & 0 & 1 \end{bmatrix}\]</p>
+<p>is ______.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Linear Algebra — Eigenvalues &amp; Matrix Operations</span> <strong>Key:</strong> 6 (6 to 6) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (Linear Algebra): Ch. 6 Sec. 6.1 Eigenvalues and Eigenvectors</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which one of the following statements is TRUE about every \(n \times n\) matrix with only real eigenvalues?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">If the trace of the matrix is positive and the determinant of the matrix is negative, at least one of its eigenvalues is negative.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">If the trace of the matrix is positive, all its eigenvalues are positive.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">If the determinant of the matrix is positive, all its eigenvalues are positive.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">If the product of the trace and determinant of the matrix is positive, all its eigenvalues are positive.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Linear Algebra — Eigenvalues, Trace &amp; Determinant</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (Linear Algebra): Ch. 6 Sec. 6.1 Eigenvalues (Trace & Determinant)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>If \(V_1\) and \(V_2\) are 4-dimensional subspaces of a 6-dimensional vector space \(V\), then the smallest possible dimension of \(V_1 \cap V_2\) is ______.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Linear Algebra — Vector Spaces &amp; Subspaces</span> <strong>Key:</strong> 2 (2 to 2) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (Linear Algebra): Ch. 3 Vector Spaces and Subspaces (Dimension Formula)</td></tr>
+</table>
+<div class="sec-heading">Section 3: Calculus and Optimization</div>
+<div class="sec-sub">Single-variable calculus: continuity, differentiability, Rolle’s theorem, intermediate value theorem, definite integration</div>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let the function</p>
+<p>\[f(\theta) = \begin{vmatrix} \sin\theta & \cos\theta & \tan\theta \\ \sin(\pi/6) & \cos(\pi/6) & \tan(\pi/6) \\ \sin(\pi/3) & \cos(\pi/3) & \tan(\pi/3) \end{vmatrix}\]</p>
+<p>where \(\theta \in \left[\frac{\pi}{6}, \frac{\pi}{3}\right]\) and \(f'(\theta)\) denote the derivative of \(f\) with respect to \(\theta\). Which of the following statements is/are TRUE?</p>
+<p>(I) There exists \(\theta \in \left(\frac{\pi}{6}, \frac{\pi}{3}\right)\) such that \(f'(\theta) = 0\).<br>
+(II) There exists \(\theta \in \left(\frac{\pi}{6}, \frac{\pi}{3}\right)\) such that \(f'(\theta) \ne 0\).</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">I only</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">II only</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Both I and II</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Neither I nor II</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Calculus and Optimization — Differentiation &amp; Rolle’s Theorem</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus: Ch. 4 Sec. 4.2 Mean Value / Rolle's Theorem; Strang LA: Ch. 5 Determinants</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.46<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>The function \(f(x) = x\sin x\) satisfies the following equation: \(f''(x) + f(x) + t\cos x = 0\). The value of \(t\) is ______.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Calculus and Optimization — Derivatives &amp; Higher-Order Differentiation</span> <strong>Key:</strong> -2 (-2 to -2) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus: Ch. 3 Sec. 3.3–3.5 Derivatives & Product Rule</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.47<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A function \(f(x)\) is continuous in the interval \([0,2]\). It is known that \(f(0) = f(2) = -1\) and \(f(1) = 1\). Which one of the following statements must be true?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">There exists a \(y\) in the interval \((0,1)\) such that \(f(y) = f(y+1)\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">For every \(y\) in the interval \((0,1)\), \(f(y) = f(2-y)\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">The maximum value of the function in the interval \((0,2)\) is \(1\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">There exists a \(y\) in the interval \((0,1)\) such that \(f(y) = -f(2-y)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Calculus and Optimization — Continuity &amp; Intermediate Value Theorem</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus: Ch. 2 Sec. 2.5 Continuity & Intermediate Value Theorem</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A non-zero polynomial \(f(x)\) of degree 3 has roots at \(x = 1\), \(x = 2\) and \(x = 3\). Which one of the following must be TRUE?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(f(0)f(4) < 0\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(f(0)f(4) > 0\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(f(0) + f(4) > 0\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(f(0) + f(4) < 0\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Calculus and Optimization — Functions of a Single Variable</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus: Ch. 1–2 Polynomial Functions & Roots</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>If \(\int_0^{2\pi} |x\sin x|\,dx = k\pi\), then the value of \(k\) is equal to ______.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Calculus and Optimization — Definite Integration</span> <strong>Key:</strong> 4 (4 to 4) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus: Ch. 5 Definite Integrals & Ch. 8 Integration by Parts</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.47<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The value of the integral given below is</p>
+<p>\[\int_0^\pi x^2 \cos x\,dx\]</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(-2\pi\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(\pi\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(-\pi\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(2\pi\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Calculus and Optimization — Definite Integration</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus: Ch. 8 Sec. 8.2 Integration by Parts</td></tr>
+</table>
+<div class="sec-heading">Section 4: Programming, Data Structures and Algorithms</div>
+<div class="sec-sub">Programming &amp; recursion, stacks, queues, trees, binary heaps, hash tables, searching &amp; sorting, asymptotics, graphs, BFS, DFS, topological sort</div>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(G=(V,E)\) be a directed graph where \(V\) is the set of vertices and \(E\) the set of edges. Then which one of the following graphs has the same strongly connected components as \(G\)?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(G_1 = (V, E_1)\) where \(E_1 = \{(u, v) \mid (u, v) \notin E\}\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(G_2 = (V, E_2)\) where \(E_2 = \{(u, v) \mid (v, u) \in E\}\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(G_3 = (V, E_3)\) where \(E_3 = \{(u, v) \mid \text{there is a path of length } \le 2 \text{ from } u \text{ to } v \text{ in } E\}\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(G_4 = (V_4, E)\) where \(V_4\) is the set of vertices in \(G\) which are not isolated</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Directed Graphs &amp; Strongly Connected Components</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 22 Sec. 22.5 Strongly Connected Components (Graph Transpose)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.11<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(G\) be a graph with \(n\) vertices and \(m\) edges. What is the tightest upper bound on the running time of Depth First Search on \(G\), when \(G\) is represented as an adjacency matrix?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(\Theta(n)\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(\Theta(n + m)\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(\Theta(n^2)\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(\Theta(m^2)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Graph Representation &amp; DFS Complexity</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 22 Sec. 22.1 & 22.3 Graph Representations and DFS</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.12<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>Consider a rooted \(n\) node binary tree represented using pointers. The best upper bound on the time required to determine the number of subtrees having exactly 4 nodes is \(O(n^a \log^b n)\). Then the value of \(a + 10b\) is ____________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Binary Trees &amp; Asymptotic Time Complexity</span> <strong>Key:</strong> 1 (1 to 1) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 10.4 & Ch. 12 Binary Trees; Weiss: Ch. 4 Trees</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.13<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the directed graph given below.</p>
+<div class="diagram"><img src="src/2014/s1_q13.png" alt="Set 1 Q.13 directed graph P Q R S"></div>
+<p>Which one of the following is TRUE?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">The graph does not have any topological ordering.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Both PQRS and SRQP are topological orderings.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Both PSRQ and SPRQ are topological orderings.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">PSRQ is the only topological ordering.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Directed Acyclic Graphs &amp; Topological Sort</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 22 Sec. 22.4 Topological Sort; Weiss: Ch. 9.2</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(P\) be a quicksort program to sort numbers in ascending order using the first element as the pivot. Let \(t_1\) and \(t_2\) be the number of comparisons made by \(P\) for the inputs <code>[1 2 3 4 5]</code> and <code>[4 1 5 3 2]</code> respectively. Which one of the following holds?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(t_1 = 5\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(t_1 < t_2\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(t_1 > t_2\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(t_1 = t_2\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Sorting Algorithms (Quicksort)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 7 Quicksort; Weiss: Ch. 7 Sec. 7.7</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.37<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>There are 5 bags labeled 1 to 5. All the coins in a given bag have the same weight. Some bags have coins of weight 10 gm, others have coins of weight 11 gm. I pick 1, 2, 4, 8, 16 coins respectively from bags 1 to 5. Their total weight comes out to 323 gm. Then the product of the labels of the bags having 11 gm coins is ___.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Algorithmic Problem Solving (Binary Representation)</span> <strong>Key:</strong> 12 (12 to 12) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen: Ch. 4 Binary Representation / Algorithmic Puzzles</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.39<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>The minimum number of comparisons required to find the minimum and the maximum of 100 numbers is _________________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Order Statistics (Simultaneous Minimum &amp; Maximum)</span> <strong>Key:</strong> 148 (147.1 to 148.1) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 9 Sec. 9.1 Minimum and Maximum</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.40<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider a hash table with 9 slots. The hash function is \(h(k) = k \bmod 9\). The collisions are resolved by chaining. The following 9 keys are inserted in the order: 5, 28, 19, 15, 20, 33, 12, 17, 10. The maximum, minimum, and average chain lengths in the hash table, respectively, are</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">3, 0, and 1</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">3, 3, and 3</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">4, 0, and 1</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">3, 0, and 2</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Hash Tables &amp; Collision Resolution (Chaining)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 11 Sec. 11.2 Hash Tables; Weiss: Ch. 5</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.41<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following C function in which <code>size</code> is the number of elements in the array <code>E</code>:</p>
+<div class="code-block">int MyX(int *E, unsigned int size)
+{
+  int Y = 0;
+  int Z;
+  int i, j, k;
+
+  for(i = 0; i &lt; size; i++)
+      Y = Y + E[i];
+
+  for(i = 0; i &lt; size; i++)
+      for(j = i; j &lt; size; j++)
+      {
+         Z = 0;
+         for(k = i; k &lt;= j; k++)
+             Z = Z + E[k];
+         if (Z &gt; Y)
+             Y = Z;
+      }
+  return Y;
+}</div>
+<p>The value returned by the function <code>MyX</code> is the</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">maximum possible sum of elements in any sub-array of array E.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">maximum element in any sub-array of array E.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">sum of the maximum elements in all possible sub-arrays of array E.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">the sum of all the elements in the array E.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Programming &amp; Array Algorithms</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 4 Sec. 4.1 Maximum-Subarray Problem; Weiss: Ch. 2</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.42<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following pseudo code. What is the total number of multiplications to be performed?</p>
+<div class="code-block">   D = 2
+ for i = 1 to n do
+     for j = i to n do
+         for k = j + 1 to n do
+             D = D * 3</div></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Half of the product of the 3 consecutive integers.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">One-third of the product of the 3 consecutive integers.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">One-sixth of the product of the 3 consecutive integers.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">None of the above.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Loop Analysis &amp; Asymptotic Counting</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 2–3 Analysis of Algorithms; Weiss: Ch. 2</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.51<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>Consider an undirected graph \(G\) where self-loops are not allowed. The vertex set of \(G\) is \(\{(i,j): 1 \le i \le 12, 1 \le j \le 12\}\). There is an edge between \((a,b)\) and \((c,d)\) if \(|a - c| \le 1\) and \(|b - d| \le 1\). The number of edges in this graph is __________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Intro Graph Theory</span> <strong>Key:</strong> 506 (506 to 506) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen: Ch. 10 Sec. 10.1–10.2 Graphs & Handshaking Theorem</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.52<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>An ordered \(n\)-tuple \((d_1, d_2, \dots, d_n)\) with \(d_1 \ge d_2 \ge \dots \ge d_n\) is called <em>graphic</em> if there exists a simple undirected graph with \(n\) vertices having degrees \(d_1, d_2, \dots, d_n\) respectively. Which of the following 6-tuples is NOT graphic?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">(1, 1, 1, 1, 1, 1)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">(2, 2, 2, 2, 2, 2)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">(3, 3, 3, 1, 0, 0)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">(3, 2, 1, 1, 1, 0)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Intro Graph Theory (Degree Sequences)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen: Ch. 10 Sec. 10.2 Graph Models & Degree Sequences</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>The maximum number of edges in a bipartite graph on 12 vertices is __________________________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Intro Graph Theory (Bipartite Graphs)</span> <strong>Key:</strong> 36 (36 to 36) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen: Ch. 10 Sec. 10.2 Bipartite Graphs; CLRS: App. B.4</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.12<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A priority queue is implemented as a Max-Heap. Initially, it has 5 elements. The level-order traversal of the heap is: 10, 8, 5, 3, 2. Two new elements 1 and 7 are inserted into the heap in that order. The level-order traversal of the heap after the insertion of the elements is:</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">10, 8, 7, 3, 2, 1, 5</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">10, 8, 7, 2, 3, 1, 5</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">10, 8, 7, 1, 2, 3, 5</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">10, 8, 7, 5, 3, 2, 1</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Binary Heaps (Max-Heap)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 6 Heapsort & Priority Queues; Weiss: Ch. 6</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.13<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which one of the following correctly determines the solution of the recurrence relation with \(T(1) = 1\)?</p>
+<p>\[T(n) = 2T\!\left(\frac{n}{2}\right) + \log n\]</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(\Theta(n)\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(\Theta(n\log n)\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(\Theta(n^2)\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(\Theta(\log n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Recurrence Relations &amp; Asymptotic Analysis</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 4 Sec. 4.5 Master Method</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the tree arcs of a BFS traversal from a source node <code>W</code> in an unweighted, connected, undirected graph. The tree <code>T</code> formed by the tree arcs is a data structure for computing</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">the shortest path between every pair of vertices.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">the shortest path from W to every vertex in the graph.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">the shortest paths from W to only those nodes that are leaves of T.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">the longest path in the graph.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Breadth First Search &amp; Shortest Paths</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 22 Sec. 22.2 Breadth-First Search</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.39<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>Consider the expression tree shown. Each leaf represents a numerical value, which can either be 0 or 1. Over all possible choices of the values at the leaves, the maximum possible value of the expression represented by the tree is ___.</p>
+<div class="diagram"><img src="src/2014/s2_q39.png" alt="Set 2 Q.39 expression tree"></div></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Trees (Expression Trees)</span> <strong>Key:</strong> 6 (6 to 6) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Weiss: Ch. 4 Sec. 4.2.2 Expression Trees</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.40<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>Consider the following function</p>
+<div class="code-block">double f(double x){
+   if( abs(x*x - 3) &lt; 0.01) return x;
+   else return f(x/2 + 1.5/x);
+}</div>
+<p>Give a value <code>q</code> (to 2 decimals) such that <code>f(q)</code> will return <code>q</code>: _____.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Recursion &amp; Control Flow</span> <strong>Key:</strong> 1.73 (1.72 to 1.74) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Weiss: Ch. 1 Recursion; Guttag: Ch. 4 Functions and Recursion</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.41<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Suppose a stack implementation supports an instruction <code>REVERSE</code>, which reverses the order of elements on the stack, in addition to the <code>PUSH</code> and <code>POP</code> instructions. Which one of the following statements is TRUE with respect to this modified stack?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">A queue cannot be implemented using this stack.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">A queue can be implemented where ENQUEUE takes a single instruction and DEQUEUE takes a sequence of two instructions.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">A queue can be implemented where ENQUEUE takes a sequence of three instructions and DEQUEUE takes a single instruction.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">A queue can be implemented where both ENQUEUE and DEQUEUE take a single instruction each.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Stacks and Queues</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 10 Sec. 10.1 Stacks and Queues; Weiss: Ch. 3</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.51<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>A cycle on \(n\) vertices is isomorphic to its complement. The value of \(n\) is _____.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Intro Graph Theory (Isomorphism)</span> <strong>Key:</strong> 5 (5 to 5) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen: Ch. 10 Sec. 10.4 Isomorphism of Graphs</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let <code>A</code> be a square matrix of size \(n \times n\). Consider the following pseudocode. What is the expected output?</p>
+<div class="code-block">C = 100;
+for i = 1 to n do
+  for j = 1 to n do
+    {
+     Temp = A[i][j] + C;
+     A[i][j] = A[j][i];
+     A[j][i] = Temp - C;
+    }
+for i = 1 to n do
+  for j = 1 to n do
+     output (A[i][j]);</div></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">The matrix A itself</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Transpose of the matrix A</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Adding 100 to the upper diagonal elements and subtracting 100 from lower diagonal elements of A</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Programming &amp; Arrays (Matrices)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Guttag / Kernighan & Ritchie: Arrays & Control Flow</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.11<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>The minimum number of arithmetic operations required to evaluate the polynomial \(P(X) = X^5 + 4X^3 + 6X + 5\) for a given value of \(X\), using only one temporary variable is ______.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Algorithmic Complexity (Polynomial Evaluation)</span> <strong>Key:</strong> 7 (7 to 7) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 2 / Horner's Rule; Weiss: Ch. 2</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.12<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the following rooted tree with the vertex labeled <code>P</code> as the root:</p>
+<div class="diagram"><img src="src/2014/s3_q12.png" alt="Set 3 Q.12 rooted tree P"></div>
+<p>The order in which the nodes are visited during an in-order traversal of the tree is</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">SQPTRWUV</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">SQPTUWRV</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">SQPTWUVR</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">SQPTRUWV</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Trees &amp; Traversals</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Weiss: Ch. 4 Trees & Tree Traversals; Rosen: Ch. 11</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.13<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>Suppose depth first search is executed on the graph below starting at some unknown vertex. Assume that a recursive call to visit a vertex is made only after first checking that the vertex has not been visited earlier. Then the maximum possible recursion depth (including the initial call) is _________.</p>
+<div class="diagram"><img src="src/2014/s3_q13.png" alt="Set 3 Q.13 graph for DFS"></div></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Depth First Search</span> <strong>Key:</strong> 19 (19 to 19) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 22 Sec. 22.3 Depth-First Search</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>You have an array of \(n\) elements. Suppose you implement quicksort by always choosing the central element of the array as the pivot. Then the tightest upper bound for the worst case performance is</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(O(n^2)\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(O(n\log n)\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(\Theta(n\log n)\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(O(n^3)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Sorting Algorithms (Quicksort)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 7 Quicksort; Weiss: Ch. 7.7</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.39<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem"><p>Suppose we have a balanced binary search tree \(T\) holding \(n\) numbers. We are given two numbers \(L\) and \(H\) and wish to sum up all the numbers in \(T\) that lie between \(L\) and \(H\). Suppose there are \(m\) such numbers in \(T\). If the tightest upper bound on the time to compute the sum is \(O(n^a \log^b n + m^c \log^d n)\), the value of \(a + 10b + 100c + 1000d\) is ____.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Binary Search Trees (Range Queries)</span> <strong>Key:</strong> 110 (110 to 110) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 12 & Ch. 14 Binary Search Trees; Weiss: Ch. 4</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.41<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the pseudocode given below. The function <code>DoSomething()</code> takes as argument a pointer to the root of an arbitrary tree represented by the <em>leftMostChild-rightSibling</em> representation. Each node of the tree is of type <code>treeNode</code>.</p>
+<div class="code-block">typedef struct treeNode* treeptr;
+
+struct treeNode
+{
+       treeptr leftMostChild, rightSibling;
+};
+
+int DoSomething (treeptr tree)
+{
+   int value=0;
+   if (tree != NULL) {
+     if (tree-&gt;leftMostChild == NULL)
+         value = 1;
+     else
+         value = DoSomething(tree-&gt;leftMostChild);
+     value = value + DoSomething(tree-&gt;rightSibling);
+   }
+   return(value);
+}</div>
+<p>When the pointer to the root of a tree is passed as the argument to <code>DoSomething</code>, the value returned by the function corresponds to the</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">number of internal nodes in the tree.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">height of the tree.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">number of nodes without a right sibling in the tree.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">number of leaf nodes in the tree.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Trees &amp; Recursive Traversal</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: Ch. 10 Sec. 10.4 Representing Rooted Trees; Weiss: Ch. 4</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.42<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the C function given below. Assume that the array <code>listA</code> contains <code>n (&gt; 0)</code> elements, sorted in ascending order.</p>
+<div class="code-block">int ProcessArray(int *listA, int x, int n)
+{
+  int i, j, k;
+  i = 0;
+  j = n-1;
+  do {
+       k = (i+j)/2;
+       if (x &lt;= listA[k])
+           j = k-1;
+       if (listA[k] &lt;= x)
+           i = k+1;
+      }while (i &lt;= j);
+
+  if (listA[k] == x)
+      return(k);
+  else
+      return -1;
+}</div>
+<p>Which one of the following statements about the function <code>ProcessArray</code> is CORRECT?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">It will run into an infinite loop when x is not in listA.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">It is an implementation of binary search.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">It will always find the maximum element in listA.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">It will return −1 even when x is present in listA.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Searching (Binary Search)</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Weiss: Ch. 2 Binary Search; CLRS: Ch. 2</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.51<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>If \(G\) is a forest with \(n\) vertices and \(k\) connected components, how many edges does \(G\) have?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(\lfloor n/k \rfloor\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(\lceil n/k \rceil\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(n - k\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(n - k + 1\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Trees &amp; Forests</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS: App. B.5 Trees; Rosen: Ch. 11 Trees & Forests</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.52<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let \(\delta\) denote the minimum degree of a vertex in a graph. For all planar graphs on \(n\) vertices with \(\delta \ge 3\), which one of the following is TRUE?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">In any planar embedding, the number of faces is at least \(\frac{n}{2} + 2\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">In any planar embedding, the number of faces is less than \(\frac{n}{2} + 2\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">There is a planar embedding in which the number of faces is less than \(\frac{n}{2} + 2\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">There is a planar embedding in which the number of faces is at most \(\frac{n}{\delta + 1}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">PDSA — Intro Graph Theory (Planar Graphs)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen: Ch. 10 Sec. 10.7 Planar Graphs (Euler's Formula)</td></tr>
+</table>
+<div class="sec-heading">Section 5: Database Management and Warehousing</div>
+<div class="sec-sub">Relational model, keys, functional dependencies, normal forms, relational algebra, SQL, integrity constraints</div>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.21<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the relation scheme \(R = (E, F, G, H, I, J, K, L, M, N)\) and the set of functional dependencies \(\{\{E, F\} \to \{G\},\ \{F\} \to \{I, J\},\ \{E, H\} \to \{K, L\},\ \{K\} \to \{M\},\ \{L\} \to \{N\}\}\) on \(R\). What is the key for \(R\)?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(\{E, F\}\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(\{E, F, H\}\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(\{E, F, H, K, L\}\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(\{E\}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — Functional Dependencies &amp; Keys</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 7 Sec. 7.4 Functional-Dependency Theory; Elmasri & Navathe: Ch. 14</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.22<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Given the following statements:</p>
+<p><strong>S1:</strong> A foreign key declaration can always be replaced by an equivalent check assertion in SQL.</p>
+<p><strong>S2:</strong> Given the table <code>R(a,b,c)</code> where <code>a</code> and <code>b</code> together form the primary key, the following is a valid table definition.</p>
+<div class="code-block">CREATE TABLE S (
+a INTEGER,
+d INTEGER,
+e INTEGER,
+PRIMARY KEY (d),
+FOREIGN KEY (a) references R)</div>
+<p>Which one of the following statements is CORRECT?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">S1 is TRUE and S2 is FALSE.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Both S1 and S2 are TRUE.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">S1 is FALSE and S2 is TRUE.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Both S1 and S2 are FALSE.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — SQL &amp; Integrity Constraints</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 4 Sec. 4.4 Integrity Constraints; Elmasri & Navathe: Ch. 6</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.30<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Given the following two statements:</p>
+<p><strong>S1:</strong> Every table with two single-valued attributes is in 1NF, 2NF, 3NF and BCNF.<br>
+<strong>S2:</strong> <code>AB&rarr;C, D&rarr;E, E&rarr;C</code> is a minimal cover for the set of functional dependencies <code>AB&rarr;C, D&rarr;E, AB&rarr;E, E&rarr;C</code>.</p>
+<p>Which one of the following is CORRECT?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">S1 is TRUE and S2 is FALSE.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Both S1 and S2 are TRUE.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">S1 is FALSE and S2 is TRUE.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Both S1 and S2 are FALSE.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — Normal Forms &amp; Canonical/Minimal Cover</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 7 Sec. 7.3–7.4 Normal Forms & Canonical Cover; Elmasri & Navathe: Ch. 14–15</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.54<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Given the following schema:</p>
+<div class="code-block">employees(emp-id, first-name, last-name, hire-date,
+               dept-id, salary)
+
+departments(dept-id, dept-name, manager-id, location-id)</div>
+<p>You want to display the last names and hire dates of all latest hires in their respective departments in the location ID 1700. You issue the following query:</p>
+<div class="code-block">SQL&gt;SELECT last-name, hire-date
+    FROM employees
+    WHERE (dept-id, hire-date) IN
+    (SELECT dept-id, MAX(hire-date)
+    FROM employees JOIN departments USING(dept-id)
+    WHERE location-id = 1700
+    GROUP BY dept-id);</div>
+<p>What is the outcome?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">It executes but does not give the correct result.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">It executes and gives the correct result.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">It generates an error because of pairwise comparison.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">It generates an error because the GROUP BY clause cannot be used with table joins in a sub-query.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — SQL (Nested Subqueries &amp; Joins)</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 3–4 SQL Nested Subqueries & Joins; Elmasri & Navathe: Ch. 6–7</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.21<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>The maximum number of superkeys for the relation schema <code>R(E,F,G,H)</code> with <code>E</code> as the key is _____.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — Relational Model (Superkeys)</span> <strong>Key:</strong> 8 (8 to 8) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 2 Sec. 2.3 Keys; Elmasri & Navathe: Ch. 5</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.22<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem"><p>Given an instance of the <code>STUDENTS</code> relation as shown below:</p>
+<table>
+  <tr><th>StudentID</th><th>StudentName</th><th>StudentEmail</th><th>StudentAge</th><th>CPI</th></tr>
+  <tr><td>2345</td><td>Shankar</td><td>shankar@math</td><td>X</td><td>9.4</td></tr>
+  <tr><td>1287</td><td>Swati</td><td>swati@ee</td><td>19</td><td>9.5</td></tr>
+  <tr><td>7853</td><td>Shankar</td><td>shankar@cse</td><td>19</td><td>9.4</td></tr>
+  <tr><td>9876</td><td>Swati</td><td>swati@mech</td><td>18</td><td>9.3</td></tr>
+  <tr><td>8765</td><td>Ganesh</td><td>ganesh@civil</td><td>19</td><td>8.7</td></tr>
+</table>
+<p>For <code>(StudentName, StudentAge)</code> to be a key for this instance, the value <code>X</code> should NOT be equal to ___________________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — Relational Model &amp; Keys</span> <strong>Key:</strong> 19 (19 to 19) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 2 Sec. 2.3 Keys; Elmasri & Navathe: Ch. 5</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.54<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>SQL allows duplicate tuples in relations, and correspondingly defines the multiplicity of tuples in the result of joins. Which one of the following queries always gives the same answer as the nested query shown below:</p>
+<div class="code-block">select * from R where a in (select S.a from S)</div></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem"><code>select R.* from R, S where R.a=S.a</code></td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem"><code>select distinct R.* from R,S where R.a=S.a</code></td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem"><code>select R.* from R,(select distinct a from S) as S1 where R.a=S1.a</code></td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem"><code>select R.* from R,S where R.a=S.a and is unique R</code></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — SQL (Multisets &amp; Duplicates)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 3 Sec. 3.4 & 3.8 Duplicates and Nested Subqueries</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.21<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>What is the optimized version of the relation algebra expression \(\pi_{A1}(\pi_{A2}(\sigma_{F1}(\sigma_{F2}(r))))\), where \(A1, A2\) are sets of attributes in \(r\) with \(A1 \subset A2\) and \(F1, F2\) are Boolean expressions based on the attributes in \(r\)?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(\pi_{A1}(\sigma_{(F1 \land F2)}(r))\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(\pi_{A1}(\sigma_{(F1 \lor F2)}(r))\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(\pi_{A2}(\sigma_{(F1 \land F2)}(r))\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(\pi_{A2}(\sigma_{(F1 \lor F2)}(r))\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — Relational Algebra</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 2.6 & Ch. 16 Equivalence of Relational Algebra Expressions; Elmasri & Navathe: Ch. 8</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.22<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A <em>prime attribute</em> of a relation scheme \(R\) is an attribute that appears</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">in all candidate keys of \(R\).</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">in some candidate key of \(R\).</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">in a foreign key of \(R\).</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">only in the primary key of \(R\).</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — Normalization &amp; Keys</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 7 Sec. 7.3.2 Third Normal Form; Elmasri & Navathe: Ch. 14</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.30<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the relational schema given below, where <code>eId</code> of the relation <code>dependent</code> is a foreign key referring to <code>empId</code> of the relation <code>employee</code>. Assume that every employee has at least one associated dependent in the <code>dependent</code> relation.</p>
+<p><code>employee (<u>empId</u>, empName, empAge)</code><br>
+<code>dependent(<u>depId</u>, <u>eId</u>, depName, depAge)</code></p>
+<p>Consider the following relational algebra query:</p>
+<p>\[\Pi_{\text{empId}}(\text{employee}) - \Pi_{\text{empId}}\big(\text{employee} \bowtie_{(\text{empId} = \text{eId}) \land (\text{empAge} \le \text{depAge})} \text{dependent}\big)\]</p>
+<p>The above query evaluates to the set of <code>empId</code>s of employees whose age is greater than that of</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">some dependent.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">all dependents.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">some of his/her dependents.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">all of his/her dependents.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — Relational Algebra</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 2 Sec. 2.6 Relational Algebra; Elmasri & Navathe: Ch. 8</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.54<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following relational schema:</p>
+<p><code>employee(<u>empId</u>,empName,empDept)</code><br>
+<code>customer(<u>custId</u>,custName,salesRepId,rating)</code></p>
+<p><code>salesRepId</code> is a foreign key referring to <code>empId</code> of the <code>employee</code> relation. Assume that each employee makes a sale to at least one customer. What does the following query return?</p>
+<div class="code-block">SELECT empName
+FROM employee E
+WHERE NOT EXISTS (SELECT custId
+                  FROM customer C
+                  WHERE C.salesRepId = E.empId
+                  AND C.rating &lt;&gt; 'GOOD');</div></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Names of all the employees with at least one of their customers having a ‘GOOD’ rating.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Names of all the employees with at most one of their customers having a ‘GOOD’ rating.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Names of all the employees with none of their customers having a ‘GOOD’ rating.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Names of all the employees with all their customers having a ‘GOOD’ rating.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Database Management — SQL (NOT EXISTS / Division)</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz: Ch. 3 Sec. 3.8 Nested Subqueries; Elmasri & Navathe: Ch. 7</td></tr>
+</table>
+<div class="sec-heading">Section 7: Artificial Intelligence</div>
+<div class="sec-sub">Knowledge representation &amp; reasoning: propositional logic and first-order predicate logic</div>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the statement</p>
+<p style="text-align:center;">“Not all that glitters is gold”</p>
+<p>Predicate \(glitters(x)\) is true if \(x\) glitters and predicate \(gold(x)\) is true if \(x\) is gold. Which one of the following logical formulae represents the above statement?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(\forall x:\ glitters(x) \Rightarrow \neg gold(x)\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(\forall x:\ gold(x) \Rightarrow glitters(x)\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(\exists x:\ gold(x) \land \neg glitters(x)\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(\exists x:\ glitters(x) \land \neg gold(x)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Artificial Intelligence — First-Order Predicate Logic</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell & Norvig (AIMA): Ch. 8 First-Order Logic; Rosen: Ch. 1.4–1.5</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 1 · CS Q.53<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Which one of the following propositional logic formulas is TRUE when exactly two of \(p\), \(q\), and \(r\) are TRUE?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(((p \leftrightarrow q) \land r) \lor (p \land q \land \sim r)\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\((\sim (p \leftrightarrow q) \land r) \lor (p \land q \land \sim r)\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(((p \to q) \land r) \lor (p \land q \land \sim r)\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\((\sim (p \leftrightarrow q) \land r) \land (p \land q \land \sim r)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Artificial Intelligence — Propositional Logic</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell & Norvig (AIMA): Ch. 7 Logical Agents; Rosen: Ch. 1.1–1.3</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 2 · CS Q.53<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Which one of the following Boolean expressions is NOT a tautology?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(((a \to b) \land (b \to c)) \to (a \to c)\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\((a \leftrightarrow c) \to (\sim b \to (a \land c))\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\((a \land b \land c) \to (c \lor a)\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(a \to (b \to a)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Artificial Intelligence — Propositional Logic (Tautologies)</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell & Norvig (AIMA): Ch. 7 Propositional Logic; Rosen: Ch. 1.3</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the following statements:</p>
+<div class="code-block">P: Good mobile phones are not cheap
+Q: Cheap mobile phones are not good
+
+L: P implies Q
+M: Q implies P
+N: P is equivalent to Q</div>
+<p>Which one of the following about L, M, and N is CORRECT?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Only L is TRUE.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Only M is TRUE.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Only N is TRUE.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">L, M and N are TRUE.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Artificial Intelligence — Propositional Logic (Equivalence)</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell & Norvig (AIMA): Ch. 7 Propositional Logic; Rosen: Ch. 1.1 Contrapositives</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Set 3 · CS Q.53<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The CORRECT formula for the sentence, “not all rainy days are cold” is</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">\(\forall d\ (\text{Rainy}(d) \land \sim\text{Cold}(d))\)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">\(\forall d\ (\sim\text{Rainy}(d) \to \text{Cold}(d))\)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">\(\exists d\ (\sim\text{Rainy}(d) \to \text{Cold}(d))\)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">\(\exists d\ (\text{Rainy}(d) \land \sim\text{Cold}(d))\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Artificial Intelligence — First-Order Predicate Logic</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell & Norvig (AIMA): Ch. 8 First-Order Logic; Rosen: Ch. 1.4–1.5</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2014 — 1-MARK TECHNICAL QUESTIONS (Q.1–Q.25)</div>
+    <div class="sec-sub">Multiple-Choice &amp; Numerical Answer Questions (3 DA-relevant 1-mark questions from <code>MA2014.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.11<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $Z \sim N(0, 1)$ be a random variable. Then the value of $E[\max\{Z, 0\}]$ is</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\dfrac{1}{\sqrt{\pi}}$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\sqrt{\dfrac{2}{\pi}}$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\dfrac{1}{\sqrt{2\pi}}$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\dfrac{1}{\pi}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Standard Normal Distribution &amp; Expectation</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.4: The Normal Random Variable</em> (pp. 206&ndash;215).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.17<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $A \in M_3(\mathbb{R})$ be such that $\det(A - I) = 0$, where $I$ denotes the $3 \times 3$ identity matrix. If the $\operatorname{trace}(A) = 13$ and $\det(A) = 32$, then the sum of squares of the eigenvalues of $A$ is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues, Trace &amp; Determinant</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.1: Introduction to Eigenvalues</em> (pp. 294&ndash;308).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.19<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $V$ be a real inner product space of dimension $10$. Let $x, y \in V$ be non-zero vectors such that $\langle x, y \rangle = 0$. Then the dimension of $\{x\}^\perp \cap \{y\}^\perp$ is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Inner Products, Orthogonality &amp; Dimension</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.5 &amp; Ch 4.1: Dimensions &amp; Orthogonality of Subspaces</em> (pp. 179&ndash;194, 206&ndash;215).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2014 — 2-MARK TECHNICAL QUESTIONS (Q.26–Q.55)</div>
+    <div class="sec-sub">Multiple-Choice &amp; Numerical Answer Questions (4 DA-relevant 2-mark questions from <code>MA2014.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.36<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The time to failure, in months, of light bulbs manufactured at two plants A and B obey the exponential distribution with means $6$ and $2$ months respectively. Plant B produces four times as many bulbs as plant A does. Bulbs from these plants are indistinguishable. They are mixed and sold together. Given that a bulb purchased at random is working after $12$ months, the probability that it was manufactured at plant A is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Bayes' Theorem &amp; Exponential Distribution</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 3.3 &amp; Ch 5.5: Bayes' Formula &amp; Exponential RVs</em> (pp. 88&ndash;101, 216&ndash;224).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.37<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $X, Y$ be continuous random variables with joint density function<br>
+$$f_{X,Y}(x, y) = \begin{cases} e^{-y}(1 - e^{-x}) &amp; \text{if } 0 &lt; x &lt; y &lt; \infty \\ e^{-x}(1 - e^{-y}) &amp; \text{if } 0 &lt; y \le x &lt; \infty \end{cases}$$<br>
+The value of $E[X + Y]$ is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Joint Continuous RVs &amp; Expectation</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 6.1 &amp; Ch 7.2: Joint Distribution Functions &amp; Expectation of Sums</em> (pp. 245&ndash;255, 308&ndash;325).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.39<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $X = \begin{bmatrix} 2 &amp; 0 &amp; -3 \\ 3 &amp; -1 &amp; -3 \\ 0 &amp; 0 &amp; -1 \end{bmatrix}$. A matrix $P$ such that $P^{-1} X P$ is a diagonal matrix, is</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix}$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\begin{bmatrix} -1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix}$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\begin{bmatrix} 1 &amp; -1 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix}$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\begin{bmatrix} -1 &amp; -1 &amp; 1 \\ 0 &amp; -1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues, Eigenvectors &amp; Diagonalization</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.2: Diagonalizing a Matrix</em> (pp. 309&ndash;322).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.47<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $T_1, T_2 : \mathbb{R}^5 \to \mathbb{R}^3$ be linear transformations such that $\operatorname{rank}(T_1) = 3$ and $\operatorname{nullity}(T_2) = 3$. Let $T_3 : \mathbb{R}^3 \to \mathbb{R}^3$ be a linear transformation such that $T_3 \circ T_1 = T_2$. Then $\operatorname{rank}(T_3)$ is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Transformations, Rank &amp; Nullity</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.3, 3.5 &amp; Ch 7.1: Rank-Nullity &amp; Linear Transformations</em> (pp. 155&ndash;166, 179&ndash;194, 386&ndash;395).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2014 — GENERAL APTITUDE (GA Q.1–Q.10)</div>
+    <div class="sec-sub">10 unique GA questions from <code>MA2014.pdf</code> (distinct from CS 2014 Set 1/2/3 GA)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A student is required to demonstrate a high level of <u>comprehension</u> of the subject, especially in the social sciences.</p>
+<p>The word closest in meaning to <u>comprehension</u> is</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">understanding</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">meaning</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">concentration</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">stability</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Ability.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Choose the most appropriate word from the options given below to complete the following sentence.</p>
+<p>One of his biggest _________ was his ability to forgive.</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">vice</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">virtues</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">choices</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">strength</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Ability</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Ability.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Rajan was not happy that Sajan decided to do the project on his own. On observing his unhappiness, Sajan explained to Rajan that he preferred to work independently.</p>
+<p>Which one of the statements below is logically valid and can be inferred from the above sentences?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Rajan has decided to work only in a group.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Rajan and Sajan were formed into a group against their wishes.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Sajan had decided to give in to Rajan&rsquo;s request to work with him.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Rajan had believed that Sajan and he would be working together.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Verbal Reasoning</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Verbal Reasoning.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>If $y = 5x^2 + 3$, then the tangent at $x = 0$, $y = 3$</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">passes through $x = 0$, $y = 0$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">has a slope of $+1$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">is parallel to the $x$-axis</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">has a slope of $-1$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude / Sec 3: Calculus &amp; Optimization — Derivatives &amp; Tangents</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas (14th Ed.) &rarr; <em>Ch 3.1: Tangents and the Derivative at a Point</em> (pp. 121&ndash;127).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A foundry has a fixed daily cost of Rs $50{,}000$ whenever it operates and a variable cost of Rs $800Q$, where $Q$ is the daily production in tonnes. What is the cost of production in Rs per tonne for a daily production of $100$ tonnes? <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Quantitative Aptitude.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Find the odd one in the following group: ALRVX, EPVZB, ITZDF, OYEIK</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">ALRVX</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">EPVZB</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">ITZDF</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">OYEIK</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Analytical Reasoning</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Coding &amp; Decoding.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Anuj, Bhola, Chandan, Dilip, Eswar and Faisal live on different floors in a six-storeyed building (the ground floor is numbered $1$, the floor above it $2$, and so on). Anuj lives on an even-numbered floor. Bhola does not live on an odd numbered floor. Chandan does not live on any of the floors below Faisal&rsquo;s floor. Dilip does not live on floor number $2$. Eswar does not live on a floor immediately above or immediately below Bhola. Faisal lives three floors above Dilip. Which of the following floor-person combinations is correct?</p>
+<table class="inner-table">
+  <tr><th></th><th>Anuj</th><th>Bhola</th><th>Chandan</th><th>Dilip</th><th>Eswar</th><th>Faisal</th></tr>
+  <tr><td>(A)</td><td>6</td><td>2</td><td>5</td><td>1</td><td>3</td><td>4</td></tr>
+  <tr><td>(B)</td><td>2</td><td>6</td><td>5</td><td>1</td><td>3</td><td>4</td></tr>
+  <tr><td>(C)</td><td>4</td><td>2</td><td>6</td><td>3</td><td>1</td><td>5</td></tr>
+  <tr><td>(D)</td><td>2</td><td>4</td><td>6</td><td>1</td><td>3</td><td>5</td></tr>
+</table></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Row (A)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Row (B)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Row (C)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Row (D)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Analytical Reasoning</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Logical Puzzles.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.8<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The smallest angle of a triangle is equal to two thirds of the smallest angle of a quadrilateral. The ratio between the angles of the quadrilateral is $3:4:5:6$. The largest angle of the triangle is twice its smallest angle. What is the sum, in degrees, of the second largest angle of the triangle and the largest angle of the quadrilateral? <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Geometry &amp; Ratios.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.9<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>One percent of the people of country X are taller than $6\text{ ft}$. Two percent of the people of country Y are taller than $6\text{ ft}$. There are thrice as many people in country X as in country Y. Taking both countries together, what is the percentage of people taller than $6\text{ ft}$?</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$3.0$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$2.5$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$1.5$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$1.25$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative Aptitude</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Weighted Averages &amp; Percentages.</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA · GA Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The monthly rainfall chart based on $50$ years of rainfall in Agra is shown in the following figure. Which of the following are true? ($k$ percentile is the value such that $k$ percent of the data fall below that value)</p>
+<div class="diagram"><img src="src/2014/ma_ga_q10.png" alt="Monthly rainfall chart in Agra"></div>
+<p>(i) On average, it rains more in July than in December<br>
+(ii) Every year, the amount of rainfall in August is more than that in January<br>
+(iii) July rainfall can be estimated with better confidence than February rainfall<br>
+(iv) In August, there is at least $500\text{ mm}$ of rainfall</p></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">(i) and (ii)</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">(i) and (iii)</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">(ii) and (iii)</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">(iii) and (iv)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Data Interpretation &amp; Percentiles</span> <strong>Key:</strong> Not included in <code>MA2014.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Data Interpretation &amp; Descriptive Statistics.</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 2014 &amp; GATE MA 2014 Question Papers</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

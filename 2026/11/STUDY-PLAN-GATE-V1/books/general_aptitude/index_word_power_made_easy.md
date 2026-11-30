@@ -1,39 +1,891 @@
-# Word Power Made Easy - Norman Lewis
+# Word Power Made Easy: The Complete Handbook for Building a Superior Vocabulary — Norman Lewis
 
-Chapter 1. How to Test Your Present Vocabulary  - 25-45
+> **PDF:** `Word Power Made Easy The Complete Handbook for Building a Superior Vocabulary (Lewis, Norman) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (793 pages)
+> **Scope:** 3 Parts, 19 chapters (47 Sessions), 10 Brief Intermissions, and Phobia Appendix — covering etymology roots, word-building exercises, 3 Comprehensive Tests (120 items each), Chapter Reviews, Teaser Questions, and Grammar/Spelling Checks (**395 exercise/review/test blocks totaling 5,043+ practice items**).
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter 2. How to Start Building Your Vocabulary  - 46-55
+## Front Matter (`pp. 1–23`)
+- **Title, Copyright & Contents** (`pp. 1–12`)
+- **How to Use This Book for Maximum Benefit** (`pp. 13–22`)
+  - **0.1** This is not a reading book… (`pp. 13–14`)
+  - **0.2** Master the pronunciation system! (`pp. 14–17`)
+  - **0.3** A word (or words) on western and eastern pronunciation (`pp. 17–18`)
+  - **0.4** Why etymology? (`pp. 18–19`)
+  - **0.5** But what are nouns, verbs, and adjectives? (`pp. 19–20`)
+  - **0.6** How to work for best results (`pp. 20–24`)
+- **Disclaimer** (`p. 23`)
 
-Chapter 3. How to Talk About Personality Types (Sessions 13)  - 56-94
+---
+## Part One: Getting Off to a Good Start (`pp. 24–288`)
 
-Chapter 4. How to Talk About Doctors (Sessions 46)  - 95-134
+### Chapter 1. How to Test Your Present Vocabulary (`pp. 25–45`)
+- **1.1 A Test of Vocabulary Range** (`pp. 27–33`) — **60 items**
+  - **1.1.1** Multiple-Choice Vocabulary Range Test (`pp. 27–31`)
+  - **1.1.2** Answer Key & Scoring Scale (`pp. 32–33`)
+- **1.2 A Test of Verbal Speed** (`pp. 34–37`)
+  - **1.2.1** Part 1: Same–Opposite–Different (Timed 3-Min) (`pp. 34–35`) — **30 items**
+  - **1.2.2** Part 2: D-Letter Word Fluency (Timed 3-Min, up to 125 words) (`pp. 35–36`)
+  - **1.2.3** Keys & Speed Scoring Benchmarks (`pp. 36–37`)
+- **1.3 A Test of Verbal Responsiveness** (`pp. 38–42`)
+  - **1.3.1** Part 1: P-Prefix Synonym Recall (`pp. 38–39`) — **25 items**
+  - **1.3.2** Part 2: S-Prefix Antonym Recall (`pp. 39–41`) — **25 items**
+  - **1.3.3** Keys & Responsiveness Scoring (`pp. 41–42`)
+- **1.4 Vocabulary and Success & Growth Potential** (`pp. 43–45`)
+  - **1.4.1** Vocabulary and Success (`pp. 43–44`)
+  - **1.4.2** You Can Increase Your Vocabulary (`p. 45`)
 
-Chapter 5. How to Talk About Various Practitioners (Sessions 710)  - 135-183
+### Chapter 2. How to Start Building Your Vocabulary (`pp. 46–55`)
+- **2.1 How Children Increase Their Vocabularies** (`p. 48`)
+  - **2.1.1** Vocabulary Development Principles & Practice Schedule (`p. 48`)
+- **2.2 How Adults Stop Building Their Vocabularies** (`pp. 49–50`)
+  - **2.2.1** Vocabulary Development Principles & Practice Schedule (`pp. 49–50`)
+- **2.3 Why Age Makes Little Difference In** (`p. 51`)
+  - **2.3.1** Vocabulary Development Principles & Practice Schedule (`p. 51`)
+- **2.4 Vocabulary Building** (`pp. 51–52`)
+  - **2.4.1** Vocabulary Development Principles & Practice Schedule (`pp. 51–52`)
+- **2.5 What This Book Can Do For You** (`pp. 53–54`)
+  - **2.5.1** Vocabulary Development Principles & Practice Schedule (`pp. 53–54`)
+- **2.6 A Note On Time Schedules** (`p. 55`)
+  - **2.6.1** Vocabulary Development Principles & Practice Schedule (`p. 55`)
 
-Chapter 6. How to Talk About Science and Scientists (Sessions 1113)  - 184-231
+### Chapter 3. How to Talk About Personality Types (Sessions 1–3) (`pp. 56–90`)
+- **3.1 Session 1** (`pp. 57–64`)
+  - **3.1.1** Me first (`p. 57`)
+  - **3.1.2** The height of conceit (`pp. 57–58`)
+  - **3.1.3** Let me help you (`p. 58`)
+  - **3.1.4** Leave me alone (`p. 58`)
+  - **3.1.5** Let's do it together (`pp. 58–59`)
+  - **3.1.6** Neither extreme (`p. 59`)
+  - **3.1.7** People are no damn good (`p. 59`)
+  - **3.1.8** Women are no damn good (`p. 59`)
+  - **3.1.9** "marriage is an institution—and who wants to live in an institution?" (`p. 60`)
+  - **3.1.10** "… that the flesh is heir to …" (`p. 60`)
+  - **Can you pronounce the words?** (`pp. 60–61`) — **10 items**
+  - **Can you work with the words?** (`pp. 61–62`) — **10 items**
+  - **Do you understand the words?** (`pp. 62–63`) — **10 items**
+  - **Can you recall the words?** (`pp. 63–64`) — **10 items**
+- **3.2 Session 2** (`pp. 65–72`)
+  - **3.2.1** The ego (`pp. 65–66`)
+  - **3.2.2** Others (`pp. 66–67`)
+  - **Can you pronounce the words?** (`p. 67`) — **13 items**
+  - **Can you work with the words? (I)** (`pp. 67–69`) — **6 items**
+  - **Can you work with the words? (II)** (`pp. 69–70`) — **6 items**
+  - **Do you understand the words?** (`pp. 70–71`) — **11 items**
+  - **Can you recall the words?** (`pp. 71–72`) — **8 items**
+- **3.3 Session 3** (`pp. 73–87`)
+  - **3.3.1** Depends how you turn (`pp. 73–74`)
+  - **3.3.2** Love, hate, and marriage (`pp. 74–75`)
+  - **3.3.3** Making friends with suffixes (`pp. 75–76`)
+  - **3.3.4** Living alone and liking it (`p. 76`)
+  - **Review of Etymology** (`pp. 76–77`) — **25 items**
+  - **Can you pronounce the words? (I)** (`pp. 77–78`) — **21 items**
+  - **Can you pronounce the words? (II)** (`pp. 78–79`) — **21 items**
+  - **Can you work with the words? (I)** (`pp. 79–80`) — **5 items**
+  - **Can you work with the words? (II)** (`pp. 80–81`) — **5 items**
+  - **Can you work with the words? (III)** (`pp. 81–82`) — **5 items**
+  - **Can you work with the words? (IV)** (`pp. 82–83`) — **5 items**
+  - **Do you understand the words?** (`pp. 83–85`) — **17 items**
+  - **Can you recall the words?** (`pp. 85–87`) — **20 items**
+- **3.4 Chapter Review** (`pp. 87–89`)
+  - **3.4.1** A. Do you recognize the words? (`pp. 87–88`) — **8 items**
+  - **3.4.2** B. Can you recognize roots? (`pp. 88–89`) — **12 items**
+- **3.5 Teaser Questions for the Amateur Etymologist** (`p. 89`) — **5 items**
+  - **3.5.1** Etymological Root-Analysis Teasers (`p. 89`)
+- **3.6 Essay: Stick To Your Time Schedule!** (`pp. 89–90`)
+  - **3.6.1** Study Habits & Vocabulary Application (`pp. 89–90`)
 
-Chapter 7. How to Talk About Liars and Lying (Sessions 1417)  - 232-277
+### Brief Intermission One: Test Your Grammar (`pp. 91–94`)
+- **BI1.1 Grammar Usage Tests I–III** (`pp. 91–94`)
+  - **BI1.1.1** Test I — Easy (`p. 92`) — **10 items**
+  - **BI1.1.2** Test II — Harder (`p. 93`) — **10 items**
+  - **BI1.1.3** Test III — Hardest (`p. 94`) — **10 items**
 
-Chapter 8. How to Check Your Progress: Comprehensive Test I (Session 18)  - 278-289
+### Chapter 4. How to Talk About Doctors (Sessions 4–6) (`pp. 95–129`)
+- **4.1 Session 4** (`pp. 96–102`)
+  - **4.1.1** What's wrong with you? (`p. 96`)
+  - **4.1.2** Female troubles? (`p. 96`)
+  - **4.1.3** Having a baby? (`p. 96`)
+  - **4.1.4** Is your baby ill? (`pp. 96–97`)
+  - **4.1.5** Skin clear? (`p. 97`)
+  - **4.1.6** Eyes okay? (`p. 97`)
+  - **4.1.7** How are your bones? (`p. 97`)
+  - **4.1.8** Does your heart go pitter-patter? (`p. 98`)
+  - **4.1.9** Is your brain working? (`p. 98`)
+  - **4.1.10** Are you neurotic? (`p. 98`)
+  - **Can you pronounce the words?** (`pp. 98–99`) — **10 items**
+  - **Can you work with the words?** (`pp. 99–100`) — **10 items**
+  - **Do you understand the words?** (`pp. 100–101`) — **10 items**
+  - **Can you recall the words?** (`pp. 101–102`) — **10 items**
+- **4.2 Session 5** (`pp. 103–115`)
+  - **4.2.1** Inside you (`p. 103`)
+  - **4.2.2** Doctors for women (`pp. 103–104`)
+  - **4.2.3** Children (`pp. 104–105`)
+  - **4.2.4** Skin-deep (`p. 105`)
+  - **4.2.5** The eyes have it (`pp. 105–106`)
+  - **Review of Etymology** (`pp. 106–107`) — **16 items**
+  - **Can you pronounce the words? (I)** (`pp. 107–108`) — **14 items**
+  - **Can you pronounce the words? (II)** (`pp. 108–109`) — **22 items**
+  - **Can you work with the words? (I)** (`pp. 109–110`) — **7 items**
+  - **Can you work with the words? (II)** (`pp. 110–111`) — **7 items**
+  - **Do you understand the words?** (`pp. 111–113`) — **13 items**
+  - **Can you recall the words?** (`pp. 113–115`) — **17 items**
+- **4.3 Session 6** (`pp. 116–125`)
+  - **4.3.1** The straighteners (`p. 116`)
+  - **4.3.2** The heart (`pp. 116–117`)
+  - **4.3.3** The nervous system (`p. 117`)
+  - **4.3.4** The mind (`pp. 117–118`)
+  - **Review of Etymology** (`p. 118`) — **12 items**
+  - **Can you pronounce the words (I)** (`p. 119`) — **10 items**
+  - **Can you pronounce the words? (II)** (`p. 119`) — **13 items**
+  - **Can you work with the words? (I)** (`pp. 119–121`) — **5 items**
+  - **Can you work with the words? (II)** (`pp. 121–122`) — **5 items**
+  - **Do you understand the words?** (`pp. 122–124`) — **13 items**
+  - **Can you recall the words?** (`pp. 124–125`) — **11 items**
+- **4.4 Chapter Review** (`pp. 125–128`)
+  - **4.4.1** A. Do you recognize the words? (`pp. 125–126`) — **9 items**
+  - **4.4.2** B. Can you recognize roots? (`pp. 126–128`) — **20 items**
+- **4.5 Teaser Questions for the Amateur Etymologist** (`p. 128`) — **4 items**
+  - **4.5.1** Etymological Root-Analysis Teasers (`p. 128`)
+- **4.6 Essay: Two Keys To Success: Self-Discipline And Persistence** (`pp. 128–129`)
+  - **4.6.1** Study Habits & Vocabulary Application (`pp. 128–129`)
 
-Chapter 9. How to Talk About Actions (Sessions 1923)  - 290-358
+### Brief Intermission Two: Random Notes on Modern Usage (`pp. 130–134`)
+- **BI2.1 Usage Rules & Self-Test** (`pp. 130–134`)
+  - **BI2.1.1** Liberal Usage & Everyday Speech Guidelines (`p. 130`)
+  - **BI2.1.2** Test Yourself (`pp. 130–134`) — **15 items**
 
-Chapter 10. How to Talk About Various Speech Habits (Sessions 2427)  - 359-416
+### Chapter 5. How to Talk About Various Practitioners (Sessions 7–10) (`pp. 135–176`)
+- **5.1 Session 7** (`pp. 136–143`)
+  - **5.1.1** Behavior (`p. 136`)
+  - **5.1.2** Worries, fears, conflicts (`pp. 136–137`)
+  - **5.1.3** Teeth (`p. 137`)
+  - **5.1.4** Eyes (`p. 137`)
+  - **5.1.5** Glasses (`p. 137`)
+  - **5.1.6** Bones and blood vessels (`p. 138`)
+  - **5.1.7** Joints and articulations (`p. 138`)
+  - **5.1.8** Feet (`p. 138`)
+  - **5.1.9** Writing (`pp. 138–139`)
+  - **5.1.10** Getting old (`p. 139`)
+  - **Can you pronounce the words?** (`p. 139`) — **10 items**
+  - **Can you work with the words?** (`pp. 139–141`) — **10 items**
+  - **Do you understand the words?** (`pp. 141–142`) — **10 items**
+  - **Can you recall the words?** (`pp. 142–143`) — **10 items**
+- **5.2 Session 8** (`pp. 144–151`)
+  - **5.2.1** The mental life (`pp. 144–146`)
+  - **Review of Etymology** (`pp. 146–147`) — **6 items**
+  - **Can you pronounce the words?** (`p. 147`) — **14 items**
+  - **Can you work with the words?** (`pp. 147–149`) — **9 items**
+  - **Do you understand the words?** (`pp. 149–150`) — **9 items**
+  - **Can you recall the words?** (`pp. 150–151`) — **10 items**
+- **5.3 Session 9** (`pp. 152–163`)
+  - **5.3.1** The whole tooth (`p. 152`)
+  - **5.3.2** Measurement (`pp. 152–153`)
+  - **5.3.3** Bones, feet, and hands (`pp. 153–154`)
+  - **Review of Etymology** (`pp. 154–156`) — **22 items**
+  - **Can you pronounce the words? (I)** (`p. 156`) — **16 items**
+  - **Can you pronounce the words? (II)** (`pp. 156–157`) — **17 items**
+  - **Can you work with the words? (I)** (`pp. 157–158`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 158–159`) — **7 items**
+  - **Do you understand the words?** (`pp. 159–161`) — **16 items**
+  - **Do you recall the words? (I)** (`pp. 161–162`) — **10 items**
+  - **Can you recall the words? (II)** (`pp. 162–163`) — **8 items**
+- **5.4 Session 10** (`pp. 164–170`)
+  - **5.4.1** Writing and writers (`pp. 164–165`)
+  - **5.4.2** Aging and the old (`p. 165`)
+  - **Review of Etymology** (`pp. 165–166`) — **15 items**
+  - **Can you pronounce the words?** (`pp. 166–167`) — **15 items**
+  - **Can you work with the words?** (`pp. 167–168`) — **7 items**
+  - **Do you understand the words?** (`pp. 168–169`) — **7 items**
+  - **Can you recall the words?** (`pp. 169–170`) — **7 items**
+- **5.5 Chapter Review** (`pp. 170–174`)
+  - **5.5.1** A. Do you recognize the words? (`pp. 170–172`) — **15 items**
+  - **5.5.2** B. Can you recognize roots? (`pp. 172–174`) — **20 items**
+- **5.6 Teaser Questions for the Amateur Etymologist** (`p. 174`) — **4 items**
+  - **5.6.1** Etymological Root-Analysis Teasers (`p. 174`)
+- **5.7 Essay: Becoming Word-Conscious** (`pp. 174–176`)
+  - **5.7.1** Study Habits & Vocabulary Application (`pp. 174–176`)
 
-Chapter 11. How to Insult Your Enemies (Sessions 2831)  - 417-500
+### Brief Intermission Three: How Grammar Changes (`pp. 177–183`)
+- **BI3.1 Grammar Evolution & Self-Test** (`pp. 177–183`)
+  - **BI3.1.1** Living Usage vs. Pedantic Rules (`pp. 177–178`)
+  - **BI3.1.2** Test Yourself (`pp. 178–183`) — **9 items**
 
-Chapter 12. How to Flatter Your Friends (Sessions 3237)  - 501-583
+### Chapter 6. How to Talk About Science and Scientists (Sessions 11–13) (`pp. 184–226`)
+- **6.1 Session 11** (`pp. 185–191`)
+  - **6.1.1** Whither mankind? (`p. 185`)
+  - **6.1.2** What's above? (`pp. 185–186`)
+  - **6.1.3** And what's below? (`p. 186`)
+  - **6.1.4** What is life? (`p. 186`)
+  - **6.1.5** Flora (`p. 186`)
+  - **6.1.6** And fauna (`pp. 186–187`)
+  - **6.1.7** And all the little bugs (`p. 187`)
+  - **6.1.8** Tower of babel (`p. 187`)
+  - **6.1.9** What do you really mean? (`p. 187`)
+  - **6.1.10** Who are your friends and neighbors? (`pp. 187–188`)
+  - **Can you pronounce the words?** (`p. 188`) — **10 items**
+  - **Can you work with the words?** (`pp. 188–190`) — **10 items**
+  - **Can you recall the words?** (`pp. 190–191`) — **10 items**
+- **6.2 Session 12** (`pp. 192–206`)
+  - **6.2.1** People and the stars (`pp. 192–193`)
+  - **6.2.2** The earth and its life (`pp. 193–195`)
+  - **Review of Etymology** (`pp. 195–196`) — **15 items**
+  - **Can you pronounce the words? (I)** (`p. 196`) — **13 items**
+  - **Can you pronounce the words? (II)** (`pp. 196–197`) — **13 items**
+  - **Can you pronounce the words? (III)** (`p. 197`) — **14 items**
+  - **Can you work with the words? (I)** (`pp. 197–199`) — **9 items**
+  - **Can you work with the words? (II)** (`pp. 199–200`) — **11 items**
+  - **Do you understand the words?** (`pp. 200–202`) — **15 items**
+  - **Can you recall the words? (I)** (`pp. 202–204`) — **13 items**
+  - **Can you recall the words? (II)** (`pp. 204–206`) — **13 items**
+- **6.3 Session 13** (`pp. 207–219`)
+  - **6.3.1** Cutting in and out (`p. 207`)
+  - **6.3.2** More cuts (`pp. 207–209`)
+  - **6.3.3** Love and words (`p. 209`)
+  - **6.3.4** More love (`pp. 209–210`)
+  - **6.3.5** Words and how they affect people (`p. 210`)
+  - **6.3.6** How people live (`pp. 210–211`)
+  - **Review of Etymology** (`pp. 211–212`) — **18 items**
+  - **Can you pronounce the words? (I)** (`p. 212`) — **12 items**
+  - **Can you pronounce the words? (II)** (`pp. 212–213`) — **10 items**
+  - **Can you pronounce the words? (III)** (`p. 213`) — **11 items**
+  - **Can you work with the words? (I)** (`pp. 213–215`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 215–216`) — **10 items**
+  - **Do you understand the words?** (`pp. 216–217`) — **10 items**
+  - **Can you recall the words?** (`pp. 217–219`) — **20 items**
+- **6.4 Chapter Review** (`pp. 219–223`)
+  - **6.4.1** A. Do you recognize the words? (`pp. 219–221`) — **10 items**
+  - **6.4.2** B. Can you recognize roots? (`pp. 221–223`) — **20 items**
+- **6.5 Teaser Questions for the Amateur Etymologist** (`pp. 223–224`) — **6 items**
+  - **6.5.1** Etymological Root-Analysis Teasers (`pp. 223–224`)
+- **6.6 Essay: Where To Get New Ideas** (`pp. 224–226`)
+  - **6.6.1** Study Habits & Vocabulary Application (`pp. 224–226`)
 
-Chapter 13. How to Check Your Progress: Comprehensive Test II (Session 38)  - 584-596
+### Brief Intermission Four: How to Avoid Being a Purist (`pp. 227–231`)
+- **BI4.1 Natural Usage vs. Purism** (`pp. 227–231`)
+  - **BI4.1.1** Avoiding Overprecise Speech (`pp. 227–228`)
+  - **BI4.1.2** Test Yourself (`pp. 228–231`) — **6 items**
 
-Chapter 14. How to Talk About Common Phenomena and Occurrences (Sessions 3941)  - 597-672
+### Chapter 7. How to Talk About Liars and Lying (Sessions 14–17) (`pp. 232–277`)
+- **7.1 Session 14** (`pp. 233–243`)
+  - **7.1.1** You don't fool even some of the people (`pp. 233–234`)
+  - **7.1.2** To the highest summits of artistry (`p. 234`)
+  - **7.1.3** Beyond redemption or salvation (`p. 234`)
+  - **7.1.4** Too old to learn new tricks (`p. 234`)
+  - **7.1.5** An early start (`p. 235`)
+  - **7.1.6** No letup (`p. 235`)
+  - **7.1.7** A strange disease (`p. 235`)
+  - **7.1.8** No regrets (`p. 235`)
+  - **7.1.9** Smooth! (`pp. 235–236`)
+  - **7.1.10** Outstanding! (`pp. 236–238`)
+  - **Can you pronounce the words?** (`p. 238`) — **10 items**
+  - **Can you work with the words?** (`pp. 238–239`) — **10 items**
+  - **Do you understand the words?** (`pp. 239–240`) — **10 items**
+  - **Can you recall the words?** (`pp. 240–241`) — **10 items**
+  - **Can you use the words?** (`pp. 241–243`) — **10 items**
+- **7.2 Session 15** (`pp. 244–252`)
+  - **7.2.1** Well-known (`p. 244`)
+  - **7.2.2** Plenty of room at the top (`pp. 244–245`)
+  - **7.2.3** No help (`p. 245`)
+  - **7.2.4** Veterans (`pp. 245–246`)
+  - **7.2.5** Birth (`pp. 246–247`)
+  - **Review of Etymology** (`p. 247`) — **8 items**
+  - **Can you pronounce the words?** (`pp. 247–248`) — **17 items**
+  - **Can you work with the words?** (`pp. 248–249`) — **11 items**
+  - **Do you understand the words?** (`pp. 249–250`) — **12 items**
+  - **Can you recall the words?** (`pp. 250–252`) — **15 items**
+- **7.3 Session 16** (`pp. 253–263`)
+  - **7.3.1** Of time and place (`pp. 253–254`)
+  - **7.3.2** Disease, suffering, teeling (`pp. 254–256`)
+  - **Review of Etymology** (`p. 256`) — **12 items**
+  - **Can you pronounce the words? (I)** (`p. 257`) — **15 items**
+  - **Can you pronounce the words? (II)** (`pp. 257–258`) — **16 items**
+  - **Can you work with the words? (I)** (`pp. 258–259`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 259–260`) — **11 items**
+  - **Do you understand the words?** (`pp. 260–261`) — **10 items**
+  - **Can you recall the words?** (`pp. 261–263`) — **20 items**
+- **7.4 Session 17** (`pp. 264–271`)
+  - **7.4.1** Knowing (`p. 264`)
+  - **7.4.2** Fool some of the people… (`p. 265`)
+  - **7.4.3** Herds and flocks (`pp. 265–266`)
+  - **Review of Etymology** (`pp. 266–267`) — **13 items**
+  - **Can you pronounce the words?** (`p. 267`) — **18 items**
+  - **Can you work with the words?** (`pp. 267–269`) — **10 items**
+  - **Do you understand the words?** (`pp. 269–270`) — **10 items**
+  - **Can you recall the words?** (`pp. 270–271`) — **10 items**
+- **7.5 Chapter Review** (`pp. 271–275`)
+  - **7.5.1** A. Do you recognize the words? (`pp. 271–273`) — **17 items**
+  - **7.5.2** B. Can you recognize roots? (`pp. 273–275`) — **14 items**
+- **7.6 Teaser Questions for the Amateur Etymologist** (`pp. 275–276`) — **6 items**
+  - **7.6.1** Etymological Root-Analysis Teasers (`pp. 275–276`)
+- **7.7 Essay: Four Lasting Benefits** (`pp. 276–277`)
+  - **7.7.1** Study Habits & Vocabulary Application (`pp. 276–277`)
 
-Chapter 15. How to Talk About What Goes On (Sessions 4244)  - 673-710
+### Chapter 8. How to Check Your Progress: Comprehensive Test I (Session 18) (`pp. 278–288`)
+- **8.1 Session 18: Comprehensive Test** (`pp. 279–288`)
+  - **8.1.1** I etymology (`pp. 279–281`) — **25 items**
+  - **8.1.2** II more etymology (`pp. 281–282`) — **25 items**
+  - **8.1.3** III same or opposite? (`pp. 282–283`) — **20 items**
+  - **8.1.4** IV matching (`p. 283`) — **10 items**
+  - **8.1.5** V more matching (`p. 284`) — **10 items**
+  - **8.1.6** VI recall a word (`pp. 284–288`) — **30 items**
 
-Chapter 16. How to Talk About a Variety of Personal Characteristics (Sessions 4546)  - 711-740
+---
+## Part Two: Gaining Increased Momentum (`pp. 289–595`)
 
-Chapter 17. How to Check Your Progress: Comprehensive Test III (Session 47)  - 741-751
+### Chapter 9. How to Talk About Actions (Sessions 19–23) (`pp. 290–353`)
+- **9.1 Session 19** (`pp. 291–301`)
+  - **9.1.1** Playing it down (`pp. 291–292`)
+  - **9.1.2** Playing it safe (`pp. 292–293`)
+  - **9.1.3** Enjoying the little things (`p. 293`)
+  - **9.1.4** Playing it way up (`p. 293`)
+  - **9.1.5** Accentuating the negative (`pp. 293–294`)
+  - **9.1.6** Accentuating the affirmative (`p. 294`)
+  - **9.1.7** Playing it wrong (`p. 294`)
+  - **9.1.8** Playing it dirty (`pp. 294–295`)
+  - **9.1.9** Giving the benefit of any doubt (`p. 295`)
+  - **9.1.10** Changing hostility (`p. 295`)
+  - **Can you pronounce the words?** (`p. 296`) — **10 items**
+  - **Can you work with the words?** (`pp. 296–297`) — **10 items**
+  - **Do you understand the words?** (`pp. 297–298`) — **10 items**
+  - **Can you use the words?** (`pp. 298–300`) — **10 items**
+  - **Can you recall the words?** (`pp. 300–301`) — **10 items**
+- **9.2 Session 20** (`pp. 302–309`)
+  - **9.2.1** Equality (`pp. 302–303`)
+  - **9.2.2** How to say yes and no (`p. 303`)
+  - **9.2.3** Statements of various kinds (`pp. 303–304`)
+  - **Review of Etymology** (`pp. 304–305`) — **11 items**
+  - **Can you pronounce the words?** (`p. 305`) — **13 items**
+  - **Can you work with the words?** (`pp. 305–307`) — **7 items**
+  - **Do you understand the words?** (`pp. 307–308`) — **10 items**
+  - **Can you recall the words?** (`pp. 308–309`) — **10 items**
+- **9.3 Session 21** (`pp. 310–321`)
+  - **9.3.1** More on equality (`pp. 310–311`)
+  - **9.3.2** Not to be confused with horses (`pp. 311–312`)
+  - **9.3.3** Hear voices? (`p. 312`)
+  - **Review of Etymology** (`pp. 312–313`) — **15 items**
+  - **Can you pronounce the words? (I)** (`pp. 313–314`) — **10 items**
+  - **Can you pronounce the words? (II)** (`p. 314`) — **13 items**
+  - **Can you work with the words? (I)** (`pp. 314–316`) — **11 items**
+  - **Can you work with the words? (II)** (`pp. 316–317`) — **10 items**
+  - **Do you understand the words?** (`pp. 317–319`) — **13 items**
+  - **Can you recall the words? (I)** (`pp. 319–320`) — **9 items**
+  - **Can you recall the words? (II)** (`pp. 320–321`) — **10 items**
+- **9.4 Session 22** (`pp. 322–334`)
+  - **9.4.1** How to tickle (`p. 322`)
+  - **9.4.2** How to flatter (`p. 322`)
+  - **9.4.3** Ways of writing (`pp. 323–324`)
+  - **9.4.4** It's obvious (`p. 324`)
+  - **9.4.5** War (`pp. 324–325`)
+  - **9.4.6** First the bad news (`pp. 325–326`)
+  - **Review of Etymology** (`pp. 326–327`) — **15 items**
+  - **Can you pronounce the words? (I)** (`pp. 327–328`) — **15 items**
+  - **Can you pronounce the words? (II)** (`p. 328`) — **11 items**
+  - **Can you work with the words? (I)** (`pp. 328–330`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 330–331`) — **8 items**
+  - **Do you understand the words?** (`pp. 331–332`) — **10 items**
+  - **Can you recall the words? (I)** (`pp. 332–333`) — **10 items**
+  - **Can you recall the words? (II)** (`pp. 333–334`) — **7 items**
+- **9.5 Session 23** (`pp. 335–348`)
+  - **9.5.1** So now what's the good news? (`pp. 335–336`)
+  - **9.5.2** Say, do, and wish (`pp. 336–337`)
+  - **9.5.3** If you please! (`pp. 337–338`)
+  - **9.5.4** How to give—and forgive (`p. 338`)
+  - **Review of Etymology** (`pp. 338–339`) — **17 items**
+  - **Can you pronounce the words? (I)** (`pp. 339–340`) — **17 items**
+  - **Can you pronounce the words? (II)** (`pp. 340–341`) — **15 items**
+  - **Can you work with the words? (I)** (`pp. 341–342`) — **9 items**
+  - **Can you work with the words? (II)** (`pp. 342–343`) — **10 items**
+  - **Do you understand the words? (I)** (`pp. 343–344`) — **10 items**
+  - **Do you understand the words? (II)** (`pp. 344–346`) — **15 items**
+  - **Can you recall the words?** (`pp. 346–348`) — **18 items**
+- **9.6 Chapter Review** (`pp. 348–352`)
+  - **9.6.1** A. Do you recognize the words? (`pp. 348–350`) — **12 items**
+  - **9.6.2** B. Can you recognize roots? (`pp. 350–352`) — **25 items**
+- **9.7 Teaser Questions for the Amateur Etymologist** (`p. 352`) — **5 items**
+  - **9.7.1** Etymological Root-Analysis Teasers (`p. 352`)
+- **9.8 Essay: The Thrill Of Recognition** (`pp. 352–353`)
+  - **9.8.1** Study Habits & Vocabulary Application (`pp. 352–353`)
 
-Chapter 18. How to Check Your Standing as an Amateur Etymologist  - 752-783
+### Brief Intermission Five: How to Speak Naturally (`pp. 354–358`)
+- **BI5.1 Speaking Naturally** (`pp. 354–358`)
+  - **BI5.1.1** Controversial Everyday Expressions (`pp. 354–355`)
+  - **BI5.1.2** Test Yourself (`pp. 355–358`) — **9 items**
 
-Chapter 19. How to Keep Building Your Vocabulary  - 784-793
+### Chapter 10. How to Talk About Various Speech Habits (Sessions 24–27) (`pp. 359–413`)
+- **10.1 Session 24** (`pp. 360–368`)
+  - **10.1.1** Saying little (`p. 360`)
+  - **10.1.2** Saying little—meaning much (`pp. 360–361`)
+  - **10.1.3** When the words won't come (`p. 361`)
+  - **10.1.4** Much talk, little sense (`p. 361`)
+  - **10.1.5** Unoriginal (`p. 362`)
+  - **10.1.6** Words, words, words! (`p. 362`)
+  - **10.1.7** Words in quick succession (`p. 362`)
+  - **10.1.8** Words that convince (`p. 362`)
+  - **10.1.9** The sound and the fury (`pp. 362–363`)
+  - **10.1.10** Quantity (`p. 363`)
+  - **Can you pronounce the words?** (`p. 364`) — **10 items**
+  - **Can you work with the words?** (`pp. 364–365`) — **10 items**
+  - **Do you understand the words?** (`pp. 365–366`) — **10 items**
+  - **Can you recall the words?** (`pp. 366–368`) — **10 items**
+- **10.2 Session 25** (`pp. 369–377`)
+  - **10.2.1** About keeping one's mouth shut (`p. 369`)
+  - **10.2.2** Better left unsaid (`pp. 369–371`)
+  - **10.2.3** Talk, talk, talk! (`pp. 371–372`)
+  - **Review of Etymology** (`pp. 372–373`) — **16 items**
+  - **Can you pronounce the words?** (`pp. 373–374`) — **19 items**
+  - **Can you work with the words?** (`pp. 374–375`) — **8 items**
+  - **Do you understand the words?** (`pp. 375–376`) — **8 items**
+  - **Can you recall the words?** (`pp. 376–377`) — **10 items**
+- **10.3 Session 26** (`pp. 378–391`)
+  - **10.3.1** A spartan virtue (`pp. 378–379`)
+  - **10.3.2** Brilliant (`p. 379`)
+  - **10.3.3** Back to talk (`pp. 380–381`)
+  - **10.3.4** At large (`pp. 381–382`)
+  - **10.3.5** Words, words, words! (`p. 382`)
+  - **10.3.6** Roll on, and on! (`pp. 382–383`)
+  - **Review of Etymology** (`pp. 383–385`) — **22 items**
+  - **Can you pronounce the words? (I)** (`p. 385`) — **13 items**
+  - **Can you pronounce the words? (II)** (`pp. 385–386`) — **13 items**
+  - **Can you work with the words? (I)** (`pp. 386–387`) — **11 items**
+  - **Can you work with the words? (II)** (`pp. 387–388`) — **10 items**
+  - **Do you understand the words?** (`pp. 388–389`) — **10 items**
+  - **Can you recall the words?** (`pp. 389–391`) — **16 items**
+- **10.4 Session 27** (`pp. 392–405`)
+  - **10.4.1** Front and back—and uncles (`pp. 392–393`)
+  - **10.4.2** The noise and the fury (`p. 393`)
+  - **10.4.3** To sleep or not to sleep—that is the question (`p. 394`)
+  - **10.4.4** A walkaway (`pp. 394–395`)
+  - **10.4.5** Back to sleep (`p. 395`)
+  - **10.4.6** Noun suffixes (`p. 395`)
+  - **Review of Etymology** (`pp. 396–397`) — **21 items**
+  - **Can you pronounce the words? (I)** (`p. 397`) — **12 items**
+  - **Can you pronounce the words? (II)** (`pp. 397–398`) — **10 items**
+  - **Can you pronounce the words? (III)** (`p. 398`) — **10 items**
+  - **Can you work with the words? (I)** (`pp. 398–400`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 400–401`) — **11 items**
+  - **Can you work with the words? (III)** (`pp. 401–402`) — **9 items**
+  - **Do you understand the words?** (`pp. 402–403`) — **10 items**
+  - **Can you recall the words?** (`pp. 403–405`) — **16 items**
+- **10.5 Chapter Review** (`pp. 405–409`)
+  - **10.5.1** A. Do you recognize the words? (`pp. 405–407`) — **20 items**
+  - **10.5.2** B. Can you recognize roots? (`pp. 407–409`) — **20 items**
+- **10.6 Teaser Questions for the Amateur Etymologist** (`pp. 409–410`) — **8 items**
+  - **10.6.1** Etymological Root-Analysis Teasers (`pp. 409–410`)
+- **10.7 Essay: Becoming Alert To New Ideas** (`pp. 410–413`)
+  - **10.7.1** Study Habits & Vocabulary Application (`pp. 410–413`)
+
+### Brief Intermission Six: Do You Always Use the Proper Word? (`pp. 414–416`)
+- **BI6.1 Linguistic Usage Check** (`pp. 414–416`)
+  - **BI6.1.1** Modern Educated Usage Review (`pp. 414–415`)
+  - **BI6.1.2** 25-Sentence Usage Check (`pp. 415–416`) — **25 items**
+
+### Chapter 11. How to Insult Your Enemies (Sessions 28–31) (`pp. 417–496`)
+- **11.1 Session 28** (`pp. 418–426`)
+  - **11.1.1** Slave driver (`p. 418`)
+  - **11.1.2** Bootlicker (`pp. 418–419`)
+  - **11.1.3** Dabbler (`p. 419`)
+  - **11.1.4** Battle-ax (`p. 419`)
+  - **11.1.5** Superpatriot (`pp. 419–420`)
+  - **11.1.6** Fanatic (`p. 420`)
+  - **11.1.7** Attacker (`pp. 420–421`)
+  - **11.1.8** Skeptic (`p. 421`)
+  - **11.1.9** Self-indulger (`p. 421`)
+  - **11.1.10** Worrier (`p. 421`)
+  - **Can you pronounce the words?** (`p. 422`) — **10 items**
+  - **Can you work with the words?** (`pp. 422–423`) — **10 items**
+  - **Do you understand the words?** (`pp. 423–424`) — **10 items**
+  - **Can you recall the words?** (`pp. 424–425`) — **10 items**
+  - **Can you use the words?** (`pp. 425–426`) — **10 items**
+- **11.2 Session 29** (`pp. 427–451`)
+  - **11.2.1** The french drillmaster (`p. 427`)
+  - **11.2.2** A greek "fig-shower" (`pp. 427–428`)
+  - **11.2.3** Just for one's own amusement (`pp. 428–429`)
+  - **11.2.4** "masculine" women (`p. 429`)
+  - **11.2.5** The old man (`pp. 430–431`)
+  - **11.2.6** The old lady (`pp. 431–432`)
+  - **11.2.7** Murder most foul… (`pp. 432–434`)
+  - **Review of Etymology** (`pp. 434–436`) — **28 items**
+  - **Can you pronounce the words? (I)** (`p. 436`) — **12 items**
+  - **Can you pronounce the words? (II)** (`p. 437`) — **12 items**
+  - **Can you pronounce the words? (III)** (`p. 437`) — **9 items**
+  - **Can you pronounce the words? (IV)** (`pp. 437–438`) — **12 items**
+  - **Can you pronounce the words? (V)** (`p. 438`) — **10 items**
+  - **Can you pronounce the words? (VI)** (`p. 438`) — **10 items**
+  - **Can you work with the words? (I)** (`pp. 439–440`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 440–441`) — **10 items**
+  - **Can you work with the words? (III)** (`pp. 441–442`) — **9 items**
+  - **Can you work with the words? (IV)** (`pp. 442–443`) — **10 items**
+  - **Can you work with the words? (V)** (`pp. 443–444`) — **10 items**
+  - **Do you understand the words?** (`pp. 444–446`) — **15 items**
+  - **Can you recall the words? (I)** (`pp. 446–449`) — **30 items**
+  - **Can you recall the words? (II)** (`pp. 449–451`) — **10 items**
+- **11.3 Session 30** (`pp. 452–469`)
+  - **11.3.1** Brothers and sisters, wives and husbands (`pp. 452–453`)
+  - **11.3.2** Of cabbages and kings (without the cabbage) (`pp. 453–454`)
+  - **11.3.3** "madness" of all sorts (`pp. 454–456`)
+  - **11.3.4** And now phobias (`pp. 456–457`)
+  - **Review of Etymology** (`pp. 457–459`) — **25 items**
+  - **Can you pronounce the words? (I)** (`pp. 459–460`) — **13 items**
+  - **Can you work with the words? (I)** (`pp. 460–461`) — **10 items**
+  - **Can you pronounce the words? (II)** (`p. 461`) — **12 items**
+  - **Can you work with the words? (II)** (`pp. 461–462`) — **4 items**
+  - **Can you pronounce the words? (III)** (`p. 462`) — **13 items**
+  - **Can you pronounce the words? (IV)** (`p. 462`) — **9 items**
+  - **Can you work with the words? (III)** (`pp. 462–464`) — **8 items**
+  - **Can you work with the words? (IV)** (`pp. 464–465`) — **8 items**
+  - **Do you understand the words?** (`pp. 465–467`) — **17 items**
+  - **Can you recall the words?** (`pp. 467–469`) — **22 items**
+- **11.4 Session 31** (`pp. 470–488`)
+  - **11.4.1** No reverence (`p. 470`)
+  - **11.4.2** Is there a god? (`p. 470`)
+  - **11.4.3** How to know (`pp. 470–471`)
+  - **11.4.4** Getting back to god (`p. 472`)
+  - **11.4.5** Of sex and the tongue (`pp. 472–473`)
+  - **11.4.6** Of sex and the itch (`p. 473`)
+  - **11.4.7** Under and over (`pp. 473–474`)
+  - **Review of Etymology** (`pp. 474–475`) — **22 items**
+  - **Can you pronounce the words? (I)** (`p. 476`) — **14 items**
+  - **Can you pronounce the words? (II)** (`p. 476`) — **12 items**
+  - **Can you pronounce the words? (III)** (`pp. 476–477`) — **10 items**
+  - **Can you pronounce the words? (IV)** (`p. 477`) — **10 items**
+  - **Can you work with the words? (I)** (`pp. 477–479`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 479–480`) — **10 items**
+  - **Can you work with the words? (III)** (`pp. 480–481`) — **10 items**
+  - **Can you work with the words? (IV)** (`pp. 481–482`) — **10 items**
+  - **Can you work with the words? (V)** (`pp. 482–483`) — **11 items**
+  - **Can you recall the words? (I)** (`pp. 483–484`) — **10 items**
+  - **Can you recall the words? (II)** (`pp. 484–485`) — **8 items**
+  - **Can you recall the words? (III)** (`pp. 485–486`) — **6 items**
+  - **Can you recall the words? (IV)** (`pp. 486–488`) — **15 items**
+- **11.5 Chapter Review** (`pp. 488–493`)
+  - **11.5.1** A. Do you recognize the words? (`pp. 488–490`) — **17 items**
+  - **11.5.2** B. Can you recognize roots? (`pp. 490–493`) — **45 items**
+- **11.6 Teaser Questions for the Amateur Etymologist** (`pp. 493–495`) — **15 items**
+  - **11.6.1** Etymological Root-Analysis Teasers (`pp. 493–495`)
+- **11.7 Essay: Magazines That Will Help You** (`pp. 495–496`)
+  - **11.7.1** Study Habits & Vocabulary Application (`pp. 495–496`)
+
+### Brief Intermission Seven: Some Interesting Derivations (`pp. 497–500`)
+- **BI7.1 Eponymous Words (People Who Made Our Language)** (`pp. 497–500`)
+  - **BI7.1.1** Historical Names Turned into Everyday English Words (`pp. 497–500`)
+
+### Chapter 12. How to Flatter Your Friends (Sessions 32–37) (`pp. 501–583`)
+- **12.1 Session 32** (`pp. 502–510`)
+  - **12.1.1** Put the kettle on, polly (`p. 502`)
+  - **12.1.2** You can't tire them (`pp. 502–503`)
+  - **12.1.3** No tricks, no secrets (`p. 503`)
+  - **12.1.4** Sharp as a razor (`p. 503`)
+  - **12.1.5** No placating necessary (`pp. 503–504`)
+  - **12.1.6** One-person orchestras (`p. 504`)
+  - **12.1.7** No grumbling (`p. 504`)
+  - **12.1.8** No fear (`pp. 504–505`)
+  - **12.1.9** No dullness (`p. 505`)
+  - **12.1.10** City slickers (`p. 505`)
+  - **Can you pronounce the words?** (`pp. 505–506`) — **10 items**
+  - **Can you work with the words?** (`pp. 506–507`) — **10 items**
+  - **Do you understand the words? (I)** (`pp. 507–508`) — **10 items**
+  - **Do you understand the words? (II)** (`pp. 508–509`) — **10 items**
+  - **Can you recall the words?** (`pp. 509–510`) — **10 items**
+- **12.2 Session 33** (`pp. 511–526`)
+  - **12.2.1** Eat, drink, and be merry (`p. 511`)
+  - **12.2.2** Living it up (`pp. 511–512`)
+  - **12.2.3** More about life (`pp. 512–513`)
+  - **12.2.4** French life (`pp. 513–514`)
+  - **12.2.5** Food and how to enjoy it (`pp. 514–515`)
+  - **Review of Etymology** (`pp. 515–516`) — **13 items**
+  - **Can you pronounce the words? (I)** (`pp. 516–517`) — **17 items**
+  - **Can you pronounce the words? (II)** (`p. 517`) — **18 items**
+  - **Can you work with the words? (I)** (`pp. 517–519`) — **7 items**
+  - **Can you work with the words? (II)** (`pp. 519–520`) — **11 items**
+  - **Can you work with the words? (III)** (`pp. 520–521`) — **6 items**
+  - **Do you understand the words? (I)** (`pp. 521–522`) — **10 items**
+  - **Do you understand the words? (II)** (`pp. 522–523`) — **9 items**
+  - **Do you understand the words? (III)** (`pp. 523–524`) — **9 items**
+  - **Can you recall the words?** (`pp. 524–526`) — **19 items**
+- **12.3 Session 34** (`pp. 527–536`)
+  - **12.3.1** No fatigue (`p. 527`)
+  - **12.3.2** How simple can one be? (`pp. 527–528`)
+  - **12.3.3** Belief and disbelief (`pp. 528–529`)
+  - **Can you use these words correctly?** (`pp. 529–531`) — **10 items**
+  - **Review of Etymology** (`p. 531`) — **8 items**
+  - **Can you pronounce the words?** (`pp. 531–532`) — **22 items**
+  - **Can you work with the words? (I)** (`pp. 532–533`) — **8 items**
+  - **Can you work with the words? (II)** (`pp. 533–534`) — **8 items**
+  - **Do you understand the words?** (`pp. 534–535`) — **11 items**
+  - **Can you recall the words?** (`pp. 535–536`) — **12 items**
+- **12.4 Session 35** (`pp. 537–548`)
+  - **12.4.1** How to look (`p. 537`)
+  - **12.4.2** Sharpness (`pp. 537–538`)
+  - **12.4.3** Some more looking (`pp. 538–539`)
+  - **Review of Etymology** (`pp. 539–540`) — **17 items**
+  - **Can you pronounce the words? (I)** (`p. 541`) — **12 items**
+  - **Can you pronounce the words? (II)** (`p. 541`) — **11 items**
+  - **Can you work with the words? (I)** (`pp. 541–543`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 543–544`) — **10 items**
+  - **Do you understand the words?** (`pp. 544–546`) — **13 items**
+  - **Can you recall the words? (I)** (`pp. 546–547`) — **10 items**
+  - **Can you recall the words? (II)** (`pp. 547–548`) — **10 items**
+- **12.5 Session 36** (`pp. 549–558`)
+  - **12.5.1** The great and the small (`pp. 549–550`)
+  - **12.5.2** Turning (`p. 550`)
+  - **12.5.3** Zeno and the front porch (`pp. 550–551`)
+  - **12.5.4** Fear and trembling (`p. 551`)
+  - **12.5.5** Quick flash (`p. 551`)
+  - **12.5.6** City and country (`pp. 551–553`)
+  - **Review of Etymology** (`pp. 553–554`) — **19 items**
+  - **Can you pronounce the words? (I)** (`pp. 554–555`) — **11 items**
+  - **Can you pronounce the words? (II)** (`p. 555`) — **13 items**
+  - **Can you pronounce the words? (III)** (`p. 555`) — **6 items**
+  - **Can you work with the words? (I)** (`pp. 556–557`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 557–558`) — **10 items**
+- **12.6 Session 37** (`pp. 559–577`)
+  - **Can you work with the words? (I)** (`pp. 559–560`) — **8 items**
+  - **Can you work with the words? (II)** (`pp. 560–561`) — **8 items**
+  - **Can you work with the words? (III)** (`pp. 561–562`) — **9 items**
+  - **Can you work with the words? (IV)** (`pp. 562–563`) — **10 items**
+  - **Do you understand the words? (I)** (`pp. 563–564`) — **9 items**
+  - **Do you understand the words? (II)** (`pp. 564–565`) — **11 items**
+  - **Do you understand the words? (III)** (`pp. 565–566`) — **7 items**
+  - **Do you understand the words? (IV)** (`pp. 566–568`) — **21 items**
+  - **Can you recall the words? (I)** (`pp. 568–569`) — **5 items**
+  - **Can you recall the words? (II)** (`pp. 569–570`) — **5 items**
+  - **Can you recall the words? (III)** (`pp. 570–571`) — **5 items**
+  - **Can you recall the words? (IV)** (`pp. 571–572`) — **7 items**
+  - **Can you recall the words? (V)** (`pp. 572–573`) — **5 items**
+  - **Can you recall the words? (VI)** (`pp. 573–577`) — **30 items**
+- **12.7 Chapter Review** (`pp. 577–581`)
+  - **12.7.1** A. Do you recognize the words? (`pp. 577–579`) — **14 items**
+  - **12.7.2** B. Can you recognize roots? (`pp. 579–581`) — **22 items**
+- **12.8 Teaser Questions for the Amateur Etymologist** (`pp. 581–582`) — **8 items**
+  - **12.8.1** Etymological Root-Analysis Teasers (`pp. 581–582`)
+- **12.9 Essay: Words Influence Your Thinking** (`pp. 582–583`)
+  - **12.9.1** Study Habits & Vocabulary Application (`pp. 582–583`)
+
+### Chapter 13. How to Check Your Progress: Comprehensive Test II (Session 38) (`pp. 584–595`)
+- **13.1 Session 38: Comprehensive Test** (`pp. 585–595`)
+  - **13.1.1** I—etymology (`pp. 585–586`) — **25 items**
+  - **13.1.2** II—more etymology (`pp. 586–588`) — **25 items**
+  - **13.1.3** III—same or opposite? (`pp. 588–589`) — **20 items**
+  - **13.1.4** IV—matching (`p. 589`) — **10 items**
+  - **13.1.5** V—more matching (`p. 590`) — **10 items**
+  - **13.1.6** VI—recall a word (`pp. 590–595`) — **30 items**
+
+---
+## Part Three: Finishing With a Feeling of Complete Success (`pp. 596–793`)
+
+### Chapter 14. How to Talk About Common Phenomena and Occurrences (Sessions 39–41) (`pp. 597–660`)
+- **14.1 Session 39** (`pp. 598–608`)
+  - **14.1.1** For want of the green stuff (`pp. 598–599`)
+  - **14.1.2** At least watch it (`p. 599`)
+  - **14.1.3** Time is fleeting (`p. 599`)
+  - **14.1.4** How not to call a spade… (`p. 600`)
+  - **14.1.5** Small talk (`p. 601`)
+  - **14.1.6** Everything but give milk (`p. 601`)
+  - **14.1.7** Good old days (`pp. 601–602`)
+  - **14.1.8** Sounds that grate (`p. 602`)
+  - **14.1.9** Eating habits (`p. 602`)
+  - **14.1.10** Private and public (`pp. 602–603`)
+  - **Can you pronounce the words?** (`p. 603`) — **10 items**
+  - **Can you work with the words?** (`pp. 603–605`) — **10 items**
+  - **Do you understand the words? (I)** (`pp. 605–606`) — **10 items**
+  - **Do you understand the words? (II)** (`pp. 606–607`) — **10 items**
+  - **Can you recall the words?** (`pp. 607–608`) — **10 items**
+- **14.2 Session 40** (`pp. 609–627`)
+  - **14.2.1** Money, and what it will buy (`pp. 609–610`)
+  - **14.2.2** Doing and feeling (`pp. 610–611`)
+  - **14.2.3** Time is relative (`pp. 611–612`)
+  - **14.2.4** An exploration of various good things (`p. 612`)
+  - **14.2.5** Exploration of modes of expression (`pp. 612–614`)
+  - **Review of Etymology** (`pp. 614–615`) — **22 items**
+  - **Can you pronounce the words? (I)** (`pp. 615–616`) — **12 items**
+  - **Can you pronounce the words? (II)** (`p. 616`) — **10 items**
+  - **Can you pronounce the words? (III)** (`pp. 616–617`) — **10 items**
+  - **Can you work with the words? (I)** (`pp. 617–618`) — **8 items**
+  - **Can you work with the words? (II)** (`pp. 618–619`) — **8 items**
+  - **Can you work with the words? (III)** (`pp. 619–620`) — **7 items**
+  - **Can you work with the words? (IV)** (`pp. 620–621`) — **10 items**
+  - **Do you understand the words? (I)** (`pp. 621–622`) — **10 items**
+  - **Do you understand the words? (II)** (`pp. 622–623`) — **10 items**
+  - **Do you understand the words? (III)** (`pp. 623–624`) — **5 items**
+  - **Can you recall the words?** (`pp. 624–627`) — **30 items**
+- **14.3 Session 41** (`pp. 628–651`)
+  - **14.3.1** People are the craziest animals (`pp. 628–629`)
+  - **14.3.2** You can't go home again (`pp. 629–630`)
+  - **14.3.3** Soundings (`p. 630`)
+  - **14.3.4** The flesh and all (`pp. 630–631`)
+  - **14.3.5** "allness" (`pp. 631–632`)
+  - **14.3.6** More flesh (`pp. 632–633`)
+  - **14.3.7** Dark secrets (`pp. 633–636`)
+  - **Can you pronounce the words? (I)** (`p. 636`) — **10 items**
+  - **Can you pronounce the words? (II)** (`p. 636`) — **14 items**
+  - **Can you pronounce the words? (III)** (`p. 637`) — **8 items**
+  - **Can you pronounce the words? (IV)** (`p. 637`) — **10 items**
+  - **Can you work with the words? (I)** (`pp. 637–639`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 639–640`) — **7 items**
+  - **Can you work with the words? (III)** (`pp. 640–641`) — **12 items**
+  - **Can you work with the words? (IV)** (`pp. 641–642`) — **8 items**
+  - **Do you understand the words? (I)** (`pp. 642–643`) — **10 items**
+  - **Do you understand the words? (II)** (`pp. 643–645`) — **12 items**
+  - **Can you recall the words?** (`pp. 645–651`) — **44 items**
+- **14.4 Chapter Review** (`pp. 651–656`)
+  - **14.4.1** A. Do you recognize the words? (`pp. 651–653`) — **19 items**
+  - **14.4.2** B. Can you recognize roots? (`pp. 653–656`) — **32 items**
+- **14.5 Teaser Questions for the Amateur Etymologist** (`pp. 656–657`) — **9 items**
+  - **14.5.1** Etymological Root-Analysis Teasers (`pp. 656–657`)
+- **14.6 Essay: Getting Used To New Words** (`pp. 657–660`)
+  - **14.6.1** Study Habits & Vocabulary Application (`pp. 657–660`)
+
+### Brief Intermission Eight: How to Spell a Word (`pp. 661–672`)
+- **BI8.1 English Spelling Rules & Tests** (`pp. 661–672`)
+  - **BI8.1.1** Simplified Spelling & Learning Tricks (`pp. 661–665`) — **25 items**
+  - **BI8.1.2** A Test of Your Learning (`pp. 666–668`) — **25 items**
+  - **BI8.1.3** Spelling Test (`pp. 668–670`) — **25 items**
+  - **BI8.1.4** Spelling Demons (`pp. 670–672`) — **50 items**
+
+### Chapter 15. How to Talk About What Goes On (Sessions 42–44) (`pp. 673–707`)
+- **15.1 Session 42** (`pp. 674–684`)
+  - **15.1.1** Complete exhaustion (`pp. 674–675`)
+  - **15.1.2** Tongue-lashing (`p. 675`)
+  - **15.1.3** Altruistic (`pp. 675–676`)
+  - **15.1.4** Repetition (`p. 676`)
+  - **15.1.5** No joie de vivre (`pp. 676–677`)
+  - **15.1.6** Pretense (`p. 677`)
+  - **15.1.7** Slight hint, no more (`p. 677`)
+  - **15.1.8** Helpful (`pp. 677–678`)
+  - **15.1.9** When the bell tolls (`p. 678`)
+  - **15.1.10** When two men propose (`pp. 678–679`)
+  - **Can you pronounce the words?** (`p. 679`) — **10 items**
+  - **Can you work with the words?** (`pp. 679–681`) — **10 items**
+  - **Do you understand the words? (I)** (`pp. 681–682`) — **10 items**
+  - **Do you understand the words? (II)** (`pp. 682–683`) — **10 items**
+  - **Can you recall the words?** (`pp. 683–684`) — **10 items**
+- **15.2 Session 43** (`pp. 685–692`)
+  - **15.2.1** More than fatigue (`p. 685`)
+  - **15.2.2** Verbal punishment (`pp. 685–686`)
+  - **15.2.3** Saying "no!" to oneself (`p. 686`)
+  - **15.2.4** Heads and headings (`pp. 686–687`)
+  - **15.2.5** Mere vegetables (`p. 687`)
+  - **Review of Etymology** (`pp. 687–688`) — **15 items**
+  - **Can you pronounce the words?** (`pp. 688–689`) — **14 items**
+  - **Can you work with the words?** (`pp. 689–690`) — **8 items**
+  - **Do you understand the words?** (`pp. 690–691`) — **8 items**
+  - **Can you recall the words?** (`pp. 691–692`) — **10 items**
+- **15.3 Session 44** (`pp. 693–702`)
+  - **15.3.1** Not the real mccoy (`pp. 693–694`)
+  - **15.3.2** Hints and helps (`pp. 694–695`)
+  - **15.3.3** Sharing someone's misery (`p. 695`)
+  - **15.3.4** Swing and sway (`pp. 695–696`)
+  - **Review of Etymology** (`p. 696`) — **13 items**
+  - **Can you pronounce the words?** (`p. 697`) — **18 items**
+  - **Can you work with the words? (I)** (`pp. 697–699`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 699–700`) — **7 items**
+  - **Do you understand the words?** (`pp. 700–701`) — **10 items**
+  - **Can you recall the words?** (`pp. 701–702`) — **10 items**
+- **15.4 Chapter Review** (`pp. 702–705`)
+  - **15.4.1** A. Do you recognize the words? (`pp. 702–703`) — **9 items**
+  - **15.4.2** B. Can you recognize roots? (`pp. 703–705`) — **14 items**
+- **15.5 Teaser Questions for the Amateur Etymologist** (`pp. 705–706`) — **7 items**
+  - **15.5.1** Etymological Root-Analysis Teasers (`pp. 705–706`)
+- **15.6 Essay: Picking Your Friends' Brains** (`pp. 706–707`)
+  - **15.6.1** Study Habits & Vocabulary Application (`pp. 706–707`)
+
+### Brief Intermission Nine: Take This Spelling Test (`pp. 708–710`)
+- **BI9.1 Misspelling Identification Test** (`pp. 708–710`)
+  - **BI9.1.1** Spot the Misspelled Word (`pp. 708–710`) — **10 groups (50 words)**
+
+### Chapter 16. How to Talk About a Variety of Personal Characteristics (Sessions 45–46) (`pp. 711–737`)
+- **16.1 Session 45** (`pp. 712–724`)
+  - **16.1.1** Compliance (`p. 712`)
+  - **16.1.2** Complaints (`p. 713`)
+  - **16.1.3** Snobbery (`p. 713`)
+  - **16.1.4** Noise (`pp. 713–714`)
+  - **16.1.5** Moneyless (`p. 714`)
+  - **16.1.6** Horses (`pp. 714–715`)
+  - **16.1.7** No harm done (`pp. 715–716`)
+  - **16.1.8** Alcoholic (`p. 716`)
+  - **16.1.9** Like death itself (`pp. 716–717`)
+  - **16.1.10** Pain and misery (`p. 717`)
+  - **Review of Etymology** (`pp. 717–719`) — **21 items**
+  - **Can you pronounce the words?** (`p. 719`) — **10 items**
+  - **Can you work with the words? (I)** (`pp. 719–721`) — **10 items**
+  - **Can you work with the words? (II)** (`pp. 721–722`) — **10 items**
+  - **Do you understand the words?** (`pp. 722–723`) — **10 items**
+  - **Can you recall the words?** (`pp. 723–724`) — **10 items**
+- **16.2 Session 46** (`pp. 725–733`)
+  - **Can you pronounce the words? (I)** (`p. 725`) — **11 items**
+  - **Can you pronounce the words? (II)** (`p. 725`) — **11 items**
+  - **Can you work with the words?** (`pp. 726–727`) — **20 items**
+  - **Do you understand the words? (I)** (`pp. 727–728`) — **10 items**
+  - **Do you understand the words? (II)** (`pp. 728–729`) — **10 items**
+  - **Do you understand the words? (III)** (`pp. 729–731`) — **13 items**
+  - **Can you recall the words?** (`pp. 731–733`) — **20 items**
+- **16.3 Chapter Review** (`pp. 733–736`)
+  - **16.3.1** A. Do you recognize the words? (`pp. 733–735`) — **10 items**
+  - **16.3.2** B. Can you recognize roots? (`pp. 735–736`) — **10 items**
+- **16.4 Teaser Questions for the Amateur Etymologist** (`pp. 736–737`) — **6 items**
+  - **16.4.1** Etymological Root-Analysis Teasers (`pp. 736–737`)
+
+### Brief Intermission Ten: Another Check on Your Spelling (`pp. 738–740`)
+- **BI10.1 Final Spelling Check** (`pp. 738–740`)
+  - **BI10.1.1** Four-Choice Spelling Error Check (`pp. 738–740`) — **20 items**
+
+### Chapter 17. How to Check Your Progress: Comprehensive Test III (Session 47) (`pp. 741–751`)
+- **17.1 Session 47: Comprehensive Test** (`pp. 742–751`)
+  - **17.1.1** I—etymology (`pp. 742–743`) — **25 items**
+  - **17.1.2** II—more etymology (`pp. 743–745`) — **25 items**
+  - **17.1.3** III—same or opposite? (`pp. 745–746`) — **20 items**
+  - **17.1.4** IV—matching (`p. 746`) — **10 items**
+  - **17.1.5** V—more matching (`p. 747`) — **10 items**
+  - **17.1.6** VI—recall a word (`pp. 747–751`) — **30 items**
+
+### Chapter 18. How to Check Your Standing as an Amateur Etymologist (`pp. 752–783`)
+- **18.1 Answers to Chapter 3 Teasers** (`pp. 752–755`)
+  - **18.1.1** Worked Etymological Derivations (`pp. 752–753`) — **5 answers**
+  - **18.1.2** Check Your Learning Exercise (`pp. 753–755`) — **9 items**
+- **18.2 Answers to Chapter 4 Teasers** (`pp. 755–756`)
+  - **18.2.1** Worked Etymological Derivations (`p. 755`) — **4 answers**
+  - **18.2.2** Check Your Learning Exercise (`pp. 755–756`) — **5 items**
+- **18.3 Answers to Chapter 5 Teasers** (`pp. 756–758`)
+  - **18.3.1** Worked Etymological Derivations (`p. 756`) — **4 answers**
+  - **18.3.2** Check Your Learning Exercise (`pp. 756–758`) — **11 items**
+- **18.4 Answers to Chapter 6 Teasers** (`pp. 758–761`)
+  - **18.4.1** Worked Etymological Derivations (`pp. 758–759`) — **6 answers**
+  - **18.4.2** Check Your Learning Exercise (`pp. 759–761`) — **21 items**
+- **18.5 Answers to Chapter 7 Teasers** (`pp. 761–763`)
+  - **18.5.1** Worked Etymological Derivations (`pp. 761–762`) — **6 answers**
+  - **18.5.2** Check Your Learning Exercise (`pp. 762–763`) — **8 items**
+- **18.6 Answers to Chapter 9 Teasers** (`pp. 763–765`)
+  - **18.6.1** Worked Etymological Derivations (`p. 763`) — **5 answers**
+  - **18.6.2** Check Your Learning Exercise (`pp. 763–765`) — **10 items**
+- **18.7 Answers to Chapter 10 Teasers** (`pp. 765–769`)
+  - **18.7.1** Worked Etymological Derivations (`pp. 765–766`) — **8 answers**
+  - **18.7.2** Check Your Learning Exercise (`pp. 767–769`) — **17 items**
+- **18.8 Answers to Chapter 11 Teasers** (`pp. 769–774`)
+  - **18.8.1** Worked Etymological Derivations (`pp. 769–771`) — **15 answers**
+  - **18.8.2** Check Your Learning Exercise (`pp. 771–774`) — **30 items**
+- **18.9 Answers to Chapter 12 Teasers** (`pp. 774–776`)
+  - **18.9.1** Worked Etymological Derivations (`pp. 774–775`) — **8 answers**
+  - **18.9.2** Check Your Learning Exercise (`pp. 775–776`) — **10 items**
+- **18.10 Answers to Chapter 14 Teasers** (`pp. 776–778`)
+  - **18.10.1** Worked Etymological Derivations (`p. 776`) — **9 answers**
+  - **18.10.2** Check Your Learning Exercise (`pp. 776–778`) — **18 items**
+- **18.11 Answers to Chapter 15 Teasers** (`pp. 778–780`)
+  - **18.11.1** Worked Etymological Derivations (`p. 778`) — **7 answers**
+  - **18.11.2** Check Your Learning Exercise (`pp. 778–780`) — **8 items**
+- **18.12 Answers to Chapter 16 Teasers** (`pp. 780–783`)
+  - **18.12.1** Worked Etymological Derivations (`pp. 780–781`) — **6 answers**
+  - **18.12.2** Check Your Learning Exercise (`pp. 781–783`) — **11 items**
+
+### Chapter 19. How to Keep Building Your Vocabulary (`pp. 784–786`)
+- **19.1 Five Steps to Lifelong Vocabulary Growth** (`pp. 784–786`)
+  - **19.1.1** STEP ONE. You must become actively receptive to new words. (`p. 784`)
+  - **19.1.2** STEP TWO. You must read more. (`p. 785`)
+  - **19.1.3** STEP THREE. You must learn to add to your own vocabulary the new (`p. 785`)
+  - **19.1.4** STEP FOUR. You must open your mind to new ideas. (`p. 785`)
+  - **19.1.5** STEP FIVE. You must set a goal. (`p. 786`)
+
+---
+## Appendix & Back Matter (`pp. 787–793`)
+- **Appendix: Some Esoteric Phobias** (`pp. 787–791`)
+  - **A.1** Alphabetical Lexicon of Phobias & Greek Roots (`pp. 787–791`)
+- **Other Books by This Author** (`pp. 792–793`)

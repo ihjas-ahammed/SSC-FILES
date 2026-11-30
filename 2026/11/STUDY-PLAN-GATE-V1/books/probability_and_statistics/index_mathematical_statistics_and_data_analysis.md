@@ -1,1 +1,335 @@
-# Mathematical Statistics and Data Analysis (3rd Edition) - John A. Rice
+# Mathematical Statistics and Data Analysis (3rd Edition) — John A. Rice
+
+> **PDF:** `Mathematical Statistics and Data Analysis 3ed (Duxbury Advanced) (John A. Rice) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (685 pages)  
+> **Scope:** 14 Chapters · 87 Sections · 809 Chapter Problems  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
+
+---
+
+## Front Matter (`pp. 1–17`)
+- **Cover, Title & Copyright** (`pp. 1–4`)
+- **Contents** (`pp. 5–11`)
+- **Preface** (`pp. 12–17`)
+
+---
+
+## Chapter 1. Probability (`pp. 18–51`)
+- **1.1 Introduction** (`p. 18`)
+  - **1.1.1** Overview of Probability Theory (`p. 18`)
+- **1.2 Sample Spaces** (`pp. 19–20`)
+  - **1.2.1** Sample Space and Events (`p. 19`)
+  - **1.2.2** Set Operations (Union, Intersection, Complement) (`p. 20`)
+- **1.3 Probability Measures** (`pp. 21–22`)
+  - **1.3.1** Axioms of Probability Measures (`p. 21`)
+  - **1.3.2** Elementary Probability Properties (Properties A–D) (`pp. 21–22`)
+- **1.4 Computing Probabilities: Counting Methods** (`pp. 23–32`)
+  - **1.4.1** The Multiplication Principle (`pp. 24–25`)
+  - **1.4.2** Permutations and Combinations (`pp. 26–32`)
+- **1.5 Conditional Probability** (`pp. 33–39`)
+  - **1.5.1** Definition of Conditional Probability & Multiplication Rule (`pp. 33–35`)
+  - **1.5.2** Law of Total Probability & Bayes' Rule (`pp. 35–39`)
+- **1.6 Independence** (`pp. 40–42`)
+  - **1.6.1** Independent Events (`p. 40`)
+  - **1.6.2** Pairwise vs. Mutual Independence (`pp. 41–42`)
+- **1.7 Concluding Remarks** (`p. 43`)
+- **1.8 Problems** (`pp. 43–51`) — **80 questions**
+
+---
+
+## Chapter 2. Random Variables (`pp. 52–87`)
+- **2.1 Discrete Random Variables** (`pp. 52–63`)
+  - **2.1.1** Bernoulli Random Variables (`p. 54`)
+  - **2.1.2** The Binomial Distribution (`pp. 55–56`)
+  - **2.1.3** The Geometric and Negative Binomial Distributions (`pp. 57–58`)
+  - **2.1.4** The Hypergeometric Distribution (`p. 59`)
+  - **2.1.5** The Poisson Distribution (`pp. 59–63`)
+- **2.2 Continuous Random Variables** (`pp. 64–75`)
+  - **2.2.1** The Exponential Density (`pp. 67–69`)
+  - **2.2.2** The Gamma Density (`p. 70`)
+  - **2.2.3** The Normal Distribution (`pp. 71–74`)
+  - **2.2.4** The Beta Density (`p. 75`)
+- **2.3 Functions of a Random Variable** (`pp. 75–80`)
+  - **2.3.1** Distribution of g(X) for Monotone & General Transformations (`pp. 75–77`)
+  - **2.3.2** Chi-Square Density & Simulation / Pseudorandom Numbers (`pp. 78–80`)
+- **2.4 Concluding Remarks** (`p. 81`)
+  - **2.4.1** Summary of Random Variables (`p. 81`)
+- **2.5 Problems** (`pp. 81–87`) — **72 questions**
+
+---
+
+## Chapter 3. Joint Distributions (`pp. 88–132`)
+- **3.1 Introduction** (`p. 88`)
+- **3.2 Discrete Random Variables** (`pp. 89–91`)
+  - **3.2.1** Joint Frequency Function & Marginal Frequency Functions (`pp. 89–91`)
+- **3.3 Continuous Random Variables** (`pp. 92–100`)
+  - **3.3.1** Joint Density Function & Marginal Densities (`pp. 92–94`)
+  - **3.3.2** Copulas & Multivariate Joint Densities (`pp. 95–100`)
+- **3.4 Independent Random Variables** (`pp. 101–103`)
+  - **3.4.1** Factorization of Joint Distributions & Independence (`pp. 101–103`)
+- **3.5 Conditional Distributions** (`pp. 104–112`)
+  - **3.5.1** The Discrete Case (`p. 104`)
+  - **3.5.2** The Continuous Case (`pp. 105–112`)
+- **3.6 Functions of Jointly Distributed Random Variables** (`pp. 113–120`)
+  - **3.6.1** Sums and Quotients (`pp. 113–115`)
+  - **3.6.2** The General Case (`pp. 116–120`)
+- **3.7 Extrema and Order Statistics** (`pp. 121–123`)
+  - **3.7.1** Extrema & Order Statistics Distributions (`pp. 121–122`)
+  - **3.7.2** Sample Median & Examples (`pp. 122–123`)
+- **3.8 Problems** (`pp. 124–132`) — **81 questions**
+
+---
+
+## Chapter 4. Expected Values (`pp. 133–193`)
+- **4.1 The Expected Value of a Random Variable** (`pp. 133–146`)
+  - **4.1.1** Expectations of Functions of Random Variables (`pp. 138–140`)
+  - **4.1.2** Expectations of Linear Combinations of Random Variables (`pp. 141–146`)
+- **4.2 Variance and Standard Deviation** (`pp. 147–154`)
+  - **4.2.1** A Model for Measurement Error (`pp. 152–154`)
+- **4.3 Covariance and Correlation** (`pp. 155–163`)
+  - **4.3.1** Covariance & Properties (`pp. 155–158`)
+  - **4.3.2** Correlation Coefficient & Cauchy–Schwarz Inequality (`pp. 159–163`)
+- **4.4 Conditional Expectation and Prediction** (`pp. 164–171`)
+  - **4.4.1** Definitions and Examples (`pp. 164–168`)
+  - **4.4.2** Prediction (`pp. 169–171`)
+- **4.5 The Moment-Generating Function** (`pp. 172–177`)
+  - **4.5.1** Moment-Generating Function (MGF) & Moments (`pp. 172–174`)
+  - **4.5.2** Skewness, Uniqueness & Sums of Independent RVs (`pp. 175–177`)
+- **4.6 Approximate Methods** (`pp. 178–182`)
+  - **4.6.1** Characteristic Function (`p. 178`)
+  - **4.6.2** Propagation of Error & the Delta Method (`pp. 179–182`)
+- **4.7 Problems** (`pp. 183–193`) — **104 questions**
+
+---
+
+## Chapter 5. Limit Theorems (`pp. 194–208`)
+- **5.1 Introduction** (`p. 194`)
+  - **5.1.1** Overview of Asymptotic Limit Theorems (`p. 194`)
+- **5.2 The Law of Large Numbers** (`pp. 194–197`)
+  - **5.2.1** Chebyshev's Inequality & Weak Law of Large Numbers (Convergence in Probability) (`pp. 194–195`)
+  - **5.2.2** Almost Sure Convergence & Monte Carlo Integration (`pp. 195–197`)
+- **5.3 Convergence in Distribution and the Central Limit Theorem** (`pp. 198–204`)
+  - **5.3.1** Convergence in Distribution & Continuity Theorem (`pp. 198–200`)
+  - **5.3.2** Central Limit Theorem & Normal/Lognormal Approximations (`pp. 201–204`)
+- **5.4 Problems** (`pp. 205–208`) — **30 questions**
+
+---
+
+## Chapter 6. Distributions Derived from the Normal Distribution (`pp. 209–215`)
+- **6.1 Introduction** (`pp. 209–211`)
+  - **6.1.1** Overview of Sampling Distributions (`pp. 209–211`)
+- **6.2 Chi-Square, t, and F Distributions** (`p. 212`)
+  - **6.2.1** Chi-Square, Student's t, and F Distributions (`p. 212`)
+- **6.3 The Sample Mean and the Sample Variance** (`pp. 212–214`)
+  - **6.3.1** Joint Distribution of Sample Mean & Sample Variance (Theorem A) (`pp. 212–214`)
+- **6.4 Problems** (`p. 215`) — **11 questions**
+
+---
+
+## Chapter 7. Survey Sampling (`pp. 216–271`)
+- **7.1 Introduction** (`p. 216`)
+  - **7.1.1** Overview of Finite-Population Survey Sampling (`p. 216`)
+- **7.2 Population Parameters** (`pp. 217–218`)
+  - **7.2.1** Population Mean, Total, Variance & Proportion (`pp. 217–218`)
+- **7.3 Simple Random Sampling** (`pp. 219–236`)
+  - **7.3.1** The Expectation and Variance of the Sample Mean (`pp. 220–226`)
+  - **7.3.2** Estimation of the Population Variance (`pp. 227–230`)
+  - **7.3.3** The Normal Approximation to the Sampling Distribution of X (`pp. 231–236`)
+- **7.4 Estimation of a Ratio** (`pp. 237–243`)
+  - **7.4.1** Population Covariance, Correlation & Ratio Estimation (`pp. 237–240`)
+  - **7.4.2** Bias, Variance & Coefficients of Variation of Ratio Estimates (`pp. 240–243`)
+- **7.5 Stratified Random Sampling** (`pp. 244–254`)
+  - **7.5.1** Introduction and Notation (`p. 244`)
+  - **7.5.2** Properties of Stratified Estimates (`pp. 245–248`)
+  - **7.5.3** Methods of Allocation (`pp. 249–254`)
+- **7.6 Concluding Remarks** (`p. 255`)
+  - **7.6.1** Summary of Survey Sampling Methods (`p. 255`)
+- **7.7 Problems** (`pp. 256–271`) — **67 questions**
+
+---
+
+## Chapter 8. Estimation of Parameters and Fitting of Probability Distributions (`pp. 272–345`)
+- **8.1 Introduction** (`p. 272`)
+  - **8.1.1** Overview of Parametric Estimation (`p. 272`)
+- **8.2 Fitting the Poisson Distribution to Emissions of Alpha Particles** (`pp. 272–273`)
+  - **8.2.1** Poisson Model Fit to Alpha Particle Emissions (`pp. 272–273`)
+- **8.3 Parameter Estimation** (`pp. 274–276`)
+  - **8.3.1** Sampling Distribution of Estimators (`pp. 274–276`)
+- **8.4 The Method of Moments** (`pp. 277–283`)
+  - **8.4.1** Method of Moments Procedure & Examples (`pp. 277–279`)
+  - **8.4.2** Standard Error, Consistency & Asymptotic Properties (`pp. 279–283`)
+- **8.5 The Method of Maximum Likelihood** (`pp. 284–301`)
+  - **8.5.1** Maximum Likelihood Estimates of Multinomial Cell Probabilities (`pp. 289–290`)
+  - **8.5.2** Large Sample Theory for Maximum Likelihood Estimates (`pp. 291–295`)
+  - **8.5.3** Confidence Intervals from Maximum Likelihood Estimates (`pp. 296–301`)
+- **8.6 The Bayesian Approach to Parameter Estimation** (`pp. 302–314`)
+  - **8.6.1** Further Remarks on Priors (`pp. 311–312`)
+  - **8.6.2** Large Sample Normal Approximation to the Posterior (`p. 313`)
+  - **8.6.3** Computational Aspects (`p. 314`)
+- **8.7 Efficiency and the Cramér-Rao Lower Bound** (`pp. 315–321`)
+  - **8.7.1** An Example: The Negative Binomial Distribution (`pp. 319–321`)
+- **8.8 Sufficiency** (`pp. 322–327`)
+  - **8.8.1** A Factorization Theorem (`pp. 323–326`)
+  - **8.8.2** The Rao-Blackwell Theorem (`p. 327`)
+- **8.9 Concluding Remarks** (`p. 328`)
+  - **8.9.1** Summary of Parameter Estimation (`p. 328`)
+- **8.10 Problems** (`pp. 329–345`) — **75 questions**
+
+---
+
+## Chapter 9. Testing Hypotheses and Assessing Goodness of Fit (`pp. 346–393`)
+- **9.1 Introduction** (`pp. 346–347`)
+  - **9.1.1** Overview of Hypothesis Testing (`pp. 346–347`)
+- **9.2 The Neyman-Pearson Paradigm** (`pp. 348–353`)
+  - **9.2.1** Specification of the Significance Level and the Concept of a p-value (`p. 351`)
+  - **9.2.2** The Null Hypothesis (`p. 352`)
+  - **9.2.3** Uniformly Most Powerful Tests (`p. 353`)
+- **9.3 The Duality of Confidence Intervals and Hypothesis Tests** (`pp. 354–355`)
+  - **9.3.1** Acceptance Regions & Confidence Interval Duality (`pp. 354–355`)
+- **9.4 Generalized Likelihood Ratio Tests** (`pp. 356–357`)
+  - **9.4.1** Generalized Likelihood Ratio Statistic & Chi-Square Approximation (`pp. 356–357`)
+- **9.5 Likelihood Ratio Tests for the Multinomial Distribution** (`pp. 358–363`)
+  - **9.5.1** Pearson's Chi-Square & Likelihood Ratio Tests for Multinomial Data (`pp. 358–363`)
+- **9.6 The Poisson Dispersion Test** (`pp. 364–365`)
+  - **9.6.1** Poisson Dispersion Test (`pp. 364–365`)
+- **9.7 Hanging Rootograms** (`pp. 366–368`)
+  - **9.7.1** Hanging Rootograms & Variance-Stabilizing Transformations (`pp. 366–368`)
+- **9.8 Probability Plots** (`pp. 369–374`)
+  - **9.8.1** Order Statistics & Probability Integral Transform (`pp. 369–371`)
+  - **9.8.2** Normal & Q-Q Probability Plots (`pp. 371–374`)
+- **9.9 Tests for Normality** (`pp. 375–377`)
+  - **9.9.1** Skewness, Kurtosis & Shapiro–Wilk / Normality Tests (`pp. 375–377`)
+- **9.10 Concluding Remarks** (`p. 378`)
+  - **9.10.1** Summary of Hypothesis Testing & Goodness of Fit (`p. 378`)
+- **9.11 Problems** (`pp. 379–393`) — **65 questions**
+
+---
+
+## Chapter 10. Summarizing Data (`pp. 394–436`)
+- **10.1 Introduction** (`p. 394`)
+  - **10.1.1** Overview of Exploratory Data Analysis (`p. 394`)
+- **10.2 Methods Based on the Cumulative Distribution Function** (`pp. 395–405`)
+  - **10.2.1** The Empirical Cumulative Distribution Function (`pp. 395–396`)
+  - **10.2.2** The Survival Function (`pp. 397–401`)
+  - **10.2.3** Quantile-Quantile Plots (`pp. 402–405`)
+- **10.3 Histograms, Density Curves, and Stem-and-Leaf Plots** (`pp. 406–408`)
+  - **10.3.1** Histograms & Kernel Density Estimation (Bandwidth) (`pp. 406–407`)
+  - **10.3.2** Stem-and-Leaf Plots (`p. 408`)
+- **10.4 Measures of Location** (`pp. 409–417`)
+  - **10.4.1** The Arithmetic Mean (`pp. 410–411`)
+  - **10.4.2** The Median (`pp. 412–413`)
+  - **10.4.3** The Trimmed Mean (`p. 414`)
+  - **10.4.4** M Estimates (`p. 414`)
+  - **10.4.5** Comparison of Location Estimates (`p. 415`)
+  - **10.4.6** Estimating Variability of Location Estimates by the Bootstrap (`pp. 416–417`)
+- **10.5 Measures of Dispersion** (`p. 418`)
+  - **10.5.1** Standard Deviation, Range & Dispersion Measures (`p. 418`)
+- **10.6 Boxplots** (`pp. 419–420`)
+  - **10.6.1** Interquartile Range (IQR), MAD & Boxplots (`pp. 419–420`)
+- **10.7 Exploring Relationships with Scatterplots** (`pp. 421–423`)
+  - **10.7.1** Scatterplots & Bivariate Relationships (`pp. 421–423`)
+- **10.8 Concluding Remarks** (`p. 424`)
+  - **10.8.1** Summary of Data Summarization (`p. 424`)
+- **10.9 Problems** (`pp. 425–436`) — **50 questions**
+
+---
+
+## Chapter 11. Comparing Two Samples (`pp. 437–493`)
+- **11.1 Introduction** (`p. 437`)
+  - **11.1.1** Overview of Two-Sample Comparisons (`p. 437`)
+- **11.2 Comparing Two Independent Samples** (`pp. 438–460`)
+  - **11.2.1** Methods Based on the Normal Distribution (`pp. 438–449`)
+  - **11.2.2** Power (`pp. 450–451`)
+  - **11.2.3** A Nonparametric Method—The Mann-Whitney Test (`pp. 452–459`)
+  - **11.2.4** Bayesian Approach (`p. 460`)
+- **11.3 Comparing Paired Samples** (`pp. 461–468`)
+  - **11.3.1** Methods Based on the Normal Distribution (`pp. 463–464`)
+  - **11.3.2** A Nonparametric Method—The Signed Rank Test (`pp. 465–466`)
+  - **11.3.3** An Example—Measuring Mercury Levels in Fish (`pp. 467–468`)
+- **11.4 Experimental Design** (`pp. 469–475`)
+  - **11.4.1** Mammary Artery Ligation (`p. 469`)
+  - **11.4.2** The Placebo Effect (`p. 470`)
+  - **11.4.3** The Lanarkshire Milk Experiment (`p. 470`)
+  - **11.4.4** The Portacaval Shunt (`p. 471`)
+  - **11.4.5** FD&C Red No. 40 (`p. 472`)
+  - **11.4.6** Further Remarks on Randomization (`p. 473`)
+  - **11.4.7** Observational Studies, Confounding, and Bias in Graduate Admissions (`p. 474`)
+  - **11.4.8** Fishing Expeditions (`p. 475`)
+- **11.5 Concluding Remarks** (`p. 476`)
+  - **11.5.1** Summary of Two-Sample Inference & Experimental Design (`p. 476`)
+- **11.6 Problems** (`pp. 476–493`) — **54 questions**
+
+---
+
+## Chapter 12. The Analysis of Variance (`pp. 494–530`)
+- **12.1 Introduction** (`p. 494`)
+  - **12.1.1** Overview of Analysis of Variance (`p. 494`)
+- **12.2 The One-Way Layout** (`pp. 494–505`)
+  - **12.2.1** Normal Theory; the F Test (`pp. 495–501`)
+  - **12.2.2** The Problem of Multiple Comparisons (`pp. 502–504`)
+  - **12.2.3** A Nonparametric Method—The Kruskal-Wallis Test (`p. 505`)
+- **12.3 The Two-Way Layout** (`pp. 506–520`)
+  - **12.3.1** Additive Parametrization (`pp. 506–508`)
+  - **12.3.2** Normal Theory for the Two-Way Layout (`pp. 509–516`)
+  - **12.3.3** Randomized Block Designs (`pp. 517–519`)
+  - **12.3.4** A Nonparametric Method—Friedman's Test (`p. 520`)
+- **12.4 Concluding Remarks** (`p. 521`)
+  - **12.4.1** Summary of ANOVA (`p. 521`)
+- **12.5 Problems** (`pp. 522–530`) — **35 questions**
+
+---
+
+## Chapter 13. The Analysis of Categorical Data (`pp. 531–558`)
+- **13.1 Introduction** (`p. 531`)
+  - **13.1.1** Overview of Categorical Data Analysis (`p. 531`)
+- **13.2 Fisher's Exact Test** (`pp. 531–532`)
+  - **13.2.1** Hypergeometric Distribution & Fisher's Exact Test (`pp. 531–532`)
+- **13.3 The Chi-Square Test of Homogeneity** (`pp. 533–536`)
+  - **13.3.1** Chi-Square Test of Homogeneity across Populations (`pp. 533–536`)
+- **13.4 The Chi-Square Test of Independence** (`pp. 537–539`)
+  - **13.4.1** Contingency Tables & Chi-Square Test of Independence (`pp. 537–539`)
+- **13.5 Matched-Pairs Designs** (`pp. 540–542`)
+  - **13.5.1** Matched-Pairs Designs & McNemar's Test (`pp. 540–542`)
+- **13.6 Odds Ratios** (`pp. 543–546`)
+  - **13.6.1** Odds, Odds Ratios & Prospective/Retrospective Studies (`pp. 543–546`)
+- **13.7 Concluding Remarks** (`p. 547`)
+  - **13.7.1** Summary of Categorical Data Analysis (`p. 547`)
+- **13.8 Problems** (`pp. 547–558`) — **29 questions**
+
+---
+
+## Chapter 14. Linear Least Squares (`pp. 559–621`)
+- **14.1 Introduction** (`pp. 559–563`)
+  - **14.1.1** Least Squares Principle & Regression Overview (`pp. 559–563`)
+- **14.2 Simple Linear Regression** (`pp. 564–580`)
+  - **14.2.1** Statistical Properties of the Estimated Slope and Intercept (`pp. 564–566`)
+  - **14.2.2** Assessing the Fit (`pp. 567–576`)
+  - **14.2.3** Correlation and Regression (`pp. 577–580`)
+- **14.3 The Matrix Approach to Linear Least Squares** (`pp. 581–583`)
+  - **14.3.1** Design Matrix, Projection & Normal Equations (X^T X beta = X^T Y) (`pp. 581–583`)
+- **14.4 Statistical Properties of Least Squares Estimates** (`pp. 584–596`)
+  - **14.4.1** Vector-Valued Random Variables (`pp. 584–589`)
+  - **14.4.2** Mean and Covariance of Least Squares Estimates (`pp. 590–592`)
+  - **14.4.3** Estimation of sigma^2 (`p. 593`)
+  - **14.4.4** Residuals and Standardized Residuals (`p. 593`)
+  - **14.4.5** Inference about β (`pp. 593–596`)
+- **14.5 Multiple Linear Regression—An Example** (`pp. 597–601`)
+  - **14.5.1** Multiple Linear Regression, Coefficient of Determination R^2 & Collinearity (`pp. 597–601`)
+- **14.6 Conditional Inference, Unconditional Inference, and the Bootstrap** (`pp. 602–603`)
+  - **14.6.1** Conditional vs. Unconditional Inference & Bootstrap Regression (`pp. 602–603`)
+- **14.7 Local Linear Smoothing** (`pp. 604–607`)
+  - **14.7.1** Local Linear Smoothing & Bandwidth Selection (`pp. 604–607`)
+- **14.8 Concluding Remarks** (`p. 608`)
+  - **14.8.1** Summary of Linear Least Squares (`p. 608`)
+- **14.9 Problems** (`pp. 608–621`) — **56 questions**
+
+---
+
+## Back Matter (`pp. 622–685`)
+- **Appendix A: Common Distributions** (`pp. 622–624`)
+- **Appendix B: Tables** (`pp. 625–645`)
+- **Bibliography** (`pp. 646–652`)
+- **Answers to Selected Problems** (`pp. 653–668`)
+- **Author Index** (`pp. 669–671`)
+- **Applications Index** (`pp. 672–674`)
+- **Subject Index** (`pp. 675–684`)
+- **Credits** (`p. 685`)

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (2020) &mdash; From CS &amp; MA 2020 PYQs</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS &amp; MA 2020</span>
+      <span>(30 CS + 15 MA = 45 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 2020 &bull; CS + MA &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Source: <code>CS2020.pdf</code> &amp; <code>PYQ/MA/MA2020.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 45 question(s) extracted from GATE CS 2020 (30) and GATE MA 2020 (15) strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>General Aptitude &amp; Sec 4: Graph Shortest Paths:</strong> 1</span> <span><strong>General Aptitude (Analytical Aptitude):</strong> 1</span> <span><strong>General Aptitude (Data Interpretation):</strong> 1</span> <span><strong>General Aptitude (Quantitative / Geometry):</strong> 1</span> <span><strong>General Aptitude (Quantitative Aptitude):</strong> 1</span> <span><strong>General Aptitude (Verbal Aptitude):</strong> 5</span> <span><strong>Sec 1: Probability &amp; Statistics:</strong> 3</span> <span><strong>Sec 2: Linear Algebra:</strong> 1</span> <span><strong>Sec 3: Calculus:</strong> 1</span> <span><strong>Sec 4: PDSA:</strong> 10</span> <span><strong>Sec 5: DBMS:</strong> 4</span> <span><strong>Sec 7: AI:</strong> 1</span> <span><strong>MA General Aptitude:</strong> 10</span> <span><strong>MA Linear Algebra:</strong> 4</span> <span><strong>MA Calculus &amp; Optimization:</strong> 1</span></div>
+    </div>
+
+    <div class="sec-heading">GATE CS 2020 · General Aptitude</div>
+<div class="sec-sub">All 10 General Aptitude questions (Q.1–Q.10) included.</div>
+<table class="q-box">
+<tr><td class="q-num-col">GA-1 (Q.1)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">Raman is confident of speaking English ________ six months as he has been practising regularly ________ the last three weeks.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">during, for</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">for, since</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">for, in</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">within, for</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Prepositions & Tense Usage</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-2 (Q.2)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">His knowledge of the subject was excellent but his classroom performance was ________.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">extremely poor</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">good</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">desirable</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">praiseworthy</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Sentence Completion & Contrast</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-3 (Q.3)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">Select the word that fits the analogy:<div style="margin:8px 0; text-align:center;">Cook : Cook :: Fly : ________</div></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Flyer</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Flying</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Flew</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Flighter</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Verbal Analogies</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-4 (Q.4)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">The dawn of the 21st century witnessed the melting glaciers oscillating between giving too much and too little to billions of people who depend on them for fresh water. The UN climate report estimates that without deep cuts to man-made emissions, at least 30% of the northern hemisphere’s surface permafrost could melt by the end of the century. Given this situation of imminent global exodus of billions of people displaced by rising seas, nation-states need to rethink their carbon footprint for political concerns, if not for environmental ones.<br><br>Which one of the following statements can be inferred from the given passage?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Nation-states do not have environmental concerns.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Nation-states are responsible for providing fresh water to billions of people.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Billions of people are responsible for man-made emissions.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Billions of people are affected by melting glaciers.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Reading Comprehension & Inference</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-5 (Q.5)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">There are multiple routes to reach from node 1 to node 2, as shown in the network.<div class="fig-wrap"><img src="src/2020/ga_q5.png" alt="Toll booth route network from node 1 to node 2"></div>The cost of travel on an edge between two nodes is given in rupees. Nodes ‘a’, ‘b’, ‘c’, ‘d’, ‘e’, and ‘f’ are toll booths. The toll price at toll booths marked ‘a’ and ‘e’ is Rs. 200, and is Rs. 100 for the other toll booths. Which is the cheapest route from node 1 to node 2?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">1-a-c-2</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">1-f-b-2</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">1-b-2</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">1-f-e-2</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude &amp; Sec 4: Graph Shortest Paths</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.24 (Shortest Paths in Weighted Graphs) / GA Optimization</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-6 (Q.6)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">Goods and Services Tax (GST) is an indirect tax introduced in India in 2017 that is imposed on the supply of goods and services, and it subsumes all indirect taxes except few. It is a destination-based tax imposed on goods and services used, and it is not imposed at the point of origin from where goods come. GST also has a few components specific to state governments, central government and Union Territories (UTs).<br><br>Which one of the following statements can be inferred from the given passage?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">GST is imposed on the production of goods and services.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">GST includes all indirect taxes.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">GST does not have a component specific to UT.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">GST is imposed at the point of usage of goods and services.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Reading Comprehension & Inference</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-7 (Q.7)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">If $P = 3$, $R = 27$, $T = 243$, then $Q + S =$ ________.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">40</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">80</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">90</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">110</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Analytical Aptitude)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Alphabet-Number Coding & Geometric Series</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-8 (Q.8)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">The figure below shows an annular ring with outer and inner radii as $b$ and $a$, respectively. The annular space has been painted in the form of blue colour circles touching the outer and inner periphery of annular space. If maximum $n$ number of circles can be painted, then the unpainted area available in annular space is ____.<div class="fig-wrap"><img src="src/2020/ga_q8.png" alt="Annular ring painted with n blue circles"></div></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\pi\left[(b^2 - a^2) - \dfrac{n}{4}(b-a)^2\right]$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\pi\left[(b^2 - a^2) - n(b-a)^2\right]$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\pi\left[(b^2 - a^2) + \dfrac{n}{4}(b-a)^2\right]$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\pi\left[(b^2 - a^2) + n(b-a)^2\right]$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative / Geometry)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Geometry & Mensuration</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-9 (Q.9)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">Two straight lines are drawn perpendicular to each other in X-Y plane. If $\alpha$ and $\beta$ are the acute angles the straight lines make with the X-axis, then $\alpha + \beta$ is ____.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$60^\circ$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$90^\circ$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$120^\circ$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$180^\circ$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative Aptitude)</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Coordinate Geometry (Perpendicular Lines)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA-10 (Q.10)<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">The total revenue of a company during 2014–2018 is shown in the bar graph. If the total expenditure of the company in each year is $500$ million rupees, then the aggregate profit or loss (in percentage) on the total expenditure of the company during 2014–2018 is ____.<div class="fig-wrap"><img src="src/2020/ga_q10.png" alt="Bar chart of company revenue 2014-2018"></div></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">16.67 % profit</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">16.67 % loss</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">20 % profit</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">20 % loss</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Data Interpretation)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Data Interpretation & Percentages</td></tr>
+</table>
+<div class="sec-heading">GATE CS 2020 · DA-Relevant Technical</div>
+<div class="sec-sub">20 DA-relevant technical questions filtered strictly against DA_GATE2027_Syllabus.pdf.</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">Consider the functions
+        <ol class="roman-list" type="I">
+          <li>$e^{-x}$</li>
+          <li>$x^2 - \sin x$</li>
+          <li>$\sqrt{x^3 + 1}$</li>
+        </ol>
+        Which of the above functions is/are increasing everywhere in $[0, 1]$?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">III only</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">II only</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">II and III only</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">I and III only</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus — Monotonicity of Functions</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus Ch.4 §4.3 (Monotonic Functions & First Derivative Test)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">For parameters $a$ and $b$, both of which are $\omega(1)$, $T(n) = T(n^{1/a}) + 1$, and $T(b) = 1$.<br><br>Then $T(n)$ is</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\Theta(\log_a \log_b n)$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\Theta(\log_{ab} n)$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\Theta(\log_b \log_a n)$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\Theta(\log_2 \log_2 n)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recurrence Relations</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.4 §4.3–4.4 (Solving Recurrences by Substitution)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">The preorder traversal of a binary search tree is $15, 10, 12, 11, 20, 18, 16, 19$. Which one of the following is the postorder traversal of the tree?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$10, 11, 12, 15, 16, 18, 19, 20$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$11, 12, 10, 16, 19, 18, 20, 15$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$20, 19, 18, 16, 15, 12, 11, 10$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$19, 16, 18, 20, 11, 12, 10, 15$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (BST Traversals)</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.12 §12.1 (Binary Search Tree Traversals)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">What is the worst case time complexity of inserting $n^2$ elements into an AVL-tree with $n$ elements initially?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\Theta(n^4)$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\Theta(n^2)$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\Theta(n^2 \log n)$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\Theta(n^3)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees &amp; Asymptotic Complexity</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.13 & Ch.12; Goodrich Ch.11 (Balanced Binary Search Trees)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.13<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">Consider a relational database containing the following schemas.
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; align-items:flex-start; margin:10px 0;">
+          <table class="q-table" style="width:auto;">
+            <tr><th colspan="3" style="background:#fff;">Catalogue</th></tr>
+            <tr><th><u>sno</u></th><th><u>pno</u></th><th>cost</th></tr>
+            <tr><td>S1</td><td>P1</td><td>150</td></tr>
+            <tr><td>S1</td><td>P2</td><td>50</td></tr>
+            <tr><td>S1</td><td>P3</td><td>100</td></tr>
+            <tr><td>S2</td><td>P4</td><td>200</td></tr>
+            <tr><td>S2</td><td>P5</td><td>250</td></tr>
+            <tr><td>S3</td><td>P1</td><td>250</td></tr>
+            <tr><td>S3</td><td>P2</td><td>150</td></tr>
+            <tr><td>S3</td><td>P5</td><td>300</td></tr>
+            <tr><td>S3</td><td>P4</td><td>250</td></tr>
+          </table>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <table class="q-table" style="width:auto;">
+              <tr><th colspan="3" style="background:#fff;">Suppliers</th></tr>
+              <tr><th><u>sno</u></th><th>sname</th><th>location</th></tr>
+              <tr><td>S1</td><td>M/s Royal furniture</td><td>Delhi</td></tr>
+              <tr><td>S2</td><td>M/s Balaji furniture</td><td>Bangalore</td></tr>
+              <tr><td>S3</td><td>M/s Premium furniture</td><td>Chennai</td></tr>
+            </table>
+            <table class="q-table" style="width:auto;">
+              <tr><th colspan="3" style="background:#fff;">Parts</th></tr>
+              <tr><th><u>pno</u></th><th>pname</th><th>part_spec</th></tr>
+              <tr><td>P1</td><td>Table</td><td>Wood</td></tr>
+              <tr><td>P2</td><td>Chair</td><td>Wood</td></tr>
+              <tr><td>P3</td><td>Table</td><td>Steel</td></tr>
+              <tr><td>P4</td><td>Almirah</td><td>Steel</td></tr>
+              <tr><td>P5</td><td>Almirah</td><td>Wood</td></tr>
+            </table>
+          </div>
+        </div>
+        The primary key of each table is indicated by underlining the constituent fields.
+<pre>SELECT s.sno, s.sname
+FROM Suppliers s, Catalogue c
+WHERE s.sno = c.sno AND
+      cost > (SELECT AVG (cost)
+              FROM Catalogue
+              WHERE pno = 'P4'
+              GROUP BY pno);</pre>
+The number of rows returned by the above SQL query is</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">4</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">5</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">0</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">2</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL Queries (Aggregation &amp; Subquery)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz Ch.3 §3.7–3.8 (SQL Joins, Aggregation & Subqueries)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">Which one of the following is used to represent the supporting many-one relationships of a weak entity set in an entity-relationship diagram?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Diamonds with double/bold border</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Rectangles with double/bold border</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Ovals with double/bold border</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Ovals that contain underlined identifiers</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — ER Diagrams</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz Ch.6 §6.5–6.6; Elmasri Ch.3 (Weak Entity Sets & Identifying Relationships)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.16<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1]</span></td><td class="q-stem">What is the worst case time complexity of inserting $n$ elements into an empty linked list, if the linked list needs to be maintained in sorted order?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\Theta(n)$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\Theta(n \log n)$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\Theta(n^2)$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\Theta(1)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Linked Lists &amp; Time Complexity</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich Ch.7; CLRS Ch.2 & Ch.10 (Sorted Linked List Insertion)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.17<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 [NAT]]</span></td><td class="q-stem">Let $\mathcal{R}$ be the set of all binary relations on the set $\{1, 2, 3\}$. Suppose a relation is chosen from $\mathcal{R}$ at random. The probability that the chosen relation is reflexive (round off to 3 decimal places) is ________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Discrete Probability &amp; Counting</span> <strong>Key:</strong> 0.125 &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen Ch.9 §9.1 (Relations) & Ross Probability Ch.2</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.23<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 [NAT]]</span></td><td class="q-stem">Consider a double hashing scheme in which the primary hash function is $h_1(k) = k \bmod 23$, and the secondary hash function is $h_2(k) = 1 + (k \bmod 19)$. Assume that the table size is $23$. Then the address returned by probe $1$ in the probe sequence (assume that the probe sequence begins at probe $0$) for key value $k = 90$ is ________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Hashing (Double Hashing)</span> <strong>Key:</strong> 13 &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.11 §11.4 (Open Addressing & Double Hashing)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.27<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">Let $A$ and $B$ be two $n \times n$ matrices over real numbers. Let $\text{rank}(M)$ and $\det(M)$ denote the rank and determinant of a matrix $M$, respectively. Consider the following statements.
+        <ol class="roman-list" type="I">
+          <li>$\text{rank}(AB) = \text{rank}(A)\,\text{rank}(B)$</li>
+          <li>$\det(AB) = \det(A)\det(B)$</li>
+          <li>$\text{rank}(A+B) \le \text{rank}(A) + \text{rank}(B)$</li>
+          <li>$\det(A+B) \le \det(A) + \det(B)$</li>
+        </ol>
+        Which of the above statements are TRUE?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">I and II only</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">I and IV only</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">II and III only</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">III and IV only</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Matrix Rank &amp; Determinants</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang Ch.3 & Ch.5 (Properties of Rank & Determinants)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.36<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">Consider a relational table $R$ that is in 3NF, but not in BCNF. Which one of the following statements is TRUE?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$R$ has a nontrivial functional dependency $X \to A$, where $X$ is not a superkey and $A$ is a prime attribute.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$R$ has a nontrivial functional dependency $X \to A$, where $X$ is not a superkey and $A$ is a non-prime attribute and $X$ is not a proper subset of any key.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$R$ has a nontrivial functional dependency $X \to A$, where $X$ is not a superkey and $A$ is a non-prime attribute and $X$ is a proper subset of some key.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">A cell in $R$ holds a set instead of an atomic value.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Normalization (3NF &amp; BCNF)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz Ch.7 §7.3–7.5; Elmasri Ch.14 (3NF vs BCNF)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.39<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">Which one of the following predicate formulae is NOT logically valid?<br><br>Note that $W$ is a predicate formula without any free occurrence of $x$.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\forall x(p(x) \lor W) \equiv \forall x\, p(x) \lor W$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\exists x(p(x) \land W) \equiv \exists x\, p(x) \land W$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\forall x(p(x) \to W) \equiv \forall x\, p(x) \to W$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\exists x(p(x) \to W) \equiv \forall x\, p(x) \to W$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: AI — Logic (First-Order Predicate Logic)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen Ch.1 §1.4–1.5; Russell & Norvig Ch.8 (Quantifier Scope Equivalences)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.40<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">Let $G = (V, E)$ be a directed, weighted graph with weight function $w: E \to \mathbb{R}$. For some function $f: V \to \mathbb{R}$, for each edge $(u, v) \in E$, define $w'(u, v)$ as $w(u, v) + f(u) - f(v)$.<br><br>Which one of the options completes the following sentence so that it is TRUE?<br>“The shortest paths in $G$ under $w$ are shortest paths under $w'$ too, ____________”.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">for every $f: V \to \mathbb{R}$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">if and only if $\forall u \in V,\ f(u)$ is positive</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">if and only if $\forall u \in V,\ f(u)$ is negative</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">if and only if $f(u)$ is the distance from $s$ to $u$ in the graph obtained by adding a new vertex $s$ to $G$ and edges of zero weight from $s$ to every vertex of $G$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Algorithms (Shortest Paths)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.25 §25.3 (Reweighting / Johnson's Lemma 25.1)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.41<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2]</span></td><td class="q-stem">In a balanced binary search tree with $n$ elements, what is the worst case time complexity of reporting all elements in range $[a, b]$? Assume that the number of reported elements is $k$.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\Theta(\log n)$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\Theta(\log n + k)$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\Theta(k \log n)$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\Theta(n \log k)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Balanced BST Range Query)</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.12 & Computational Geometry Range Search</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.42<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 [NAT]]</span></td><td class="q-stem">The number of permutations of the characters in <code>LILAC</code> so that no character appears in its original position, if the two L’s are indistinguishable, is ________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Combinatorics (Derangements)</span> <strong>Key:</strong> 12 &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen Ch.8 §8.6 (Derangements & Permutations of Multisets)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.45<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 [NAT]]</span></td><td class="q-stem">For $n > 2$, let $a \in \{0, 1\}^n$ be a non-zero vector. Suppose that $x$ is chosen uniformly at random from $\{0, 1\}^n$. Then, the probability that $\displaystyle\sum_{i=1}^{n} a_i x_i$ is an odd number is ________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Discrete Probability</span> <strong>Key:</strong> 0.5 &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross Probability Ch.2–3 (Conditioning & Symmetry)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.47<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 [NAT]]</span></td><td class="q-stem">Consider the array representation of a binary min-heap containing $1023$ elements. The minimum number of comparisons required to find the maximum in the heap is ________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Heaps</span> <strong>Key:</strong> 511 &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.6 & Ch.9 §9.1 (Binary Min-Heaps & Minimum/Maximum)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.48<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 [NAT]]</span></td><td class="q-stem">Consider the following C functions.
+        <div style="display:flex; flex-wrap:wrap; gap:20px; margin:8px 0;">
+<pre style="margin:0;">int tob(int b, int* arr){
+    int i;
+    for(i=0; b>0; i++){
+        if(b%2) arr[i]=1;
+        else    arr[i]=0;
+        b = b/2;
+    }
+    return(i);
+}</pre>
+<pre style="margin:0;">int pp(int a, int b) {
+    int arr[20];
+    int i, tot = 1, ex, len;
+    ex = a;
+    len = tob(b, arr);
+    for(i=0; i<len; i++){
+        if(arr[i]==1)
+            tot = tot * ex;
+        ex = ex * ex;
+    }
+    return(tot);
+}</pre>
+        </div>
+        The value returned by <code>pp(3,4)</code> is ________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Algorithms &amp; Control Flow</span> <strong>Key:</strong> 81 &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS Ch.31 (Repeated Squaring / Binary Exponentiation)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.52<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 [NAT]]</span></td><td class="q-stem">Graph $G$ is obtained by adding vertex $s$ to $K_{3,4}$ and making $s$ adjacent to every vertex of $K_{3,4}$. The minimum number of colours required to edge-colour $G$ is ________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Theory (Edge Coloring)</span> <strong>Key:</strong> 7 &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen Ch.10 (Edge Coloring & Vizing's Theorem)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.54<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 [NAT]]</span></td><td class="q-stem">Consider a database implemented using B+ tree for file indexing and installed on a disk drive with block size of $4\text{ KB}$. The size of search key is $12$ bytes and the size of tree/disk pointer is $8$ bytes. Assume that the database has one million records. Also assume that no node of the B+ tree and no records are present initially in main memory. Consider that each record fits into one disk block. The minimum number of disk accesses required to retrieve any record in the database is ________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — File Organization &amp; Indexing (B+ Trees)</span> <strong>Key:</strong> 4 &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz Ch.14 §14.3; Elmasri Ch.17 (B+-Tree Height & Disk Block Accesses)</td></tr>
+</table>
+
+    <div class="sec-heading">GATE MA 2020 &mdash; General Aptitude (Q.1&ndash;Q.10)</div>
+    <div class="sec-sub">Unique to GATE MA 2020 (Distinct from CS 2020 GA)</div>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td>
+    <td class="q-stem"><p>Rajiv Gandhi Khel Ratna Award was conferred <span style="display:inline-block;width:44px;border-bottom:1px solid #111;"></span> Mary Kom, a six-time world champion in boxing, recently in a ceremony <span style="display:inline-block;width:44px;border-bottom:1px solid #111;"></span> the Rashtrapati Bhawan (the President&rsquo;s official residence) in New Delhi.</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">with, at</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">on, in</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">on, at</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">to, at</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Prepositions</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td>
+    <td class="q-stem"><p>Despite a string of poor performances, the chances of K. L. Rahul&rsquo;s selection in the team are <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span>.</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">slim</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">bright</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">obvious</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">uncertain</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Vocabulary &amp; Idioms</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td>
+    <td class="q-stem"><p>Select the word that fits the analogy:<br>Cover : Uncover :: Associate : <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span></p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">Unassociate</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">Inassociate</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">Misassociate</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">Dissociate</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Verbal Analogies</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td>
+    <td class="q-stem"><p>Hit by floods, the kharif (summer sown) crops in various parts of the country have been affected. Officials believe that the loss in production of the kharif crops can be recovered in the output of the rabi (winter sown) crops so that the country can achieve its food-grain production target of 291 million tons in the crop year 2019-20 (July-June). They are hopeful that good rains in July-August will help the soil retain moisture for a longer period, helping winter sown crops such as wheat and pulses during the November-February period.</p><p>Which of the following statements can be inferred from the given passage?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">Officials declared that the food-grain production target will be met due to good rains.</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">Officials want the food-grain production target to be met by the November-February period.</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">Officials feel that the food-grain production target cannot be met due to floods.</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">Officials hope that the food-grain production target will be met due to a good rabi produce.</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Reading Comprehension &amp; Inference</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td>
+    <td class="q-stem"><p>The difference between the sum of the first $2n$ natural numbers and the sum of the first $n$ odd natural numbers is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span>.</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">$n^2 - n$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">$n^2 + n$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">$2n^2 - n$</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">$2n^2 + n$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative Aptitude)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Sequences &amp; Series</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td>
+    <td class="q-stem"><p>Repo rate is the rate at which Reserve Bank of India (RBI) lends commercial banks, and reverse repo rate is the rate at which RBI borrows money from commercial banks.</p><p>Which of the following statements can be inferred from the above passage?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">Decrease in repo rate will increase cost of borrowing and decrease lending by commercial banks.</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">Increase in repo rate will decrease cost of borrowing and increase lending by commercial banks.</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">Increase in repo rate will decrease cost of borrowing and decrease lending by commercial banks.</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">Decrease in repo rate will decrease cost of borrowing and increase lending by commercial banks.</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal &amp; Analytical Aptitude)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Reading Comprehension &amp; Economics Logic</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td>
+    <td class="q-stem">
+      <p>P, Q, R, S, T, U, V, and W are seated around a circular table.<br>
+      I. S is seated opposite to W.<br>
+      II. U is seated at the second place to the right of R.<br>
+      III. T is seated at the third place to the left of R.<br>
+      IV. V is a neighbour of S.</p>
+      <p>Which of the following must be true?</p>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">P is a neighbour of R.</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">Q is a neighbour of R.</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">P is not seated opposite to Q.</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">R is the left neighbour of S.</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Analytical Aptitude)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Circular Seating Arrangement</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.8<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td>
+    <td class="q-stem"><p>The distance between Delhi and Agra is 233 km. A car $P$ started travelling from Delhi to Agra and another car $Q$ started from Agra to Delhi along the same road 1 hour after the car $P$ started. The two cars crossed each other 75 minutes after the car $Q$ started. Both cars were travelling at constant speed. The speed of car $P$ was 10 km/hr more than the speed of car $Q$. How many kilometers the car $Q$ had travelled when the cars crossed each other?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">66.6</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">75.2</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">88.2</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">116.5</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative Aptitude)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Speed, Distance &amp; Time</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.9<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td>
+    <td class="q-stem"><p>For a matrix $M = [m_{ij}]$; $i, j = 1, 2, 3, 4$, the diagonal elements are all zero and $m_{ij} = -m_{ji}$. The minimum number of elements required to fully specify the matrix is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span>.</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">$0$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">$6$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">$12$</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">$16$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude &amp; Sec 2: Linear Algebra (Skew-Symmetric Matrices)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang: Ch. 2.7, 6.4</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td>
+    <td class="q-stem">
+      <p>The profit shares of two companies P and Q are shown in the figure. If the two companies have invested a fixed and equal amount every year, then the ratio of the total revenue of company P to the total revenue of company Q, during 2013 - 2018 is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span>.</p>
+      <div class="diagram"><img src="src/2020/ma_ga_q10.png" alt="MA 2020 GA Q.10 Profit percentage bar chart"></div>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">$15 : 17$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">$16 : 17$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">$17 : 15$</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">$17 : 16$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Data Interpretation)</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> GA — Bar Chart Interpretation &amp; Ratios</td></tr>
+</table>
+
+    <div class="sec-heading">GATE MA 2020 &mdash; 1-MARK QUESTIONS (Q.1&ndash;Q.25)</div>
+    <div class="sec-sub">DA Syllabus Filter: Linear Algebra</div>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.12<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td>
+    <td class="q-stem"><p>Suppose that $M$ is a $5 \times 5$ matrix with real entries and $p(x) = \det(xI - M)$. Then</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">$p(0) = \det(M)$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">every eigenvalue of $M$ is real if $p(1) + p(2) = 0 = p(2) + p(3)$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">$M^{-1}$ is necessarily a polynomial in $M$ of degree $4$ if $M$ is invertible</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">$M$ is not invertible if $M^2 - 2M = 0$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Characteristic Polynomial, Cayley-Hamilton &amp; Eigenvalues</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang: Ch. 5.1, 6.1–6.2</td></tr>
+</table>
+
+    <div class="sec-heading">GATE MA 2020 &mdash; 2-MARK QUESTIONS (Q.26&ndash;Q.55)</div>
+    <div class="sec-sub">DA Syllabus Filter: Linear Algebra, Calculus &amp; Optimization</div>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.28<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td>
+    <td class="q-stem">
+      <p>Let $P \in M_{m \times n}(\mathbb{R})$. Consider the following statements:</p>
+      <p>I : If $XPY = 0$ for all $X \in M_{1 \times m}(\mathbb{R})$ and $Y \in M_{n \times 1}(\mathbb{R})$, then $P = 0$.<br>
+      II : If $m = n$, $P$ is symmetric and $P^2 = 0$, then $P = 0$.</p>
+      <p>Then</p>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">both I and II are true</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">I is true but II is false</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">I is false but II is true</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">both I and II are false</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Matrices &amp; Symmetric Matrices</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang: Ch. 2.1, 6.4</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.41<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td>
+    <td class="q-stem"><p>Suppose $V$ is a finite dimensional vector space over $\mathbb{R}$. If $W_1, W_2$ and $W_3$ are subspaces of $V$, then which of the following statements is TRUE?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">If $W_1 + W_2 + W_3 = V$ then $\operatorname{span}(W_1 \cup W_2) \cup \operatorname{span}(W_2 \cup W_3) \cup \operatorname{span}(W_3 \cup W_1) = V$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">If $W_1 \cap W_2 = \{0\}$ and $W_1 \cap W_3 = \{0\}$, then $W_1 \cap (W_2 + W_3) = \{0\}$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">If $W_1 + W_2 = W_1 + W_3$, then $W_2 = W_3$</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">If $W_1 \neq V$, then $\operatorname{span}(V \setminus W_1) = V$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Vector Spaces &amp; Subspaces</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang: Ch. 3.1, 3.5</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.49<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks, NAT]</span></td>
+    <td class="q-stem"><p>Suppose that $T : \mathbb{R}^4 \to \mathbb{R}[x]$ is a linear transformation over $\mathbb{R}$ satisfying
+      $$T(-1, 1, 1, 1) = x^2 + 2x^4,\quad T(1, 2, 3, 4) = 1 - x^2,$$
+      $$T(2, -1, -1, 0) = x^3 - x^4.$$
+      Then the coefficient of $x^4$ in $T(-3, 5, 6, 6)$ is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span>.</p></td>
+  </tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Transformations</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang: Ch. 3.5, 8.1</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.53<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks, NAT]</span></td>
+    <td class="q-stem"><p>The coefficient of $(x - 1)^5$ in the Taylor expansion about $x = 1$ of the function
+      $$F(x) = \int_1^x \frac{\log_e t}{t - 1}\,dt,\quad 0 < x < 2$$
+      is <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span> (correct up to two decimal places).</p></td>
+  </tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus and Optimization — Taylor Series</span> <strong>Key:</strong> Not included in <code>MA2020.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas: Ch. 10.7–10.9</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 2020 &amp; GATE MA 2020 Question Papers</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

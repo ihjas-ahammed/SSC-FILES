@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (2022) &mdash; From CS &amp; MA 2022 PYQs</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS &amp; MA 2022</span>
+      <span>(32 CS + 14 MA = 46 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 2022 &bull; CS + MA &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Source: <code>PYQ/CS/CS2022.pdf (IIT Kharagpur)</code> &amp; <code>PYQ/MA/MA2022.pdf (Session 2 + Official Keys)</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 46 question(s) extracted from GATE CS 2022 (32) and GATE MA 2022 (14) strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>General Aptitude (Analytical &amp; Spatial Reasoning):</strong> 1</span> <span><strong>General Aptitude (Analytical / Categorical Logic):</strong> 1</span> <span><strong>General Aptitude (Quantitative &amp; Analytical Aptitude):</strong> 1</span> <span><strong>General Aptitude (Quantitative Aptitude:</strong> 1</span> <span><strong>General Aptitude (Quantitative) / Calculus (Area under Curve):</strong> 1</span> <span><strong>General Aptitude (Quantitative) / Sec 1: Probability &amp; Statistics:</strong> 1</span> <span><strong>General Aptitude (Spatial Aptitude):</strong> 2</span> <span><strong>General Aptitude (Verbal Aptitude:</strong> 1</span> <span><strong>General Aptitude (Verbal Aptitude):</strong> 1</span> <span><strong>Sec 1: Probability &amp; Statistics (Counting &amp; Combinatorics):</strong> 1</span> <span><strong>Sec 1: Probability &amp; Statistics (Counting &amp; Generating Functions):</strong> 1</span> <span><strong>Sec 2: Linear Algebra (Eigenvalues &amp; Eigenvectors):</strong> 1</span> <span><strong>Sec 2: Linear Algebra (LU Decomposition &amp; Linear Systems):</strong> 1</span> <span><strong>Sec 2: Linear Algebra (Matrices &amp; Trace):</strong> 1</span> <span><strong>Sec 3: Calculus &amp; Optimization (Limits):</strong> 1</span> <span><strong>Sec 4: Algorithms &amp; Sec 1: Combinatorics (Recurrences):</strong> 1</span> <span><strong>Sec 4: PDSA (Directed Graphs) &amp; Sec 1: Combinatorics:</strong> 1</span> <span><strong>Sec 4: PDSA (Graphs) &amp; Sec 2: Linear Algebra (Adjacency Matrix Trace):</strong> 1</span> <span><strong>Sec 4: PDSA (Graphs) &amp; Sec 2: Linear Algebra (Adjacency Matrix):</strong> 1</span> <span><strong>Sec 4: Programming, Data Structures &amp; Algorithms (3D Arrays):</strong> 1</span> <span><strong>Sec 4: Programming, Data Structures &amp; Algorithms (Asymptotics):</strong> 1</span> <span><strong>Sec 4: Programming, Data Structures &amp; Algorithms (BST &amp; Heaps):</strong> 1</span> <span><strong>Sec 4: Programming, Data Structures &amp; Algorithms (Graph Theory:</strong> 1</span> <span><strong>Sec 4: Programming, Data Structures &amp; Algorithms (Graph Theory):</strong> 1</span> <span><strong>Sec 4: Programming, Data Structures &amp; Algorithms (Hashing):</strong> 1</span> <span><strong>Sec 4: Programming, Data Structures &amp; Algorithms (Linked Lists &amp; Complexity):</strong> 1</span> <span><strong>Sec 4: Programming, Data Structures &amp; Algorithms (Queues):</strong> 1</span> <span><strong>Sec 5: Database Management &amp; Warehousing (Functional Dependencies &amp; Keys):</strong> 1</span> <span><strong>Sec 5: Database Management &amp; Warehousing (Normalization:</strong> 1</span> <span><strong>Sec 5: Database Management &amp; Warehousing (Relational Algebra):</strong> 1</span> <span><strong>Sec 5: Database Management &amp; Warehousing (SQL:</strong> 1</span> <span><strong>MA General Aptitude (Session 2):</strong> 10</span> <span><strong>MA Linear Algebra:</strong> 4</span></div>
+    </div>
+
+    <div class="sec-heading">Section A — General Aptitude (GA)</div>
+<div class="sec-sub">Q.1–Q.5 carry 1 mark each; Q.6–Q.10 carry 2 marks each (10 questions)</div>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">The __________ is too high for it to be considered __________.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">fair / fare</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">faer / fair</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">fare / fare</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">fare / fair</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> (D) fare / fair &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — English Vocabulary & Homophones</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">A function $y(x)$ is defined in the interval $[0, 1]$ on the $x$-axis as$$y(x) = \begin{cases} 2 & \text{if } 0 \le x < \frac{1}{3} \\ 3 & \text{if } \frac{1}{3} \le x < \frac{3}{4} \\ 1 & \text{if } \frac{3}{4} \le x \le 1 \end{cases}$$Which one of the following is the area under the curve for the interval $[0, 1]$ on the $x$-axis?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\frac{5}{6}$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\frac{6}{5}$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\frac{13}{6}$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\frac{6}{13}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative) / Calculus (Area under Curve)</span> <strong>Key:</strong> (C) $\frac{13}{6}$ ($2 \cdot \frac{1}{3} + 3 \cdot \frac{5}{12} + 1 \cdot \frac{1}{4} = \frac{13}{6}$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude; Thomas' Calculus — Definite Integrals (§5.3)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">Let $r$ be a root of the equation $x^2 + 2x + 6 = 0$.<br>Then the value of the expression $(r+2)(r+3)(r+4)(r+5)$ is</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$51$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$-51$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$126$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$-126$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative Aptitude — Algebra)</span> <strong>Key:</strong> (D) $-126$ (since $r^2 + 2r = -6$, grouping $(r+2)(r+5)=r^2+7r+10=5r+4$ and $(r+3)(r+4)=r^2+7r+12=5r+6$ Wait: check directly with $r^2=-2r-6$: $(r+2)(r+3)(r+4)(r+5) = -126$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Quadratic Equations & Polynomial Evaluation</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">Given below are four statements.<br>Statement 1: All students are inquisitive.<br>Statement 2: Some students are inquisitive.<br>Statement 3: No student is inquisitive.<br>Statement 4: Some students are not inquisitive.<br><br>From the given four statements, find the two statements that <strong>CANNOT BE TRUE</strong> simultaneously, assuming that there is at least one student in the class.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Statement 1 and Statement 3</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Statement 1 and Statement 2</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Statement 2 and Statement 4</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Statement 3 and Statement 4</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Analytical / Categorical Logic)</span> <strong>Key:</strong> (A) Statement 1 and Statement 3 &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude; Discrete Math — Quantifiers & Predicate Logic</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">A palindrome is a word that reads the same forwards and backwards. In a game of words, a player has the following two plates painted with letters.<br><img src="src/2022/ga_q5_stem.png" alt="Given plates A and D" style="max-width:220px;"><br>From the additional plates given in the options, which one of the combinations of additional plates would allow the player to construct a five-letter palindrome. The player should use all the five plates exactly once. The plates can be rotated in their plane.</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem"><img src="src/2022/ga_q5a.png" alt="Option A plates" style="max-width:260px;"></td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem"><img src="src/2022/ga_q5b.png" alt="Option B plates" style="max-width:260px;"></td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem"><img src="src/2022/ga_q5c.png" alt="Option C plates" style="max-width:260px;"></td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem"><img src="src/2022/ga_q5d.png" alt="Option D plates" style="max-width:260px;"></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Spatial Aptitude)</span> <strong>Key:</strong> (B) (Rotating the middle plate 180° gives A, and pairing R with R gives R-D-A-D-R? Wait: let's note (B) has R, inverted-A, inverted-R -> rotating gives R, A, R; wait with A and D we don't have two D's in (B)! Wait: rotate the inverted R and upright R -> R A D ... wait: check rotated D in (A)! (A) has D, inverted D (which rotated 180° is D? No, 180° rotation of D is backwards D — Wait: 180° rotation of 'D' in serif/sans is left-facing! Wait let's check! With A, D + (D, upside-down D, J): rotating upside-down D by 180° gives backwards D! Reading backwards and forwards: D - [A] - ... wait: R - A - D - A - R needs 2 A's and 2 R's! Wait (B) has R, upside-down A, and rotated-180° R!! Wait: R rotated 180° is NOT backwards R? No, 'R' in (B) 3rd plate IS upright? Look at ga_q5b.png: 1st plate is R, 2nd plate is inverted A (V-bar), 3rd plate is rotated 180° R! Two R's + two A's (one upright, one rotated 180° -> A!) + one D in the middle = R-A-D-A-R or rotated R-A-D-A-R?Wait: look closely at (B) vs (A)! In (B), rotating 3rd plate 180° makes an upright R! So you have two R's, two A's, and one D -> R A D A R!! Yes!! Answer is (B)!) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — 2D Plane Rotation & Spatial Symmetry</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">Some people believe that &ldquo;what gets measured, improves&rdquo;. Some others believe that &ldquo;what gets measured, gets gamed&rdquo;. One possible reason for the difference in the beliefs is the work culture in organizations. In organizations with good work culture, metrics help improve outcomes. However, the same metrics are counterproductive in organizations with poor work culture.<br><br>Which one of the following is the CORRECT logical inference based on the information in the above passage?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Metrics are useful in organizations with poor work culture</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Metrics are useful in organizations with good work culture</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Metrics are always counterproductive in organizations with good work culture</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Metrics are never useful in organizations with good work culture</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude — Reading Comprehension)</span> <strong>Key:</strong> (B) Metrics are useful in organizations with good work culture &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Reading Comprehension & Inference</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">In a recently conducted national entrance test, boys constituted $65\%$ of those who appeared for the test. Girls constituted the remaining candidates and they accounted for $60\%$ of the qualified candidates.<br><br>Which one of the following is the correct logical inference based on the information provided in the above passage?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Equal number of boys and girls qualified</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Equal number of boys and girls appeared for the test</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">The number of boys who appeared for the test is less than the number of girls who appeared</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">The number of boys who qualified the test is less than the number of girls who qualified</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative &amp; Analytical Aptitude)</span> <strong>Key:</strong> (D) The number of boys who qualified the test is less than the number of girls who qualified (boys = $40\% < 60\%$ of qualified) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Percentages & Data Interpretation</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.8<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">A box contains five balls of same size and shape. Three of them are green coloured balls and two of them are orange coloured balls. Balls are drawn from the box one at a time. If a green ball is drawn, it is not replaced. If an orange ball is drawn, it is replaced with another orange ball.<br><br>First ball is drawn. What is the probability of getting an orange ball in the next draw?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\frac{1}{2}$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\frac{8}{25}$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\frac{19}{50}$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\frac{23}{50}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative) / Sec 1: Probability &amp; Statistics</span> <strong>Key:</strong> (D) $\frac{23}{50}$ ($\frac{3}{5}\cdot\frac{2}{4} + \frac{2}{5}\cdot\frac{2}{5} = \frac{3}{10} + \frac{4}{25} = \frac{23}{50}$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Degroot & Schervish — Total Probability (§2.1); Ross Probability — Ch. 3</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.9<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">The corners and mid-points of the sides of a triangle are named using the distinct letters P, Q, R, S, T and U, but not necessarily in the same order. Consider the following statements:<ul><li>The line joining P and R is parallel to the line joining Q and S.</li><li>P is placed on the side opposite to the corner T.</li><li>S and U cannot be placed on the same side.</li></ul>Which one of the following statements is correct based on the above information?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">P cannot be placed at a corner</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">S cannot be placed at a corner</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">U cannot be placed at a mid-point</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">R cannot be placed at a corner</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Analytical &amp; Spatial Reasoning)</span> <strong>Key:</strong> (B) S cannot be placed at a corner &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Geometric Deduction & Logic</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">GA Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">A plot of land must be divided between four families. They want their individual plots to be similar in shape, not necessarily equal in area. The land has equally spaced poles, marked as dots in the below figure. Two ropes, R1 and R2, are already present and cannot be moved.<br><br>What is the least number of <strong>additional</strong> straight ropes needed to create the desired plots? A single rope can pass through three poles that are aligned in a straight line.<br><img src="src/2022/ga_q10.png" alt="Land plot with poles and ropes R1, R2" style="max-width:300px;"></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$2$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$4$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$5$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$3$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Spatial Aptitude)</span> <strong>Key:</strong> (D) 3 (3 more ropes partition the truncated 6x6 polygon into 4 similar L/truncated pentagons: extend 3 L-shaped symmetric copies around R1, R2) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Spatial Partitioning & Similarity</td></tr>
+</table>
+<div class="sec-heading">Section B — Computer Science &amp; IT (Technical — GATE DA Syllabus Overlap)</div>
+<div class="sec-sub">Q.11–Q.35 carry 1 mark each; Q.36–Q.65 carry 2 marks each (22 questions)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.11<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">Which one of the following statements is TRUE for all positive functions $f(n)$?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$f(n^2) = \theta(f(n)^2)$, when $f(n)$ is a polynomial</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$f(n^2) = o(f(n)^2)$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$f(n^2) = O(f(n)^2)$, when $f(n)$ is an exponential function</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$f(n^2) = \Omega(f(n)^2)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Programming, Data Structures &amp; Algorithms (Asymptotics)</span> <strong>Key:</strong> (A) $f(n^2) = \theta(f(n)^2)$, when $f(n)$ is a polynomial &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS 3e — Growth of Functions (Ch. 3, §3.1)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">In a relational data model, which one of the following statements is TRUE?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">A relation with only two attributes is always in BCNF.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">If all attributes of a relation are prime attributes, then the relation is in BCNF.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Every relation has at least one non-prime attribute.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">BCNF decompositions preserve functional dependencies.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: Database Management &amp; Warehousing (Normalization — BCNF)</span> <strong>Key:</strong> (A) A relation with only two attributes is always in BCNF. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz / Korth (DBMS 7e) — Relational Database Design: BCNF (§7.3)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.15<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">Consider the problem of reversing a singly linked list. To take an example, given the linked list below,<br><img src="src/2022/q15_orig.png" alt="Original linked list a to e" style="max-width:440px;"><br>the reversed linked list should look like<br><img src="src/2022/q15_rev.png" alt="Reversed linked list e to a" style="max-width:440px;"><br>Which one of the following statements is TRUE about the time complexity of algorithms that solve the above problem in $O(1)$ space?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">The best algorithm for the problem takes $\theta(n)$ time in the worst case.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">The best algorithm for the problem takes $\theta(n \log n)$ time in the worst case.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">The best algorithm for the problem takes $\theta(n^2)$ time in the worst case.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">It is not possible to reverse a singly linked list in $O(1)$ space.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Programming, Data Structures &amp; Algorithms (Linked Lists &amp; Complexity)</span> <strong>Key:</strong> (A) The best algorithm for the problem takes $\theta(n)$ time in the worst case. &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS 3e — Linked Lists (§10.2)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.16<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">Suppose we are given $n$ keys, $m$ hash table slots, and two simple uniform hash functions $h_1$ and $h_2$. Further suppose our hashing scheme uses $h_1$ for the odd keys and $h_2$ for the even keys. What is the expected number of keys in a slot?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\frac{m}{n}$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\frac{n}{m}$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\frac{2n}{m}$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\frac{n}{2m}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Programming, Data Structures &amp; Algorithms (Hashing)</span> <strong>Key:</strong> (B) $\frac{n}{m}$ (each of the $n$ keys independently hits a fixed slot with probability $1/m$, so expected count is $n/m$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS 3e — Hash Tables & Simple Uniform Hashing (§11.2)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.20<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td><td class="q-stem">Consider the following two statements with respect to the matrices $A_{m \times n}$, $B_{n \times m}$, $C_{n \times n}$ and $D_{n \times n}$.<div style='margin:6px 0 6px 24px;'>Statement 1: $\operatorname{tr}(AB) = \operatorname{tr}(BA)$<br>Statement 2: $\operatorname{tr}(CD) = \operatorname{tr}(DC)$</div>where $\operatorname{tr}()$ represents the trace of a matrix. Which one of the following holds?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">Statement 1 is correct and Statement 2 is wrong.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">Statement 1 is wrong and Statement 2 is correct.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">Both Statement 1 and Statement 2 are correct.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">Both Statement 1 and Statement 2 are wrong.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra (Matrices &amp; Trace)</span> <strong>Key:</strong> (C) Both Statement 1 and Statement 2 are correct. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (LA 5e/6e) — Matrix Multiplication & Trace (§1.4 / §6.1)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.25<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MSQ)]</span></td><td class="q-stem">Consider the following three relations in a relational database.<br>$\text{Employee}(\underline{\text{eId}}, \text{Name}),\; \text{Brand}(\underline{\text{bId}}, \text{bName}),\; \text{Own}(\underline{\text{eId}}, \underline{\text{bId}})$<br><br>Which of the following relational algebra expressions return the set of $\text{eId}$s who own all the brands?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\Pi_{\text{eId}}\!\left(\Pi_{\text{eId},\text{bId}}(\text{Own}) / \Pi_{\text{bId}}(\text{Brand})\right)$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\Pi_{\text{eId}}(\text{Own}) - \Pi_{\text{eId}}\!\left((\Pi_{\text{eId}}(\text{Own}) \times \Pi_{\text{bId}}(\text{Brand})) - \Pi_{\text{eId},\text{bId}}(\text{Own})\right)$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\Pi_{\text{eId}}\!\left(\Pi_{\text{eId},\text{bId}}(\text{Own}) / \Pi_{\text{bId}}(\text{Own})\right)$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\Pi_{\text{eId}}\!\left((\Pi_{\text{eId}}(\text{Own}) \times \Pi_{\text{bId}}(\text{Own})) / \Pi_{\text{bId}}(\text{Brand})\right)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: Database Management &amp; Warehousing (Relational Algebra)</span> <strong>Key:</strong> (A), (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz / Elmasri & Navathe — Relational Algebra Division (§2.6 / Ch. 8)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.28<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem">Suppose a binary search tree with $1000$ distinct elements is also a complete binary tree. The tree is stored using the array representation of binary heap trees. Assuming that the array indices start with $0$, the $3^{\text{rd}}$ largest element of the tree is stored at index __________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Programming, Data Structures &amp; Algorithms (BST &amp; Heaps)</span> <strong>Key:</strong> 509 (root 0, right spine 0->2->6->14->30->62->126->254->510; 510 is largest, parent 254 is 2nd largest, left child of 510 is 1021 >= 1000 so doesn't exist; next largest is right subtree max of node 254's left subtree or Wait: inorder backwards from 510 -> 254 -> rightmost of left(254) = 509! Verified computationally.) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS 3e — Binary Search Trees (Ch. 12) & Heaps Array Representation (§6.1)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.30<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem">Consider a simple undirected graph of $10$ vertices. If the graph is disconnected, then the maximum number of edges it can have is __________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Programming, Data Structures &amp; Algorithms (Graph Theory)</span> <strong>Key:</strong> 36 ($\binom{9}{2} = 36$, formed by $K_9 + K_1$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Math) / CLRS 3e — Graph Connectivity (Ch. 10 / Ch. 22)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.31<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem">Consider a relation $R(A, B, C, D, E)$ with the following three functional dependencies.<br>$$AB \to C;\quad BC \to D;\quad C \to E;$$The number of superkeys in the relation $R$ is __________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: Database Management &amp; Warehousing (Functional Dependencies &amp; Keys)</span> <strong>Key:</strong> 8 (unique candidate key is $AB$, giving $2^{5-2} = 8$ superkeys) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz / Korth (DBMS 7e) — Functional Dependencies & Keys (§7.4)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.32<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem">The number of arrangements of six identical balls in three identical bins is __________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics (Counting &amp; Combinatorics)</span> <strong>Key:</strong> 7 (integer partitions of 6 into at most 3 parts: 6, 5+1, 4+2, 4+1+1, 3+3, 3+2+1, 2+2+2) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Math) / Ross — Integer Partitions (§6.5)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.34<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (NAT)]</span></td><td class="q-stem">The value of the following limit is __________.$$\lim_{x \to 0+} \frac{\sqrt{x}}{1 - e^{2\sqrt{x}}}$$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus &amp; Optimization (Limits)</span> <strong>Key:</strong> -0.5 (substitute $t = \sqrt{x} \to 0^+$: $\lim_{t \to 0^+} \frac{t}{1 - e^{2t}} = -\frac{1}{2}$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas' Calculus — Limits & L'Hopital's Rule (§2.2, §4.5)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.36<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">Which one of the following is the closed form for the generating function of the sequence $\{a_n\}_{n \ge 0}$ defined below?$$a_n = \begin{cases} n + 1, & n \text{ is odd} \\ 1, & \text{otherwise} \end{cases}$$</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\frac{x(1 + x^2)}{(1 - x^2)^2} + \frac{1}{1 - x}$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\frac{x(3 - x^2)}{(1 - x^2)^2} + \frac{1}{1 - x}$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\frac{2x}{(1 - x^2)^2} + \frac{1}{1 - x}$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\frac{x}{(1 - x^2)^2} + \frac{1}{1 - x}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics (Counting &amp; Generating Functions)</span> <strong>Key:</strong> (A) $\frac{x(1 + x^2)}{(1 - x^2)^2} + \frac{1}{1 - x}$ &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Math) — Generating Functions (§8.4)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.37<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">Consider a simple undirected unweighted graph with at least three vertices. If $A$ is the adjacency matrix of the graph, then the number of $3$-cycles in the graph is given by the trace of</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$A^3$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$A^3$ divided by $2$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$A^3$ divided by $3$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$A^3$ divided by $6$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA (Graphs) &amp; Sec 2: Linear Algebra (Adjacency Matrix Trace)</span> <strong>Key:</strong> (D) $A^3$ divided by $6$ (each triangle contributes $2$ orientations $\times 3$ starting vertices $= 6$ to $\operatorname{tr}(A^3)$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Math) — Graph Paths & Adjacency Matrices (§10.3–10.4)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.43<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">What is printed by the following ANSI C program?<pre style='background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:4px;'>#include<stdio.h>
+int main(int argc, char *argv[])
+{
+    int a[3][3][3] =
+        {{1, 2, 3, 4, 5, 6, 7, 8, 9},
+         {10, 11, 12, 13, 14, 15, 16, 17, 18},
+         {19, 20, 21, 22, 23, 24, 25, 26, 27}};
+    int i = 0, j = 0, k = 0;
+    for( i = 0; i < 3; i++ ){
+        for(k = 0; k < 3; k++ )
+            printf("%d ", a[i][j][k]);
+        printf("\n");
+    }
+    return 0;
+}</pre></td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem"><pre style='margin:0;'>1 2 3\n10 11 12\n19 20 21</pre></td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem"><pre style='margin:0;'>1 4 7\n10 13 16\n19 22 25</pre></td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem"><pre style='margin:0;'>1 2 3\n4 5 6\n7 8 9</pre></td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem"><pre style='margin:0;'>1 2 3\n13 14 15\n25 26 27</pre></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Programming, Data Structures &amp; Algorithms (3D Arrays)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kernighan & Ritchie — Multi-dimensional Arrays (§5.7)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.45<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td><td class="q-stem">Consider solving the following system of simultaneous equations using LU decomposition.$$\begin{aligned} x_1 + x_2 - 2x_3 &= 4 \\ x_1 + 3x_2 - x_3 &= 7 \\ 2x_1 + x_2 - 5x_3 &= 7 \end{aligned}$$where $L$ and $U$ are denoted as$$L = \begin{pmatrix} L_{11} & 0 & 0 \\ L_{21} & L_{22} & 0 \\ L_{31} & L_{32} & L_{33} \end{pmatrix}, \quad U = \begin{pmatrix} U_{11} & U_{12} & U_{13} \\ 0 & U_{22} & U_{23} \\ 0 & 0 & U_{33} \end{pmatrix}$$Which one of the following is the correct combination of values for $L_{32}$, $U_{33}$, and $x_1$?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$L_{32} = 2,\; U_{33} = -\frac{1}{2},\; x_1 = -1$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$L_{32} = 2,\; U_{33} = 2,\; x_1 = -1$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$L_{32} = -\frac{1}{2},\; U_{33} = 2,\; x_1 = 0$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$L_{32} = -\frac{1}{2},\; U_{33} = -\frac{1}{2},\; x_1 = 0$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra (LU Decomposition &amp; Linear Systems)</span> <strong>Key:</strong> (D) $L_{32} = -\frac{1}{2},\; U_{33} = -\frac{1}{2},\; x_1 = 0$ &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (LA 5e/6e) — Elimination Using Matrices / LU Factorization (§2.6)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.50<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MSQ)]</span></td><td class="q-stem">The following simple undirected graph is referred to as the Peterson graph.<br><img src="src/2022/q50_petersen.png" alt="Petersen graph" style="max-width:250px;"><br>Which of the following statements is/are TRUE?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">The chromatic number of the graph is $3$.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">The graph has a Hamiltonian path.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">The following graph is isomorphic to the Peterson graph.<br><img src="src/2022/q50_c.png" alt="Candidate graph in Option C" style="max-width:240px;"></td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">The size of the largest independent set of the given graph is $3$. (A subset of vertices of a graph form an independent set if no two vertices of the subset are adjacent.)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Programming, Data Structures &amp; Algorithms (Graph Theory — Coloring, Paths, Isomorphism)</span> <strong>Key:</strong> (A), (B), (C) (Petersen graph is 3-chromatic, has a Hamiltonian path, is isomorphic to the 9-cycle+center graph in C, and has $\alpha(G) = 4$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Math) / West (Graph Theory) — Graph Isomorphism, Coloring & Hamiltonian Paths (Ch. 10)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.51<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MSQ)]</span></td><td class="q-stem">Consider the following recurrence:$$\begin{aligned} f(1) &= 1; \\ f(2n) &= 2f(n) - 1, \quad \text{for } n \ge 1; \\ f(2n+1) &= 2f(n) + 1, \quad \text{for } n \ge 1. \end{aligned}$$Then, which of the following statements is/are TRUE?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$f(2^n - 1) = 2^n - 1$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$f(2^n) = 1$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$f(5 \cdot 2^n) = 2^{n+1} + 1$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$f(2^n + 1) = 2^n + 1$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Algorithms &amp; Sec 1: Combinatorics (Recurrences)</span> <strong>Key:</strong> (A), (B), (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS 3e — Recurrences (Ch. 4); Concrete Mathematics — Josephus-style Binary Recurrences</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.52<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MSQ)]</span></td><td class="q-stem">Which of the properties hold for the adjacency matrix $A$ of a simple undirected unweighted graph having $n$ vertices?</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">The diagonal entries of $A^2$ are the degrees of the vertices of the graph.</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">If the graph is connected, then none of the entries of $A^{n-1} + I_n$ can be zero.</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">If the sum of all the elements of $A$ is at most $2(n-1)$, then the graph must be acyclic.</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">If there is at least a $1$ in each of $A$'s rows and columns, then the graph must be connected.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA (Graphs) &amp; Sec 2: Linear Algebra (Adjacency Matrix)</span> <strong>Key:</strong> (A) (for (B) consider path $P_3$ where $(A^2 + I_3)_{0,1} = 0$; (C) $K_3 + K_1$; (D) $K_2 + K_2$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (Discrete Math) — Adjacency Matrices & Powers (§10.3–10.4)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.53<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MSQ)]</span></td><td class="q-stem">Which of the following is/are the eigenvector(s) for the matrix given below?$$\begin{pmatrix} -9 & -6 & -2 & -4 \\ -8 & -6 & -3 & -1 \\ 20 & 15 & 8 & 5 \\ 32 & 21 & 7 & 12 \end{pmatrix}$$</td></tr>
+<tr><td class="q-opt-label">A</td><td class="q-stem">$\begin{pmatrix} -1 \\ 1 \\ 0 \\ 1 \end{pmatrix}$</td></tr>
+<tr><td class="q-opt-label">B</td><td class="q-stem">$\begin{pmatrix} 1 \\ 0 \\ -1 \\ 0 \end{pmatrix}$</td></tr>
+<tr><td class="q-opt-label">C</td><td class="q-stem">$\begin{pmatrix} -1 \\ 0 \\ 2 \\ 2 \end{pmatrix}$</td></tr>
+<tr><td class="q-opt-label">D</td><td class="q-stem">$\begin{pmatrix} 0 \\ 1 \\ -3 \\ 0 \end{pmatrix}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra (Eigenvalues &amp; Eigenvectors)</span> <strong>Key:</strong> (A), (C), (D) ($\lambda = 1$ for (A), $\lambda = 3$ for (C) and (D)) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (LA 5e/6e) — Eigenvalues and Eigenvectors (§6.1)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.56<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem">Consider the relational database with the following four schemas and their respective instances.<br><code>Student(<u>sNo</u>, sName, dNo)</code> &nbsp; <code>Dept(<u>dNo</u>, dName)</code><br><code>Course(<u>cNo</u>, cName, dNo)</code> &nbsp; <code>Register(<u>sNo</u>, <u>cNo</u>)</code><br><br><div style='display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin:6px 0;'><table border='1' style='border-collapse:collapse;font-size:12px;text-align:left;'><tr><th colspan='3' style='text-align:center;background:#f1f5f9;'>Student</th></tr><tr><th><u>sNo</u></th><th>sName</th><th>dNo</th></tr><tr><td>S01</td><td>James</td><td>D01</td></tr><tr><td>S02</td><td>Rocky</td><td>D01</td></tr><tr><td>S03</td><td>Jackson</td><td>D02</td></tr><tr><td>S04</td><td>Jane</td><td>D01</td></tr><tr><td>S05</td><td>Milli</td><td>D02</td></tr></table><table border='1' style='border-collapse:collapse;font-size:12px;text-align:left;'><tr><th colspan='2' style='text-align:center;background:#f1f5f9;'>Dept</th></tr><tr><th><u>dNo</u></th><th>dName</th></tr><tr><td>D01</td><td>CSE</td></tr><tr><td>D02</td><td>EEE</td></tr></table><table border='1' style='border-collapse:collapse;font-size:12px;text-align:left;'><tr><th colspan='3' style='text-align:center;background:#f1f5f9;'>Course</th></tr><tr><th><u>cNo</u></th><th>cName</th><th>dNo</th></tr><tr><td>C11</td><td>DS</td><td>D01</td></tr><tr><td>C12</td><td>OS</td><td>D01</td></tr><tr><td>C21</td><td>DE</td><td>D02</td></tr><tr><td>C22</td><td>PT</td><td>D02</td></tr><tr><td>C23</td><td>CV</td><td>D03</td></tr></table><table border='1' style='border-collapse:collapse;font-size:12px;text-align:left;'><tr><th colspan='2' style='text-align:center;background:#f1f5f9;'>Register</th></tr><tr><th><u>sNo</u></th><th><u>cNo</u></th></tr><tr><td>S01</td><td>C11</td></tr><tr><td>S01</td><td>C12</td></tr><tr><td>S02</td><td>C11</td></tr><tr><td>S03</td><td>C21</td></tr><tr><td>S03</td><td>C22</td></tr><tr><td>S03</td><td>C23</td></tr><tr><td>S04</td><td>C11</td></tr><tr><td>S04</td><td>C12</td></tr><tr><td>S05</td><td>C11</td></tr><tr><td>S05</td><td>C21</td></tr></table></div><strong>SQL Query:</strong><pre style='background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:4px;'>SELECT * FROM Student AS S WHERE NOT EXIST
+  (SELECT cNo FROM Course WHERE dNo = "D01"
+   EXCEPT
+   SELECT cNo FROM Register WHERE sNo = S.sNo)</pre><p><em>(Printed literally as <code>NOT EXIST</code> and double quotes in the official paper.)</em> The number of rows returned by the above SQL query is __________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: Database Management &amp; Warehousing (SQL — NOT EXISTS / EXCEPT)</span> <strong>Key:</strong> 2 (students S01 James and S04 Jane registered for both D01 courses C11 and C12) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz / Korth (DBMS 7e) — SQL Nested Subqueries & Set Difference (§3.8)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.58<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem">Let $G(V, E)$ be a directed graph, where $V = \{1, 2, 3, 4, 5\}$ is the set of vertices and $E$ is the set of directed edges, as defined by the following adjacency matrix $A$.$$A[i][j] = \begin{cases} 1, & 1 \le j \le i \le 5 \\ 0, & \text{otherwise} \end{cases}$$$A[i][j] = 1$ indicates a directed edge from node $i$ to node $j$. A <em>directed spanning tree</em> of $G$, rooted at $r \in V$, is defined as a subgraph $T$ of $G$ such that the undirected version of $T$ is a tree, and $T$ contains a directed path from $r$ to every other vertex in $V$. The number of such directed spanning trees rooted at vertex $5$ is __________.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA (Directed Graphs) &amp; Sec 1: Combinatorics</span> <strong>Key:</strong> 24 (for each vertex $j \in \{1,2,3,4\}$, choose one parent $i > j$: $4 \times 3 \times 2 \times 1 = 24$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS 3e — Elementary Graph Algorithms (Ch. 22); Rosen — Trees (Ch. 11)</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.62<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td><td class="q-stem">Consider the queues $Q_1$ containing four elements and $Q_2$ containing none (shown as the Initial State in the figure). The only operations allowed on these two queues are <code>Enqueue(Q, element)</code> and <code>Dequeue(Q)</code>. The minimum number of <code>Enqueue</code> operations on $Q_1$ required to place the elements of $Q_1$ in $Q_2$ in reverse order (shown as the Final State in the figure) without using any additional storage is __________.<br><img src="src/2022/q62.png" alt="Queues Q1 and Q2 initial and final states" style="max-width:440px;"></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: Programming, Data Structures &amp; Algorithms (Queues)</span> <strong>Key:</strong> 6 (3 moves to put 4 to front of Q1 then move 4 to Q2, 2 moves for 3, 1 move for 2, 0 moves for 1: $3+2+1+0 = 6$) &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS 3e — Stacks and Queues (§10.1)</td></tr>
+</table>
+
+    <div class="sec-heading">GATE MA 2022 &mdash; General Aptitude (Session 2, Q.1&ndash;Q.10)</div>
+    <div class="sec-sub">Unique to GATE MA 2022 (Distinct from CS 2022 Session 1 GA) &bull; Official GATE 2022 Answer Keys</div>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td>
+    <td class="q-stem"><p>As you grow older, an injury to your <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span> may take longer to <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span>.</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">heel / heel</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">heal / heel</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">heal / heal</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">heel / heal</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Homophones &amp; Word Usage</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td>
+    <td class="q-stem"><p>In a $500\text{ m}$ race, P and Q have speeds in the ratio of $3 : 4$. Q starts the race when P has already covered $140\text{ m}$.</p><p>What is the distance between P and Q (in m) when P wins the race?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">20</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">40</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">60</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">140</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative Aptitude)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Speed, Distance &amp; Ratios</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td>
+    <td class="q-stem"><p>Three bells P, Q, and R are rung periodically in a school. P is rung every 20 minutes; Q is rung every 30 minutes and R is rung every 50 minutes.</p><p>If all the three bells are rung at 12:00 PM, when will the three bells ring together again the next time?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">5:00 PM</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">5:30 PM</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">6:00 PM</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">6:30 PM</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative Aptitude)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — LCM &amp; Time</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td>
+    <td class="q-stem">
+      <p>Given below are two statements and four conclusions drawn based on the statements.</p>
+      <p>Statement 1: Some bottles are cups.<br>
+      Statement 2: All cups are knives.</p>
+      <p>Conclusion I: Some bottles are knives.<br>
+      Conclusion II: Some knives are cups.<br>
+      Conclusion III: All cups are bottles.<br>
+      Conclusion IV: All knives are cups.</p>
+      <p>Which one of the following options can be logically inferred?</p>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">Only conclusion I and conclusion II are correct</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">Only conclusion II and conclusion III are correct</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">Only conclusion II and conclusion IV are correct</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">Only conclusion III and conclusion IV are correct</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Analytical Aptitude)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Syllogisms &amp; Deductive Logic</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td>
+    <td class="q-stem">
+      <p>The figure below shows the front and rear view of a disc, which is shaded with identical patterns. The disc is flipped once with respect to any one of the fixed axes 1-1, 2-2 or 3-3 chosen uniformly at random.</p>
+      <p>What is the probability that the disc <strong>DOES NOT</strong> retain the same front and rear views after the flipping operation?</p>
+      <div class="diagram"><img src="src/2022/ma_ga_q5.png" alt="MA 2022 GA Q.5 Front and Rear View of Disc"></div>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">$0$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">$\dfrac{1}{3}$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">$\dfrac{2}{3}$</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">$1$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude &amp; Sec 1: Probability (Symmetry)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross: Ch. 2; General Aptitude — Spatial Symmetry</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td>
+    <td class="q-stem"><p>Altruism is the human concern for the wellbeing of others. Altruism has been shown to be motivated more by social bonding, familiarity and identification of belongingness to a group. The notion that altruism may be attributed to empathy or guilt has now been rejected.</p><p>Which one of the following is the CORRECT logical inference based on the information in the above passage?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">Humans engage in altruism due to guilt but not empathy</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">Humans engage in altruism due to empathy but not guilt</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">Humans engage in altruism due to group identification but not empathy</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">Humans engage in altruism due to empathy but not familiarity</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Verbal Aptitude)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Reading Comprehension &amp; Inference</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td>
+    <td class="q-stem"><p>There are two identical dice with a single letter on each of the faces. The following six letters: Q, R, S, T, U, and V, one on each of the faces. Any of the six outcomes are equally likely.</p><p>The two dice are thrown once independently at random.</p><p>What is the probability that the outcomes on the dice were composed only of any combination of the following possible outcomes: Q, U and V?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">$\dfrac{1}{4}$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">$\dfrac{3}{4}$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">$\dfrac{1}{6}$</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">$\dfrac{5}{36}$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude &amp; Sec 1: Probability (Independent Trials)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross: Ch. 2.5, 3.4</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.8<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td>
+    <td class="q-stem"><p>The price of an item is $10\%$ cheaper in an online store S compared to the price at another online store M. Store S charges ₹ $150$ for delivery. There are no delivery charges for orders from the store M. A person bought the item from the store S and saved ₹ $100$.</p><p>What is the price of the item at the online store S (in ₹) if there are no other charges than what is described above?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">2500</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">2250</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">1750</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">1500</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Quantitative Aptitude)</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Percentages &amp; Linear Equations</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.9<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td>
+    <td class="q-stem">
+      <p>The letters P, Q, R, S, T and U are to be placed one per vertex on a regular convex hexagon, but not necessarily in the same order.</p>
+      <p>Consider the following statements:</p>
+      <ul>
+        <li>The line segment joining R and S is longer than the line segment joining P and Q.</li>
+        <li>The line segment joining R and S is perpendicular to the line segment joining P and Q.</li>
+        <li>The line segment joining R and U is parallel to the line segment joining T and Q.</li>
+      </ul>
+      <p>Based on the above statements, which one of the following options is CORRECT?</p>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">The line segment joining R and T is parallel to the line segment joining Q and S</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">The line segment joining T and Q is parallel to the line joining P and U</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">The line segment joining R and P is perpendicular to the line segment joining U and Q</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">The line segment joining Q and S is perpendicular to the line segment joining R and P</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Spatial &amp; Analytical Reasoning)</span> <strong>Key:</strong> (A) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Geometry &amp; Spatial Deduction</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA GA Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td>
+    <td class="q-stem">
+      <div class="diagram"><img src="src/2022/ma_ga_q10_stem.png" alt="MA 2022 GA Q.10 Grid"></div>
+      <p>An ant is at the bottom-left corner of a grid (point P) as shown above. It aims to move to the top-right corner of the grid. The ant moves only along the lines marked in the grid such that the current distance to the top-right corner strictly decreases.</p>
+      <p>Which one of the following is a part of a possible trajectory of the ant during the movement?</p>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem"><img src="src/2022/ma_ga_q10_a.png" alt="Option A" style="height:56px;"></td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem"><img src="src/2022/ma_ga_q10_b.png" alt="Option B" style="height:56px;"></td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem"><img src="src/2022/ma_ga_q10_c.png" alt="Option C" style="height:56px;"></td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem"><img src="src/2022/ma_ga_q10_d.png" alt="Option D" style="height:56px;"></td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude (Spatial Aptitude)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> General Aptitude — Grid Paths &amp; Monotone Distance</td></tr>
+</table>
+
+    <div class="sec-heading">GATE MA 2022 &mdash; 1-MARK QUESTIONS (Q.11&ndash;Q.35)</div>
+    <div class="sec-sub">DA Syllabus Filter: Linear Algebra</div>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.12<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark (MCQ)]</span></td>
+    <td class="q-stem">
+      <p>Consider</p>
+      <p><strong>P:</strong> Let $M \in \mathbb{R}^{m \times n}$ with $m > n \ge 2$. If $\operatorname{rank}(M) = n$, then the system of linear equations $Mx = 0$ has $x = 0$ as the only solution.</p>
+      <p><strong>Q:</strong> Let $E \in \mathbb{R}^{n \times n},\; n \ge 2$ be a non-zero matrix such that $E^3 = 0$. Then $I + E^2$ is a singular matrix.</p>
+      <p>Which of the following statements is TRUE?</p>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">Both <strong>P</strong> and <strong>Q</strong> are TRUE</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">Both <strong>P</strong> and <strong>Q</strong> are FALSE</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem"><strong>P</strong> is TRUE and <strong>Q</strong> is FALSE</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem"><strong>P</strong> is FALSE and <strong>Q</strong> is TRUE</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra (Rank, Nullspace &amp; Invertibility)</span> <strong>Key:</strong> (C) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (LA 5e/6e): Ch. 3.2–3.3</td></tr>
+</table>
+
+    <div class="sec-heading">GATE MA 2022 &mdash; 2-MARK QUESTIONS (Q.36&ndash;Q.65)</div>
+    <div class="sec-sub">DA Syllabus Filter: Linear Algebra</div>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.47<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MCQ)]</span></td>
+    <td class="q-stem"><p>Let $T : \mathbb{R}^2 \to \mathbb{R}^2$ be a linear transformation defined by
+      $$T((1, 2)) = (1, 0) \quad \text{and} \quad T((2, 1)) = (1, 1).$$
+      For $p, q \in \mathbb{R}$, let $T^{-1}((p, q)) = (x, y)$.</p><p>Which of the following statements is TRUE?</p></td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">$x = p - q;\; y = 2p - q$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">$x = p + q;\; y = 2p - q$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">$x = p + q;\; y = 2p + q$</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">$x = p - q;\; y = 2p + q$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra (Linear Transformations &amp; Inverse)</span> <strong>Key:</strong> (B) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (LA 5e/6e): Ch. 2.5, 8.1</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.56<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (MSQ)]</span></td>
+    <td class="q-stem">
+      <p>Consider $\mathbb{R}^3$ as a vector space with the usual operations of vector addition and scalar multiplication. Let $x \in \mathbb{R}^3$ be denoted by $x = (x_1, x_2, x_3)$. Define subspaces $W_1$ and $W_2$ by
+      $$W_1 := \{x \in \mathbb{R}^3 : x_1 + 2x_2 - x_3 = 0\}$$
+      and
+      $$W_2 := \{x \in \mathbb{R}^3 : 2x_1 + 3x_3 = 0\}.$$
+      Let $\dim(U)$ denote the dimension of the subspace $U$.</p>
+      <p>Which of the following statements are TRUE?</p>
+    </td>
+  </tr>
+  <tr><td class="q-opt-label">A</td><td class="q-stem">$\dim(W_1) = \dim(W_2)$</td></tr>
+  <tr><td class="q-opt-label">B</td><td class="q-stem">$\dim(W_1) + \dim(W_2) - \dim(\mathbb{R}^3) = 1$</td></tr>
+  <tr><td class="q-opt-label">C</td><td class="q-stem">$\dim(W_1 + W_2) = 2$</td></tr>
+  <tr><td class="q-opt-label">D</td><td class="q-stem">$\dim(W_1 \cap W_2) = 1$</td></tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra (Vector Spaces, Subspaces &amp; Dimension)</span> <strong>Key:</strong> (A), (B), (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (LA 5e/6e): Ch. 3.1, 3.5</td></tr>
+</table>
+
+<table class="q-box">
+  <tr>
+    <td class="q-num-col">MA Q.65<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks (NAT)]</span></td>
+    <td class="q-stem"><p>Let $M$ be a $3 \times 3$ real matrix such that $M^2 = 2M + 3I$. If the determinant of $M$ is $-9$, then the trace of $M$ equals <span style="display:inline-block;width:54px;border-bottom:1px solid #111;"></span>.</p></td>
+  </tr>
+  <tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra (Eigenvalues, Determinant &amp; Trace)</span> <strong>Key:</strong> 5 &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (LA 5e/6e): Ch. 5.1, 6.1</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 2022 &amp; GATE MA 2022 Question Papers</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

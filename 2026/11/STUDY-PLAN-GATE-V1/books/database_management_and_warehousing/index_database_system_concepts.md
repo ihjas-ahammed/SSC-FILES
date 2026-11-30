@@ -1,263 +1,963 @@
-# Database System Concepts (4th Edition) - Avi Silberschatz, Henry F. Korth, S. Sudarshan
+# Database System Concepts (4th Edition) — Abraham Silberschatz, Henry F. Korth & S. Sudarshan
 
-Chapter 1. Introduction  - 15-39
-   - 1.1 Database System Applications - 15-16
-   - 1.2 Database Systems versus File Systems - 17-18
-   - 1.3 View of Data - 19-20
-   - 1.4 Data Models - 21-24
-   - 1.5 Database Languages - 25-26
-   - 1.6 Database Users and Administrators - 27-28
-   - 1.7 Transaction Management - 29-29
-   - 1.8 Database System Structure - 30-31
-   - 1.9 Application Architectures - 32-32
-   - 1.10 History of Database Systems - 32-34
-   - 1.11 Summary - 35-39
+> **PDF:** `Database System Concepts (Avi Silberschatz, Henry F. Korth etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (916 pages)  
+> **Scope:** 24 Chapters (Ch. 1–7, 9–24, plus Ch. 25 Oracle bound at pp. 312–340) · 175 Sections · 388 Chapter Exercises  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter 2. Entity-Relationship Model  - 40-90
-   - 2.1 Basic Concepts - 40-45
-   - 2.2 Constraints - 46-47
-   - 2.3 Keys - 48-49
-   - 2.4 Design Issues - 50-54
-   - 2.5 Entity-Relationship Diagram - 55-59
-   - 2.6 Weak Entity Sets - 60-61
-   - 2.7 Extended E-R Features - 62-68
-   - 2.8 Design of an E-R Database Schema - 69-74
-   - 2.9 Reduction of an E-R Schema to Tables - 75-80
-   - 2.10 The Unified Modeling Language UML - 81-82
-   - 2.11 Summary - 83-90
+---
 
-Chapter 3. Relational Model  - 91-144
-   - 3.1 Structure of Relational Databases - 91-100
-   - 3.2 The Relational Algebra - 101-114
-   - 3.3 Extended Relational-Algebra Operations - 115-122
-   - 3.4 Modification of the Database - 123-124
-   - 3.5 Views - 125-129
-   - 3.6 The Tuple Relational Calculus - 130-133
-   - 3.7 The Domain Relational Calculus - 134-137
-   - 3.8 Summary - 138-140
-   - 3.9 Using the bank example, write relational-algebra queries to find the accounts held by more than two customers in the following ways: - 141-141
-   - 3.13 Let the following relation schemas be given: - 141-144
+## Front Matter (`pp. 1–14`)
+- **Contents Overview** (`pp. 3–4`)
+- **Preface** (`pp. 5–14`)
 
-Chapter 4. SQL  - 145-197
-   - 4.1 Background - 145-146
-   - 4.2 Basic Structure - 147-153
-   - 4.3 Set Operations - 154-155
-   - 4.4 Aggregate Functions - 156-157
-   - 4.5 Null Values - 158-158
-   - 4.6 Nested Subqueries - 159-163
-   - 4.7 Views - 164-164
-   - 4.8 Complex Queries - 165-166
-   - 4.9 Modification of the Database - 167-172
-   - 4.10 Joined Relations - 173-177
-   - 4.11 Data-Definition Language - 178-181
-   - 4.12 Embedded SQL - 182-184
-   - 4.13 Dynamic SQL - 185-189
-   - 4.14 Other SQL Features - 190-191
-   - 4.15 Summary - 192-197
+---
 
-Chapter 5. Other Relational Languages  - 198-232
-   - 5.1 Query-by-Example - 198-211
-   - 5.2 Datalog - 212-225
-   - 5.3 User Interfaces and Tools - 226-227
-   - 5.4 Summary - 228-230
-   - 5.5 Let the following relation schemas be given: - 231-231
-   - 5.9 Write an extended relational-algebra view equivalent to the Datalog rule - 231-232
+## Chapter 1. Introduction (`pp. 15–38`)
+- **1.1 Database System Applications** (`pp. 15–17`)
+  - **1.1.1** Database System Applications — Concepts & Examples (`pp. 15–17`)
+- **1.2 Database Systems versus File Systems** (`pp. 17–19`)
+  - **1.2.1** Database Systems versus File Systems — Concepts & Examples (`pp. 17–19`)
+- **1.3 View of Data** (`pp. 19–21`)
+  - **1.3.1** Data Abstraction (`pp. 19–21`)
+  - **1.3.2** Instances and Schemas (`p. 21`)
+- **1.4 Data Models** (`pp. 21–25`)
+  - **1.4.1** The Entity-Relationship Model (`pp. 22–23`)
+  - **1.4.2** Relational Model (`pp. 23–24`)
+  - **1.4.3** Other Data Models (`pp. 24–25`)
+- **1.5 Database Languages** (`pp. 25–27`)
+  - **1.5.1** Data-Definition Language (`pp. 25–26`)
+  - **1.5.2** Data-Manipulation Language (`pp. 26–27`)
+  - **1.5.3** Database Access from Application Programs (`p. 27`)
+- **1.6 Database Users and Administrators** (`pp. 27–29`)
+  - **1.6.1** Database Users and User Interfaces (`pp. 27–29`)
+  - **1.6.2** Database Administrator (`p. 29`)
+- **1.7 Transaction Management** (`pp. 29–30`)
+  - **1.7.1** Transaction Management — Concepts & Examples (`pp. 29–30`)
+- **1.8 Database System Structure** (`pp. 30–32`)
+  - **1.8.1** Storage Manager (`pp. 31–32`)
+  - **1.8.2** The Query Processor (`p. 32`)
+- **1.9 Application Architectures** (`p. 32`)
+  - **1.9.1** Application Architectures — Concepts & Examples (`p. 32`)
+- **1.10 History of Database Systems** (`pp. 32–35`)
+  - **1.10.1** History of Database Systems — Concepts & Examples (`pp. 32–35`)
+- *1.11 Summary* (`pp. 35–37`)
+- *Review Terms* (`p. 37`)
+- **Exercises** (`pp. 37–38`) — **8 questions**
+- *Bibliographical Notes* (`p. 38`)
+- *Tools* (`p. 38`)
 
-Chapter 6. Integrity and Security  - 233-263
-   - 6.1 Domain Constraints - 233-234
-   - 6.2 Referential Integrity - 235-239
-   - 6.3 Assertions - 240-240
-   - 6.4 Triggers - 241-245
-   - 6.5 Security and Authorization - 246-251
-   - 6.6 Authorization in SQL - 252-255
-   - 6.7 Encryption and Authentication - 256-257
-   - 6.8 Summary - 258-260
-   - 6.10 Using the relations of our sample bank database, write an SQL expression to define the following views: - 261-263
+---
 
-Chapter 7. Relational-Database Design  - 264-311
-   - 7.1 First Normal Form - 264-264
-   - 7.2 Pitfalls in Relational-Database Design - 265-266
-   - 7.3 Functional Dependencies - 267-277
-   - 7.4 Decomposition - 278-281
-   - 7.5 Desirable Properties of Decomposition - 282-285
-   - 7.6 BoyceCodd Normal Form - 286-290
-   - 7.7 Third Normal Form - 291-295
-   - 7.8 Fourth Normal Form - 296-299
-   - 7.9 More Normal Forms - 300-300
-   - 7.10 Overall Database Design Process - 300-303
-   - 7.11 Summary - 304-311
+## Chapter 2. Entity-Relationship Model (`pp. 40–90`)
+- **2.1 Basic Concepts** (`pp. 40–46`)
+  - **2.1.1** Entity Sets (`pp. 40–44`)
+  - **2.1.2** Relationship Sets (`pp. 44–46`)
+- **2.2 Constraints** (`pp. 46–48`)
+  - **2.2.1** Mapping Cardinalities (`pp. 46–47`)
+  - **2.2.2** Participation Constraints (`pp. 47–48`)
+- **2.3 Keys** (`pp. 48–50`)
+  - **2.3.1** Entity Sets (`pp. 48–49`)
+  - **2.3.2** Relationship Sets (`pp. 49–50`)
+- **2.4 Design Issues** (`pp. 50–55`)
+  - **2.4.1** Use of Entity Sets versus Attributes (`pp. 50–51`)
+  - **2.4.2** Use of Entity Sets versus Relationship Sets (`pp. 51–52`)
+  - **2.4.3** Binary versus n-ary Relationship Sets (`pp. 52–53`)
+  - **2.4.4** Placement of Relationship Attributes (`pp. 53–55`)
+- **2.5 Entity-Relationship Diagram** (`pp. 55–60`)
+  - **2.5.1** Entity-Relationship Diagram — Concepts & Examples (`pp. 55–60`)
+- **2.6 Weak Entity Sets** (`pp. 60–62`)
+  - **2.6.1** Weak Entity Sets — Concepts & Examples (`pp. 60–62`)
+- **2.7 Extended E-R Features** (`pp. 62–69`)
+  - **2.7.1** Specialization (`pp. 62–63`)
+  - **2.7.2** Generalization (`pp. 63–65`)
+  - **2.7.3** Attribute Inheritance (`p. 65`)
+  - **2.7.4** Constraints on Generalizations (`pp. 65–67`)
+  - **2.7.5** Aggregation (`pp. 67–68`)
+  - **2.7.6** Alternative E-R Notations (`pp. 68–69`)
+- **2.8 Design of an E-R Database Schema** (`pp. 69–75`)
+  - **2.8.1** Design Phases (`pp. 71–72`)
+  - **2.8.2** Database Design for Banking Enterprise (`pp. 72–75`)
+    - **2.8.2.1** Data Requirements (`pp. 72–73`)
+    - **2.8.2.2** Entity Sets Designation (`pp. 73–74`)
+    - **2.8.2.3** Relationship Sets Designation (`p. 74`)
+    - **2.8.2.4** E-R Diagram (`pp. 74–75`)
+- **2.9 Reduction of an E-R Schema to Tables** (`pp. 75–83`)
+  - **2.9.1** Tabular Representation of Strong Entity Sets (`pp. 76–77`)
+  - **2.9.2** Tabular Representation of Weak Entity Sets (`p. 77`)
+  - **2.9.3** Tabular Representation of Relationship Sets (`pp. 77–79`)
+    - **2.9.3.1** Redundancy of Tables (`pp. 78–79`)
+    - **2.9.3.2** Combination of Tables (`p. 79`)
+  - **2.9.4** Composite Attributes (`p. 79`)
+  - **2.9.5** Multivalued Attributes (`pp. 79–80`)
+  - **2.9.6** Tabular Representation of Generalization (`p. 80`)
+  - **2.9.7** Tabular Representation of Aggregation (`pp. 80–83`)
+- *2.11 Summary* (`pp. 83–84`)
+- *Review Terms* (`pp. 84–85`)
+- **Exercises** (`pp. 85–90`) — **27 questions**
+- *Bibliographical Notes* (`p. 90`)
+- *Tools* (`p. 90`)
 
-Chapter 8. Object-Oriented Databases  - 312-340
+---
 
-Chapter 9. Object-Relational Databases  - 341-366
-   - 9.1 Nested Relations - 341-342
-   - 9.2 Complex Types - 343-347
-   - 9.3 Inheritance - 348-351
-   - 9.4 Reference Types - 352-353
-   - 9.5 Querying with Complex Types - 354-356
-   - 9.6 Functions and Procedures - 357-361
-   - 9.7 Object-Oriented versus Object-Relational - 362-362
-   - 9.8 Summary - 363-364
-   - 9.9 Consider an employee database with two relations - 365-366
+## Chapter 3. Relational Model (`pp. 91–143`)
+- **3.1 Structure of Relational Databases** (`pp. 91–101`)
+  - **3.1.1** Basic Structure (`pp. 92–94`)
+  - **3.1.2** Database Schema (`pp. 94–97`)
+  - **3.1.3** Keys (`pp. 97–99`)
+  - **3.1.4** Schema Diagram (`pp. 99–100`)
+  - **3.1.5** Query Languages (`pp. 100–101`)
+- **3.2 The Relational Algebra** (`pp. 101–115`)
+  - **3.2.1** Fundamental Operations (`pp. 101–110`)
+    - **3.2.1.1** The Select Operation (`pp. 101–102`)
+    - **3.2.1.2** The Project Operation (`p. 102`)
+    - **3.2.1.3** Composition of Relational Operations (`pp. 102–103`)
+    - **3.2.1.4** The Union Operation (`pp. 103–104`)
+    - **3.2.1.5** The Set Difference Operation (`p. 104`)
+    - **3.2.1.6** The Cartesian-Product Operation (`pp. 104–107`)
+    - **3.2.1.7** The Rename Operation (`pp. 107–110`)
+  - **3.2.2** Formal Definition of the Relational Algebra (`p. 110`)
+  - **3.2.3** Additional Operations (`pp. 110–115`)
+    - **3.2.3.1** The Set-Intersection Operation (`p. 111`)
+    - **3.2.3.2** The Natural-Join Operation (`pp. 111–113`)
+    - **3.2.3.3** The Division Operation (`pp. 113–115`)
+    - **3.2.3.4** The Assignment Operation (`p. 115`)
+- **3.3 Extended Relational-Algebra Operations** (`pp. 115–123`)
+  - **3.3.1** Generalized Projection (`p. 116`)
+  - **3.3.2** Aggregate Functions (`pp. 116–120`)
+  - **3.3.3** Outer Join (`pp. 120–122`)
+- **3.4 Modification of the Database** (`pp. 123–125`)
+  - **3.4.1** Deletion (`pp. 123–124`)
+  - **3.4.2** Insertion (`pp. 124–125`)
+  - **3.4.3** Updating (`p. 125`)
+- **3.5 Views** (`pp. 125–130`)
+  - **3.5.1** View Definition (`pp. 126–127`)
+  - **3.5.2** Updates through Views and Null Values (`pp. 127–128`)
+  - **3.5.3** Views Defined by Using Other Views (`pp. 128–130`)
+- **3.6 The Tuple Relational Calculus** (`pp. 130–138`)
+  - **3.6.1** Example Queries (`pp. 130–132`)
+  - **3.6.2** Formal Definition (`pp. 132–133`)
+  - **3.6.3** Safety of Expressions (`pp. 133–134`)
+  - **3.6.4** Expressive Power of Languages (`p. 134`)
+  - **3.7.1** Formal Definition (`pp. 134–135`)
+  - **3.7.2** Example Queries (`pp. 135–136`)
+  - **3.7.3** Safety of Expressions (`pp. 136–137`)
+  - **3.7.4** Expressive Power of Languages (`pp. 137–138`)
+- *3.8 Summary* (`pp. 138–139`)
+- *Review Terms* (`p. 139`)
+- **Exercises** (`pp. 139–143`) — **19 questions**
+- *Bibliographical Notes* (`p. 143`)
 
-Chapter 10. XML  - 367-397
-   - 10.1 Background - 367-369
-   - 10.2 Structure of XML Data - 370-372
-   - 10.3 XML Document Schema - 373-377
-   - 10.4 Querying and Transformation - 378-385
-   - 10.5 The Application Program Interface - 386-386
-   - 10.6 Storage of XML Data - 387-389
-   - 10.7 XML Applications - 390-391
-   - 10.8 Summary - 392-397
+---
 
-Chapter 11. Storage and File Structure  - 398-449
-   - 11.1 Overview of Physical Storage Media - 398-400
-   - 11.2 Magnetic Disks - 401-406
-   - 11.3 RAID - 407-414
-   - 11.4 Tertiary Storage - 415-416
-   - 11.5 Storage Access - 417-419
-   - 11.6 File Organization - 420-426
-   - 11.7 Organization of Records in Files - 427-430
-   - 11.8 Data-Dictionary Storage - 431-432
-   - 11.9 Storage for Object-Oriented Databases - 433-442
-   - 11.10 Summary - 443-446
-   - 11.12 What happens if you attempt to insert the record - 447-447
-   - 11.17 List two advantages and two disadvantages of each of the following strategies for storing a relational database: - 447-447
-   - 11.18 Consider a relational database with two relations: - 447-449
+## Chapter 4. SQL (`pp. 145–197`)
+- **4.1 Background** (`pp. 145–147`)
+  - **4.1.1** Background — Concepts & Examples (`pp. 145–147`)
+- **4.2 Basic Structure** (`pp. 147–154`)
+  - **4.2.1** The select Clause (`pp. 148–149`)
+  - **4.2.2** The where Clause (`p. 149`)
+  - **4.2.3** The from Clause (`pp. 149–150`)
+  - **4.2.4** The Rename Operation (`pp. 150–151`)
+  - **4.2.5** Tuple Variables (`p. 151`)
+  - **4.2.6** String Operations (`pp. 151–153`)
+  - **4.2.7** Ordering the Display of Tuples (`p. 153`)
+  - **4.2.8** Duplicates (`pp. 153–154`)
+- **4.3 Set Operations** (`pp. 154–156`)
+  - **4.3.1** The Union Operation (`pp. 154–155`)
+  - **4.3.2** The Intersect Operation (`p. 155`)
+  - **4.3.3** The Except Operation (`pp. 155–156`)
+- **4.4 Aggregate Functions** (`pp. 156–158`)
+  - **4.4.1** Aggregate Functions — Concepts & Examples (`pp. 156–158`)
+- **4.5 Null Values** (`pp. 158–159`)
+  - **4.5.1** Null Values — Concepts & Examples (`pp. 158–159`)
+- **4.6 Nested Subqueries** (`pp. 159–164`)
+  - **4.6.1** Set Membership (`pp. 160–161`)
+  - **4.6.2** Set Comparison (`pp. 161–162`)
+  - **4.6.3** Test for Empty Relations (`pp. 162–163`)
+  - **4.6.4** Test for the Absence of Duplicate Tuples (`pp. 163–164`)
+- **4.7 Views** (`pp. 164–165`)
+  - **4.7.1** Views — Concepts & Examples (`pp. 164–165`)
+- **4.8 Complex Queries** (`pp. 165–167`)
+  - **4.8.1** Derived Relations (`pp. 165–166`)
+  - **4.8.2** The with Clause (`pp. 166–167`)
+- **4.9 Modification of the Database** (`pp. 167–178`)
+  - **4.9.1** Deletion (`pp. 167–169`)
+  - **4.9.2** Insertion (`pp. 169–170`)
+  - **4.9.3** Updates (`pp. 170–172`)
+  - **4.9.4** Update of a View (`pp. 172–173`)
+  - **4.9.5** Transactions (`pp. 173–174`)
+  - **4.10.1** Examples (`pp. 174–175`)
+  - **4.10.2** Join Types and Conditions (`pp. 175–178`)
+- **4.11 Data-Definition Language** (`pp. 178–182`)
+  - **4.11.1** Domain Types in SQL (`pp. 178–180`)
+  - **4.11.2** Schema Definition in SQL (`pp. 180–182`)
+- **4.12 Embedded SQL** (`pp. 182–185`)
+  - **4.12.1** Embedded SQL — Concepts & Examples (`pp. 182–185`)
+- **4.13 Dynamic SQL** (`pp. 185–192`)
+  - **4.14.1** Schemas, Catalogs, and Environments (`pp. 190–191`)
+  - **4.14.2** Procedural Extensions and Stored Procedures (`pp. 191–192`)
+- *4.15 Summary* (`pp. 192–193`)
+- *Review Terms* (`p. 193`)
+- **Exercises** (`pp. 193–196`) — **16 questions**
+- *Bibliographical Notes* (`pp. 196–197`)
 
-Chapter 12. Indexing and Hashing  - 450-497
-   - 12.1 Basic Concepts - 450-450
-   - 12.2 Ordered Indices - 451-468
-   - 12.4 B-Tree Index Files - 469-469
-   - 12.5 Static Hashing - 470-475
-   - 12.6 Dynamic Hashing - 476-481
-   - 12.7 ComparisonofOrderedIndexingandHashing - 482-483
-   - 12.8 Index Definition in SQL - 484-484
-   - 12.9 Multiple-Key Access - 485-491
-   - 12.10 Summary - 492-494
-   - 12.12 Suppose that we are using extendable hashing on a file that contains records with the following search-key values: - 495-497
+---
 
-Chapter 13. Query Processing  - 498-532
-   - 13.1 Overview - 498-499
-   - 13.2 Measures of Query Cost - 500-500
-   - 13.3 Selection Operation - 501-505
-   - 13.4 Sorting - 506-507
-   - 13.5 Join Operation - 508-518
-   - 13.6 Other Operations - 519-522
-   - 13.7 Evaluation of Expressions - 523-527
-   - 13.8 Summary - 528-532
+## Chapter 5. Other Relational Languages (`pp. 198–232`)
+- **5.1 Query-by-Example** (`pp. 198–212`)
+  - **5.1.1** Queries on One Relation (`pp. 200–201`)
+  - **5.1.2** Queries on Several Relations (`pp. 201–203`)
+  - **5.1.3** The Condition Box (`pp. 203–204`)
+  - **5.1.4** The Result Relation (`pp. 204–205`)
+  - **5.1.5** Ordering of the Display of Tuples (`pp. 205–206`)
+  - **5.1.6** Aggregate Operations (`pp. 206–207`)
+  - **5.1.7** Modification of the Database (`pp. 207–210`)
+    - **5.1.7.1** Deletion (`pp. 207–208`)
+    - **5.1.7.2** Insertion (`pp. 208–209`)
+    - **5.1.7.3** Updates (`pp. 209–210`)
+  - **5.1.8** QBE in Microsoft Access (`pp. 210–212`)
+- **5.2 Datalog** (`pp. 212–226`)
+  - **5.2.1** Basic Structure (`pp. 212–214`)
+  - **5.2.2** Syntax of Datalog Rules (`pp. 214–216`)
+  - **5.2.3** Semantics of Nonrecursive Datalog (`pp. 216–219`)
+    - **5.2.3.1** Semantics of a Rule (`pp. 216–217`)
+    - **5.2.3.2** Semantics of a Program (`pp. 217–219`)
+  - **5.2.4** Safety (`p. 219`)
+  - **5.2.5** Relational Operations in Datalog (`pp. 219–220`)
+  - **5.2.6** Recursion in Datalog (`pp. 220–223`)
+  - **5.2.7** The Power of Recursion (`pp. 223–224`)
+  - **5.2.8** Recursion in Other Languages (`pp. 224–226`)
+- **5.3 User Interfaces and Tools** (`pp. 226–228`)
+  - **5.3.1** Forms and Graphical User Interfaces (`pp. 226–227`)
+  - **5.3.2** Report Generators (`pp. 227–228`)
+- *5.4 Summary* (`pp. 228–229`)
+- *Review Terms* (`p. 229`)
+- **Exercises** (`pp. 229–232`) — **10 questions**
+- *Bibliographical Notes* (`p. 232`)
+- *Tools* (`p. 232`)
 
-Chapter 14. Query Optimization  - 533-567
-   - 14.1 Overview - 533-534
-   - 14.2 Estimating Statistics of Expression Results - 535-540
-   - 14.3 Transformation of Relational Expressions - 541-547
-   - 14.4 Choice of Evaluation Plans - 548-556
-   - 14.5 Materialized Views - 557-560
-   - 14.6 Summary - 561-564
-   - 14.14 Decorrelation: - 565-567
+---
 
-Chapter 15. Transactions  - 568-593
-   - 15.1 Transaction Concept - 568-570
-   - 15.2 Transaction State - 571-573
-   - 15.3 Implementation of Atomicity and Durability - 574-575
-   - 15.4 Concurrent Executions - 576-578
-   - 15.5 Serializability - 579-584
-   - 15.6 Recoverability - 585-585
-   - 15.7 Implementation of Isolation - 586-586
-   - 15.8 Transaction Definition in SQL - 587-587
-   - 15.9 Testing for Serializability - 587-588
-   - 15.10 Summary - 589-593
+## Chapter 6. Integrity and Security (`pp. 233–263`)
+- **6.1 Domain Constraints** (`pp. 233–235`)
+  - **6.1.1** Domain Constraints — Concepts & Examples (`pp. 233–235`)
+- **6.2 Referential Integrity** (`pp. 235–240`)
+  - **6.2.1** Basic Concepts (`p. 236`)
+  - **6.2.2** Referential Integrity and the E-R Model (`pp. 236–237`)
+  - **6.2.3** Database Modification (`pp. 237–238`)
+  - **6.2.4** Referential Integrity in SQL (`pp. 238–240`)
+- **6.3 Assertions** (`pp. 240–241`)
+  - **6.3.1** Assertions — Concepts & Examples (`pp. 240–241`)
+- **6.4 Triggers** (`pp. 241–246`)
+  - **6.4.1** Need for Triggers (`p. 242`)
+  - **6.4.2** Triggers in SQL (`pp. 242–245`)
+  - **6.4.3** When Not to Use Triggers (`pp. 245–246`)
+- **6.5 Security and Authorization** (`pp. 246–252`)
+  - **6.5.1** Security Violations (`pp. 247–248`)
+  - **6.5.2** Authorization (`pp. 248–249`)
+  - **6.5.3** Authorization and Views (`pp. 249–250`)
+  - **6.5.4** Granting of Privileges (`pp. 250–251`)
+  - **6.5.5** Notion of Roles (`pp. 251–252`)
+  - **6.5.6** Audit Trails (`p. 252`)
+- **6.6 Authorization in SQL** (`pp. 252–256`)
+  - **6.6.1** Privileges in SQL (`pp. 252–254`)
+  - **6.6.2** Roles (`p. 254`)
+  - **6.6.3** The Privilege to Grant Privileges (`pp. 254–255`)
+  - **6.6.4** Other Features (`p. 255`)
+  - **6.6.5** Limitations of SQL Authorization (`pp. 255–256`)
+- **6.7 Encryption and Authentication** (`pp. 256–258`)
+  - **6.7.1** Encryption Techniques (`pp. 256–257`)
+  - **6.7.2** Authentication (`pp. 257–258`)
+- *6.8 Summary* (`pp. 258–259`)
+- *Review Terms* (`pp. 259–260`)
+- **Exercises** (`pp. 260–262`) — **16 questions**
+- *Bibliographical Notes* (`pp. 262–263`)
 
-Chapter 16. Concurrency Control  - 594-640
-   - 16.1 Lock-Based Protocols - 594-606
-   - 16.2 Timestamp-Based Protocols - 607-609
-   - 16.3 Validation-Based Protocols - 610-611
-   - 16.4 Multiple Granularity - 612-614
-   - 16.5 Multiversion Schemes - 615-617
-   - 16.6 Deadlock Handling - 618-622
-   - 16.7 Insert and Delete Operations - 623-625
-   - 16.8 Weak Levels of Consistency - 626-627
-   - 16.9 Concurrency in Index Structures - 628-631
-   - 16.10 Summary - 632-637
-   - 16.21 For each of the following protocols, describe aspects of practical applications that would lead you to suggest using the protocol, and aspects that would suggest not using the protocol: - 638-640
+---
 
-Chapter 17. Recovery System  - 641-683
-   - 17.1 Failure Classification - 641-641
-   - 17.2 Storage Structure - 642-645
-   - 17.3 Recovery and Atomicity - 646-646
-   - 17.4 Log-Based Recovery - 647-654
-   - 17.5 Shadow Paging - 655-658
-   - 17.6 Recovery with Concurrent Transactions - 659-661
-   - 17.7 Buffer Management - 662-664
-   - 17.8 Failure with Loss of Nonvolatile Storage - 665-665
-   - 17.9 Advanced Recovery Techniques - 666-673
-   - 17.10 Remote Backup Systems - 674-675
-   - 17.11 Summary - 676-680
-   - 17.16 For each of the following requirements, identify the best choice of degree of durability in a remote backup system: - 681-683
+## Chapter 7. Relational-Database Design (`pp. 264–311`)
+- **7.1 First Normal Form** (`pp. 264–265`)
+  - **7.1.1** First Normal Form — Concepts & Examples (`pp. 264–265`)
+- **7.2 Pitfalls in Relational-Database Design** (`pp. 265–267`)
+  - **7.2.1** Pitfalls in Relational-Database Design — Concepts & Examples (`pp. 265–267`)
+- **7.3 Functional Dependencies** (`pp. 267–278`)
+  - **7.3.1** Basic Concepts (`pp. 267–271`)
+  - **7.3.2** Closure of a Set of Functional Dependencies (`pp. 271–273`)
+  - **7.3.3** Closure of Attribute Sets (`pp. 273–275`)
+  - **7.3.4** Canonical Cover (`pp. 275–278`)
+- **7.4 Decomposition** (`pp. 278–282`)
+  - **7.4.1** Decomposition — Concepts & Examples (`pp. 278–282`)
+- **7.5 Desirable Properties of Decomposition** (`pp. 282–286`)
+  - **7.5.1** Lossless-Join Decomposition (`pp. 282–283`)
+  - **7.5.2** Dependency Preservation (`pp. 283–285`)
+  - **7.5.3** Repetition of Information (`pp. 285–286`)
+- **7.6 Boyce–Codd Normal Form** (`pp. 286–291`)
+  - **7.6.1** Definition (`pp. 286–288`)
+  - **7.6.2** Decomposition Algorithm (`pp. 288–290`)
+  - **7.6.3** Dependency Preservation (`pp. 290–291`)
+- **7.7 Third Normal Form** (`pp. 291–296`)
+  - **7.7.1** Definition (`pp. 291–292`)
+  - **7.7.2** Decomposition Algorithm (`pp. 292–294`)
+  - **7.7.3** Comparison of BCNF and 3NF (`pp. 294–296`)
+- **7.8 Fourth Normal Form** (`pp. 296–300`)
+  - **7.8.1** Multivalued Dependencies (`pp. 296–298`)
+  - **7.8.2** Definition of Fourth Normal Form (`pp. 298–299`)
+  - **7.8.3** Decomposition Algorithm (`pp. 299–300`)
+- **7.9 More Normal Forms** (`p. 300`)
+  - **7.9.1** More Normal Forms — Concepts & Examples (`p. 300`)
+- **7.10 Overall Database Design Process** (`pp. 300–304`)
+  - **7.10.1** E-R Model and Normalization (`p. 301`)
+  - **7.10.2** The Universal Relation Approach (`pp. 301–303`)
+  - **7.10.3** Denormalization for Performance (`pp. 303–304`)
+  - **7.10.4** Other Design Issues (`p. 304`)
+- *7.11 Summary* (`pp. 304–305`)
+- *Review Terms* (`pp. 305–306`)
+- **Exercises** (`pp. 306–310`) — **30 questions**
+- *Bibliographical Notes* (`pp. 310–311`)
 
-Chapter 18. Database System Architecture  - 684-708
-   - 18.1 CentralizedandClientServerArchitectures - 684-687
-   - 18.2 Server System Architectures - 688-691
-   - 18.3 Parallel Systems - 692-697
-   - 18.4 Distributed Systems - 698-701
-   - 18.5 Network Types - 702-703
-   - 18.6 Summary - 704-708
+---
 
-Chapter 19. Distributed Databases  - 709-753
-   - 19.1 HomogeneousandHeterogeneousDatabases - 709-709
-   - 19.2 Distributed Data Storage - 710-712
-   - 19.3 Distributed Transactions - 713-715
-   - 19.4 Commit Protocols - 716-721
-   - 19.5 ConcurrencyControlinDistributedDatabases - 722-729
-   - 19.6 Availability - 730-734
-   - 19.7 Distributed Query Processing - 735-737
-   - 19.8 Heterogeneous Distributed Databases - 738-740
-   - 19.9 Directory Systems - 741-745
-   - 19.10 Summary - 746-750
-   - 19.17 Consider a relation that is fragmented horizontally by plant-number: - 751-751
-   - 19.18 Consider the relations - 751-751
-   - 19.21 Is ri - 751-753
+## Chapter 25. Oracle (Case Study — bound in PDF pp. 312–340) (`pp. 312–340`)
+- **25.1 Database Design and Querying Tools** (`pp. 314–316`)
+  - **25.1.1** Database Design Tools (`p. 315`)
+  - **25.1.2** Querying Tools (`pp. 315–316`)
+- **25.2 SQL Variations and Extensions** (`pp. 316–318`)
+  - **25.2.1** Object-Relational Features (`pp. 317–318`)
+  - **25.2.2** Triggers (`p. 318`)
+- **25.3 Storage and Indexing** (`pp. 318–327`)
+  - **25.3.1** Table Spaces (`pp. 318–319`)
+  - **25.3.2** Segments (`pp. 319–320`)
+  - **25.3.3** Tables (`pp. 320–321`)
+  - **25.3.4** Index-Organized Tables (`p. 321`)
+  - **25.3.5** Indices (`pp. 321–322`)
+  - **25.3.6** Bitmap Indices (`pp. 322–323`)
+  - **25.3.7** Function-Based Indices (`p. 323`)
+  - **25.3.8** Join Indices (`pp. 323–324`)
+  - **25.3.9** Domain Indices (`pp. 324–325`)
+  - **25.3.10** Partitioning (`pp. 325–326`)
+    - **25.3.10.1** Range Partitioning (`pp. 325–326`)
+    - **25.3.10.2** Hash Partitioning (`p. 326`)
+    - **25.3.10.3** Composite Partitioning (`p. 326`)
+    - **25.3.10.4** List Partitioning (`p. 326`)
+  - **25.3.11** Materialized Views (`pp. 326–327`)
+- **25.4 Query Processing and Optimization** (`pp. 327–333`)
+  - **25.4.1** Execution Methods (`pp. 327–328`)
+  - **25.4.2** Optimization (`pp. 328–331`)
+    - **25.4.2.1** Query Transformations (`pp. 328–330`)
+    - **25.4.2.2** Access Path Selection (`pp. 330–331`)
+    - **25.4.2.3** Partition Pruning (`p. 331`)
+  - **25.4.3** Parallel Execution (`pp. 331–333`)
+    - **25.4.3.1** Process Structure (`pp. 332–333`)
+- **25.5 Concurrency Control and Recovery** (`pp. 333–335`)
+  - **25.5.1** Concurrency Control (`pp. 333–334`)
+  - **25.5.2** Basic Structures for Recovery (`pp. 334–335`)
+  - **25.5.3** Managed Standby Databases (`p. 335`)
+- **25.6 System Architecture** (`pp. 335–338`)
+  - **25.6.1** Dedicated Server: Memory Structures (`pp. 335–336`)
+  - **25.6.2** Dedicated Server: Process Structures (`pp. 336–337`)
+  - **25.6.3** Multithreaded Server (`p. 337`)
+- **25.7 Replication, Distribution, and External Data** (`pp. 338–339`)
+  - **25.7.1** Replication (`pp. 338–339`)
+  - **25.7.2** Distributed Databases (`p. 339`)
+  - **25.7.3** External Data Sources (`p. 339`)
+    - **25.7.3.1** SQL*Loader (`p. 339`)
+    - **25.7.3.2** External Tables (`p. 339`)
+- **25.8 Database Administration Tools** (`pp. 339–340`)
+  - **25.8.1** Oracle Enterprise Manager (`p. 340`)
+  - **25.8.2** Database Resource Management (`p. 340`)
+- *Bibliographical Notes* (`p. 340`)
 
-Chapter 20. Parallel Databases  - 754-777
-   - 20.1 Introduction - 754-758
-   - 20.3 Interquery Parallelism - 759-759
-   - 20.4 Intraquery Parallelism - 760-760
-   - 20.5 Intraoperation Parallelism - 761-768
-   - 20.6 Interoperation Parallelism - 769-770
-   - 20.7 Design of Parallel Systems - 771-771
-   - 20.8 Summary - 772-777
+---
 
-Chapter 21. Application Development and Administration  - 778-813
-   - 21.1 Web Interfaces to Databases - 778-786
-   - 21.2 Performance Tuning - 787-794
-   - 21.3 Performance Benchmarks - 795-798
-   - 21.4 Standardization - 799-802
-   - 21.5 E-Commerce - 803-805
-   - 21.6 Legacy Systems - 806-806
-   - 21.7 Summary - 807-813
+## Chapter 9. Object-Relational Databases (`pp. 341–366`)
+- **9.1 Nested Relations** (`pp. 341–343`)
+  - **9.1.1** Nested Relations — Concepts & Examples (`pp. 341–343`)
+- **9.2 Complex Types** (`pp. 343–348`)
+  - **9.2.1** Collection and Large Object Types (`pp. 344–345`)
+  - **9.2.2** Structured Types (`pp. 345–347`)
+  - **9.2.3** Creation of Values of Complex Types (`pp. 347–348`)
+- **9.3 Inheritance** (`pp. 348–352`)
+  - **9.3.1** Type Inheritance (`pp. 348–349`)
+  - **9.3.2** Table Inheritance (`pp. 349–351`)
+  - **9.3.3** Overlapping Subtables (`pp. 351–352`)
+- **9.4 Reference Types** (`pp. 352–354`)
+  - **9.4.1** Reference Types — Concepts & Examples (`pp. 352–354`)
+- **9.5 Querying with Complex Types** (`pp. 354–357`)
+  - **9.5.1** Path Expressions (`p. 354`)
+  - **9.5.2** Collection-Valued Attributes (`pp. 354–355`)
+  - **9.5.3** Nesting and Unnesting (`pp. 355–357`)
+- **9.6 Functions and Procedures** (`pp. 357–362`)
+  - **9.6.1** SQL Functions and Procedures (`pp. 357–358`)
+  - **9.6.2** External Language Routines (`pp. 358–359`)
+  - **9.6.3** Procedural Constructs (`pp. 359–362`)
+- **9.7 Object-Oriented versus Object-Relational** (`pp. 362–363`)
+  - **9.7.1** Object-Oriented versus Object-Relational — Concepts & Examples (`pp. 362–363`)
+- *9.8 Summary* (`p. 363`)
+- *Review Terms* (`pp. 363–364`)
+- **Exercises** (`pp. 364–366`) — **12 questions**
+- *Bibliographical Notes* (`p. 366`)
+- *Tools* (`p. 366`)
 
-Chapter 22. Advanced Querying and Information Retrieval  - 814-859
-   - 22.1 Decision-Support Systems - 814-815
-   - 22.2 Data Analysis and OLAP - 816-826
-   - 22.3 Data Mining - 827-838
-   - 22.4 Data Warehousing - 839-842
-   - 22.5 Information-Retrieval Systems - 843-852
-   - 22.6 Summary - 853-859
+---
 
-Chapter 23. Advanced Data Types and New Applications  - 860-887
-   - 23.1 Motivation - 860-860
-   - 23.2 Time in Databases - 861-862
-   - 23.3 Spatial and Geographic Data - 863-873
-   - 23.4 Multimedia Databases - 874-876
-   - 23.5 Mobility and Personal Databases - 877-881
-   - 23.6 Summary - 882-884
-   - 23.8 Study the support for spatial data offered by the database system that you use, and implement the following: - 885-887
+## Chapter 10. XML (`pp. 367–396`)
+- **10.1 Background** (`pp. 367–370`)
+  - **10.1.1** Background — Concepts & Examples (`pp. 367–370`)
+- **10.2 Structure of XML Data** (`pp. 370–373`)
+  - **10.2.1** Structure of XML Data — Concepts & Examples (`pp. 370–373`)
+- **10.3 XML Document Schema** (`pp. 373–378`)
+  - **10.3.1** Document Type Definition (`pp. 373–376`)
+  - **10.3.2** XML Schema (`pp. 376–378`)
+- **10.4 Querying and Transformation** (`pp. 378–386`)
+  - **10.4.1** XPath (`pp. 379–380`)
+  - **10.4.2** XSLT (`pp. 380–383`)
+  - **10.4.3** XQuery (`pp. 383–386`)
+- **10.5 The Application Program Interface** (`pp. 386–387`)
+  - **10.5.1** The Application Program Interface — Concepts & Examples (`pp. 386–387`)
+- **10.6 Storage of XML Data** (`pp. 387–390`)
+  - **10.6.1** Relational Databases (`pp. 387–389`)
+  - **10.6.2** Nonrelational Data Stores (`pp. 389–390`)
+- **10.7 XML Applications** (`pp. 390–392`)
+  - **10.7.1** Exchange of Data (`pp. 390–392`)
+    - **10.7.1.1** Data Mediation (`pp. 391–392`)
+- *10.8 Summary* (`pp. 392–393`)
+- *Review Terms* (`pp. 393–394`)
+- **Exercises** (`pp. 394–396`) — **15 questions**
+- *Bibliographical Notes* (`p. 396`)
+- *Tools* (`p. 396`)
 
-Chapter 24. Advanced Transaction Processing  - 888-916
-   - 24.1 Transaction-Processing Monitors - 888-891
-   - 24.2 Transactional Workflows - 892-897
-   - 24.3 Main-Memory Databases - 898-899
-   - 24.4 Real-Time Transaction Systems - 900-900
-   - 24.5 Long-Duration Transactions - 901-906
-   - 24.6 TransactionManagementinMultidatabases - 907-910
-   - 24.7 Summary - 911-916
+---
+
+## Chapter 11. Storage and File Structure (`pp. 398–449`)
+- **11.1 Overview of Physical Storage Media** (`pp. 398–401`)
+  - **11.1.1** Overview of Physical Storage Media — Concepts & Examples (`pp. 398–401`)
+- **11.2 Magnetic Disks** (`pp. 401–407`)
+  - **11.2.1** Physical Characteristics of Disks (`pp. 401–404`)
+  - **11.2.2** Performance Measures of Disks (`pp. 404–405`)
+  - **11.2.3** Optimization of Disk-Block Access (`pp. 405–407`)
+- **11.3 RAID** (`pp. 407–415`)
+  - **11.3.1** Improvement of Reliability via Redundancy (`pp. 408–409`)
+  - **11.3.2** Improvement in Performance via Parallelism (`pp. 409–410`)
+  - **11.3.3** RAID Levels (`pp. 410–413`)
+  - **11.3.4** Choice of RAID Level (`pp. 413–414`)
+  - **11.3.5** Hardware Issues (`pp. 414–415`)
+  - **11.3.6** Other RAID Applications (`p. 415`)
+- **11.4 Tertiary Storage** (`pp. 415–417`)
+  - **11.4.1** Optical Disks (`pp. 415–416`)
+  - **11.4.2** Magnetic Tapes (`pp. 416–417`)
+- **11.5 Storage Access** (`pp. 417–420`)
+  - **11.5.1** Buffer Manager (`p. 418`)
+  - **11.5.2** Buffer-Replacement Policies (`pp. 418–420`)
+- **11.6 File Organization** (`pp. 420–427`)
+  - **11.6.1** Fixed-Length Records (`pp. 421–423`)
+  - **11.6.2** Variable-Length Records (`pp. 423–427`)
+    - **11.6.2.1** Byte-String Representation (`pp. 424–425`)
+    - **11.6.2.2** Fixed-Length Representation (`pp. 425–427`)
+- **11.7 Organization of Records in Files** (`pp. 427–431`)
+  - **11.7.1** Sequential File Organization (`pp. 428–429`)
+  - **11.7.2** Clustering File Organization (`pp. 429–431`)
+- **11.8 Data-Dictionary Storage** (`pp. 431–443`)
+  - **11.9.1** Mapping of Objects to Files (`pp. 433–434`)
+  - **11.9.2** Implementation of Object Identifiers (`pp. 434–435`)
+  - **11.9.3** Management of Persistent Pointers (`pp. 435–436`)
+  - **11.9.4** Hardware Swizzling (`pp. 436–441`)
+    - **11.9.4.1** Pointer Representation (`pp. 437–438`)
+    - **11.9.4.2** Swizzling Pointers on a Page (`pp. 438–439`)
+    - **11.9.4.3** Pointer Dereference (`pp. 439–440`)
+    - **11.9.4.4** Optimizations (`pp. 440–441`)
+  - **11.9.5** Disk Versus Memory Structure of Objects (`pp. 441–442`)
+  - **11.9.6** Large Objects (`pp. 442–443`)
+- *11.10 Summary* (`pp. 443–444`)
+- *Review Terms* (`pp. 444–445`)
+- **Exercises** (`pp. 445–448`) — **24 questions**
+- *Bibliographical Notes* (`pp. 448–449`)
+
+---
+
+## Chapter 12. Indexing and Hashing (`pp. 450–497`)
+- **12.1 Basic Concepts** (`pp. 450–451`)
+  - **12.1.1** Basic Concepts — Concepts & Examples (`pp. 450–451`)
+- **12.2 Ordered Indices** (`pp. 451–458`)
+  - **12.2.1** Primary Index (`pp. 452–457`)
+    - **12.2.1.1** Dense and Sparse Indices (`pp. 452–454`)
+    - **12.2.1.2** Multilevel Indices (`pp. 454–456`)
+    - **12.2.1.3** Index Update (`pp. 456–457`)
+  - **12.2.2** Secondary Indices (`pp. 457–458`)
+- **12.3 B+-Tree Index Files** (`pp. 458–469`)
+  - **12.3.1** Structure of a B+-Tree (`pp. 459–461`)
+  - **12.3.2** Queries on B+-Trees (`pp. 461–462`)
+  - **12.3.3** Updates on B+-Trees (`pp. 462–466`)
+  - **12.3.4** B+-Tree File Organization (`pp. 466–469`)
+- **12.4 B-Tree Index Files** (`pp. 469–470`)
+  - **12.4.1** B-Tree Index Files — Concepts & Examples (`pp. 469–470`)
+- **12.5 Static Hashing** (`pp. 470–476`)
+  - **12.5.1** Hash File Organization (`pp. 471–475`)
+    - **12.5.1.1** Hash Functions (`pp. 471–472`)
+    - **12.5.1.2** Handling of Bucket Overflows (`pp. 472–475`)
+  - **12.5.2** Hash Indices (`pp. 475–476`)
+- **12.6 Dynamic Hashing** (`pp. 476–482`)
+  - **12.6.1** Data Structure (`pp. 476–477`)
+  - **12.6.2** Queries and Updates (`pp. 477–481`)
+  - **12.6.3** Comparison with Other Schemes (`pp. 481–482`)
+- **12.7 ComparisonofOrderedIndexingandHashing** (`pp. 482–484`)
+  - **12.7.1** ComparisonofOrderedIndexingandHashing — Concepts & Examples (`pp. 482–484`)
+- **12.8 Index Definition in SQL** (`pp. 484–485`)
+  - **12.8.1** Index Definition in SQL — Concepts & Examples (`pp. 484–485`)
+- **12.9 Multiple-Key Access** (`pp. 485–492`)
+  - **12.9.1** Using Multiple Single-Key Indices (`pp. 485–486`)
+  - **12.9.2** Indices on Multiple Keys (`pp. 486–487`)
+  - **12.9.3** Grid Files (`pp. 487–489`)
+  - **12.9.4** Bitmap Indices (`pp. 489–492`)
+    - **12.9.4.1** Bitmap Index Structure (`pp. 489–491`)
+    - **12.9.4.2** Efficient Implementation of Bitmap Operations (`pp. 491–492`)
+    - **12.9.4.3** Bitmaps and B+-Trees (`p. 492`)
+- *12.10 Summary* (`pp. 492–494`)
+- *Review Terms* (`p. 494`)
+- **Exercises** (`pp. 494–496`) — **20 questions**
+- *Bibliographical Notes* (`pp. 496–497`)
+
+---
+
+## Chapter 13. Query Processing (`pp. 498–532`)
+- **13.1 Overview** (`pp. 498–500`)
+  - **13.1.1** Overview — Concepts & Examples (`pp. 498–500`)
+- **13.2 Measures of Query Cost** (`pp. 500–501`)
+  - **13.2.1** Measures of Query Cost — Concepts & Examples (`pp. 500–501`)
+- **13.3 Selection Operation** (`pp. 501–506`)
+  - **13.3.1** Basic Algorithms (`p. 502`)
+  - **13.3.2** Selections Using Indices (`pp. 502–503`)
+  - **13.3.3** Selections Involving Comparisons (`pp. 503–504`)
+  - **13.3.4** Implementation of Complex Selections (`pp. 504–506`)
+- **13.4 Sorting** (`pp. 506–508`)
+  - **13.4.1** Sorting — Concepts & Examples (`pp. 506–508`)
+- **13.5 Join Operation** (`pp. 508–519`)
+  - **13.5.1** Nested-Loop Join (`pp. 508–509`)
+  - **13.5.2** Block Nested-Loop Join (`pp. 509–511`)
+  - **13.5.3** Indexed Nested-Loop Join (`p. 511`)
+  - **13.5.4** Merge Join (`pp. 511–514`)
+  - **13.5.5** Hash Join (`pp. 514–519`)
+    - **13.5.5.1** Recursive Partitioning (`pp. 516–517`)
+    - **13.5.5.2** Handling of Overflows (`p. 517`)
+    - **13.5.5.3** Cost of Hash Join (`pp. 517–518`)
+    - **13.5.5.4** Hybrid Hash–Join (`pp. 518–519`)
+  - **13.5.6** Complex Joins (`p. 519`)
+- **13.6 Other Operations** (`pp. 519–523`)
+  - **13.6.1** Duplicate Elimination (`p. 520`)
+  - **13.6.2** Projection (`p. 520`)
+  - **13.6.3** Set Operations (`pp. 520–521`)
+  - **13.6.4** Outer Join (`pp. 521–522`)
+  - **13.6.5** Aggregation (`pp. 522–523`)
+- **13.7 Evaluation of Expressions** (`pp. 523–528`)
+  - **13.7.1** Materialization (`pp. 523–524`)
+  - **13.7.2** Pipelining (`pp. 524–528`)
+    - **13.7.2.1** Implementation of Pipelining (`pp. 525–526`)
+    - **13.7.2.2** Evaluation Algorithms for Pipelining (`pp. 526–528`)
+- *13.8 Summary* (`pp. 528–529`)
+- *Review Terms* (`pp. 529–530`)
+- **Exercises** (`pp. 530–531`) — **13 questions**
+- *Bibliographical Notes* (`pp. 531–532`)
+
+---
+
+## Chapter 14. Query Optimization (`pp. 533–566`)
+- **14.1 Overview** (`pp. 533–535`)
+  - **14.1.1** Overview — Concepts & Examples (`pp. 533–535`)
+- **14.2 Estimating Statistics of Expression Results** (`pp. 535–541`)
+  - **14.2.1** Catalog Information (`pp. 535–536`)
+  - **14.2.2** Selection Size Estimation (`pp. 536–538`)
+  - **14.2.3** Join Size Estimation (`pp. 538–539`)
+  - **14.2.4** Size Estimation for Other Operations (`pp. 539–540`)
+  - **14.2.5** Estimation of Number of Distinct Values (`pp. 540–541`)
+- **14.3 Transformation of Relational Expressions** (`pp. 541–548`)
+  - **14.3.1** Equivalence Rules (`pp. 541–544`)
+  - **14.3.2** Examples of Transformations (`pp. 544–546`)
+  - **14.3.3** Join Ordering (`pp. 546–547`)
+  - **14.3.4** Enumeration of Equivalent Expressions (`pp. 547–548`)
+- **14.4 Choice of Evaluation Plans** (`pp. 548–561`)
+  - **14.4.1** Interaction of Evaluation Techniques (`pp. 548–549`)
+  - **14.4.2** Cost-Based Optimization (`pp. 549–551`)
+  - **14.4.3** Heuristic Optimization (`pp. 551–553`)
+  - **14.5.1** View Maintenance (`pp. 557–558`)
+  - **14.5.2** Incremental View Maintenance (`pp. 558–560`)
+    - **14.5.2.1** Join Operation (`p. 558`)
+    - **14.5.2.2** Selection and Projection Operations (`pp. 558–559`)
+    - **14.5.2.3** Aggregation Operations (`pp. 559–560`)
+    - **14.5.2.4** Other Operations (`p. 560`)
+    - **14.5.2.5** Handling Expressions (`p. 560`)
+  - **14.5.3** Query Optimization and Materialized Views (`pp. 560–561`)
+- *14.6 Summary* (`pp. 561–562`)
+- *Review Terms* (`pp. 562–563`)
+- **Exercises** (`pp. 563–565`) — **16 questions**
+- *Bibliographical Notes* (`pp. 565–566`)
+
+---
+
+## Chapter 15. Transactions (`pp. 568–593`)
+- **15.1 Transaction Concept** (`pp. 568–571`)
+  - **15.1.1** Transaction Concept — Concepts & Examples (`pp. 568–571`)
+- **15.2 Transaction State** (`pp. 571–574`)
+  - **15.2.1** Transaction State — Concepts & Examples (`pp. 571–574`)
+- **15.3 Implementation of Atomicity and Durability** (`pp. 574–576`)
+  - **15.3.1** Implementation of Atomicity and Durability — Concepts & Examples (`pp. 574–576`)
+- **15.4 Concurrent Executions** (`pp. 576–579`)
+  - **15.4.1** Concurrent Executions — Concepts & Examples (`pp. 576–579`)
+- **15.5 Serializability** (`pp. 579–585`)
+  - **15.5.1** Conflict Serializability (`pp. 581–583`)
+  - **15.5.2** View Serializability (`pp. 583–585`)
+- **15.6 Recoverability** (`pp. 585–586`)
+  - **15.6.1** Recoverable Schedules (`p. 585`)
+  - **15.6.2** Cascadeless Schedules (`pp. 585–586`)
+- **15.7 Implementation of Isolation** (`pp. 586–587`)
+  - **15.7.1** Implementation of Isolation — Concepts & Examples (`pp. 586–587`)
+- **15.8 Transaction Definition in SQL** (`p. 587`)
+  - **15.8.1** Transaction Definition in SQL — Concepts & Examples (`p. 587`)
+- **15.9 Testing for Serializability** (`pp. 587–589`)
+  - **15.9.1** Testing for Serializability — Concepts & Examples (`pp. 587–589`)
+- *15.10 Summary* (`pp. 589–591`)
+- *Review Terms* (`p. 591`)
+- **Exercises** (`pp. 591–593`) — **12 questions**
+- *Bibliographical Notes* (`p. 593`)
+
+---
+
+## Chapter 16. Concurrency Control (`pp. 594–640`)
+- **16.1 Lock-Based Protocols** (`pp. 594–607`)
+  - **16.1.1** Locks (`pp. 594–599`)
+  - **16.1.2** Granting of Locks (`p. 599`)
+  - **16.1.3** The Two-Phase Locking Protocol (`pp. 599–602`)
+  - **16.1.5** Graph-Based Protocols (`pp. 604–607`)
+- **16.2 Timestamp-Based Protocols** (`pp. 607–610`)
+  - **16.2.1** Timestamps (`p. 607`)
+  - **16.2.2** The Timestamp-Ordering Protocol (`pp. 607–609`)
+  - **16.2.3** Thomas’ Write Rule (`pp. 609–610`)
+- **16.3 Validation-Based Protocols** (`pp. 610–612`)
+  - **16.3.1** Validation-Based Protocols — Concepts & Examples (`pp. 610–612`)
+- **16.4 Multiple Granularity** (`pp. 612–615`)
+  - **16.4.1** Multiple Granularity — Concepts & Examples (`pp. 612–615`)
+- **16.5 Multiversion Schemes** (`pp. 615–618`)
+  - **16.5.1** Multiversion Timestamp Ordering (`pp. 616–617`)
+  - **16.5.2** Multiversion Two-Phase Locking (`pp. 617–618`)
+- **16.6 Deadlock Handling** (`pp. 618–623`)
+  - **16.6.1** Deadlock Prevention (`pp. 618–620`)
+  - **16.6.2** Timeout-Based Schemes (`p. 620`)
+  - **16.6.3** Deadlock Detection and Recovery (`pp. 620–623`)
+    - **16.6.3.1** Deadlock Detection (`pp. 621–622`)
+    - **16.6.3.2** Recovery from Deadlock (`pp. 622–623`)
+- **16.7 Insert and Delete Operations** (`pp. 623–626`)
+  - **16.7.1** Deletion (`pp. 623–624`)
+  - **16.7.2** Insertion (`p. 624`)
+  - **16.7.3** The Phantom Phenomenon (`pp. 624–626`)
+- **16.8 Weak Levels of Consistency** (`pp. 626–632`)
+  - **16.8.1** Degree-Two Consistency (`pp. 626–627`)
+  - **16.8.2** Cursor Stability (`p. 627`)
+  - **16.8.3** Weak Levels of Consistency in SQL (`pp. 627–632`)
+- *16.10 Summary* (`pp. 632–634`)
+- *Review Terms* (`pp. 634–635`)
+- **Exercises** (`pp. 635–639`) — **31 questions**
+- *Bibliographical Notes* (`pp. 639–640`)
+
+---
+
+## Chapter 17. Recovery System (`pp. 641–682`)
+- **17.1 Failure Classification** (`pp. 641–642`)
+  - **17.1.1** Failure Classification — Concepts & Examples (`pp. 641–642`)
+- **17.2 Storage Structure** (`pp. 642–646`)
+  - **17.2.1** Storage Types (`pp. 642–643`)
+  - **17.2.2** Stable-Storage Implementation (`pp. 643–644`)
+  - **17.2.3** Data Access (`pp. 644–646`)
+- **17.3 Recovery and Atomicity** (`pp. 646–647`)
+  - **17.3.1** Recovery and Atomicity — Concepts & Examples (`pp. 646–647`)
+- **17.4 Log-Based Recovery** (`pp. 647–655`)
+  - **17.4.1** Deferred Database Modification (`pp. 648–651`)
+  - **17.4.2** Immediate Database Modification (`pp. 651–653`)
+  - **17.4.3** Checkpoints (`pp. 653–655`)
+- **17.5 Shadow Paging** (`pp. 655–659`)
+  - **17.5.1** Shadow Paging — Concepts & Examples (`pp. 655–659`)
+- **17.6 Recovery with Concurrent Transactions** (`pp. 659–662`)
+  - **17.6.1** Interaction with Concurrency Control (`p. 660`)
+  - **17.6.2** Transaction Rollback (`p. 660`)
+  - **17.6.3** Checkpoints (`pp. 660–661`)
+  - **17.6.4** Restart Recovery (`pp. 661–662`)
+- **17.7 Buffer Management** (`pp. 662–665`)
+  - **17.7.1** Log-Record Buffering (`pp. 662–663`)
+  - **17.7.2** Database Buffering (`pp. 663–664`)
+  - **17.7.3** Operating System Role in Buffer Management (`pp. 664–665`)
+- **17.8 Failure with Loss of Nonvolatile Storage** (`pp. 665–674`)
+  - **17.9.1** Logical Undo Logging (`pp. 666–667`)
+  - **17.9.2** Transaction Rollback (`pp. 667–668`)
+  - **17.9.3** Checkpoints (`p. 668`)
+  - **17.9.4** Restart Recovery (`pp. 668–669`)
+  - **17.9.5** Fuzzy Checkpointing (`pp. 669–670`)
+  - **17.9.6** ARIES (`pp. 670–674`)
+    - **17.9.6.1** Data Structures (`pp. 671–672`)
+    - **17.9.6.2** Recovery Algorithm (`pp. 672–673`)
+    - **17.9.6.3** Other Features (`pp. 673–674`)
+- **17.10 Remote Backup Systems** (`pp. 674–676`)
+  - **17.10.1** Remote Backup Systems — Concepts & Examples (`pp. 674–676`)
+- *17.11 Summary* (`pp. 676–678`)
+- *Review Terms* (`pp. 678–679`)
+- **Exercises** (`pp. 679–681`) — **16 questions**
+- *Bibliographical Notes* (`pp. 681–682`)
+
+---
+
+## Chapter 18. Database System Architecture (`pp. 684–708`)
+- **18.1 CentralizedandClient–ServerArchitectures** (`pp. 684–688`)
+  - **18.1.1** Centralized Systems (`pp. 685–686`)
+  - **18.1.2** Client–Server Systems (`pp. 686–688`)
+- **18.2 Server System Architectures** (`pp. 688–692`)
+  - **18.2.1** Transaction Server Process Structure (`pp. 688–690`)
+  - **18.2.2** Data Servers (`pp. 690–692`)
+- **18.3 Parallel Systems** (`pp. 692–698`)
+  - **18.3.1** Speedup and Scaleup (`pp. 692–695`)
+  - **18.3.2** Interconnection Networks (`pp. 695–696`)
+  - **18.3.3** Parallel Database Architectures (`pp. 696–698`)
+    - **18.3.3.1** Shared Memory (`p. 697`)
+    - **18.3.3.2** Shared Disk (`pp. 697–698`)
+    - **18.3.3.3** Shared Nothing (`p. 698`)
+    - **18.3.3.4** Hierarchical (`p. 698`)
+- **18.4 Distributed Systems** (`pp. 698–702`)
+  - **18.4.1** An Example of a Distributed Database (`pp. 700–701`)
+  - **18.4.2** Implementation Issues (`pp. 701–702`)
+- **18.5 Network Types** (`pp. 702–704`)
+  - **18.5.1** Local-Area Networks (`pp. 702–704`)
+  - **18.5.2** Wide-Area Networks (`p. 704`)
+- *18.6 Summary* (`pp. 704–705`)
+- *Review Terms* (`pp. 705–706`)
+- **Exercises** (`pp. 706–708`) — **11 questions**
+- *Bibliographical Notes* (`p. 708`)
+
+---
+
+## Chapter 19. Distributed Databases (`pp. 709–753`)
+- **19.1 HomogeneousandHeterogeneousDatabases** (`pp. 709–710`)
+  - **19.1.1** HomogeneousandHeterogeneousDatabases — Concepts & Examples (`pp. 709–710`)
+- **19.2 Distributed Data Storage** (`pp. 710–713`)
+  - **19.2.1** Data Replication (`pp. 710–711`)
+  - **19.2.2** Data Fragmentation (`pp. 711–712`)
+  - **19.2.3** Transparency (`pp. 712–713`)
+- **19.3 Distributed Transactions** (`pp. 713–716`)
+  - **19.3.1** System Structure (`pp. 714–715`)
+  - **19.3.2** System Failure Modes (`pp. 715–716`)
+- **19.4 Commit Protocols** (`pp. 716–722`)
+  - **19.4.1** Two-Phase Commit (`pp. 716–719`)
+    - **19.4.1.1** The Commit Protocol (`pp. 716–717`)
+    - **19.4.1.2** Handling of Failures (`pp. 717–719`)
+    - **19.4.1.3** Recovery and Concurrency Control (`p. 719`)
+  - **19.4.2** Three-Phase Commit (`pp. 719–720`)
+  - **19.4.3** Alternative Models of Transaction Processing (`pp. 720–722`)
+- **19.5 ConcurrencyControlinDistributedDatabases** (`pp. 722–730`)
+  - **19.5.1** Locking Protocols (`pp. 722–725`)
+    - **19.5.1.1** Single Lock-Manager Approach (`p. 723`)
+    - **19.5.1.2** Distributed Lock Manager (`pp. 723–724`)
+    - **19.5.1.3** Primary Copy (`p. 724`)
+    - **19.5.1.4** Majority Protocol (`pp. 724–725`)
+    - **19.5.1.5** Biased Protocol (`p. 725`)
+    - **19.5.1.6** Quorum Consensus Protocol (`p. 725`)
+  - **19.5.2** Timestamping (`pp. 725–726`)
+  - **19.5.3** Replication with Weak Degrees of Consistency (`pp. 726–728`)
+  - **19.5.4** Deadlock Handling (`pp. 728–730`)
+- **19.6 Availability** (`pp. 730–735`)
+  - **19.6.1** Majority-Based Approach (`p. 732`)
+  - **19.6.2** Read One, Write All Available Approach (`pp. 732–733`)
+  - **19.6.3** Site Reintegration (`p. 733`)
+  - **19.6.4** Comparison with Remote Backup (`pp. 733–734`)
+  - **19.6.5** Coordinator Selection (`pp. 734–735`)
+- **19.7 Distributed Query Processing** (`pp. 735–738`)
+  - **19.7.1** Query Transformation (`pp. 735–736`)
+  - **19.7.2** Simple Join Processing (`pp. 736–737`)
+  - **19.7.3** Semijoin Strategy (`pp. 737–738`)
+  - **19.7.4** Join Strategies that Exploit Parallelism (`p. 738`)
+- **19.8 Heterogeneous Distributed Databases** (`pp. 738–741`)
+  - **19.8.1** Unified View of Data (`pp. 739–740`)
+  - **19.8.2** Query Processing (`pp. 740–741`)
+- **19.9 Directory Systems** (`pp. 741–746`)
+  - **19.9.1** Directory Access Protocols (`pp. 741–742`)
+  - **19.9.2** LDAP: Lightweight Directory Access Protocol (`pp. 742–746`)
+    - **19.9.2.1** LDAP Data Model (`pp. 742–743`)
+    - **19.9.2.2** Data Manipulation (`pp. 743–744`)
+    - **19.9.2.3** Distributed Directory Trees (`pp. 744–746`)
+- *19.10 Summary* (`pp. 746–748`)
+- *Review Terms* (`pp. 748–749`)
+- **Exercises** (`pp. 749–752`) — **23 questions**
+- *Bibliographical Notes* (`pp. 752–753`)
+
+---
+
+## Chapter 20. Parallel Databases (`pp. 754–776`)
+- **20.1 Introduction** (`pp. 754–755`)
+  - **20.1.1** Introduction — Concepts & Examples (`pp. 754–755`)
+- **20.2 I/O Parallelism** (`pp. 755–759`)
+  - **20.2.1** Partitioning Techniques (`pp. 755–756`)
+  - **20.2.2** Comparison of Partitioning Techniques (`pp. 756–757`)
+  - **20.2.3** Handling of Skew (`pp. 757–759`)
+- **20.3 Interquery Parallelism** (`pp. 759–760`)
+  - **20.3.1** Interquery Parallelism — Concepts & Examples (`pp. 759–760`)
+- **20.4 Intraquery Parallelism** (`pp. 760–761`)
+  - **20.4.1** Intraquery Parallelism — Concepts & Examples (`pp. 760–761`)
+- **20.5 Intraoperation Parallelism** (`pp. 761–769`)
+  - **20.5.1** Parallel Sort (`pp. 761–763`)
+    - **20.5.1.1** Range-Partitioning Sort (`pp. 761–762`)
+    - **20.5.1.2** Parallel External Sort–Merge (`pp. 762–763`)
+  - **20.5.2** Parallel Join (`pp. 763–767`)
+    - **20.5.2.1** Partitioned Join (`pp. 763–764`)
+    - **20.5.2.2** Fragment-and-Replicate Join (`pp. 764–766`)
+    - **20.5.2.3** Partitioned Parallel Hash–Join (`pp. 766–767`)
+    - **20.5.2.4** Parallel Nested-Loop Join (`p. 767`)
+  - **20.5.3** Other Relational Operations (`pp. 767–768`)
+  - **20.5.4** Cost of Parallel Evaluation of Operations (`pp. 768–769`)
+- **20.6 Interoperation Parallelism** (`pp. 769–771`)
+  - **20.6.1** Pipelined Parallelism (`pp. 769–770`)
+  - **20.6.2** Independent Parallelism (`p. 770`)
+  - **20.6.3** Query Optimization (`pp. 770–771`)
+- **20.7 Design of Parallel Systems** (`pp. 771–772`)
+  - **20.7.1** Design of Parallel Systems — Concepts & Examples (`pp. 771–772`)
+- *20.8 Summary* (`pp. 772–773`)
+- *Review Terms* (`pp. 773–774`)
+- **Exercises** (`pp. 774–776`) — **11 questions**
+- *Bibliographical Notes* (`p. 776`)
+
+---
+
+## Chapter 21. Application Development and Administration (`pp. 778–813`)
+- **21.1 Web Interfaces to Databases** (`pp. 778–787`)
+  - **21.1.1** Motivation (`pp. 779–780`)
+  - **21.1.2** Web Fundamentals (`pp. 780–782`)
+    - **21.1.2.1** Uniform Resource Locators (`p. 780`)
+    - **21.1.2.2** HyperText Markup Language (`pp. 780–781`)
+    - **21.1.2.3** Client-Side Scripting and Applets (`pp. 781–782`)
+  - **21.1.3** Web Servers and Sessions (`pp. 782–784`)
+  - **21.1.4** Servlets (`pp. 784–786`)
+  - **21.1.5** Server-Side Scripting (`p. 786`)
+  - **21.1.6** Improving Performance (`pp. 786–787`)
+- **21.2 Performance Tuning** (`pp. 787–795`)
+  - **21.2.1** Location of Bottlenecks (`pp. 787–789`)
+  - **21.2.2** Tunable Parameters (`p. 789`)
+  - **21.2.3** Tuning of Hardware (`pp. 789–791`)
+  - **21.2.4** Tuning of the Schema (`pp. 791–792`)
+  - **21.2.5** Tuning of Indices (`p. 792`)
+  - **21.2.6** Using Materialized Views (`pp. 792–793`)
+  - **21.2.7** Tuning of Transactions (`pp. 793–795`)
+  - **21.2.8** Performance Simulation (`p. 795`)
+- **21.3 Performance Benchmarks** (`pp. 795–799`)
+  - **21.3.1** Suites of Tasks (`pp. 795–796`)
+  - **21.3.2** Database-Application Classes (`pp. 796–797`)
+  - **21.3.3** The TPC Benchmarks (`pp. 797–799`)
+  - **21.3.4** The OODB Benchmarks (`p. 799`)
+- **21.4 Standardization** (`pp. 799–806`)
+  - **21.4.1** SQL Standards (`pp. 800–801`)
+  - **21.4.2** Database Connectivity Standards (`pp. 801–802`)
+  - **21.4.3** Object Database Standards (`p. 802`)
+  - **21.4.4** XML-Based Standards (`pp. 802–804`)
+  - **21.5.1** E-Catalogs (`p. 804`)
+  - **21.5.2** Marketplaces (`pp. 804–805`)
+  - **21.5.3** Order Settlement (`pp. 805–806`)
+- **21.6 Legacy Systems** (`pp. 806–807`)
+  - **21.6.1** Legacy Systems — Concepts & Examples (`pp. 806–807`)
+- *21.7 Summary* (`pp. 807–808`)
+- *Review Terms* (`pp. 808–809`)
+- **Exercises** (`pp. 809–812`) — **11 questions**
+- *Bibliographical Notes* (`pp. 812–813`)
+- *Tools* (`p. 813`)
+
+---
+
+## Chapter 22. Advanced Querying and Information Retrieval (`pp. 814–859`)
+- **22.1 Decision-Support Systems** (`pp. 814–816`)
+  - **22.1.1** Decision-Support Systems — Concepts & Examples (`pp. 814–816`)
+- **22.2 Data Analysis and OLAP** (`pp. 816–827`)
+  - **22.2.1** Online Analytical Processing (`pp. 816–820`)
+  - **22.2.2** OLAP Implementation (`pp. 820–822`)
+  - **22.2.3** Extended Aggregation (`pp. 822–824`)
+  - **22.2.4** Ranking (`pp. 824–826`)
+  - **22.2.5** Windowing (`pp. 826–827`)
+- **22.3 Data Mining** (`pp. 827–839`)
+  - **22.3.1** Applications of Data Mining (`pp. 828–829`)
+  - **22.3.2** Classification (`pp. 829–835`)
+    - **22.3.2.1** Decision Tree Classifiers (`pp. 829–834`)
+    - **22.3.2.2** Other Types of Classifiers (`p. 834`)
+    - **22.3.2.3** Regression (`pp. 834–835`)
+  - **22.3.3** Association Rules (`pp. 835–837`)
+  - **22.3.4** Other Types of Associations (`pp. 837–838`)
+  - **22.3.5** Clustering (`pp. 838–839`)
+  - **22.3.6** Other Types of Mining (`p. 839`)
+- **22.4 Data Warehousing** (`pp. 839–843`)
+  - **22.4.1** Components of a Data Warehouse (`pp. 840–841`)
+  - **22.4.2** Warehouse Schemas (`pp. 841–843`)
+- **22.5 Information-Retrieval Systems** (`pp. 843–853`)
+  - **22.5.1** Keyword Search (`pp. 844–848`)
+    - **22.5.1.1** Relevance Ranking Using Terms (`pp. 844–846`)
+    - **22.5.1.2** Relevance Using Hyperlinks (`pp. 846–847`)
+    - **22.5.1.3** Similarity-Based Retrieval (`pp. 847–848`)
+    - **22.5.1.4** Synonyms and Homonyms (`p. 848`)
+  - **22.5.2** Indexing of Documents (`pp. 848–849`)
+  - **22.5.3** Measuring Retrieval Effectiveness (`pp. 849–850`)
+  - **22.5.4** Web Search Engines (`pp. 850–851`)
+  - **22.5.5** Directories (`pp. 851–853`)
+- *22.6 Summary* (`pp. 853–855`)
+- *Review Terms* (`pp. 855–856`)
+- **Exercises** (`pp. 856–858`) — **17 questions**
+- *Bibliographical Notes* (`pp. 858–859`)
+- *Tools* (`p. 859`)
+
+---
+
+## Chapter 23. Advanced Data Types and New Applications (`pp. 860–887`)
+- **23.1 Motivation** (`pp. 860–861`)
+  - **23.1.1** Motivation — Concepts & Examples (`pp. 860–861`)
+- **23.2 Time in Databases** (`pp. 861–863`)
+  - **23.2.1** Time Specification in SQL (`pp. 862–863`)
+  - **23.2.2** Temporal Query Languages (`p. 863`)
+- **23.3 Spatial and Geographic Data** (`pp. 863–874`)
+  - **23.3.1** Representation of Geometric Information (`pp. 864–865`)
+  - **23.3.2** Design Databases (`pp. 865–867`)
+  - **23.3.3** Geographic Data (`pp. 867–868`)
+    - **23.3.3.1** Representation of Geographic Data (`p. 867`)
+    - **23.3.3.2** Applications of Geographic Data (`pp. 867–868`)
+  - **23.3.4** Spatial Queries (`pp. 868–869`)
+  - **23.3.5** Indexing of Spatial Data (`pp. 869–874`)
+    - **23.3.5.1** k-d Trees (`pp. 869–871`)
+    - **23.3.5.2** Quadtrees (`pp. 871–872`)
+    - **23.3.5.3** R-Trees (`pp. 872–874`)
+- **23.4 Multimedia Databases** (`pp. 874–877`)
+  - **23.4.1** Multimedia Data Formats (`pp. 875–876`)
+  - **23.4.2** Continuous-Media Data (`pp. 876–877`)
+  - **23.4.3** Similarity-Based Retrieval (`p. 877`)
+- **23.5 Mobility and Personal Databases** (`pp. 877–882`)
+  - **23.5.1** A Model of Mobile Computing (`pp. 878–879`)
+  - **23.5.2** Routing and Query Processing (`pp. 879–880`)
+  - **23.5.3** Broadcast Data (`p. 880`)
+  - **23.5.4** Disconnectivity and Consistency (`pp. 880–882`)
+- *23.6 Summary* (`pp. 882–883`)
+- *Review Terms* (`pp. 883–884`)
+- **Exercises** (`pp. 884–886`) — **15 questions**
+- *Bibliographical Notes* (`pp. 886–887`)
+
+---
+
+## Chapter 24. Advanced Transaction Processing (`pp. 888–916`)
+- **24.1 Transaction-Processing Monitors** (`pp. 888–892`)
+  - **24.1.1** TP-Monitor Architectures (`pp. 888–891`)
+  - **24.1.2** Application Coordination Using TP monitors (`pp. 891–892`)
+- **24.2 Transactional Workflows** (`pp. 892–898`)
+  - **24.2.1** Workflow Specification (`pp. 894–895`)
+  - **24.2.2** Failure-Atomicity Requirements of a Workflow (`pp. 895–896`)
+  - **24.2.3** Execution of Workflows (`pp. 896–897`)
+  - **24.2.4** Recovery of a Workflow (`pp. 897–898`)
+  - **24.2.5** Workflow Management Systems (`p. 898`)
+- **24.3 Main-Memory Databases** (`pp. 898–900`)
+  - **24.3.1** Main-Memory Databases — Concepts & Examples (`pp. 898–900`)
+- **24.4 Real-Time Transaction Systems** (`pp. 900–901`)
+  - **24.4.1** Real-Time Transaction Systems — Concepts & Examples (`pp. 900–901`)
+- **24.5 Long-Duration Transactions** (`pp. 901–907`)
+  - **24.5.1** Nonserializable Executions (`pp. 902–903`)
+  - **24.5.2** Concurrency Control (`pp. 903–904`)
+  - **24.5.3** Nested and Multilevel Transactions (`pp. 904–905`)
+  - **24.5.4** Compensating Transactions (`pp. 905–906`)
+  - **24.5.5** Implementation Issues (`pp. 906–907`)
+- **24.6 TransactionManagementinMultidatabases** (`pp. 907–911`)
+  - **24.6.1** Two-Level Serializability (`pp. 909–910`)
+  - **24.6.2** Ensuring Global Serializability (`pp. 910–911`)
+- *24.7 Summary* (`pp. 911–912`)
+- *Review Terms* (`pp. 912–913`)
+- **Exercises** (`pp. 913–914`) — **15 questions**
+- *Bibliographical Notes* (`pp. 914–916`)

@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (2004) &mdash; From CS &amp; MA 2004 PYQ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS + MA 2004</span>
+      <span>(43 CS + 18 MA = 61 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 2004 &bull; CS + MA &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Sources: <code>PYQ/CS/CS2004.pdf</code> &amp; <code>PYQ/MA/MA2004.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 61 question(s) extracted from GATE CS 2004 (43) and GATE MA 2004 (18) strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>CS Sec 1: Counting / Sec 2: Linear Algebra:</strong> 2</span> <span><strong>CS Sec 1: Counting / Sec 4: PDSA:</strong> 1</span> <span><strong>CS Sec 1: Probability &amp; Statistics:</strong> 5</span> <span><strong>CS Sec 2: Linear Algebra:</strong> 2</span> <span><strong>CS Sec 4: PDSA:</strong> 25</span> <span><strong>CS Sec 5: DBMS:</strong> 6</span> <span><strong>CS Sec 7: Artificial Intelligence:</strong> 2</span> <span><strong>MA Sec 1: Probability &amp; Statistics:</strong> 5</span> <span><strong>MA Sec 2: Linear Algebra:</strong> 11</span> <span><strong>MA Sec 3: Calculus &amp; Optimization:</strong> 2</span></div>
+    </div>
+
+    <div class="sec-heading">Q.1 to Q.30 (1 Mark Each)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The goal of structured programming is to</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">have well indented programs</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">be able to infer the flow of control from the compiled code</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">be able to infer the flow of control from the program text</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">avoid the use of GOTO statements</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming &amp; Control Flow</span> <strong>Key:</strong> (C) be able to infer the flow of control from the program text. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 1.4 Control Flow (pp. 21–26).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the following C function</p>
+<pre class="code-block">void swap (int a, int b)
+{
+    int temp;
+    temp = a;
+    a = b;
+    b = temp;
+}</pre>
+<p>In order to exchange the values of two variables <code>x</code> and <code>y</code>.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">call <code>swap (x, y)</code></td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">call <code>swap (&amp;x, &amp;y)</code></td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem"><code>swap (x, y)</code> cannot be used as it does not return any value</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem"><code>swap (x, y)</code> cannot be used as the parameters are passed by value</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming (Functions &amp; Parameter Passing)</span> <strong>Key:</strong> (D) `swap(x, y)` cannot be used as the parameters are passed by value. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 1.5 Functions &amp; Information Passing (pp. 26–33).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A single array <code>A[1..MAXSIZE]</code> is used to implement two stacks. The two stacks grow from opposite ends of the array. Variables <code>top1</code> and <code>top2</code> (<code>top1 &lt; top2</code>) point to the location of the topmost element in each of the stacks. If the space is to be used efficiently, the condition for &ldquo;stack full&rdquo; is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem"><code>(top1 = MAXSIZE/2) and (top2 = MAXSIZE/2 + 1)</code></td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem"><code>top1 + top2 = MAXSIZE</code></td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem"><code>(top1 = MAXSIZE/2) or (top2 = MAXSIZE)</code></td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem"><code>top1 = top2 - 1</code></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Stacks &amp; Arrays</span> <strong>Key:</strong> (D) `top1 = top2 - 1`. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 6.1 Stacks (pp. 265–272); CLRS Ch. 10.1 Stacks (Ex. 10.1-2).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The following numbers are inserted into an empty binary search tree in the given order: 10, 1, 3, 5, 15, 12, 16. What is the height of the binary search tree (the height is the maximum distance of a leaf node from the root)?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">2</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">3</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">4</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">6</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Binary Search Trees)</span> <strong>Key:</strong> (B) 3 (longest path 10 → 1 → 3 → 5 has 3 edges). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 11.1 Binary Search Trees (pp. 475–494); CLRS Ch. 12.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.5<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The best data structure to check whether an arithmetic expression has balanced parentheses is a</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">queue</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">stack</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">tree</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">list</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Stacks</span> <strong>Key:</strong> (B) stack. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 6.1.4 Matching Parentheses (pp. 270–272).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.6<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Level order traversal of a rooted tree can be done by starting from the root and performing</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">preorder traversal</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">in-order traversal</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">depth first search</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">breadth first search</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees &amp; Graph Traversals (BFS)</span> <strong>Key:</strong> (D) breadth first search. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 8.4.3 Breadth-First Tree Traversal (pp. 350–351) &amp; Ch. 14.3.3 BFS.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.7<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Given the following input (4322, 1334, 1471, 9679, 1989, 6171, 6173, 4199) and the hash function \(x \bmod 10\), which of the following statements are true?</p>
+<div style="margin:4px 0 6px 14px;">
+i) 9679, 1989, 4199 hash to the same value<br>
+ii) 1471, 6171 hash to the same value<br>
+iii) All elements hash to the same value<br>
+iv) Each element hashes to a different value
+</div></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">i only</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">ii only</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">i and ii only</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">iii or iv</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Hash Tables</span> <strong>Key:</strong> (C) i and ii only. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 10.2 Hash Tables (pp. 436–451); CLRS Ch. 11.2–11.3.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.13<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(R_1(\underline{A}, B, C)\) <em>(printed as \(R_1(\underline{A},B,((D)\) in source PDF)</em> and \(R_2(\underline{D}, E)\) be two relation schemas, where the primary keys are shown underlined, and let \(C\) be a foreign key in \(R_1\) referring to \(R_2\). Suppose there is no violation of the above referential integrity constraint in the corresponding relation instances \(r_1\) and \(r_2\). Which one of the following relational algebra expressions would necessarily produce an empty relation?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\Pi_D(r_2) - \Pi_C(r_1)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\Pi_C(r_1) - \Pi_D(r_2)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\Pi_D(r_1 \bowtie_{C \neq D} r_2)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\Pi_C(r_1 \bowtie_{C = D} r_2)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra &amp; Referential Integrity</span> <strong>Key:</strong> (B) \(\Pi_C(r_1) - \Pi_D(r_2)\) (by referential integrity, every non-null foreign key value in \(r_1[C]\) appears in \(r_2[D]\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 3.2 Relational Algebra (pp. 98–118) &amp; Ch. 6.3 Referential Integrity (pp. 239–243).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the following relation schema pertaining to a students database:</p>
+<div style="margin:6px 0 6px 14px;">
+Students (<u>rollno</u>, name, address)<br>
+Enroll (<u>rollno, courseno</u>, coursename)
+</div>
+<p>where the primary keys are shown underlined. The number of tuples in the <code>Student</code> and <code>Enroll</code> tables are 120 and 8 respectively. What are the maximum and minimum number of tuples that can be present in <code>(Student * Enroll)</code>, where &lsquo;*&rsquo; denotes natural join?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">8, 8</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">120, 8</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">960, 8</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">960, 120</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra (Joins)</span> <strong>Key:</strong> (A) 8, 8 (Assuming `Enroll.rollno` is a foreign key referencing `Students.rollno` which is unique/primary key, every Enroll tuple matches at most 1 — and with referential integrity exactly 1 — Student tuple; note if referential integrity didn't hold, min would be 0, not in options, so 8, 8 is unique valid choice). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 3.2.4 Natural Join (pp. 107–111).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.23<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Identify the correct translation into logical notation of the following assertion.<br><em>Some boys in the class are taller than all the girls</em><br>Note: <code>taller(x, y)</code> is true if <code>x</code> is taller than <code>y</code>.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\((\exists x)\,(\text{boy}(x) \to (\forall y)\,(\text{girl}(y) \land \text{taller}(x, y)))\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\((\exists x)\,(\text{boy}(x) \land (\forall y)\,(\text{girl}(y) \land \text{taller}(x, y)))\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\((\exists x)\,(\text{boy}(x) \to (\forall y)\,(\text{girl}(y) \to \text{taller}(x, y)))\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\((\exists x)\,(\text{boy}(x) \land (\forall y)\,(\text{girl}(y) \land \text{taller}(x, y)))\) <em>(Source PDF typo; intended: \(\to\) inside \(\forall y\))</em></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — First-Order Logic</span> <strong>Key:</strong> (D) Intended formula: \((\exists x)(\text{boy}(x) \land (\forall y)(\text{girl}(y) \to \text{taller}(x, y)))\); GATEForum PDF misprinted the inner \(\to\) as \(\land\). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em> (4th Ed.): Ch. 8.2 First-Order Logic — Using Quantifiers (pp. 274–281); Kenneth Rosen Ch. 1.4–1.5.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.25<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>If a fair coin is tossed four times. What is the probability that two heads and two tails will result?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\dfrac{3}{8}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\dfrac{1}{2}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\dfrac{5}{8}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\dfrac{3}{4}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Binomial Distribution</span> <strong>Key:</strong> (A) \(\dfrac{3}{8}\) (\(\binom{4}{2}/2^4 = 6/16 = 3/8\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em> (10th Ed.): Ch. 4.6 The Binomial Random Variable (pp. 151–160).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.26<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The number of different \(n \times n\) symmetric matrices with each element being either 0 or 1 is: (Note: <code>power(2, x)</code> is same as \(2^x\))</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">power(2, n)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">power(2, \(n^2\))</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">power(2, \((n^2 + n)/2\))</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">power(2, \((n^2 - n)/2\))</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Counting / Sec 2: Linear Algebra — Matrices</span> <strong>Key:</strong> (C) \(\text{power}(2, (n^2+n)/2)\) (upper triangle including diagonal has \(n(n+1)/2\) independent entries). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Gilbert Strang, <em>Introduction to Linear Algebra</em> (4th Ed.): Ch. 2.7 Transposes &amp; Symmetric Matrices; Sheldon Ross, Ch. 1 Counting (pp. 16–39).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.27<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(A, B, C, D\) be \(n \times n\) matrices, each with non-zero determinant. If \(ABCD = I\), then \(B^{-1}\) is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(D^{-1} C^{-1} A^{-1}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(CDA\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(ADC\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Does not necessarily exist</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Matrix Inverses</span> <strong>Key:</strong> (B) \(CDA\) (since \(B^{-1} = (CD)A\): \((CDA)B = \text{wait}: B(CDA) = A^{-1}(ABCD)A = A^{-1}IA = I\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Gilbert Strang, <em>Introduction to Linear Algebra</em> (4th Ed.): Ch. 2.5 Inverse Matrices (pp. 83–96).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.29<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The tightest lower bound on the number of comparisons, in the worst case, for comparison-based sorting is of the order of</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(n\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(n^2\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(n \log n\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(n \log^2 n\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Sorting Lower Bounds</span> <strong>Key:</strong> (C) \(n \log n\). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 8.1 Lower Bounds for Sorting (pp. 191–194); Goodrich et al. Ch. 12.2.4.</td></tr>
+</table>
+<div class="sec-heading">Q.31 to Q.90 (2 Marks Each)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.32<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following program fragment for reversing the digits in a given integer to obtain a new integer. Let \(n = d_1 d_2 \dots d_m\).</p>
+<pre class="code-block">int n, rev;
+rev = 0;
+while (n &gt; 0) {
+    rev = rev * 10 + n % 10;
+    n = n / 10;
+}</pre>
+<p>The loop invariant condition at the end of the \(i^{\text{th}}\) iteration is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(n = d_1 d_2 \dots d_{m-i}\) and \(\text{rev} = d_m d_{m-1} \dots d_{m-i+1}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(n = d_{m-i+1} \dots d_{m-1} d_m\) or \(\text{rev} = d_{m-i} \dots d_2 d_1\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(n \neq \text{rev}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(n = d_1 d_2 \dots d_m\) or \(\text{rev} = d_m \dots d_2 d_1\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming &amp; Loop Invariants</span> <strong>Key:</strong> (A) \(n = d_1 d_2 \dots d_{m-i}\) and \(\text{rev} = d_m d_{m-1} \dots d_{m-i+1}\). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 2.1 Loop Invariants and Correctness (pp. 18–20).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.35<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the label sequences obtained by the following pairs of traversals on a labeled binary tree. Which of these pairs identify a tree uniquely?</p>
+<div style="margin:4px 0 6px 14px;">
+i) preorder and postorder<br>
+ii) inorder and postorder<br>
+iii) preorder and inorder<br>
+iv) level order and postorder
+</div></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">(i) only</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">(ii), (iii)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">(iii) only</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">(iv) only</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Binary Trees &amp; Traversals</span> <strong>Key:</strong> (B) (ii), (iii) (assuming distinct node labels, inorder + either preorder or postorder uniquely identifies the binary tree). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 8.4 Tree Traversal Algorithms (pp. 345–366).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.36<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A circularly linked list is used to represent a Queue. A single variable <code>p</code> is used to access the Queue. To which node should <code>p</code> point such that both the operations <code>enQueue</code> and <code>deQueue</code> can be performed in constant time?</p>
+<div class="diagram"><img src="src/2004/q36.png" alt="Q.36 circularly linked list queue diagram"></div></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">rear node</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">front node</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">not possible with a single pointer</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">node next to front</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Linked Lists &amp; Queues</span> <strong>Key:</strong> (A) rear node (`p->next` gives front in O(1) for `deQueue`, and `p` gives rear in O(1) for `enQueue`). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 7.2 Circularly Linked Lists (pp. 292–297).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.37<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The elements 32, 15, 20, 30, 12, 25, 16, are inserted one by one in the given order into a maxHeap. The resultant maxHeap is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem"><div class="diagram"><img src="src/2004/q37_a.png" alt="Option a maxHeap"></div></td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem"><div class="diagram"><img src="src/2004/q37_b.png" alt="Option b maxHeap"></div></td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem"><div class="diagram"><img src="src/2004/q37_c.png" alt="Option c maxHeap"></div></td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem"><div class="diagram"><img src="src/2004/q37_d.png" alt="Option d maxHeap"></div></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees &amp; Max-Heaps</span> <strong>Key:</strong> (A) Root 32, children 30, 25; leaves 15, 12, 20, 16 (sequentially: [32] → [32,15] → [32,15,20] → [32,30,20,15] → [32,30,20,15,12] → [32,30,25,15,12,20] → [32,30,25,15,12,20,16]). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 9.3 Heaps (pp. 394–414); CLRS Ch. 6.1–6.5.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.38<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Assume that the operators \(+, -, \times\) are left associative and \(\wedge\) is right associative. The order of precedence (from highest to lowest) is \(\wedge, \times, +, -\). The postfix expression corresponding to the infix expression <code>a + b×c - d^e^f</code> is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem"><code>abc×+def^^-</code></td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem"><code>abc×+de^f^-</code></td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem"><code>ab+c×d-e^f^</code></td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem"><code>-+a×bc^^def</code></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Stacks (Infix to Postfix)</span> <strong>Key:</strong> (A) `abc×+def^^-`. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 6.1 Stacks (pp. 265–272).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.39<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Two matrices \(M_1\) and \(M_2\) are to be stored in arrays \(A\) and \(B\) respectively. Each array can be stored either in row-major or column-major order in contiguous memory locations. The time complexity of an algorithm to compute \(M_1 \times M_2\) will be</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">best if \(A\) is in row-major, and \(B\) is in column major order</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">best if both are in row-major order</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">best if both are in column-major order</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">independent of the storage scheme</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Arrays &amp; Asymptotic Analysis</span> <strong>Key:</strong> (D) independent of the storage scheme (O(1) random array element access makes asymptotic time complexity independent of layout, though cache locality differs). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 3 &amp; Ch. 5 Array-Based Sequences (pp. 212–264).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.40<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Suppose each set is represented as a linked list with elements in arbitrary order. Which of the operations among union, intersection, membership, cardinality will be the slowest?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">union only</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">intersection, membership</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">membership, cardinality</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">union, intersection</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Linked Lists &amp; Complexity Analysis</span> <strong>Key:</strong> (D) union, intersection (both take \(O(m \cdot n)\) time for two unsorted linked lists, whereas membership and cardinality take \(O(n)\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 7 Linked Lists (pp. 280–318).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.41<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following C program</p>
+<pre class="code-block">main ( )
+{
+    int x, y, m, n;
+    scanf ("%d %d", &amp;x, &amp;y);
+    /*Assume x &gt; 0 and y &gt; 0 */
+    m = x; n = y;
+    while (m != n)
+    {
+        if (m &gt; n)
+            m = m - n;
+        else
+            n = n - m;
+    }
+    printf("%d", n);
+}</pre>
+<p>The program computes</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(x + y\) using repeated subtraction</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(x \bmod y\) using repeated subtraction</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">the greatest common divisor of \(x\) and \(y\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">the least common multiple of \(x\) and \(y\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming &amp; Algorithms</span> <strong>Key:</strong> (C) the greatest common divisor of x and y (Euclid's subtractive algorithm). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 31.2 Greatest Common Divisor (pp. 933–939).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.42<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>What does the following algorithm approximate? (Assume \(m > 1, \epsilon > 0\)).</p>
+<pre class="code-block">x = m;
+y = 1;
+while (x - y &gt; ε)
+{
+    x = (x + y) / 2;
+    y = m / x;
+}
+print(x);</pre></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\log m\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(m^2\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(m^{\frac{1}{2}}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(m^{\frac{1}{3}}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming &amp; Iterative Algorithms</span> <strong>Key:</strong> (C) \(m^{1/2}\) (Heron's / Babylonian square-root iteration: at convergence \(x = y = m/x \implies x = \sqrt{m}\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 1 Control Flow; Thomas, <em>Calculus</em> Ch. 4.6 Newton's Method.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.43<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following C program segment</p>
+<pre class="code-block">struct CellNode {
+    struct CellNode *leftChild;
+    int element;
+    struct CellNode *rightChild;
+};
+int DoSomething (struct CellNode *ptr)
+{
+    int value = 0;
+    if (ptr != NULL)
+    {
+        if (ptr -&gt; leftChild != NULL)
+            value = 1 + DoSomething (ptr -&gt; leftChild);
+        if (ptr -&gt; rightChild != NULL)
+            value = max(value, 1 + DoSomething (ptr -&gt; rightChild));
+    }
+    return (value);
+}</pre>
+<p>The value returned by the function <code>DoSomething</code> when a pointer to the root of a non-empty tree is passed as argument is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">The number of leaf nodes in the tree</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">The number of nodes in the tree</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">The number of internal nodes in the tree</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">The height of the tree</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Binary Trees &amp; Recursion</span> <strong>Key:</strong> (D) The height of the tree (number of edges on the longest path from root to leaf). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 8.3–8.4 Binary Trees (height calculation, pp. 322–345).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.44<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Suppose we run Dijkstra&rsquo;s single source shortest-path algorithm on the following edge-weighted directed graph with vertex \(P\) as the source.</p>
+<div class="diagram"><img src="src/2004/q44.png" alt="Q.44 directed weighted graph for Dijkstra"></div>
+<p>In what order do the nodes get included into the set of vertices for which the shortest path distances are finalized?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">P, Q, R, S, T, U</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">P, Q, R, U, S, T</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">P, Q, R, U, T, S</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">P, Q, T, R, U, S</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Algorithms (Shortest Path: Dijkstra)</span> <strong>Key:</strong> (B) P, Q, R, U, S, T (distances from P: P=0, Q=1, R=2, U=3, S=4, T=7). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 24.3 Dijkstra's Algorithm (pp. 658–664); Goodrich et al. Ch. 14.6 Shortest Paths (pp. 681–691).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.50<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The relation scheme <code>Student Performance (name, courseNo, rollNo, grade)</code> has the following functional dependencies:</p>
+<div style="margin:6px 0 8px 14px;">
+\(\text{name, courseNo} \to \text{grade}\)<br>
+\(\text{rollNo, courseNo} \to \text{grade}\)<br>
+\(\text{name} \to \text{rollNo}\)<br>
+\(\text{rollNo} \to \text{name}\)
+</div>
+<p>The highest normal form of this relation scheme is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">2 NF</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">3 NF</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">BCNF</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">4 NF</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Functional Dependencies &amp; Normal Forms</span> <strong>Key:</strong> (B) 3 NF (candidate keys are {name, courseNo} and {rollNo, courseNo}; `name -> rollNo` has non-superkey LHS, violating BCNF, while `rollNo` and `name` are both prime attributes, satisfying 3NF). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 7.5–7.6 Boyce-Codd &amp; Third Normal Forms (pp. 291–304).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.51<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the relation <code>Student (<u>name</u>, sex, marks)</code>, where the primary key is shown underlined, pertaining to students in a class that has at least one boy and one girl. What does the following relational algebra expression produce?<br>
+(Note: \(\rho\) is the rename operator).</p>
+<div class="math-block">\[\Pi_{\text{name}}\!\bigl(\sigma_{\text{sex}=\text{female}}(\text{Student})\bigr) - \Pi_{\text{name}}\!\left(\text{Student} \bowtie_{(\text{sex}=\text{female} \land x=\text{male} \land \text{marks} \le m)} \rho_{n, x, m}(\text{Student})\right)\]</div></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">names of girl students with the highest marks</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">names of girl students with more marks than some boy student</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">names of girl students with marks not less than some boy student</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">names of girl students with more marks than all the boy students</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra</span> <strong>Key:</strong> (D) names of girl students with more marks than all the boy students (subtracts girl students whose marks are ≤ those of at least one boy). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 3.2 The Relational Algebra (pp. 98–118).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.52<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The order of an internal node in a \(B^+\)-tree index is the maximum number of children it can have. Suppose that a child pointer takes 6 bytes, the search field value takes 14 bytes, and the block size is 512 bytes. What is the order of the internal node?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">24</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">25</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">26</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">27</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Indexing (B+-Trees)</span> <strong>Key:</strong> (C) 26 (\(6p + 14(p-1) \le 512 \implies 20p \le 526 \implies p = 26\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 12.3 \(B^+\)-Tree Index Files (pp. 460–464).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.53<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The employee information in a company is stored in the relation<br>
+<code>Employee (name, sex, salary, deptName)</code><br>
+Consider the following SQL query</p>
+<pre class="code-block">Select deptName
+From Employee
+Where sex = 'M'
+Group by deptName
+Having avg(salary) &gt; (select avg(salary) from Employee)</pre>
+<p>It returns the names of the departments in which</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">the average salary is more than the average salary in the company</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">the average salary of male employees is more than the average salary of all male employees in the company</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">the average salary of male employees is more than the average salary of employees in the same department</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">the average salary of male employees is more than the average salary in the company</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL Queries &amp; Aggregation</span> <strong>Key:</strong> (D) the average salary of male employees is more than the average salary in the company. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 4 SQL — Aggregation, `GROUP BY`, `HAVING` &amp; Subqueries (pp. 168–178).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.70<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The following propositional statement is<br>\(\bigl(P \to (Q \lor R)\bigr) \to \bigl((P \land Q) \to R\bigr)\)</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">satisfiable but not valid</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">valid</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">a contradiction</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">None of the above</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — Propositional Logic</span> <strong>Key:</strong> (A) satisfiable but not valid (True for P=T,Q=T,R=T; False for P=T,Q=T,R=F). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em> (4th Ed.): Ch. 7.4 Propositional Logic (pp. 232–240); Kenneth Rosen Ch. 1.3.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.71<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>How many solutions does the following system of linear equations have?</p>
+<div class="math-block">\[
+\begin{aligned}
+-x + 5y &= -1 \\
+x - y &= 2 \\
+x + 3y &= 3
+\end{aligned}
+\]</div></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">infinitely many</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">two distinct solutions</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">unique</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">none</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Systems of Linear Equations</span> <strong>Key:</strong> (C) unique (first two yield x=9/4, y=1/4, which satisfies 9/4 + 3/4 = 3 in the third equation). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Gilbert Strang, <em>Introduction to Linear Algebra</em> (4th Ed.): Ch. 2 Solving Linear Equations (pp. 42–82).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.74<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>An examination paper has 150 multiple choice questions of one mark each, with each question having four choices. Each incorrect answer fetches &minus;0.25 marks. Suppose 1000 students choose all their answers randomly with uniform probability. The sum total of the expected marks obtained by all these students is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">0</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">2550</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">7525</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">9375</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Expectation</span> <strong>Key:</strong> (D) 9375 (expected mark per question = \(\frac{1}{4}(1) + \frac{3}{4}(-0.25) = \frac{1}{16}\); per student = \(150/16 = 9.375\); for 1000 students = \(9375\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em> (10th Ed.): Ch. 4.3 &amp; Ch. 7.2 Expectation of Sums of Random Variables (pp. 139–144, 308–319).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.75<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Mala has a colouring book in which each English letter is drawn two times. She wants to paint each of these 52 prints with one of \(k\) colours, such that the colour pairs used to colour any two letters are different. Both prints of a letter can also be coloured with the same colour. What is the minimum value of \(k\) that satisfies this requirement?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">9</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">8</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">7</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">6</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting</span> <strong>Key:</strong> (C) 7 (unordered pairs of \(k\) colours with repetition allowed is \(\binom{k+1}{2} \ge 26 \implies k(k+1) \ge 52 \implies k = 7\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em> (10th Ed.): Ch. 1 Combinatorial Analysis (pp. 16–39); Kenneth Rosen Ch. 6.5.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.76<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>In an \(M \times N\) matrix such that all non-zero entries are covered in \(a\) rows and \(b\) columns. Then the maximum number of non-zero entries, such that no two are on the same row or column, is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\le a + b\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\le \max(a, b)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\le \min(M - a, N - b)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\le \min(a, b)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Counting / Sec 2: Linear Algebra — Matrices</span> <strong>Key:</strong> (A) \(\le a + b\) (each independent entry lies in at least one of the \(a\) covering rows or \(b\) covering columns; at most 1 per row and 1 per column yields \(\le a + b\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em> Ch. 6.1–6.2 Counting &amp; Pigeonhole Principle (pp. 405–420).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.77<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The minimum number of colours required to colour the following graph, such that no two adjacent vertices are assigned the same colour, is</p>
+<div class="diagram"><img src="src/2004/q77.png" alt="Q.77 graph coloring planar graph"></div></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">2</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">3</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">4</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">5</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> (C) 4 (planar 4-wheel/diamond-with-inner-4-cycle: attempting any 3-coloring forces a monochromatic edge on the inner square). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em> Ch. 10.8 Graph Coloring (pp. 752–762); Goodrich et al. Ch. 14.1.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.78<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Two \(n\)-bit binary strings, \(S_1\) and \(S_2\) are chosen randomly with uniform probability. The probability that the Hamming distance between these strings (the number of bit positions where the two strings differ) is equal to \(d\) is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\({}^n C_d / 2^n\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\({}^n C_d / 2^d\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(d / 2^n\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(1 / 2^d\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Binomial Distribution</span> <strong>Key:</strong> (A) \({}^n C_d / 2^n\) (each of the \(n\) bit positions differs independently with probability \(1/2\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em> (10th Ed.): Ch. 4.6 Binomial Random Variable (pp. 151–160).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.79<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>How many graphs on \(n\) labeled vertices exist which have at least \(\dfrac{n^2 - 3n}{2}\) edges?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\({}^{(n^2 - n)/2} C_{(n^2 - 3n)/2}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\displaystyle\sum_{k=0}^{(n^2 - 3n)/2} {}^{(n^2 - n)/2} C_k\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\({}^{(n^2 - n)/2} C_n\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\displaystyle\sum_{k=0}^{n} {}^{(n^2 - n)/2} C_k\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Counting / Sec 4: PDSA — Graph Theory</span> <strong>Key:</strong> (D) \(\sum_{k=0}^{n} {}^{(n^2-n)/2} C_k\) (total possible edges \(N = \frac{n^2-n}{2}\); complement symmetry \(\sum_{j=(n^2-3n)/2}^{N} \binom{N}{j} = \sum_{k=0}^{n} \binom{N}{k}\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em> Ch. 6.3–6.4 Binomial Coefficients &amp; Ch. 10.1–10.2 Graphs.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.80<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A point is randomly selected with uniform probability in the X-Y plane within the rectangle with corners at \((0, 0), (1, 0), (1, 2)\) and \((0, 2)\). If \(p\) is the length of the position vector of the point, the expected value of \(p^2\) is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\dfrac{2}{3}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">1</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\dfrac{4}{3}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\dfrac{5}{3}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Continuous Uniform Distribution &amp; Expectation</span> <strong>Key:</strong> (D) \(\dfrac{5}{3}\) (\(E[X^2 + Y^2] = \int_0^1 x^2 dx + \int_0^2 \frac{y^2}{2} dy = \frac{1}{3} + \frac{4}{3} = \frac{5}{3}\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em> (10th Ed.): Ch. 5.3 Uniform RV &amp; Ch. 6.2 Jointly Distributed RVs (pp. 199–205, 250–265).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.81<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let \(G_1 = (V, E_1)\) and \(G_2 = (V, E_2)\) be connected graphs on the same vertex set \(V\) with more than two vertices. If \(G_1 \cap G_2 = (V, E_1 \cap E_2)\) is not a connected graph, then the graph \(G_1 \cup G_2 = (V, E_1 \cup E_2)\)</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">cannot have a cut vertex</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">must have a cycle</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">must have a cut-edge (bridge)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">has chromatic number strictly greater than those of \(G_1\) and \(G_2\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Theory (Trees, Cycles &amp; Connectivity)</span> <strong>Key:</strong> (B) must have a cycle (otherwise \(G_1 \cup G_2\) would be a tree with \(|V|-1\) edges, forcing connected \(G_1\) and \(G_2\) to both equal \(G_1 \cup G_2\), so \(G_1 \cap G_2\) would be connected). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em> Ch. 10.4 Connectivity &amp; Ch. 11.1 Trees (pp. 719–780); Goodrich et al. Ch. 14.1.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.82<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let \(A[1, \dots, n]\) be an array storing a bit (1 or 0) at each location, and \(f(m)\) is a function whose time complexity is \(\theta(m)\). Consider the following program fragment written in a C like language:</p>
+<pre class="code-block">counter = 0;
+for (i = 1; i &lt;= n; i++)
+{
+    if (A[i] == 1) counter++;
+    else { f(counter); counter = 0; }
+}</pre>
+<p>The complexity of this program fragment is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\Omega(n^2)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\Omega(n \log n)\) and \(O(n^2)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\theta(n)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(o(n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Asymptotic Complexity Analysis</span> <strong>Key:</strong> (C) \(\theta(n)\) (the sum of all `counter` arguments passed to `f()` over all iterations is at most \(n\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 17.1 Aggregate Amortized Analysis (pp. 451–456); Goodrich et al. Ch. 3 &amp; Ch. 5.3.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.83<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The time complexity of the following C function is (assume \(n > 0\))</p>
+<pre class="code-block">int recursive (int n) {
+    if (n == 1)
+        return (1);
+    else
+        return (recursive (n - 1) + recursive (n - 1));
+}</pre></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(O(n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(O(n \log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(O(n^2)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(O(2^n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recursion &amp; Time Complexity</span> <strong>Key:</strong> (D) \(O(2^n)\) (\(T(n) = 2T(n-1) + c\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 4.3 Eliminating / Analyzing Recursion (pp. 189–196).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.84<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The recurrence equation</p>
+<div style="margin:6px 0 8px 14px;">
+\(T(1) = 1\)<br>
+\(T(n) = 2T(n - 1) + n,\quad n \ge 2\)
+</div>
+<p>evaluates to</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(2^{n+1} - n - 2\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(2^n - n\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(2^{n+1} - 2n - 2\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(2^n + n\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recurrence Relations</span> <strong>Key:</strong> (A) \(2^{n+1} - n - 2\) (check: \(T(1) = 4-1-2 = 1\), \(T(2) = 2(1)+2 = 4 = 8-2-2\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Kenneth Rosen, <em>Discrete Mathematics</em> Ch. 8.2 Solving Linear Recurrence Relations (pp. 542–554); CLRS Ch. 4.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.85<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A program takes as input a balanced binary search tree with \(n\) leaf nodes and computes the value of a function \(g(x)\) for each node \(x\). If the cost of computing \(g(x)\) is \(\min(\text{number of leaf-nodes in left-subtree of } x,\; \text{number of leaf-nodes in right-subtree of } x)\) then the worst-case time complexity of the program is</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\Theta(n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\Theta(n \log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\Theta(n^2)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\Theta(n^2 \log n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees &amp; Complexity Analysis</span> <strong>Key:</strong> (B) \(\Theta(n \log n)\) (in a balanced tree, summing \(\min(L, R)\) over nodes follows \(T(n) = T(n_1) + T(n_2) + \min(n_1, n_2) = \Theta(n \log n)\), or smaller-to-larger principle). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 11.2 Balanced Search Trees; CLRS Ch. 4 Recurrences.</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2004 — 1-MARK QUESTIONS (Q.1–Q.30)</div>
+    <div class="sec-sub">Multiple-Choice Questions (7 DA-relevant 1-mark questions from <code>MA2004.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $S$ and $T$ be two subspaces of $\mathbb{R}^{24}$ such that $\dim(S) = 19$ and $\dim(T) = 17$. Then, the</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">smallest possible value of $\dim(S \cap T)$ is $2$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">largest possible value of $\dim(S \cap T)$ is $18$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">smallest possible value of $\dim(S + T)$ is $19$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">largest possible value of $\dim(S + T)$ is $22$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Vector Spaces &amp; Subspaces</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.1, 3.5: Spaces of Vectors &amp; Dimensions</em> (pp. 131&ndash;142, 179&ndash;194).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $v_1 = (1, 2, 0, 3, 0)$, $v_2 = (1, 2, -1, -1, 0)$, $v_3 = (0, 0, 1, 4, 0)$, $v_4 = (2, 4, 1, 10, 1)$, and $v_5 = (0, 0, 0, 0, 1)$. The dimension of the linear span of $\{v_1, v_2, v_3, v_4, v_5\}$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$2$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$3$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$4$ <em>[printed as "(d)" in PDF]</em></td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$5$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Independence, Basis &amp; Dimension</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.4&ndash;3.5: Independence, Basis and Dimension</em> (pp. 167&ndash;194).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.3<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The set $V = \{(x, y) \in \mathbb{R}^2 : xy \ge 0\}$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">a vector subspace of $\mathbb{R}^2$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">not a vector subspace of $\mathbb{R}^2$ since every element does not have an inverse in $V$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">not a vector subspace of $\mathbb{R}^2$ since it is not closed under scalar multiplication</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">not a vector subspace of $\mathbb{R}^2$ since it is not closed under vector addition</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Vector Spaces &amp; Subspaces</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.1: Spaces of Vectors (Subspaces)</em> (pp. 131&ndash;142).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.4<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $f : \mathbb{R}^4 \to \mathbb{R}$ be a linear functional defined by $f(x_1, x_2, x_3, x_4) = -x_2$. If $\langle \cdot, \cdot \rangle$ denotes the standard inner product on $\mathbb{R}^4$, then the unique vector $v \in \mathbb{R}^4$ such that $f(w) = \langle v, w \rangle$ for all $w \in \mathbb{R}^4$, is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$(0, -1, 0, 0)$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$(-1, 0, -1, 1)$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$(0, 1, 0, 0)$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$(1, 0, 1, -1)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Inner Product &amp; Linear Maps</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 4.1 &amp; Ch 7.1: Inner Products &amp; Linear Transformations</em> (pp. 206&ndash;215, 386&ndash;395).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.8<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The equation $x^6 - x - 1 = 0$ has</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">no positive real roots</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">exactly one positive real root</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">exactly two positive real roots</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">all positive real roots</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus &amp; Optimization — Continuous Functions &amp; Monotonicity</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas (14th Ed.) &rarr; <em>Ch 2.5 &amp; Ch 4.2&ndash;4.3: Intermediate Value &amp; Mean Value Theorems</em> (pp. 91&ndash;102, 210&ndash;222).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.27<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Suppose $X$ is a random variable, $c$ is a constant and $a_n = E(X - c)^n$ is finite for all $n \ge 1$. Then $P(X = c) = 1$ if and only if $a_n = 0$ for</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">at least one $n \ge 1$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">at least one odd $n$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">at least one even $n$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">at least two values of $n$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Random Variables &amp; Expectation</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 4.3 &amp; Ch 5.1: Expectation &amp; Moments of Random Variables</em> (pp. 138&ndash;145, 194&ndash;197).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.28<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>If the random vector $(X_1, X_2)^T$ has a bivariate normal distribution with mean vector $(\mu, \mu)^T$ and the matrix $\bigl(E(X_i X_j)\bigr)_{1 \le i,j \le 2}$ equals $\begin{pmatrix} \alpha_1 &amp; \mu^2 \\ \mu^2 &amp; \alpha_2 \end{pmatrix}$, where $\mu \in \mathbb{R}$ and $\alpha_1, \alpha_2 &gt; \mu^2$, then $X_1$ and $X_2$ are</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">independent for all $\alpha_1$ and $\alpha_2$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">independent if and only if $\alpha_1 = \alpha_2$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">uncorrelated, but not independent for all $\alpha_1, \alpha_2$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">uncorrelated if and only if $\alpha_1 = \alpha_2$ and in this case they are not independent</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Joint Distributions, Covariance &amp; Normal RVs</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 6.5 &amp; Ch 7.4: Jointly Normal Random Variables &amp; Covariance</em> (pp. 278&ndash;283, 338&ndash;347).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2004 — 2-MARK QUESTIONS (Q.31–Q.90)</div>
+    <div class="sec-sub">Multiple-Choice Questions (11 DA-relevant 2-mark questions from <code>MA2004.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.31<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $V$ be the subspace of $\mathbb{R}^3$ spanned by $u = (1, 1, 1)$ and $v = (1, 1, -1)$. The orthonormal basis of $V$ obtained by the Gram-Schmidt process on the ordered basis $(u, v)$ of $V$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$\left\{\left(\dfrac{1}{\sqrt{3}}, \dfrac{1}{\sqrt{3}}, \dfrac{1}{\sqrt{3}}\right),\, \left(\dfrac{2}{3}, \dfrac{2}{3}, -\dfrac{4}{3}\right)\right\}$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$\{(1, 1, 0),\, (1, 0, 1)\}$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\left\{\left(\dfrac{1}{\sqrt{3}}, \dfrac{1}{\sqrt{3}}, \dfrac{1}{\sqrt{3}}\right),\, \left(\dfrac{1}{\sqrt{6}}, \dfrac{1}{\sqrt{6}}, -\dfrac{2}{\sqrt{6}}\right)\right\}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\left\{\left(\dfrac{1}{\sqrt{3}}, \dfrac{1}{\sqrt{3}}, \dfrac{1}{\sqrt{3}}\right),\, \left(\dfrac{2}{\sqrt{6}}, -\dfrac{1}{\sqrt{6}}, -\dfrac{1}{\sqrt{6}}\right)\right\}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Orthogonality &amp; Gram-Schmidt Process</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 4.4: Orthogonal Bases and Gram-Schmidt</em> (pp. 241&ndash;254).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.32<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>In $\mathbb{R}^2$, $\langle (x_1, y_1), (x_2, y_2) \rangle = x_1 x_2 - \alpha(x_2 y_1 + x_1 y_2) + y_1 y_2$ is an inner product</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">for all $\alpha \in \mathbb{R}$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">if and only if $\alpha = 0$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">if and only if $\alpha &lt; 1$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">if and only if $|\alpha| &lt; 1$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Inner Products &amp; Positive Definite Matrices</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.5: Positive Definite Matrices</em> (pp. 353&ndash;364).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.33<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $\{v_1, v_2, v_3, v_4\}$ be a basis of $\mathbb{R}^4$ and $v = a_1 v_1 + a_2 v_2 + a_3 v_3 + a_4 v_4$, where $a_i \in \mathbb{R}$, $i = 1, 2, 3, 4$. Then $\{v_1 - v, v_2 - v, v_3 - v, v_4 - v\}$ is a basis of $\mathbb{R}^4$ if and only if</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$a_1 = a_2 = a_3 = a_4$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$a_1 a_2 a_3 a_4 = -1$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$a_1 + a_2 + a_3 + a_4 \neq 0$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$a_1 + a_2 + a_3 + a_4 \neq 0$ <em>[printed identically to (c) in PDF]</em></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Vector Spaces, Basis &amp; Linear Independence</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.4: Independence, Basis and Dimension</em> (pp. 167&ndash;178).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.34<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $\mathbb{R}^{2 \times 2}$ be the real vector space of all $2 \times 2$ real matrices. For $Q = \begin{pmatrix} 1 &amp; -2 \\ -2 &amp; 4 \end{pmatrix}$, define a linear transformation $T$ on $\mathbb{R}^{2 \times 2}$ as $T(P) = QP$. Then the rank of $T$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$1$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$2$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$3$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$4$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Transformations &amp; Rank</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.3 &amp; Ch 7.1: Rank of a Matrix &amp; Linear Transformations</em> (pp. 155&ndash;166, 386&ndash;395).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.35<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $P$ be an $n \times n$ matrix with integral entries and $Q = P + \dfrac{1}{2}I$, where $I$ denotes the $n \times n$ identity matrix. Then $Q$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">idempotent, i.e. $Q^2 = Q$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">invertible</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">nilpotent</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">unipotent, i.e., $Q - I$ is nilpotent</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Determinants &amp; Invertible Matrices</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 2.5 &amp; Ch 5.1: Inverse Matrices &amp; Properties of Determinants</em> (pp. 93&ndash;106, 255&ndash;265).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.36<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $M$ be a square matrix of order $2$ such that $\operatorname{rank}$ of $M$ is $1$. Then $M$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">diagonalizable and nonsingular</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">diagonalizable and nilpotent</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">neither diagonalizable nor nilpotent</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">either diagonalizable or nilpotent but not both</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Rank, Eigenvalues &amp; Diagonalization</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.1&ndash;6.2: Eigenvalues &amp; Diagonalizing a Matrix</em> (pp. 294&ndash;322).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.37<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>If $M$ is a $7 \times 5$ matrix of rank $3$ and $N$ is a $5 \times 7$ matrix of rank $5$, then $\operatorname{rank}(MN)$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$5$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$3$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$2$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$1$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Matrix Rank</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.3 &amp; 3.5: The Complete Solution &amp; Dimensions of the Four Subspaces</em> (pp. 155&ndash;166, 179&ndash;194).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.79<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $f : [0, 1] \to \mathbb{R}$ be the continuous function defined by<br>
+$$f(x) = \frac{(x - 1)(x - 2)}{(x - 3)(x - 4)}.$$<br>
+Then the maximal subset of $\mathbb{R}$ on which $f$ has a continuous extension is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$(-\infty, 3)$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$(-\infty, 3) \cup (4, \infty)$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\mathbb{R} \setminus \{3, 4\}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\mathbb{R}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 3: Calculus &amp; Optimization — Continuity &amp; Functions of a Single Variable</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Thomas (14th Ed.) &rarr; <em>Ch 1.1 &amp; Ch 2.5: Functions and Continuity</em> (pp. 20&ndash;27, 91&ndash;102).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.81<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Suppose $X$ is a random variable and $f, g : \mathbb{R} \to \mathbb{R}$ are measurable functions such that $f(X)$ and $g(X)$ are independent, then</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$X$ is degenerate</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">both $f(X)$ and $g(X)$ is degenerate</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">either $f(X)$ or $g(X)$ is degenerate</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$X$, $f(X)$ and $g(X)$ could all be non-degenerate</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Independent Random Variables</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 6.2: Independent Random Variables</em> (pp. 255&ndash;266).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.83<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>If $X$ and $Y$ are random variables with $0 &lt; \operatorname{Var}(X),\, \operatorname{Var}(Y) &lt; \infty$, consider the statements: (I) $\operatorname{Var}(E(Y \mid X)) = \operatorname{Var}(Y)$ and (II) the correlation coefficient between $X$ and $Y$ is $\pm 1$. Then</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">(I) implies (II) and (II) implies (I)</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">(I) implies (II) but (II) does not imply (I)</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">(II) implies (I) but (I) does not imply (II)</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">neither does (I) imply (II) nor does (II) imply (I)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Conditional Expectation, Variance &amp; Correlation</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 7.4&ndash;7.5: Covariance, Variance of Sums, Correlations &amp; Conditional Expectation</em> (pp. 338&ndash;360).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.86<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A $\chi^2$ (chi-squared) test for independence between two attributes $X$ and $Y$ is carried out at $2.5\%$ level of significance on the following $2 \times 2$ contingency table showing frequencies</p>
+<table style="border-collapse:collapse; margin:6px 0; text-align:center;">
+  <tr><th style="border-bottom:1px solid #333; border-right:1px solid #333; padding:4px 10px;">$Y \backslash X$</th><th style="border-bottom:1px solid #333; padding:4px 12px;">$X_1$</th><th style="border-bottom:1px solid #333; padding:4px 12px;">$X_2$</th></tr>
+  <tr><td style="border-right:1px solid #333; padding:4px 10px;">$Y_1$</td><td style="padding:4px 12px;">$1$</td><td style="padding:4px 12px;">$0$</td></tr>
+  <tr><td style="border-right:1px solid #333; padding:4px 10px;">$Y_2$</td><td style="padding:4px 12px;">$1$</td><td style="padding:4px 12px;">$d$</td></tr>
+</table>
+<p>If the upper $2.5\%$ point of the $\chi_1^2$ distribution is given as $5.0$, then the hypothesis of independence is to be rejected if and only if</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$d &gt; 1$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$d &gt; 3$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$d &gt; 5$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$d &gt; 9$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Chi-Squared Hypothesis Testing</span> <strong>Key:</strong> Not included in <code>MA2004.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) / Walpole et al. &rarr; <em>Chi-Squared Distribution &amp; Contingency Table Test of Independence</em>.</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 2004 &amp; GATE MA 2004 Question Papers</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -463,6 +463,16 @@ if [ -d "$V6/revision" ]; then
   done < <(cd "$V6/revision" && find . -type f -name '*.html' -not -path './src/*' | sed 's|^\./||')
 fi
 
+# --- Study plan GATE V2 (STUDY-PLAN-GATE-V2/study-plan-gate-v2.html, one offline file) ---
+#   /study-plan-gate-v2/   the V2 plan; sits beside V1 in the same year/month folder
+PLANGATE2="$(dirname "$PLANGATE")/../../STUDY-PLAN-GATE-V2/study-plan-gate-v2.html"
+if [ -f "$PLANGATE2" ]; then
+  mkdir -p "$TMP/public/study-plan-gate-v2"
+  cp "$PLANGATE2" "$TMP/public/study-plan-gate-v2/index.html"
+else
+  echo "WARNING: $PLANGATE2 missing — deploying without the GATE V2 plan." >&2
+fi
+
 # --- exam trackers and checklists (repo trackers/) ---
 if compgen -G "$REPO/trackers/*.html" > /dev/null; then
   cp "$REPO"/trackers/*.html "$TMP/public/"
@@ -535,6 +545,9 @@ echo "  → $BASE/pre/math             (Class 8 Mathematics & Foundation - Live)
 echo "  → $BASE/math                 (Class 8 Mathematics & Foundation - Live)"
 echo "  → $BASE/pre/math-base        (Class 8 Mathematics & Foundation)"
 echo "  → $BASE/pre/math-base-test   (mock data — safe to break)"
+echo ""
+echo "Study plan GATE V2 (GATE DA 2027, 2 h/day):"
+echo "  → $BASE/study-plan-gate-v2/"
 echo ""
 echo "Trackers & checklists:"
 for f in "$REPO"/trackers/*.html; do

@@ -1,99 +1,515 @@
-# Discrete Mathematics and Its Applications (7th Edition) - Kenneth H. Rosen
+# Discrete Mathematics and Its Applications (7th Edition) — Student's Solutions Guide — Kenneth H. Rosen & Jerrold W. Grossman
 
-Chapter 1. The Foundations: Logic and Proofs  - 10-58
-   - 1.1 Propositional Logic - 10-16
-   - 1.2 Applications of Propositional Logic - 17-19
-   - 1.3 Propositional Equivalences - 20-25
-   - 1.4 Predicates and Quantifiers - 26-31
-   - 1.5 Nested Quantifiers - 32-40
-   - 1.6 Rules of Inference - 41-44
-   - 1.7 Introduction to Proofs - 45-48
-   - 1.8 Proof Methods and Strategy - 49-58
+> **PDF:** `Discrete Mathematics and Its Applications, 7th Ed. (Kenneth H. Rosen) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (576 pages)
+> **Volume Type:** *Student's Solutions Guide* (prepared by Jerrold W. Grossman) accompanying the 7th Edition textbook.
+> **Scope:** 13 chapters (74 sections), 3 appendix exercise sets, Guide to Proof-Writing, Common Mistakes, Crib Sheets, and 13 Sample Chapter Tests — **1,730 odd-numbered section exercise solutions**, **309 supplementary exercise solutions**, **223 chapter review guides**, **16 appendix exercise solutions**, **171 writing project guides**, and **76 sample chapter test questions** (**2,354 total solved/guided questions & tests**).
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter 2. Basic Structures: Sets, Functions, Sequences, Sums, and Matrices  - 59-96
-   - 2.1 Sets - 59-61
-   - 2.2 Set Operations - 62-67
-   - 2.3 Functions - 68-76
-   - 2.4 Sequences and Summations - 77-83
-   - 2.5 Cardinality of Sets - 84-87
-   - 2.6 Matrices - 88-96
+## Front Matter (`pp. 1–9`)
+- **Cover & Title Pages** (`pp. 1–3`)
+- **Preface** (`pp. 4–5`)
+- **Contents** (`pp. 6–9`)
 
-Chapter 3. Algorithms  - 97-121
-   - 3.1 Algorithms - 97-105
-   - 3.2 The Growth of Functions - 106-111
-   - 3.3 Complexity of Algorithms - 112-121
+---
+## Chapter 1. The Foundations: Logic and Proofs (`pp. 10–58`)
+- **1.1 Propositional Logic** (`pp. 10–17`)
+  - **1.1.1** Propositions, Negation, Conjunction, and Disjunction (`pp. 10–11`)
+  - **1.1.2** Conditional Statements, Converse, Inverse, Contrapositive, and Biconditionals (`pp. 12–13`)
+  - **1.1.3** Truth Tables, Precedence of Logical Operators, and Bit Operations (`pp. 13–16`)
+  - **1.1.4** Logic Puzzles and System Specifications (`pp. 16–17`)
+  - **Exercises 1.1 (Worked Odd-Numbered Solutions)** (`pp. 10–17`) — **25 questions** *(odd Nos. 1–49)*
+- **1.2 Applications of Propositional Logic** (`pp. 17–20`)
+  - **1.2.1** Translating English Sentences into Logical Expressions (`pp. 17–18`)
+  - **1.2.2** System Specifications and Consistent Specifications (`pp. 18–19`)
+  - **1.2.3** Boolean Searches, Logic Puzzles, and Logic Circuits (`pp. 19–20`)
+  - **Exercises 1.2 (Worked Odd-Numbered Solutions)** (`pp. 17–20`) — **22 questions** *(odd Nos. 1–43)*
+- **1.3 Propositional Equivalences** (`pp. 20–25`)
+  - **1.3.1** Tautologies, Contradictions, and Contingencies (`pp. 20–21`)
+  - **1.3.2** Logical Equivalences, De Morgan's Laws, and Key Laws of Logic (`pp. 21–23`)
+  - **1.3.3** Disjunctive Normal Form, Functional Completeness, and Propositional Satisfiability (`pp. 23–25`)
+  - **Exercises 1.3 (Worked Odd-Numbered Solutions)** (`pp. 20–25`) — **33 questions** *(odd Nos. 1–65)*
+- **1.4 Predicates and Quantifiers** (`pp. 26–32`)
+  - **1.4.1** Predicates, Domains, Universal and Existential Quantifiers (`pp. 26–28`)
+  - **1.4.2** Quantifiers with Restricted Domains and Operator Precedence (`pp. 28–29`)
+  - **1.4.3** Logical Equivalences, Negating Quantified Expressions, and Logic Programming (`pp. 30–32`)
+  - **Exercises 1.4 (Worked Odd-Numbered Solutions)** (`pp. 26–32`) — **31 questions** *(odd Nos. 1–61)*
+- **1.5 Nested Quantifiers** (`pp. 32–41`)
+  - **1.5.1** Order and Meaning of Multiple Quantifiers (`pp. 32–34`)
+  - **1.5.2** Translating Nested Quantifiers and Mathematical Statements (`pp. 35–38`)
+  - **1.5.3** Negating Nested Quantifiers and Uniqueness Quantifiers (`pp. 38–41`)
+  - **Exercises 1.5 (Worked Odd-Numbered Solutions)** (`pp. 32–41`) — **26 questions** *(odd Nos. 1–51)*
+- **1.6 Rules of Inference** (`pp. 41–45`)
+  - **1.6.1** Valid Arguments and Rules of Inference for Propositional Logic (`pp. 41–43`)
+  - **1.6.2** Rules of Inference for Quantified Statements (`pp. 43–44`)
+  - **1.6.3** Combining Rules of Inference and Fallacies (`pp. 44–45`)
+  - **Exercises 1.6 (Worked Odd-Numbered Solutions)** (`pp. 41–45`) — **18 questions** *(odd Nos. 1–35)*
+- **1.7 Introduction to Proofs** (`pp. 45–49`)
+  - **1.7.1** Terminology: Theorems, Axioms, Lemmas, and Corollaries (`pp. 45–46`)
+  - **1.7.2** Direct Proofs (`pp. 46–47`)
+  - **1.7.3** Proof by Contraposition and Proof by Contradiction (`pp. 47–49`)
+  - **Exercises 1.7 (Worked Odd-Numbered Solutions)** (`pp. 45–49`) — **21 questions** *(odd Nos. 1–41)*
+- **1.8 Proof Methods and Strategy** (`pp. 49–53`)
+  - **1.8.1** Exhaustive Proof, Proof by Cases, and Without Loss of Generality (`pp. 49–50`)
+  - **1.8.2** Existence Proofs (Constructive and Nonconstructive) and Uniqueness Proofs (`pp. 50–51`)
+  - **1.8.3** Forward and Backward Reasoning and Adapting Existing Proofs (`pp. 51–53`)
+  - **Exercises 1.8 (Worked Odd-Numbered Solutions)** (`pp. 49–53`) — **25 questions** *(odd Nos. 1–49)*
+- **Guide to Review Questions for Chapter 1** (`pp. 53–54`) — **16 questions** *(Nos. 1–16)*
+- **Supplementary Exercises for Chapter 1 (Odd-Numbered Solutions)** (`pp. 54–57`) — **23 questions** *(odd Nos. 1–45)*
+- **Writing Projects for Chapter 1 (Guidance & References)** (`pp. 57–58`) — **14 projects** *(Nos. 1–14)*
 
-Chapter 4. Number Theory and Cryptography  - 122-165
-   - 4.1 Divisibility and Modular Arithmetic - 122-129
-   - 4.2 Integer Representations and Algorithms - 130-135
-   - 4.3 Primes and Greatest Common Divisors - 136-145
-   - 4.4 Solving Congruences - 146-152
-   - 4.5 Applications of Congruences - 153-156
-   - 4.6 Cryptography - 157-165
+---
+## Chapter 2. Basic Structures: Sets, Functions, Sequences, Sums, and Matrices (`pp. 59–97`)
+- **2.1 Sets** (`pp. 59–62`)
+  - **2.1.1** Set Notation, Empty Set, Subsets, and Equality of Sets (`pp. 59–60`)
+  - **2.1.2** Size of a Set, Power Sets, and Cartesian Products (`pp. 60–61`)
+  - **2.1.3** Truth Sets and Quantifiers (`p. 62`)
+  - **Exercises 2.1 (Worked Odd-Numbered Solutions)** (`pp. 59–62`) — **24 questions** *(odd Nos. 1–47)*
+- **2.2 Set Operations** (`pp. 62–68`)
+  - **2.2.1** Union, Intersection, Complement, Difference, and Symmetric Difference (`pp. 62–64`)
+  - **2.2.2** Set Identities and Proving Set Equations (`pp. 64–66`)
+  - **2.2.3** Generalized Unions and Intersections and Bit-String Set Representation (`pp. 66–68`)
+  - **Exercises 2.2 (Worked Odd-Numbered Solutions)** (`pp. 62–68`) — **33 questions** *(odd Nos. 1–65)*
+- **2.3 Functions** (`pp. 68–77`)
+  - **2.3.1** Domain, Codomain, Image, Preimage, and Range (`pp. 68–70`)
+  - **2.3.2** One-to-One (Injective), Onto (Surjective), and Bijective Functions (`pp. 70–72`)
+  - **2.3.3** Inverse Functions, Composition, Floor and Ceiling Functions (`pp. 73–77`)
+  - **Exercises 2.3 (Worked Odd-Numbered Solutions)** (`pp. 68–77`) — **40 questions** *(odd Nos. 1–79)*
+- **2.4 Sequences and Summations** (`pp. 77–84`)
+  - **2.4.1** Arithmetic and Geometric Progressions and Recurrence Sequences (`pp. 77–79`)
+  - **2.4.2** Special Integer Sequences and Summation Notation (`pp. 80–82`)
+  - **2.4.3** Closed-Form Sums and Double Summations (`pp. 82–84`)
+  - **Exercises 2.4 (Worked Odd-Numbered Solutions)** (`pp. 77–84`) — **23 questions** *(odd Nos. 1–45)*
+- **2.5 Cardinality of Sets** (`pp. 84–88`)
+  - **2.5.1** Countable and Uncountable Sets (`pp. 84–85`)
+  - **2.5.2** Cantor's Diagonalization Argument and Uncomputable Functions (`pp. 86–87`)
+  - **2.5.3** Schroder-Bernstein Theorem and Cardinality Proofs (`pp. 87–88`)
+  - **Exercises 2.5 (Worked Odd-Numbered Solutions)** (`pp. 84–88`) — **20 questions** *(odd Nos. 1–39)*
+- **2.6 Matrices** (`pp. 88–91`)
+  - **2.6.1** Matrix Arithmetic: Addition, Scalar Multiplication, and Products (`pp. 88–89`)
+  - **2.6.2** Transposes, Symmetric Matrices, and Identity Matrices (`p. 90`)
+  - **2.6.3** Zero-One Matrices: Join, Meet, and Boolean Products (`pp. 90–91`)
+  - **Exercises 2.6 (Worked Odd-Numbered Solutions)** (`pp. 88–91`) — **18 questions** *(odd Nos. 1–35)*
+- **Guide to Review Questions for Chapter 2** (`p. 92`) — **18 questions** *(Nos. 1–18)*
+- **Supplementary Exercises for Chapter 2 (Odd-Numbered Solutions)** (`pp. 93–95`) — **21 questions** *(odd Nos. 1–41)*
+- **Writing Projects for Chapter 2 (Guidance & References)** (`pp. 96–97`) — **6 projects** *(Nos. 1–6)*
 
-Chapter 5. Induction and Recursion  - 166-209
-   - 5.1 Mathematical Induction - 166-178
-   - 5.2 Strong Induction and Well-Ordering - 179-185
-   - 5.3 Recursive Definitions and Structural Induction - 186-196
-   - 5.4 Recursive Algorithms - 197-204
-   - 5.5 Program Correctness - 205-209
+---
+## Chapter 3. Algorithms (`pp. 97–122`)
+- **3.1 Algorithms** (`pp. 97–106`)
+  - **3.1.1** Properties of Algorithms and Pseudocode Tracing (`pp. 97–99`)
+  - **3.1.2** Searching Algorithms: Linear Search and Binary Search (`pp. 99–101`)
+  - **3.1.3** Sorting (Bubble Sort, Insertion Sort) and Greedy Algorithms (`pp. 101–105`)
+  - **3.1.4** The Halting Problem (`pp. 105–106`)
+  - **Exercises 3.1 (Worked Odd-Numbered Solutions)** (`pp. 97–106`) — **33 questions** *(odd Nos. 1–65)*
+- **3.2 The Growth of Functions** (`pp. 106–111`)
+  - **3.2.1** Big-O Notation and Finding Witnesses (`pp. 106–108`)
+  - **3.2.2** Big-O Estimates for Polynomials, Combinations, and Products (`pp. 108–109`)
+  - **3.2.3** Big-Omega, Big-Theta, and Little-o Asymptotic Notation (`pp. 110–111`)
+  - **Exercises 3.2 (Worked Odd-Numbered Solutions)** (`pp. 106–111`) — **38 questions** *(odd Nos. 1–75)*
+- **3.3 Complexity of Algorithms** (`pp. 112–115`)
+  - **3.3.1** Time Complexity Analysis of Loops and Standard Algorithms (`pp. 112–113`)
+  - **3.3.2** Worst-Case, Average-Case, and Matrix Multiplication Complexity (`pp. 113–114`)
+  - **3.3.3** Tractability, P, NP, and Algorithmic Paradigms (`pp. 114–115`)
+  - **Exercises 3.3 (Worked Odd-Numbered Solutions)** (`pp. 112–115`) — **23 questions** *(odd Nos. 1–45)*
+- **Guide to Review Questions for Chapter 3** (`p. 116`) — **11 questions** *(Nos. 1–11)*
+- **Supplementary Exercises for Chapter 3 (Odd-Numbered Solutions)** (`pp. 117–121`) — **23 questions** *(odd Nos. 1–45)*
+- **Writing Projects for Chapter 3 (Guidance & References)** (`pp. 121–122`) — **11 projects** *(Nos. 1–11)*
 
-Chapter 6. Counting  - 210-249
-   - 6.1 The Basics of Counting - 210-219
-   - 6.2 The Pigeonhole Principle - 220-224
-   - 6.3 Permutations and Combinations - 225-230
-   - 6.4 Binomial Coefficients and Identities - 231-235
-   - 6.5 Generalized Permutations and Combinations - 236-243
-   - 6.6 Generating Permutations and Combinations - 244-249
+---
+## Chapter 4. Number Theory and Cryptography (`pp. 122–158`)
+- **4.1 Divisibility and Modular Arithmetic** (`pp. 122–125`)
+  - **4.1.1** Divisibility Properties and the Division Algorithm (`pp. 122–123`)
+  - **4.1.2** Congruences and Congruence Classes Modulo m (`pp. 123–124`)
+  - **4.1.3** Modular Addition, Multiplication, and Arithmetic Modulo m (`pp. 124–125`)
+  - **Exercises 4.1 (Worked Odd-Numbered Solutions)** (`pp. 122–125`) — **24 questions** *(odd Nos. 1–47)*
+- **4.2 Integer Representations and Algorithms** (`pp. 125–131`)
+  - **4.2.1** Base-b Expansions: Binary, Octal, and Hexadecimal Representations (`pp. 125–127`)
+  - **4.2.2** Base Conversion and Binary Addition/Multiplication Algorithms (`pp. 127–129`)
+  - **4.2.3** Modular Exponentiation by Successive Squaring (`pp. 129–131`)
+  - **Exercises 4.2 (Worked Odd-Numbered Solutions)** (`pp. 125–131`) — **30 questions** *(odd Nos. 1–59)*
+- **4.3 Primes and Greatest Common Divisors** (`pp. 131–138`)
+  - **4.3.1** Prime Numbers, Fundamental Theorem of Arithmetic, and Distribution of Primes (`pp. 131–133`)
+  - **4.3.2** Greatest Common Divisors, Least Common Multiples, and Coprime Integers (`pp. 134–135`)
+  - **4.3.3** The Euclidean Algorithm and Bezout's Identity (`pp. 135–138`)
+  - **Exercises 4.3 (Worked Odd-Numbered Solutions)** (`pp. 131–138`) — **29 questions** *(odd Nos. 1–57)*
+- **4.4 Solving Congruences** (`pp. 139–145`)
+  - **4.4.1** Linear Congruences and Modular Inverses (`pp. 139–141`)
+  - **4.4.2** The Chinese Remainder Theorem and Computer Arithmetic with Large Integers (`pp. 141–143`)
+  - **4.4.3** Fermat's Little Theorem, Pseudoprimes, Primitive Roots, and Discrete Logarithms (`pp. 143–145`)
+  - **Exercises 4.4 (Worked Odd-Numbered Solutions)** (`pp. 139–145`) — **34 questions** *(odd Nos. 1–67)*
+- **4.5 Applications of Congruences** (`pp. 146–149`)
+  - **4.5.1** Hashing Functions and Collision Resolution (`pp. 146–147`)
+  - **4.5.2** Pseudorandom Number Generation (Linear Congruential Method) (`pp. 147–148`)
+  - **4.5.3** Check Digits: Parity Bits, UPC, and ISBN Codes (`pp. 148–149`)
+  - **Exercises 4.5 (Worked Odd-Numbered Solutions)** (`pp. 146–149`) — **18 questions** *(odd Nos. 1–35)*
+- **4.6 Cryptography** (`pp. 149–151`)
+  - **4.6.1** Classical Cryptography: Caesar, Shift, Affine, and Vigenere Ciphers (`pp. 149–150`)
+  - **4.6.2** Public-Key Cryptography and the RSA Cryptosystem (`pp. 150–151`)
+  - **4.6.3** Cryptographic Protocols and Diffie-Hellman Key Exchange (`p. 151`)
+  - **Exercises 4.6 (Worked Odd-Numbered Solutions)** (`pp. 149–151`) — **17 questions** *(odd Nos. 1–33)*
+- **Guide to Review Questions for Chapter 4** (`pp. 151–152`) — **20 questions** *(Nos. 1–20)*
+- **Supplementary Exercises for Chapter 4 (Odd-Numbered Solutions)** (`pp. 152–156`) — **25 questions** *(odd Nos. 1–49)*
+- **Writing Projects for Chapter 4 (Guidance & References)** (`pp. 156–158`) — **15 projects** *(Nos. 1–15)*
 
-Chapter 7. Discrete Probability  - 250-283
-   - 7.1 An Introduction to Discrete Probability - 250-254
-   - 7.2 Probability Theory - 255-265
-   - 7.3 Bayes' Theorem - 266-271
-   - 7.4 Expected Value and Variance - 272-283
+---
+## Chapter 5. Induction and Recursion (`pp. 158–206`)
+- **5.1 Mathematical Induction** (`pp. 158–170`)
+  - **5.1.1** Principle of Mathematical Induction: Basis and Inductive Steps (`pp. 158–161`)
+  - **5.1.2** Summation Formulas, Inequalities, and Divisibility Proofs (`pp. 162–166`)
+  - **5.1.3** Induction on Sets, Geometry, and Fallacies in Induction Proofs (`pp. 166–170`)
+  - **Exercises 5.1 (Worked Odd-Numbered Solutions)** (`pp. 158–170`) — **42 questions** *(odd Nos. 1–83)*
+- **5.2 Strong Induction and Well-Ordering** (`pp. 170–176`)
+  - **5.2.1** Principle of Strong Induction and Postage-Stamp / Representation Problems (`pp. 170–172`)
+  - **5.2.2** Games, Polygons, and Recursive Bounds via Strong Induction (`pp. 173–174`)
+  - **5.2.3** The Well-Ordering Property and Equivalence to Induction (`pp. 175–176`)
+  - **Exercises 5.2 (Worked Odd-Numbered Solutions)** (`pp. 170–176`) — **22 questions** *(odd Nos. 1–43)*
+- **5.3 Recursive Definitions and Structural Induction** (`pp. 176–185`)
+  - **5.3.1** Recursively Defined Functions and Fibonacci Numbers (`pp. 176–179`)
+  - **5.3.2** Recursively Defined Sets, Strings, and Rooted Trees (`pp. 179–182`)
+  - **5.3.3** Structural Induction and Generalized Induction Proofs (`pp. 182–185`)
+  - **Exercises 5.3 (Worked Odd-Numbered Solutions)** (`pp. 176–185`) — **33 questions** *(odd Nos. 1–65)*
+- **5.4 Recursive Algorithms** (`pp. 185–190`)
+  - **5.4.1** Designing and Tracing Recursive Procedures (`pp. 185–187`)
+  - **5.4.2** Proving Recursive Algorithms Correct (`pp. 187–189`)
+  - **5.4.3** Iteration vs. Recursion and Merge Sort (`pp. 189–190`)
+  - **Exercises 5.4 (Worked Odd-Numbered Solutions)** (`pp. 185–190`) — **28 questions** *(odd Nos. 1–55)*
+- **5.5 Program Correctness** (`pp. 191–192`)
+  - **5.5.1** Partial Correctness, Initial Assertions, and Final Assertions (`p. 191`)
+  - **5.5.2** Rules of Inference for Program Segments and Conditionals (`pp. 191–192`)
+  - **5.5.3** Loop Invariants and Termination Proofs (`p. 192`)
+  - **Exercises 5.5 (Worked Odd-Numbered Solutions)** (`pp. 191–192`) — **7 questions** *(odd Nos. 1–13)*
+- **Guide to Review Questions for Chapter 5** (`pp. 192–194`) — **16 questions** *(Nos. 1–16)*
+- **Supplementary Exercises for Chapter 5 (Odd-Numbered Solutions)** (`pp. 194–204`) — **39 questions** *(odd Nos. 1–77)*
+- **Writing Projects for Chapter 5 (Guidance & References)** (`pp. 204–206`) — **7 projects** *(Nos. 1–7)*
 
-Chapter 8. Advanced Counting Techniques  - 284-335
-   - 8.1 Applications of Recurrence Relations - 284-293
-   - 8.2 Solving Linear Recurrence Relations - 294-304
-   - 8.3 Divide-and-Conquer Algorithms and Recurrence Relations - 305-312
-   - 8.4 Generating Functions - 313-322
-   - 8.5 Inclusion-Exclusion - 323-327
-   - 8.6 Applications of Inclusion-Exclusion - 328-335
+---
+## Chapter 6. Counting (`pp. 206–248`)
+- **6.1 The Basics of Counting** (`pp. 206–215`)
+  - **6.1.1** The Product Rule and The Sum Rule (`pp. 206–209`)
+  - **6.1.2** The Subtraction Rule (Two-Set Inclusion-Exclusion) and Division Rule (`pp. 210–212`)
+  - **6.1.3** Tree Diagrams for Counting Problems (`pp. 213–215`)
+  - **Exercises 6.1 (Worked Odd-Numbered Solutions)** (`pp. 206–215`) — **37 questions** *(odd Nos. 1–73)*
+- **6.2 The Pigeonhole Principle** (`pp. 215–220`)
+  - **6.2.1** Basic Pigeonhole Principle (`pp. 215–216`)
+  - **6.2.2** The Generalized Pigeonhole Principle (`pp. 217–218`)
+  - **6.2.3** Monotone Subsequences and Ramsey Numbers (`pp. 218–220`)
+  - **Exercises 6.2 (Worked Odd-Numbered Solutions)** (`pp. 215–220`) — **24 questions** *(odd Nos. 1–47)*
+- **6.3 Permutations and Combinations** (`pp. 220–224`)
+  - **6.3.1** r-Permutations and P(n, r) (`pp. 220–221`)
+  - **6.3.2** r-Combinations and C(n, r) (`pp. 221–223`)
+  - **6.3.3** Combinatorial Counting with Restrictions (`pp. 223–224`)
+  - **Exercises 6.3 (Worked Odd-Numbered Solutions)** (`pp. 220–224`) — **23 questions** *(odd Nos. 1–45)*
+- **6.4 Binomial Coefficients and Identities** (`pp. 224–229`)
+  - **6.4.1** The Binomial Theorem and Binomial Expansions (`pp. 224–225`)
+  - **6.4.2** Pascal's Identity and Pascal's Triangle (`pp. 226–227`)
+  - **6.4.3** Combinatorial Proofs of Identities (Vandermonde's and Alternating Sums) (`pp. 227–229`)
+  - **Exercises 6.4 (Worked Odd-Numbered Solutions)** (`pp. 224–229`) — **20 questions** *(odd Nos. 1–39)*
+- **6.5 Generalized Permutations and Combinations** (`pp. 229–236`)
+  - **6.5.1** Permutations and Combinations with Repetition (Stars and Bars) (`pp. 229–232`)
+  - **6.5.2** Permutations with Indistinguishable Objects (`pp. 232–233`)
+  - **6.5.3** Distributing Objects into Distinguishable and Indistinguishable Boxes (`pp. 233–236`)
+  - **Exercises 6.5 (Worked Odd-Numbered Solutions)** (`pp. 229–236`) — **33 questions** *(odd Nos. 1–65)*
+- **6.6 Generating Permutations and Combinations** (`pp. 236–239`)
+  - **6.6.1** Lexicographic Ordering of Permutations (`pp. 236–237`)
+  - **6.6.2** Algorithm for Generating Permutations (`pp. 237–238`)
+  - **6.6.3** Algorithms for Generating r-Combinations and Gray Codes (`pp. 238–239`)
+  - **Exercises 6.6 (Worked Odd-Numbered Solutions)** (`pp. 236–239`) — **9 questions** *(odd Nos. 1–17)*
+- **Guide to Review Questions for Chapter 6** (`pp. 239–240`) — **18 questions** *(Nos. 1–18)*
+- **Supplementary Exercises for Chapter 6 (Odd-Numbered Solutions)** (`pp. 240–246`) — **29 questions** *(odd Nos. 1–57)*
+- **Writing Projects for Chapter 6 (Guidance & References)** (`pp. 246–248`) — **10 projects** *(Nos. 1–10)*
 
-Chapter 9. Relations  - 336-381
-   - 9.1 Relations and Their Properties - 336-344
-   - 9.2 n-ary Relations and Their Applications - 345-349
-   - 9.3 Representing Relations - 350-355
-   - 9.4 Closures of Relations - 356-361
-   - 9.5 Equivalence Relations - 362-370
-   - 9.6 Partial Orderings - 371-381
+---
+## Chapter 7. Discrete Probability (`pp. 248–271`)
+- **7.1 An Introduction to Discrete Probability** (`pp. 248–251`)
+  - **7.1.1** Finite Probability and Equally Likely Outcomes (Laplace's Definition) (`pp. 248–249`)
+  - **7.1.2** Probabilities of Complementary Events and Unions of Events (`pp. 249–250`)
+  - **7.1.3** Probabilities of Poker Hands, Lotteries, and Combinatorial Events (`pp. 250–251`)
+  - **Exercises 7.1 (Worked Odd-Numbered Solutions)** (`pp. 248–251`) — **21 questions** *(odd Nos. 1–41)*
+- **7.2 Probability Theory** (`pp. 251–256`)
+  - **7.2.1** Assigning Probabilities and Axioms of Discrete Probability (`pp. 251–252`)
+  - **7.2.2** Conditional Probability and Independence (Pairwise and Mutual) (`pp. 252–254`)
+  - **7.2.3** Bernoulli Trials, Binomial Distribution, and Probabilistic Algorithms (`pp. 254–256`)
+  - **Exercises 7.2 (Worked Odd-Numbered Solutions)** (`pp. 251–256`) — **21 questions** *(odd Nos. 1–41)*
+- **7.3 Bayes' Theorem** (`pp. 256–259`)
+  - **7.3.1** Bayes' Theorem and Generalized Bayes' Theorem (`pp. 256–257`)
+  - **7.3.2** Medical Diagnostic Testing Applications (`pp. 257–258`)
+  - **7.3.3** Bayesian Spam Filters and Posterior Probability (`pp. 258–259`)
+  - **Exercises 7.3 (Worked Odd-Numbered Solutions)** (`pp. 256–259`) — **12 questions** *(odd Nos. 1–23)*
+- **7.4 Expected Value and Variance** (`pp. 259–264`)
+  - **7.4.1** Random Variables and Expected Values (`pp. 259–261`)
+  - **7.4.2** Linearity of Expectations and Indicator Random Variables (`pp. 261–262`)
+  - **7.4.3** Geometric Distribution, Independent Random Variables, Variance, and Chebyshev's Inequality (`pp. 262–264`)
+  - **Exercises 7.4 (Worked Odd-Numbered Solutions)** (`pp. 259–264`) — **25 questions** *(odd Nos. 1–49)*
+- **Guide to Review Questions for Chapter 7** (`pp. 264–265`) — **15 questions** *(Nos. 1–15)*
+- **Supplementary Exercises for Chapter 7 (Odd-Numbered Solutions)** (`pp. 265–269`) — **18 questions** *(odd Nos. 1–35)*
+- **Writing Projects for Chapter 7 (Guidance & References)** (`pp. 270–271`) — **8 projects** *(Nos. 1–8)*
 
-Chapter 10. Graphs  - 382-451
-   - 10.1 Graphs and Graph Models - 382-388
-   - 10.2 Graph Terminology and Special Types of Graphs - 389-400
-   - 10.3 Representing Graphs and Graph Isomorphism - 401-407
-   - 10.4 Connectivity - 408-417
-   - 10.5 Euler and Hamilton Paths - 418-428
-   - 10.6 Shortest-Path Problems - 429-435
-   - 10.7 Planar Graphs - 436-442
-   - 10.8 Graph Coloring - 443-451
+---
+## Chapter 8. Advanced Counting Techniques (`pp. 271–321`)
+- **8.1 Applications of Recurrence Relations** (`pp. 271–280`)
+  - **8.1.1** Modeling Counting Problems with Recurrence Relations (`pp. 271–275`)
+  - **8.1.2** Algorithms, Fibonacci Models, and Dynamic Programming Recurrences (`pp. 275–278`)
+  - **8.1.3** Catalan Numbers and Strings Without Forbidden Substrings (`pp. 278–280`)
+  - **Exercises 8.1 (Worked Odd-Numbered Solutions)** (`pp. 271–280`) — **29 questions** *(odd Nos. 1–57)*
+- **8.2 Solving Linear Recurrence Relations** (`pp. 281–290`)
+  - **8.2.1** Linear Homogeneous Recurrence Relations with Constant Coefficients (`pp. 281–284`)
+  - **8.2.2** Characteristic Equations with Distinct and Repeated Roots (`pp. 284–286`)
+  - **8.2.3** Linear Nonhomogeneous Recurrence Relations (`pp. 286–290`)
+  - **Exercises 8.2 (Worked Odd-Numbered Solutions)** (`pp. 281–290`) — **27 questions** *(odd Nos. 1–53)*
+- **8.3 Divide-and-Conquer Algorithms and Recurrence Relations** (`pp. 291–295`)
+  - **8.3.1** Divide-and-Conquer Recurrence Models (`pp. 291–292`)
+  - **8.3.2** The Master Theorem for Complexity Bounds (`pp. 292–293`)
+  - **8.3.3** Closest-Pair and Fast Multiplication Applications (`pp. 293–295`)
+  - **Exercises 8.3 (Worked Odd-Numbered Solutions)** (`pp. 291–295`) — **19 questions** *(odd Nos. 1–37)*
+- **8.4 Generating Functions** (`pp. 295–307`)
+  - **8.4.1** Power Series Operations and Extended Binomial Theorem (`pp. 295–298`)
+  - **8.4.2** Counting Combinations and Integer Equations via Generating Functions (`pp. 299–303`)
+  - **8.4.3** Solving Recurrence Relations and Identities via Generating Functions (`pp. 303–307`)
+  - **Exercises 8.4 (Worked Odd-Numbered Solutions)** (`pp. 295–307`) — **30 questions** *(odd Nos. 1–59)*
+- **8.5 Inclusion-Exclusion** (`pp. 307–309`)
+  - **8.5.1** Principle of Inclusion-Exclusion for Three or More Sets (`pp. 307–308`)
+  - **8.5.2** Proof and Algebraic Identities of Inclusion-Exclusion (`pp. 308–309`)
+  - **Exercises 8.5 (Worked Odd-Numbered Solutions)** (`pp. 307–309`) — **15 questions** *(odd Nos. 1–29)*
+- **8.6 Applications of Inclusion-Exclusion** (`pp. 309–313`)
+  - **8.6.1** Counting Elements Having Exactly or No Specified Properties (`pp. 309–310`)
+  - **8.6.2** Sieve of Eratosthenes and Euler's Totient Function (`pp. 310–311`)
+  - **8.6.3** Onto Functions and Derangements (`pp. 311–313`)
+  - **Exercises 8.6 (Worked Odd-Numbered Solutions)** (`pp. 309–313`) — **14 questions** *(odd Nos. 1–27)*
+- **Guide to Review Questions for Chapter 8** (`pp. 313–314`) — **16 questions** *(Nos. 1–16)*
+- **Supplementary Exercises for Chapter 8 (Odd-Numbered Solutions)** (`pp. 314–319`) — **22 questions** *(odd Nos. 1–43)*
+- **Writing Projects for Chapter 8 (Guidance & References)** (`pp. 319–321`) — **17 projects** *(Nos. 1–17)*
 
-Chapter 11. Trees  - 452-499
-   - 11.1 Introduction to Trees - 452-460
-   - 11.2 Applications of Trees - 461-471
-   - 11.3 Tree Traversal - 472-481
-   - 11.4 Spanning Trees - 482-491
-   - 11.5 Minimum Spanning Trees - 492-499
+---
+## Chapter 9. Relations (`pp. 321–361`)
+- **9.1 Relations and Their Properties** (`pp. 321–329`)
+  - **9.1.1** Binary Relations and Relations on a Set (`pp. 321–322`)
+  - **9.1.2** Reflexive, Irreflexive, Symmetric, Antisymmetric, Asymmetric, and Transitive Properties (`pp. 322–325`)
+  - **9.1.3** Combining Relations, Inverse Relations, and Powers of a Relation (`pp. 325–329`)
+  - **Exercises 9.1 (Worked Odd-Numbered Solutions)** (`pp. 321–329`) — **30 questions** *(odd Nos. 1–59)*
+- **9.2 n-ary Relations and Their Applications** (`pp. 329–331`)
+  - **9.2.1** n-ary Relations, Domains, and Degree (`p. 329`)
+  - **9.2.2** Relational Databases and Primary/Composite Keys (`pp. 329–330`)
+  - **9.2.3** Operations on n-ary Relations: Selection, Projection, and Join (`pp. 330–331`)
+  - **Exercises 9.2 (Worked Odd-Numbered Solutions)** (`pp. 329–331`) — **16 questions** *(odd Nos. 1–31)*
+- **9.3 Representing Relations** (`pp. 331–334`)
+  - **9.3.1** Representing Relations Using Zero-One Matrices (`pp. 331–333`)
+  - **9.3.2** Identifying Properties from Matrix Symmetry and Diagonal Entries (`p. 333`)
+  - **9.3.3** Representing Relations Using Directed Graphs (`pp. 333–334`)
+  - **Exercises 9.3 (Worked Odd-Numbered Solutions)** (`pp. 331–334`) — **18 questions** *(odd Nos. 1–35)*
+- **9.4 Closures of Relations** (`pp. 334–338`)
+  - **9.4.1** Reflexive Closure and Symmetric Closure (`pp. 334–335`)
+  - **9.4.2** Connectivity Relations and Transitive Closure (`pp. 335–336`)
+  - **9.4.3** Warshall's Algorithm for Computing Transitive Closure (`pp. 336–338`)
+  - **Exercises 9.4 (Worked Odd-Numbered Solutions)** (`pp. 334–338`) — **18 questions** *(odd Nos. 1–35)*
+- **9.5 Equivalence Relations** (`pp. 338–346`)
+  - **9.5.1** Equivalence Relations and Congruence Modulo m (`pp. 338–340`)
+  - **9.5.2** Equivalence Classes and Representatives (`pp. 341–343`)
+  - **9.5.3** Partitions of a Set Induced by Equivalence Relations (`pp. 343–346`)
+  - **Exercises 9.5 (Worked Odd-Numbered Solutions)** (`pp. 338–346`) — **35 questions** *(odd Nos. 1–69)*
+- **9.6 Partial Orderings** (`pp. 346–354`)
+  - **9.6.1** Partial Orders, Posets, Comparability, and Lexicographic Order (`pp. 346–348`)
+  - **9.6.2** Hasse Diagrams and Extremal Elements (Maximal, Minimal, Greatest, Least) (`pp. 348–351`)
+  - **9.6.3** Lattices and Topological Sorting (`pp. 351–354`)
+  - **Exercises 9.6 (Worked Odd-Numbered Solutions)** (`pp. 346–354`) — **34 questions** *(odd Nos. 1–67)*
+- **Guide to Review Questions for Chapter 9** (`pp. 354–355`) — **20 questions** *(Nos. 1–20)*
+- **Supplementary Exercises for Chapter 9 (Odd-Numbered Solutions)** (`pp. 356–360`) — **25 questions** *(odd Nos. 1–49)*
+- **Writing Projects for Chapter 9 (Guidance & References)** (`pp. 360–361`) — **10 projects** *(Nos. 1–10)*
 
-Chapter 12. Boolean Algebra  - 500-525
-   - 12.1 Boolean Functions - 500-505
-   - 12.2 Representing Boolean Functions - 506-508
-   - 12.3 Logic Gates - 509-513
-   - 12.4 Minimization of Circuits - 514-525
+---
+## Chapter 10. Graphs (`pp. 361–412`)
+- **10.1 Graphs and Graph Models** (`pp. 361–364`)
+  - **10.1.1** Simple Graphs, Multigraphs, Pseudographs, and Directed Graphs (`pp. 361–362`)
+  - **10.1.2** Graph Modeling Applications (Social, Web, Collaboration, Precedence) (`pp. 362–364`)
+  - **Exercises 10.1 (Worked Odd-Numbered Solutions)** (`pp. 361–364`) — **18 questions** *(odd Nos. 1–35)*
+- **10.2 Graph Terminology and Special Types of Graphs** (`pp. 364–370`)
+  - **10.2.1** Adjacency, Vertex Degrees, Handshaking Theorem, and Directed Degrees (`pp. 364–366`)
+  - **10.2.2** Special Simple Graphs: Complete, Cycle, Wheel, n-Cube, and Bipartite Graphs (`pp. 366–368`)
+  - **10.2.3** Hall's Marriage Theorem, Subgraphs, Unions, and Matchings (`pp. 368–370`)
+  - **Exercises 10.2 (Worked Odd-Numbered Solutions)** (`pp. 364–370`) — **37 questions** *(odd Nos. 1–73)*
+- **10.3 Representing Graphs and Graph Isomorphism** (`pp. 370–377`)
+  - **10.3.1** Adjacency Lists, Adjacency Matrices, and Incidence Matrices (`pp. 370–373`)
+  - **10.3.2** Graph Isomorphism and Graph Invariants (`pp. 373–375`)
+  - **10.3.3** Self-Complementary Graphs and Determining Isomorphism (`pp. 375–377`)
+  - **Exercises 10.3 (Worked Odd-Numbered Solutions)** (`pp. 370–377`) — **36 questions** *(odd Nos. 1–71)*
+- **10.4 Connectivity** (`pp. 377–384`)
+  - **10.4.1** Paths, Circuits, Connectedness, and Connected Components (`pp. 377–379`)
+  - **10.4.2** Cut Vertices, Cut Edges (Bridges), and Vertex/Edge Connectivity (`pp. 379–381`)
+  - **10.4.3** Strong/Weak Connectivity in Digraphs and Counting Paths via Adjacency Matrices (`pp. 381–384`)
+  - **Exercises 10.4 (Worked Odd-Numbered Solutions)** (`pp. 377–384`) — **33 questions** *(odd Nos. 1–65)*
+- **10.5 Euler and Hamilton Paths** (`pp. 384–390`)
+  - **10.5.1** Euler Paths and Circuits (Necessary and Sufficient Conditions) (`pp. 384–386`)
+  - **10.5.2** Fleury's Algorithm and Directed Euler Circuits (`pp. 386–387`)
+  - **10.5.3** Hamilton Paths and Circuits (Dirac's and Ore's Theorems) and Gray Codes (`pp. 387–390`)
+  - **Exercises 10.5 (Worked Odd-Numbered Solutions)** (`pp. 384–390`) — **33 questions** *(odd Nos. 1–65)*
+- **10.6 Shortest-Path Problems** (`pp. 390–393`)
+  - **10.6.1** Weighted Graphs and Shortest-Path Modeling (`pp. 390–391`)
+  - **10.6.2** Dijkstra's Shortest-Path Algorithm (`pp. 391–392`)
+  - **10.6.3** The Traveling Salesperson Problem (`pp. 392–393`)
+  - **Exercises 10.6 (Worked Odd-Numbered Solutions)** (`pp. 390–393`) — **16 questions** *(odd Nos. 1–31)*
+- **10.7 Planar Graphs** (`pp. 394–397`)
+  - **10.7.1** Planar Representations and Euler's Formula for Planar Graphs (`pp. 394–395`)
+  - **10.7.2** Nonplanarity of K5 and K3,3 and Edge-Count Bounds (`pp. 395–396`)
+  - **10.7.3** Kuratowski's Theorem and Elementary Subdivisions (`pp. 396–397`)
+  - **Exercises 10.7 (Worked Odd-Numbered Solutions)** (`pp. 394–397`) — **19 questions** *(odd Nos. 1–37)*
+- **10.8 Graph Coloring** (`pp. 398–402`)
+  - **10.8.1** Dual Graphs and Map Coloring (`pp. 398–399`)
+  - **10.8.2** Chromatic Number and the Four Color Theorem (`pp. 399–400`)
+  - **10.8.3** Scheduling, Frequency Assignment, and Register Allocation (`pp. 400–402`)
+  - **Exercises 10.8 (Worked Odd-Numbered Solutions)** (`pp. 398–402`) — **23 questions** *(odd Nos. 1–45)*
+- **Guide to Review Questions for Chapter 10** (`pp. 402–404`) — **22 questions** *(Nos. 1–22)*
+- **Supplementary Exercises for Chapter 10 (Odd-Numbered Solutions)** (`pp. 404–409`) — **33 questions** *(odd Nos. 1–65)*
+- **Writing Projects for Chapter 10 (Guidance & References)** (`pp. 410–412`) — **25 projects** *(Nos. 1–25)*
 
-Chapter 13. Modeling Computation  - 526-576
-   - 13.1 Languages and Grammars - 526-534
-   - 13.2 Finite-State Machines with Output - 535-540
-   - 13.3 Finite-State Machines with No Output - 541-546
-   - 13.4 Language Recognition - 547-553
-   - 13.5 Turing Machines - 554-576
+---
+## Chapter 11. Trees (`pp. 412–445`)
+- **11.1 Introduction to Trees** (`pp. 412–417`)
+  - **11.1.1** Trees, Forests, and Rooted Trees (Parents, Children, Leaves, Levels) (`pp. 412–414`)
+  - **11.1.2** m-ary Trees, Full m-ary Trees, and Balanced Trees (`pp. 414–415`)
+  - **11.1.3** Vertex, Edge, Internal-Node, Leaf, and Height Relations (`pp. 415–417`)
+  - **Exercises 11.1 (Worked Odd-Numbered Solutions)** (`pp. 412–417`) — **24 questions** *(odd Nos. 1–47)*
+- **11.2 Applications of Trees** (`pp. 417–426`)
+  - **11.2.1** Binary Search Trees (Construction and Searching) (`pp. 417–419`)
+  - **11.2.2** Decision Trees and Sorting Lower Bounds (`pp. 419–421`)
+  - **11.2.3** Prefix Codes, Huffman Coding, and Game Trees (Minimax) (`pp. 421–426`)
+  - **Exercises 11.2 (Worked Odd-Numbered Solutions)** (`pp. 417–426`) — **22 questions** *(odd Nos. 1–43)*
+- **11.3 Tree Traversal** (`pp. 426–430`)
+  - **11.3.1** Universal Address Systems and Lexicographic Ordering of Vertices (`pp. 426–427`)
+  - **11.3.2** Preorder, Inorder, and Postorder Traversal Algorithms (`pp. 427–428`)
+  - **11.3.3** Infix, Prefix (Polish), and Postfix (Reverse Polish) Expression Evaluation (`pp. 428–430`)
+  - **Exercises 11.3 (Worked Odd-Numbered Solutions)** (`pp. 426–430`) — **17 questions** *(odd Nos. 1–33)*
+- **11.4 Spanning Trees** (`pp. 430–435`)
+  - **11.4.1** Spanning Trees and Existence Theorems (`pp. 430–431`)
+  - **11.4.2** Depth-First Search (DFS) and Breadth-First Search (BFS) (`pp. 431–433`)
+  - **11.4.3** Backtracking Applications and Spanning Trees in Directed Graphs (`pp. 433–435`)
+  - **Exercises 11.4 (Worked Odd-Numbered Solutions)** (`pp. 430–435`) — **31 questions** *(odd Nos. 1–61)*
+- **11.5 Minimum Spanning Trees** (`pp. 436–438`)
+  - **11.5.1** Prim's Algorithm for Minimum Spanning Trees (`pp. 436–437`)
+  - **11.5.2** Kruskal's Algorithm and Reverse-Delete Variants (`pp. 437–438`)
+  - **Exercises 11.5 (Worked Odd-Numbered Solutions)** (`pp. 436–438`) — **18 questions** *(odd Nos. 1–35)*
+- **Guide to Review Questions for Chapter 11** (`pp. 438–439`) — **19 questions** *(Nos. 1–19)*
+- **Supplementary Exercises for Chapter 11 (Odd-Numbered Solutions)** (`pp. 440–443`) — **24 questions** *(odd Nos. 1–47)*
+- **Writing Projects for Chapter 11 (Guidance & References)** (`pp. 443–445`) — **18 projects** *(Nos. 1–18)*
+
+---
+## Chapter 12. Boolean Algebra (`pp. 445–466`)
+- **12.1 Boolean Functions** (`pp. 445–449`)
+  - **12.1.1** Boolean Complement, Sum, Product, and Boolean Expressions (`pp. 445–446`)
+  - **12.1.2** Identities of Boolean Algebra and Duality Principle (`pp. 446–448`)
+  - **12.1.3** Abstract Boolean Algebras (`pp. 448–449`)
+  - **Exercises 12.1 (Worked Odd-Numbered Solutions)** (`pp. 445–449`) — **22 questions** *(odd Nos. 1–43)*
+- **12.2 Representing Boolean Functions** (`pp. 449–451`)
+  - **12.2.1** Literals, Minterms, and Sum-of-Products Expansions (`pp. 449–450`)
+  - **12.2.2** Product-of-Sums Expansions and Functional Completeness (NAND, NOR) (`pp. 450–451`)
+  - **Exercises 12.2 (Worked Odd-Numbered Solutions)** (`pp. 449–451`) — **10 questions** *(odd Nos. 1–19)*
+- **12.3 Logic Gates** (`pp. 451–454`)
+  - **12.3.1** Inverters, AND Gates, OR Gates, and Combinations of Gates (`pp. 451–452`)
+  - **12.3.2** Half Adders, Full Adders, and Multiplexer Circuits (`pp. 452–454`)
+  - **Exercises 12.3 (Worked Odd-Numbered Solutions)** (`pp. 451–454`) — **10 questions** *(odd Nos. 1–19)*
+- **12.4 Minimization of Circuits** (`pp. 454–462`)
+  - **12.4.1** Karnaugh Maps (K-Maps) in Two, Three, and Four Variables (`pp. 454–457`)
+  - **12.4.2** Don't Care Conditions and Prime Implicants (`pp. 457–459`)
+  - **12.4.3** The Quine-McCluskey Method (`pp. 459–462`)
+  - **Exercises 12.4 (Worked Odd-Numbered Solutions)** (`pp. 454–462`) — **17 questions** *(odd Nos. 1–33)*
+- **Guide to Review Questions for Chapter 12** (`pp. 462–463`) — **13 questions** *(Nos. 1–13)*
+- **Supplementary Exercises for Chapter 12 (Odd-Numbered Solutions)** (`pp. 463–465`) — **12 questions** *(odd Nos. 1–23)*
+- **Writing Projects for Chapter 12 (Guidance & References)** (`pp. 465–466`) — **12 projects** *(Nos. 1–12)*
+
+---
+## Chapter 13. Modeling Computation (`pp. 466–497`)
+- **13.1 Languages and Grammars** (`pp. 466–473`)
+  - **13.1.1** Phrase-Structure Grammars, Derivations, and Generated Languages (`pp. 466–469`)
+  - **13.1.2** Chomsky Hierarchy: Types 0, 1, 2 (Context-Free), and 3 (Regular) (`pp. 469–471`)
+  - **13.1.3** Derivation Trees and Backus-Naur Form (BNF) (`pp. 471–473`)
+  - **Exercises 13.1 (Worked Odd-Numbered Solutions)** (`pp. 466–473`) — **21 questions** *(odd Nos. 1–41)*
+- **13.2 Finite-State Machines with Output** (`pp. 473–478`)
+  - **13.2.1** Mealy Machines: State Tables and State Diagrams (`pp. 473–475`)
+  - **13.2.2** Designing Finite-State Machines with Output (Adders, Delays, Recognizers) (`pp. 475–477`)
+  - **13.2.3** Moore Machines and Machine Equivalence (`pp. 477–478`)
+  - **Exercises 13.2 (Worked Odd-Numbered Solutions)** (`pp. 473–478`) — **13 questions** *(odd Nos. 1–25)*
+- **13.3 Finite-State Machines with No Output** (`pp. 478–483`)
+  - **13.3.1** Set Operations on Strings and Kleene Closure (`pp. 478–479`)
+  - **13.3.2** Deterministic Finite-State Automata (DFA) and Language Acceptance (`pp. 479–481`)
+  - **13.3.3** Nondeterministic Finite-State Automata (NFA) and Subset Construction (`pp. 481–483`)
+  - **Exercises 13.3 (Worked Odd-Numbered Solutions)** (`pp. 478–483`) — **31 questions** *(odd Nos. 1–61)*
+- **13.4 Language Recognition** (`pp. 483–486`)
+  - **13.4.1** Regular Expressions and Regular Sets (`pp. 483–484`)
+  - **13.4.2** Kleene's Theorem and Regular Grammars (`pp. 484–485`)
+  - **13.4.3** The Pumping Lemma and Nonregular Languages (`pp. 485–486`)
+  - **Exercises 13.4 (Worked Odd-Numbered Solutions)** (`pp. 483–486`) — **16 questions** *(odd Nos. 1–31)*
+- **13.5 Turing Machines** (`pp. 487–491`)
+  - **13.5.1** Definition and Computation of Turing Machines (`pp. 487–488`)
+  - **13.5.2** Using Turing Machines to Recognize Sets and Compute Functions (`pp. 488–490`)
+  - **13.5.3** Church-Turing Thesis, Computability, and Unsolvable Problems (`pp. 490–491`)
+  - **Exercises 13.5 (Worked Odd-Numbered Solutions)** (`pp. 487–491`) — **16 questions** *(odd Nos. 1–31)*
+- **Guide to Review Questions for Chapter 13** (`pp. 491–492`) — **19 questions** *(Nos. 1–19)*
+- **Supplementary Exercises for Chapter 13 (Odd-Numbered Solutions)** (`pp. 492–496`) — **15 questions** *(odd Nos. 1–29)*
+- **Writing Projects for Chapter 13 (Guidance & References)** (`pp. 496–497`) — **18 projects** *(Nos. 1–18)*
+
+---
+## Appendixes & Study Resources (`pp. 498–576`)
+
+### Appendix Exercise Solutions (`pp. 498–500`)
+- **Appendix 1. Axioms for the Real Numbers and the Positive Integers** (`pp. 498–499`)
+  - **A1.1** Field Axioms, Order Axioms, and Well-Ordering Proofs (`pp. 498–499`)
+  - **Exercises A1 (Odd-Numbered Solutions)** (`pp. 498–499`) — **11 questions** *(odd Nos. 1–21)*
+- **Appendix 2. Exponential and Logarithmic Functions** (`p. 500`)
+  - **A2.1** Laws of Exponents and Logarithmic Identities (`p. 500`)
+  - **Exercises A2 (Odd-Numbered Solutions)** (`p. 500`) — **3 questions** *(odd Nos. 1–5)*
+- **Appendix 3. Pseudocode** (`p. 500`)
+  - **A3.1** Procedures, Control Structures, and Variable Assignments (`p. 500`)
+  - **Exercises A3 (Odd-Numbered Solutions)** (`p. 500`) — **2 questions** *(odd Nos. 1–3)*
+
+### A Guide to Proof-Writing — Ron Morash (`pp. 501–511`)
+- **1. Deducing Conclusions of the Form "For every x, if P(x), then Q(x)"** (`pp. 501–509`)
+  - **1.1** Direct Proof (`pp. 501–507`)
+    - **1.1.1** Propositions Having No Hypothesis (`pp. 501–502`)
+    - **1.1.2** Propositions Having One or More Hypotheses (`pp. 503–504`)
+    - **1.1.3** Disproving False Universal Conditional Propositions (`p. 504`)
+    - **1.1.4** The Tactic of Division into Cases (`p. 505`)
+    - **1.1.5** Proving Equality of Sets (`pp. 506–507`)
+  - **1.2** Indirect Proof (`pp. 507–509`)
+    - **1.2.1** Proof by Contraposition (`p. 507`)
+    - **1.2.2** Proof by Contradiction (`p. 508`)
+    - **1.2.3** Deriving Conclusions of the Form "q or r" (`p. 509`)
+- **2. Remarks on Additional Methods of Proof** (`pp. 510–511`)
+  - **2.1** Existence Statements: "For every x, there exists y such that P(x, y)" (`p. 510`)
+  - **2.2** Proof by Mathematical Induction (`p. 511`)
+
+### Writing Projects Guidance (`pp. 512–519`)
+- **General Advice on the Writing Projects** (`pp. 512–514`)
+- **List of References for the Writing Projects** (`pp. 514–519`)
+
+### Sample Chapter Tests with Solutions (`pp. 520–548`)
+- **Sample Test for Chapter 1** (`p. 521`) — **7 questions** | **Solutions** (`p. 522`)
+- **Sample Test for Chapter 2** (`p. 523`) — **7 questions** | **Solutions** (`p. 524`)
+- **Sample Test for Chapter 3** (`p. 525`) — **5 questions** | **Solutions** (`p. 526`)
+- **Sample Test for Chapter 4** (`p. 527`) — **5 questions** | **Solutions** (`p. 528`)
+- **Sample Test for Chapter 5** (`p. 529`) — **5 questions** | **Solutions** (`p. 530`)
+- **Sample Test for Chapter 6** (`p. 531`) — **7 questions** | **Solutions** (`p. 532`)
+- **Sample Test for Chapter 7** (`p. 533`) — **6 questions** | **Solutions** (`p. 534`)
+- **Sample Test for Chapter 8** (`p. 535`) — **7 questions** | **Solutions** (`p. 536`)
+- **Sample Test for Chapter 9** (`p. 537`) — **7 questions** | **Solutions** (`p. 538`)
+- **Sample Test for Chapter 10** (`p. 539`) — **4 questions** | **Solutions** (`pp. 540–541`)
+- **Sample Test for Chapter 11** (`p. 542`) — **5 questions** | **Solutions** (`pp. 543–544`)
+- **Sample Test for Chapter 12** (`p. 545`) — **5 questions** | **Solutions** (`p. 546`)
+- **Sample Test for Chapter 13** (`p. 547`) — **6 questions** | **Solutions** (`p. 548`)
+
+### Common Mistakes & Crib Sheets (`pp. 549–576`)
+- **Common Mistakes in Discrete Mathematics** (`pp. 549–559`)
+  - **Solving Problems in Discrete Mathematics (Polya's Strategy)** (`pp. 549–550`)
+  - **List of Common Mistakes (Chapters 1–13 & Appendixes)** (`pp. 550–559`)
+- **Crib Sheets (Chapters 1–13 Quick-Reference Summaries)** (`pp. 560–572`)
+  - **C.1** Crib Sheet for Chapter 1 (`p. 560`)
+  - **C.2** Crib Sheet for Chapter 2 (`p. 561`)
+  - **C.3** Crib Sheet for Chapter 3 (`p. 562`)
+  - **C.4** Crib Sheet for Chapter 4 (`p. 563`)
+  - **C.5** Crib Sheet for Chapter 5 (`p. 564`)
+  - **C.6** Crib Sheet for Chapter 6 (`p. 565`)
+  - **C.7** Crib Sheet for Chapter 7 (`p. 566`)
+  - **C.8** Crib Sheet for Chapter 8 (`p. 567`)
+  - **C.9** Crib Sheet for Chapter 9 (`p. 568`)
+  - **C.10** Crib Sheet for Chapter 10 (`p. 569`)
+  - **C.11** Crib Sheet for Chapter 11 (`p. 570`)
+  - **C.12** Crib Sheet for Chapter 12 (`p. 571`)
+  - **C.13** Crib Sheet for Chapter 13 (`p. 572`)
+- **Notes** (`pp. 573–576`)

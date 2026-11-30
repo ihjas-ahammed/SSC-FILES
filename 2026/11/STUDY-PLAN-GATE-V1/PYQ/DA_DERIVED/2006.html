@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (2006) &mdash; From CS &amp; MA 2006 PYQ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS + MA 2006</span>
+      <span>(33 CS + 12 MA = 45 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 2006 &bull; CS + MA &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Sources: <code>PYQ/CS/CS2006.pdf (Q.1&ndash;Q.85)</code> &amp; <code>PYQ/MA/MA2006.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 45 question(s) extracted from GATE CS 2006 (33) and GATE MA 2006 (12) strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>CS Sec 1: Probability &amp; Statistics:</strong> 6</span> <span><strong>CS Sec 2: Linear Algebra:</strong> 1</span> <span><strong>CS Sec 4: PDSA:</strong> 19</span> <span><strong>CS Sec 5: DBMS:</strong> 4</span> <span><strong>CS Sec 7: Artificial Intelligence:</strong> 3</span> <span><strong>MA Sec 1: Probability &amp; Statistics:</strong> 7</span> <span><strong>MA Sec 2: Linear Algebra:</strong> 5</span></div>
+    </div>
+
+    <div class="sec-heading">Section A: Q.1 – Q.20 (One Mark Each)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the polynomial \(p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^2\) <em>[sic: printed \(a_3 x^2\) in source PDF for \(a_3 x^3\)]</em>, where \(a_i \neq 0, \forall i\). The minimum number of multiplications needed to evaluate \(p\) on an input \(x\) is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">3</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">4</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">6</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">9</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Algorithm Design</span> <strong>Key:</strong> (A) 3 (by Horner's rule: \(p(x) = a_0 + x(a_1 + x(a_2 + x a_3))\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 2 / Prob. 2-3 Correctness of Horner's Rule (p. 41).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let \(X, Y, Z\) be sets of sizes \(x, y\) and \(z\) respectively. Let \(W = X \times Y\) and \(E\) be the set of all subsets of \(W\). The number of functions from \(Z\) to \(E\) is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(Z^{2^{xy}}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(Z \times 2^{xy}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(Z^{2^{x+y}}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(2^{xyz}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting &amp; Sets</span> <strong>Key:</strong> (D) \(2^{xyz}\) (\(|W|=xy, |E|=2^{xy}\), so \(|E|^z = (2^{xy})^z = 2^{xyz}\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 1.2 Basic Principle of Counting (pp. 2–5); Rosen Ch. 2.3.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.10<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>In a binary max heap containing \(n\) numbers, the smallest element can be found in time</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(O(n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(O(\log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(O(\log \log n)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(O(1)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Heaps</span> <strong>Key:</strong> (A) \(O(n)\) (the minimum element must be one of the \(\lceil n/2 \rceil\) leaves). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 6.1 Heaps (pp. 151–154).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.12<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>To implement Dijkstra's shortest path algorithm on unweighted graphs so that it runs in linear time, the data structure to be used is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Queue</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Stack</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Heap</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">B-Tree</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Shortest Path / BFS</span> <strong>Key:</strong> (A) Queue (Dijkstra with unit edge weights reduces to BFS using a FIFO queue in O(|V|+|E|) time). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 22.2 Breadth-first search (pp. 594–602); Goodrich et al. Ch. 14.3.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.13<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>A scheme for storing binary trees in an array \(X\) is as follows. Indexing of \(X\) starts at 1 instead of 0. The root is stored at \(X[1]\). For a node stored at \(X[i]\), the left child, if any, is stored in \(X[2i]\) and the right child, if any, in \(X[2i+1]\). To be able to store any binary tree on \(n\) vertices the minimum size of \(X\) should be</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\log_2 n\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(n\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(2n + 1\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(2^n - 1\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Binary Trees</span> <strong>Key:</strong> (D) \(2^n - 1\) (right-skewed chain of \(n\) vertices places the deepest node at index \(2^n - 1\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 8.3.2 Array-Based Representation of a Binary Tree (pp. 331–333).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Which one of the following in place sorting algorithms needs the minimum number of swaps?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Quick sort</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Insertion sort</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Selection sort</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Heap sort</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Sorting</span> <strong>Key:</strong> (C) Selection sort (performs O(n) swaps at most n-1, compared to O(n log n) or O(n^2) swaps). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 9.4 Selection-Sort (pp. 381–382); CLRS Ch. 2.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.15<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Consider the following C-program fragment in which \(i, j\) and \(n\) are integer variables.</p>
+<pre class="code-block">for (i = n, j = 0; i &gt; 0; i /= 2, j += i);</pre>
+<p>Let \(\text{val}(j)\) denote the value stored in the variable \(j\) after termination of the <code>for</code> loop. Which one of the following is true?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\text{val}(j) = \theta(\log n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\text{val}(j) = \theta(\sqrt{n})\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\text{val}(j) = \theta(n)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\text{val}(j) = \theta(n \log n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Asymptotic Analysis</span> <strong>Key:</strong> (C) \(\text{val}(j) = \theta(n)\) (\(\sum_{k=1}^{\lfloor \log_2 n \rfloor} \lfloor n/2^k \rfloor \approx n\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 3.1 Asymptotic Notation (pp. 43–53).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.17<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>An element in an array \(X\) is called a leader if it is greater than all elements to the right of it in \(X\). The best algorithm to find all leaders in an array</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Solves it in linear time using a left to right pass of the array</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Solves it in linear time using a right to left pass of the array</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Solves it using divide and conquer in time \(\theta(n \log n)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Solves it in time \(\theta(n^2)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Arrays &amp; Algorithms</span> <strong>Key:</strong> (B) Solves it in linear time using a right to left pass of the array. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 5 Array-Based Sequences (pp. 212–255).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.18<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>We are given a set \(X = \{x_1, \dots, x_n\}\) where \(x_i = 2^i\). A sample \(S \subseteq X\) is drawn by selecting each \(x_i\) independently with probability \(p_i = \frac{1}{2}\). The expected value of the smallest number in sample \(S\) is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\frac{1}{n}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(2\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\sqrt{n}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(n\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Expectation</span> <strong>Key:</strong> (D) \(n\) (\(\sum_{i=1}^n 2^i \cdot (1/2)^i = n\); convention assigns 0 when \(S = \varnothing\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 4.4–4.5 Expectation (pp. 122–130).</td></tr>
+</table>
+<div class="sec-heading">Section B: Q.21 – Q.70 (Two Marks Each)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.21<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>For each element in a set of size \(2n\), an unbiased coin is tossed. The \(2n\) coin tosses are independent. An element is chosen if the corresponding coin toss were head. The probability that exactly \(n\) elements are chosen is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\dfrac{\binom{2n}{n}}{4^n}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\dfrac{\binom{2n}{n}}{2^n}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\dfrac{1}{\binom{2n}{n}}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\dfrac{1}{2}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Binomial Distribution</span> <strong>Key:</strong> (A) \(\dfrac{\binom{2n}{n}}{4^n}\) (\(\binom{2n}{n} (1/2)^{2n} = \binom{2n}{n}/4^n\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 4.6 The Binomial and Poisson Random Variables (pp. 136–142).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.22<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let \(E, F\) and \(G\) be finite sets.</p>
+<p>Let \(X = (E \cap F) - (F \cap G)\) and \(Y = (E - (E \cap G)) - (E - F)\).</p>
+<p>Which one of the following is true?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(X \subset Y\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(X \supset Y\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(X = Y\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(X - Y \neq \varnothing\) and \(Y - X \neq \varnothing\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Set Algebra</span> <strong>Key:</strong> (C) \(X = Y\) (both equal \(E \cap F \cap G^c\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 2.2 Sample Space and Events (pp. 22–28).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.23<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>\(F\) is an \(n \times n\) real matrix. \(b\) is an \(n \times 1\) real vector. Suppose there are two \(n \times 1\) vectors, \(u\) and \(v\) such that \(u \neq v\), and \(Fu = b, Fv = b\). Which one of the following statements is false?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Determinant of \(F\) is zero</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">There are an infinite number of solutions to \(Fx = b\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">There is an \(x \neq 0\) such that \(Fx = 0\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(F\) must have two identical rows</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Systems of Linear Equations &amp; Matrices</span> <strong>Key:</strong> (D) \(F\) must have two identical rows (linear dependence among rows does not require two rows to be identical). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Gilbert Strang, <em>Introduction to Linear Algebra</em>: Ch. 3.2–3.4 Nullspace and Complete Solution to Ax = b (pp. 132–165).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.24<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Given a set of elements \(N = \{1, 2, \dots, n\}\) and two arbitrary subsets \(A \subseteq N\) and \(B \subseteq N\), how many of the \(n!\) permutations \(\pi\) from \(N\) to \(N\) satisfy \(\min(\pi(A)) = \min(\pi(B))\), where \(\min(S)\) is the smallest integer in the set of integers \(S\), and \(\pi(S)\) is the set of integers obtained by applying permutation \(\pi\) to each element of \(S\)?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\((n - |A \cup B|)|A||B|\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\((|A|^2 + |B|^2)n^2\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(n! \dfrac{|A \cap B|}{|A \cup B|}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(|A \cap B|^2 / \binom{n}{|A \cup B|}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting &amp; Permutations</span> <strong>Key:</strong> (C) \(n! \dfrac{|A \cap B|}{|A \cup B|}\) (by symmetry, each element of \(A \cup B\) is equally likely to map to the minimum under \(\pi\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 1.3 Permutations (pp. 6–8) & Ch. 2.5 Equally Likely Outcomes.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.25<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let \(S = \{1, 2, 3, \dots, m\}, m &gt; 3\). Let \(X_1, \dots, X_n\) be subsets of \(S\) each of size 3. Define a function \(f\) from \(S\) to the set of natural numbers as, \(f(i)\) is the number of sets \(X_j\) that contain the element \(i\). That is \(f(i) = |\{j \mid i \in X_j\}|\).</p>
+<p>Then \(\sum_{i=1}^m f(i)\) is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(3m\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(3n\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(2m + 1\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(2n + 1\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting</span> <strong>Key:</strong> (B) \(3n\) (double counting pairs \((i, X_j)\) with \(i \in X_j\): \(\sum_{i=1}^m f(i) = \sum_{j=1}^n |X_j| = 3n\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Sheldon Ross, <em>A First Course in Probability</em>: Ch. 1.4 Combinations (pp. 9–12).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.26<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Which one of the first order predicate calculus statements given below correctly expresses the following English statement?</p>
+<p style="margin-left:18px;">Tigers and lions attack if they are hungry or threatened.</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\forall x [(\text{tiger}(x) \land \text{lion}(x)) \to \{(\text{hungry}(x) \lor \text{threatened}(x)) \to \text{attacks}(x)\}]\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\forall x [(\text{tiger}(x) \lor \text{lion}(x)) \to \{(\text{hungry}(x) \lor \text{threatened}(x)) \land \text{attacks}(x)\}]\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\forall x [(\text{tiger}(x) \lor \text{lion}(x)) \to \{\text{attacks}(x) \to (\text{hungry}(x) \lor \text{threatened}(x))\}]\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\forall x [(\text{tiger}(x) \lor \text{lion}(x)) \to \{(\text{hungry}(x) \lor \text{threatened}(x)) \to \text{attacks}(x)\}]\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — First-Order Logic</span> <strong>Key:</strong> (D) &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em>: Ch. 8.2 Using First-Order Logic (pp. 290–305).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.27<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following propositional statements:</p>
+<p>\(P1: ((A \land B) \to C) \equiv ((A \to C) \land (B \to C))\)<br>
+\(P2: ((A \lor B) \to C) \equiv ((A \to C) \lor (B \to C))\)</p>
+<p>Which one of the following is true?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">P1 is a tautology, but not P2</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">P2 is a tautology, but not P1</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">P1 and P2 are both tautologies</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Both P1 and P2 are not tautologies</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — Propositional Logic</span> <strong>Key:</strong> (D) Both P1 and P2 are not tautologies (take A=T, B=F, C=F: P1 LHS=T, RHS=F; P2 LHS=F, RHS=T). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em>: Ch. 7.4 Propositional Logic (pp. 244–253).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.28<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A logical binary relation \(\square\), is defined as follows:</p>
+<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse; margin:6px auto; text-align:center; font-size:9.5pt;">
+<tr><th>A</th><th>B</th><th>\(A \;\square\; B\)</th></tr>
+<tr><td>True</td><td>True</td><td>True</td></tr>
+<tr><td>True</td><td>False</td><td>True</td></tr>
+<tr><td>False</td><td>True</td><td>False</td></tr>
+<tr><td>False</td><td>False</td><td>True</td></tr>
+</table>
+<p>Let \(\sim\) be the unary negation (NOT) operator, with higher precedence than \(\square\). Which one of the following is equivalent to \(A \land B\)?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\((\sim A \;\square\; B)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\sim (A \;\square\; \sim B)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\sim (\sim A \;\square\; \sim B)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\sim (\sim A \;\square\; B)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: Artificial Intelligence — Propositional Logic</span> <strong>Key:</strong> (D) \(\sim (\sim A \;\square\; B)\) (since \(A \;\square\; B \equiv B \to A\), \(\sim(\sim A \;\square\; B) \equiv \neg(B \to \neg A) \equiv A \land B\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em>: Ch. 7.4 Logical Equivalences (pp. 247–250).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.48<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let \(T\) be a depth first search tree in an undirected graph \(G\). Vertices \(u\) and \(v\) are leaves of this tree \(T\). The degrees of both \(u\) and \(v\) in \(G\) are at least 2. Which one of the following statements is true?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">There must exist a vertex \(w\) adjacent to both \(u\) and \(v\) in \(G\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">There must exist a vertex \(w\) whose removal disconnects \(u\) and \(v\) in \(G\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">There must exist a cycle in \(G\) containing \(u\) and \(v\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">There must exist a cycle in \(G\) containing \(u\) and all its neighbours in \(G\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Traversals (DFS)</span> <strong>Key:</strong> (D) There must exist a cycle in \(G\) containing \(u\) and all its neighbours in \(G\) (all neighbours of a DFS leaf lie on its root-to-leaf ancestor path in \(T\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 22.3 Depth-first search (pp. 603–612); Goodrich et al. Ch. 14.3.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.49<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>An implementation of a queue \(Q\), using two stacks \(S1\) and \(S2\), is given below:</p>
+<pre class="code-block">void insert (Q, x) {
+    push (S1, x);
+}
+void delete (Q) {
+    if (stack-empty(S2)) then
+        if (stack-empty(S1)) then {
+            print("Q is empty");
+            return;
+        }
+        else while (!(stack-empty(S1))) {
+            x=pop(S1);
+            push(S2,x);
+        }
+    x=pop(S2);
+}</pre>
+<p>Let \(n\) <code>insert</code> and \(m (\le n)\) <code>delete</code> operations be performed in an arbitrary order on an empty queue \(Q\). Let \(x\) and \(y\) be the number of <code>push</code> and <code>pop</code> operations performed respectively in the process. Which one of the following is true for all \(m\) and \(n\)?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(n + m \le x &lt; 2n\) and \(2m \le y \le n + m\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(n + m \le x &lt; 2n\) and \(2m \le y \le 2n\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(2m \le x &lt; 2n\) and \(2m \le y \le n + m\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(2m \le x &lt; 2n\) and \(2m \le y \le 2n\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Stacks &amp; Queues</span> <strong>Key:</strong> (A) \(n + m \le x &lt; 2n\) and \(2m \le y \le n + m\) (official key (A); strictly upper bound on \(x\) can reach \(2n\) when all \(n\) inserts precede first delete). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 6.1–6.2 Stacks and Queues (pp. 229–248); CLRS Ch. 10.1.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.50<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>A set \(X\) can be represented by an array \(x[n]\) as follows:</p>
+<p>\(x[i] = \begin{cases} 1 &amp; \text{if } i \in X \\ 0 &amp; \text{otherwise} \end{cases}\)</p>
+<p>Consider the following algorithm in which \(x, y\) and \(z\) are Boolean arrays of size \(n\):</p>
+<pre class="code-block">algorithm zzz(x[ ], y[ ], z [ ] ) {
+    int i;
+    for(i=0;i&lt;n;++i)
+        z[i] = (x[i] ∧ ~y[i]) ∨ (~x[i] ∧ y[i])
+}</pre>
+<p>The set \(Z\) computed by the algorithm is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\((X \cup Y)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\((X \cap Y)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\((X - Y) \cap (Y - X)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\((X - Y) \cup (Y - X)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Arrays / Sec 1: Set Operations</span> <strong>Key:</strong> (D) \((X - Y) \cup (Y - X)\) (symmetric difference via XOR). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 5 Array-Based Sequences (pp. 212–255).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.51<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following recurrence:</p>
+<p>\(T(n) = 2T\left(\lceil \sqrt{n} \rceil\right) + 1,\quad T(1) = 1\)</p>
+<p>Which one of the following is true?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(T(n) = \theta(\log \log n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(T(n) = \theta(\log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(T(n) = \theta(\sqrt{n})\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(T(n) = \theta(n)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recurrences</span> <strong>Key:</strong> (B) \(T(n) = \theta(\log n)\) (substituting \(n = 2^m\) gives \(S(m) = 2S(m/2) + 1 = \Theta(m) = \Theta(\log n)\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 4.3–4.5 Recurrences (pp. 83–97).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.52<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The median of \(n\) elements can be found in \(O(n)\) time. Which one of the following is correct about the complexity of quick sort, in which median is selected as pivot?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\theta(n)\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\theta(n \log n)\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\theta(n^2)\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\theta(n^3)\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Quicksort</span> <strong>Key:</strong> (B) \(\theta(n \log n)\) (\(T(n) = 2T(n/2) + \Theta(n) = \Theta(n \log n)\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 7 Quicksort & Ch. 9.3 Selection in Worst-Case Linear Time (p. 220).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.53<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the following C-function in which \(a[n]\) and \(b[m]\) are two sorted integer arrays and \(c[n+m]\) be another integer array.</p>
+<pre class="code-block">void xyz(int a[], int b [], int c []){
+    int i,j,k;
+    i=j=k=0;
+    while ((i&lt;n) &amp;&amp; (j&lt;m))
+        if (a[i] &lt; b[j]) c[k++] = a[i++];
+        else c[k++] = b[j++];
+}</pre>
+<p>Which of the following condition(s) hold(s) after the termination of the while loop?</p>
+<p>(i) \(j &lt; m, k = n + j - 1\), and \(a[n-1] &lt; b[j]\) if \(i = n\)<br>
+(ii) \(i &lt; n, k = m + i - 1\), and \(b[m-1] \le a[i]\) if \(j = m\)</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">only (i)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">only (ii)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">either (i) or (ii) but not both</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">neither (i) nor (ii)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Merge Sort &amp; Loop Invariants</span> <strong>Key:</strong> (D) neither (i) nor (ii) (loop invariant maintains \(k = i + j\), so upon exit \(k = n + j\) when \(i=n\), or \(k = m + i\) when \(j=m\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 2.3.1 Divide-and-Conquer / Merge Sort (pp. 29–35).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.54<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Given two arrays of numbers \(a_1, \dots, a_n\) and \(b_1, \dots, b_n\) where each number is 0 or 1, the fastest algorithm to find the largest span \((i, j)\) such that</p>
+<p>\(a_i + a_{i+1} + \dots + a_j = b_i + b_{i+1} + \dots + b_j\), or report that there is not such span,</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Takes \(O(3^n)\) and \(\Omega(2^n)\) time if hashing is permitted</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Takes \(O(n^3)\) and \(\Omega(n^{2.5})\) time in the key comparison model</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">Takes \(\Theta(n)\) time and space</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">Takes \(O(\sqrt{n})\) time only if the sum of the \(2n\) elements is an even number</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Arrays &amp; Hash Tables</span> <strong>Key:</strong> (C) Takes \(\Theta(n)\) time and space (track prefix sums of \(a_k - b_k \in \{-n,\dots,n\}\) in a direct-addressed table/array). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 11.1 Direct-address tables (pp. 254–256); Goodrich et al. Ch. 10.2.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.67<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the relation <code>account (customer, balance)</code> where <code>customer</code> is a primary key and there are no null values. We would like to rank customers according to decreasing balance. The customer with the largest balance gets rank 1. Ties are not broken but ranks are skipped: if exactly two customers have the largest balance they each get rank 1 and rank 2 is not assigned.</p>
+<table border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse; margin:6px 0; font-size:9pt; width:100%;">
+<tr><td><strong>Query1:</strong></td><td><pre class="code-block" style="margin:0;border:none;">select A.customer, count(B.customer)
+from account A, account B
+where A.balance &lt;= B.balance
+group by A.customer</pre></td></tr>
+<tr><td><strong>Query2:</strong></td><td><pre class="code-block" style="margin:0;border:none;">select A.customer, 1+count(B.customer)
+from account A, account B
+where A.balance &lt; B.balance
+group by A.customer</pre></td></tr>
+</table>
+<p>Consider these statements about Query1 and Query2.</p>
+<ol style="margin:4px 0 4px 18px;">
+<li>Query1 will produce the same row set as Query2 for some but not all databases.</li>
+<li>Both Query1 and Query2 are correct implementation of the specification.</li>
+<li>Query1 is a correct implementation of the specification but Query2 is not.</li>
+<li>Neither Query1 nor Query2 is a correct implementation of the specification.</li>
+<li>Assigning rank with a pure relational query takes less time than scanning in decreasing balance order assigning ranks using ODBC.</li>
+</ol>
+<p>Which two of the above statements are correct?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">2 and 5</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">1 and 3</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">1 and 4</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">3 and 5</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL</span> <strong>Key:</strong> (C) 1 and 4 (Query1 fails on ties; Query2 omits the top customer since inner join requires A.balance < B.balance; both return empty on an empty table). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 4 SQL — Aggregate Functions &amp; Group By (pp. 163–168).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.68<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the relation <code>enrolled (student, course)</code> in which <code>(student, course)</code> is the primary key, and the relation <code>paid (student, amount)</code> where <code>student</code> is the primary key. Assume no null values and no foreign keys or integrity constraints. Given the following four queries:</p>
+<pre class="code-block">Query1: select student from enrolled where student in (select student from paid)
+Query2: select student from paid where student in (select student from enrolled)
+Query3: select E.student from enrolled E, paid P where E.student = P.student
+Query4: select student from paid where exists
+            (select * from enrolled where enrolled.student = paid.student)</pre>
+<p>Which one of the following statements is correct?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">All queries return identical row sets for any database</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">Query2 and Query4 return identical row sets for all databases but there exist databases for which Query1 and Query2 return different row sets.</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">There exist databases for which Query3 returns strictly fewer rows than Query2</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">There exist databases for which Query4 will encounter an integrity violation at runtime.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — SQL</span> <strong>Key:</strong> (B) (Query2 &amp; Query4 deduplicate via primary key `student` of `paid`; Query1 &amp; Query3 duplicate a student enrolled in multiple courses). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 4.8 Nested Subqueries (pp. 168–178).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.69<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Consider the relation <code>enrolled (student, course)</code> in which <code>(student, course)</code> is the primary key, and the relation <code>paid (student, amount)</code> where <code>student</code> is the primary key. Assume no null values and no foreign keys or integrity constraints. Assume that amounts 6000, 7000, 8000, 9000 and 10000 were each paid by 20% of the students. Consider these query plans (Plan 1 on left, Plan 2 on right) to "list all courses taken by students who have paid more than \(x\)"</p>
+<div class="q-figure"><img src="src/2006/q69.png" alt="Query Plan 1 and Plan 2"/></div>
+<p>A disk seek takes 4ms, disk data transfer bandwidth is 300 MB/s and checking a tuple to see if amount is greater than \(x\) takes 10&mu;s. Which of the following statements is correct?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">Plan 1 and Plan 2 will not output identical row sets for all databases</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">A course may be listed more than once in the output of Plan 1 for some databases</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">For \(x = 5000\), Plan 1 executes faster than Plan 2 for all databases</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">For \(x = 9000\), Plan I executes slower than Plan 2 for all databases.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — File Organization, Indexing &amp; Query Plans</span> <strong>Key:</strong> (B) A course may be listed more than once in the output of Plan 1 for some databases (different qualifying students enrolled in the same course; physical Project does not eliminate duplicates). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 13–14 Query Processing &amp; Optimization (pp. 551–630).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.70<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>The following functional dependencies are given:</p>
+<p>\(AB \to CD,\; AF \to D,\; DE \to F,\; C \to G,\; F \to E,\; G \to A\).</p>
+<p>Which one of the following options is false?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\{CF\}^+ = \{ACDEFG\}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(\{BG\}^+ = \{ABCDG\}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(\{AF\}^+ = \{ACDEFG\}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\{AB\}^+ = \{ABCDFG\}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Functional Dependencies &amp; Attribute Closure</span> <strong>Key:</strong> (C) and (D) are both false (Marks-to-All in GATE 2006: \(\{AF\}^+ = \{ADEF\}\) and \(\{AB\}^+ = \{ABCDG\}\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> (4th Ed.): Ch. 7.3–7.4 Functional-Dependency Theory (pp. 270–290).</td></tr>
+</table>
+<div class="sec-heading">Section C: Common Data &amp; Linked Answer Questions (Q.71 – Q.77)</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.71<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><strong>Common Data for Questions 71, 72, 73:</strong> The \(2^n\) vertices of a graph \(G\) corresponds to all subsets of a set of size \(n\), for \(n \ge 6\). Two vertices of \(G\) are adjacent if and only if the corresponding sets intersect in exactly two elements.</p>
+<p>The number of vertices of degree zero in \(G\) is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(1\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(n\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(n + 1\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(2^n\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Theory / Sec 1: Counting</span> <strong>Key:</strong> (C) \(n + 1\) (subsets of size 0 and 1 cannot intersect any subset in 2 elements: \(1 + n = n + 1\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen, <em>Discrete Mathematics</em> Ch. 10.1–10.2 Graphs (pp. 673–695); Ross Ch. 1 Counting.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.72<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><em>[Common Data Q.71–Q.73]</em> The maximum degree of a vertex in \(G\) is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(\binom{n/2}{2} 2^{n/2}\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(2^{n-2}\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(2^{n-3} \times 3\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(2^{n-1}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Theory / Sec 1: Counting</span> <strong>Key:</strong> (C) \(2^{n-3} \times 3\) (a set of size \(k\) has degree \(\binom{k}{2} 2^{n-k}\), maximized at \(k=3,4\) giving \(3 \cdot 2^{n-3}\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen, <em>Discrete Mathematics</em> Ch. 10.2 Graph Terminology; Ross Ch. 1.4 Combinations (pp. 9–12).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.73<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><em>[Common Data Q.71–Q.73]</em> The number of connected components in \(G\) is:</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">\(n\)</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">\(n + 2\)</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">\(2^{n/2}\)</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">\(\dfrac{2^n}{n}\)</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Graph Theory (Connectivity)</span> <strong>Key:</strong> (B) \(n + 2\) (\(n+1\) isolated vertices of size \(\le 1\), plus 1 connected component containing all subsets of size \(\ge 2\)). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich et al., <em>Data Structures &amp; Algorithms in Python</em>: Ch. 14.3 Graph Traversals; CLRS Ch. 22.</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.76<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><strong>Statement for Linked Answer Questions 76 &amp; 77:</strong> A 3-ary max heap is like a binary max heap, but instead of 2 children, nodes have 3 children. A 3-ary heap can be represented by an array as follows: The root is stored in the first location, <code>a[0]</code>, nodes in the next level, from left to right, is stored from <code>a[1]</code> to <code>a[3]</code>. The nodes from the second level of the tree from left to right are stored from <code>a[4]</code> location onward. An item \(x\) can be inserted into a 3-ary heap containing \(n\) items by placing \(x\) in the location <code>a[n]</code> and pushing it up the tree to satisfy the heap property.</p>
+<p>Which one of the following is a valid sequence of elements in an array representing 3-ary max heap?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">1, 3, 5, 6, 8, 9</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">9, 6, 3, 1, 8, 5</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">9, 3, 6, 8, 5, 1</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">9, 5, 6, 8, 3, 1</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Heaps</span> <strong>Key:</strong> (D) 9, 5, 6, 8, 3, 1 (parent of index i is floor((i-1)/3); a[0]=9 >= a[1]=5, a[2]=6, a[3]=8 and a[1]=5 >= a[4]=3, a[5]=1). &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 6 &amp; Prob. 6-2 Analysis of d-ary heaps (p. 167).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.77<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p><em>[Linked to Q.76]</em> Suppose the elements 7, 2, 10 and 4 are inserted, in that order, into the valid 3-ary max heap found in the above question, Q.76. Which one of the following is the sequence of items in the array representing the resultant heap?</p></td></tr>
+<tr><td class="q-opt-label">(A)</td><td class="q-stem">10, 7, 9, 8, 3, 1, 5, 2, 6, 4</td></tr>
+<tr><td class="q-opt-label">(B)</td><td class="q-stem">10, 9, 8, 7, 6, 5, 4, 3, 2, 1</td></tr>
+<tr><td class="q-opt-label">(C)</td><td class="q-stem">10, 9, 4, 5, 7, 6, 8, 2, 1, 3</td></tr>
+<tr><td class="q-opt-label">(D)</td><td class="q-stem">10, 8, 6, 9, 7, 2, 3, 4, 1, 5</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Heaps</span> <strong>Key:</strong> (A) 10, 7, 9, 8, 3, 1, 5, 2, 6, 4. &nbsp;|&nbsp; <strong>Textbook Index:</strong> Cormen et al. (CLRS), <em>Introduction to Algorithms</em>: Ch. 6.5 Priority Queues &amp; Prob. 6-2 (pp. 162–167).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2006 — 1-MARK QUESTIONS (Q.1–Q.20)</div>
+    <div class="sec-sub">Multiple-Choice Questions (5 DA-relevant 1-mark questions from <code>MA2006.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.1<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>The dimension of the subspace $\{(x_1, x_2, x_3, x_4, x_5) : 3x_1 - x_2 + x_3 = 0\}$ of $\mathbb{R}^5$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$1$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$2$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$3$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$4$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Vector Spaces, Subspaces &amp; Dimension</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.1, 3.5: Subspaces &amp; Dimensions</em> (pp. 131&ndash;142, 179&ndash;194).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.2<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let the linear transformations $S$ and $T : \mathbb{R}^3 \to \mathbb{R}^3$ be defined by<br>
+$S(x, y, z) = (2x,\, 4x - y,\, 2x + 3y - z)$<br>
+$T(x, y, z) = (x\cos\theta - y\sin\theta,\, \sin\theta + y\cos\theta,\, z)$ <em>[printed without $x$ before $\sin\theta$ in PDF]</em><br>
+where $0 &lt; \theta &lt; \pi/2$. Then,</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$S$ is one to one but not $T$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$T$ is one to one but not $S$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">both $S$ and $T$ are one to one</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">neither $S$ nor $T$ is one to one</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Linear Transformations &amp; Invertibility</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 7.1&ndash;7.2: Linear Transformations</em> (pp. 386&ndash;406).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.14<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $X, Y$ and $Z$ be events which are mutually independent, with probabilities $a, b, c$ respectively. Let the random variable $N$ denote the number of $X, Y$ or $Z$ which occur. Then, the probability that $N = 2$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$ab + bc + ca - abc$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$ab + bc + ca - 3abc$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$2(a + b + c) - abc$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$ab + bc + ca$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Independent Events &amp; Discrete RVs</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 3.4 &amp; Ch 4.1: Independent Events &amp; Random Variables</em> (pp. 100&ndash;114, 130&ndash;135).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.15<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Suppose $45\%$ of a population supports a candidate in an election. For a random sample of size $200$, the standard deviation of the count of supporters in the sample is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$6.12$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$5.26$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$8.18$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$7.04$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Binomial Distribution &amp; Standard Deviation</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 4.6: The Binomial Random Variable</em> (pp. 151&ndash;158).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.16<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[1 Mark]</span></td><td class="q-stem"><p>Let $X$ and $Y$ be independent Poisson random variables with parameters $1$ and $2$ respectively. Then $P\!\left(X = 1 \;\middle|\; \dfrac{X + Y}{2} = 2\right)$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$0.426$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$0.293$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$0.395$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$0.512$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Poisson Distribution &amp; Conditional Probability</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 4.7 &amp; Ch 3.2: Poisson Distribution &amp; Conditional Probability</em> (pp. 159&ndash;171, 80&ndash;85).</td></tr>
+</table>
+
+    <div class="sec-heading" style="margin-top:22px; border-top:2px solid #000000; padding-top:10px;">GATE MA 2006 — 2-MARK QUESTIONS (Q.21–Q.85)</div>
+    <div class="sec-sub">Multiple-Choice Questions (7 DA-relevant 2-mark questions from <code>MA2006.pdf</code>)</div>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.21<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $V$ be the vector space of all real polynomials. Consider the subspace $W$ spanned by $t^2 + t + 2$, $t^2 + 2t + 5$, $5t^2 + 3t + 4$ and $2t^2 + 2t + 4$. Then, the dimension of $W$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$4$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$3$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$2$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$1$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Vector Spaces, Span &amp; Dimension</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.4&ndash;3.5: Independence, Basis and Dimension</em> (pp. 167&ndash;194).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.23<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $M = \begin{pmatrix} 1 &amp; a &amp; b \\ 0 &amp; 2 &amp; c \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$, $a, b, c \in \mathbb{R}$. Then, $M$ is diagonalizable, if and only if</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$a = bc$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$b = ac$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$c = ab$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$a = b = c$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Eigenvalues &amp; Diagonalization</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.1&ndash;6.2: Eigenvalues &amp; Diagonalizing a Matrix</em> (pp. 294&ndash;322).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.24<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $M$ be the real $5 \times 5$ matrix having all of its entries equal to $1$. Then,</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$M$ is not diagonalizable</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$M$ is idempotent</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$M$ is nilpotent</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">the minimal polynomial and the characteristic polynomial of $M$ are not equal</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Rank, Eigenvalues &amp; Minimal Polynomial</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 6.1&ndash;6.2, 6.4: Eigenvalues, Diagonalization &amp; Symmetric Matrices</em> (pp. 294&ndash;322, 341&ndash;352).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.65<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $T$ denote the number of times we have to roll a fair die before each face has appeared at least once, and let $N$ denote the number of different faces appearing in the first six rolls. Then $E(T \mid N = 3)$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$9$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$15$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$16$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$17$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Conditional Expectation &amp; Geometric Distribution</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 4.8.1 &amp; Ch 7.5: Geometric RVs &amp; Conditional Expectation</em> (pp. 171&ndash;176, 347&ndash;360).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.67<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $Z$ be the vertical coordinate, between $-1$ and $1$, of a point chosen uniformly at random on the surface of a unit sphere in $\mathbb{R}^3$. Then, $P\!\left(-\dfrac{1}{2} \le Z \le \dfrac{1}{2}\right)$ is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$5/6$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$(\sqrt{3})/2$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$3/4$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$1/2$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Continuous Random Variables &amp; Uniform Distribution</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.1&ndash;5.2: Continuous Random Variables &amp; Uniform Distribution</em> (pp. 194&ndash;201).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.68<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let the marks obtained in the half-yearly and final examinations in a large class have an approximately bivariate normal distribution with the following parameters:</p>
+<table style="border-collapse:collapse; margin:6px 0; text-align:center;">
+  <tr><th style="padding:3px 14px 3px 0; text-align:left;"></th><th style="padding:3px 14px;">mean</th><th style="padding:3px 14px;">deviation</th></tr>
+  <tr><td style="padding:3px 14px 3px 0; text-align:left;">marks (half yearly)</td><td style="padding:3px 14px;">$60$</td><td style="padding:3px 14px;">$18$</td></tr>
+  <tr><td style="padding:3px 14px 3px 0; text-align:left;">marks (final exam)</td><td style="padding:3px 14px;">$55$</td><td style="padding:3px 14px;">$20$</td></tr>
+  <tr><td style="padding:3px 14px 3px 0; text-align:left;">Correlation:</td><td colspan="2" style="padding:3px 14px; text-align:left;">$0.75$.</td></tr>
+</table>
+<p>Then, estimate of the average final examination score of students who were above average on the half-yearly examination is</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$60$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$67$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$70$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$72$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Normal Distribution, Correlation &amp; Conditional Expectation</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.4, Ch 6.5 &amp; Ch 7.4&ndash;7.5: Normal RVs, Bivariate Normal, Correlation &amp; Conditional Expectation</em> (pp. 206&ndash;215, 278&ndash;283, 338&ndash;360).</td></tr>
+</table>
+
+<table class="q-box">
+<tr><td class="q-num-col">MA Q.69<br><span style="font-weight:400;font-size:8.5pt;color:#444;">[2 Marks]</span></td><td class="q-stem"><p>Let $V_1, V_2, \dots, V_5$ be $5$ independent uniform $(0, 1)$ variables and let $V_{(1)} &lt; V_{(2)} &lt; \dots &lt; V_{(5)}$ be their order statistics. Then, for $0 &lt; x &lt; y &lt; 1$, the joint density $f(x, y)$ of $(V_{(2)}, V_{(4)})$ is given by</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$(5!)\, xy(1 - x)(1 - y)$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$x(y - x)(1 - y)/(5!)$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$(5!)\, x(y - x)(1 - y)$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$xy(1 - x)(1 - y)/(5!)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Uniform Distribution &amp; Joint Distributions</span> <strong>Key:</strong> Not included in <code>MA2006.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 5.2 &amp; Ch 6.6: Uniform RVs &amp; Order Statistics</em> (pp. 197&ndash;201, 283&ndash;287).</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 2006 &amp; GATE MA 2006 Question Papers</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

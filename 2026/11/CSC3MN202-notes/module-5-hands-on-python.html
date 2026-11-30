@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introduction to AI (CSC3MN202) - Module V</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  startup: { typeset: true, ready() {
+    MathJax.startup.defaultReady();
+    MathJax.startup.promise.then(() => { document.body.setAttribute('data-math', 'done'); });
+  } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+:root { --ink:#1b1f24; --muted:#5a6470; --accent:#0b4f8a; --soft:#eef4fb; --line:#c9d4e0; --warn:#8a4b00; --warnbg:#fff6e6; }
+html, body { background:#fff; color:var(--ink); }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.3pt; line-height: 1.5; margin:0; }
+header.cover { border-bottom: 3px solid var(--accent); padding-bottom: 8px; margin-bottom: 14px; }
+header.cover .course { font-size: 9pt; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+header.cover h1 { font-size: 19pt; margin: 4px 0 2px; color: var(--accent); }
+header.cover .sub { font-size: 10pt; color: var(--muted); }
+h2 { font-size: 14pt; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 5px; color: var(--ink); page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 10px 0 3px; color: var(--accent); page-break-after: avoid; }
+p { margin: 5px 0 7px; }
+ul, ol { margin: 4px 0 8px 1.2em; padding: 0; }
+li { margin: 2px 0; }
+.unit { page-break-before: auto; }
+.unit-title { background: var(--accent); color:#fff; padding: 5px 9px; font-weight: bold; font-size: 11pt; margin: 18px 0 8px; page-break-after: avoid; }
+.unit-hrs { font-weight: normal; font-size: 9pt; opacity: .9; }
+.def { border-left: 4px solid var(--accent); background: var(--soft); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.def b.term { color: var(--accent); }
+.example { border: 1px solid var(--line); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.example .label { font-weight: bold; color: var(--accent); font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; }
+.exam { background: var(--warnbg); border-left: 4px solid var(--warn); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.exam .label { font-weight: bold; color: var(--warn); font-size: 9.5pt; text-transform: uppercase; }
+pre { background:#f5f7fa; border:1px solid var(--line); padding: 7px 9px; font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; margin: 6px 0 10px; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background:#f0f3f7; padding: 0 2px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.3pt; page-break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: var(--soft); color: var(--accent); }
+.note { color: var(--muted); font-size: 9pt; }
+.mjx-display, mjx-container[display="true"] { margin: 6px 0 !important; }
+.keep { page-break-inside: avoid; }
+footer.end { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="course">Introduction to AI (CSC3MN202) &middot; B. Sc. Computer Science &middot; Semester III</div>
+  <h1>Module V: Hands-on AI and ML using Python</h1>
+  <div class="sub">30 hours &middot; Practicals, case study and course project</div>
+</header>
+
+<h2>How to Use This Module</h2>
+<p>This module is the laboratory part of the course. You write and run code. Each practical has four parts: aim, steps, code, and viva points.</p>
+<ul>
+  <li><b>Aim:</b> what the practical shows.</li>
+  <li><b>Steps:</b> what you do, in order.</li>
+  <li><b>Code:</b> a program you can run. All datasets come with scikit-learn. You do not need an internet connection.</li>
+  <li><b>Viva points:</b> questions an examiner may ask.</li>
+</ul>
+<div class="def"><b class="term">Note on the syllabus:</b> the printed syllabus numbers its items 1, 2, 4, 5, 6 under the practicals, then 2 and 3 under the case study and implementation items. Each item keeps its printed title below.</div>
+
+<h2>Lab Setup</h2>
+<pre><code>python3 -m venv aiml
+source aiml/bin/activate          # Windows: aiml\Scripts\activate
+pip install pandas matplotlib scikit-learn tensorflow
+python -c "import sklearn, tensorflow; print(sklearn.__version__, tensorflow.__version__)"
+</code></pre>
+<p>Keep one folder for each practical. Save the output graphs. Put them in your lab record.</p>
+
+<h2>Practical 1: Single Layer Perceptron using Keras (Neural Network)</h2>
+<div class="def"><b class="term">Single layer perceptron:</b> one neuron. It takes inputs, multiplies them by weights, adds a bias, and gives one output.</div>
+<h3>Aim</h3>
+<p>Train a perceptron to learn the logical AND function. Then test it on all four inputs.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Make the truth table of the AND function as input and target arrays.</li>
+  <li>Build one <code>Dense</code> layer with one neuron and a sigmoid activation.</li>
+  <li>Compile the model with a loss and an optimizer.</li>
+  <li>Train the model. Predict the output. Round each output to 0 or 1.</li>
+</ol>
+<h3>Code</h3>
+<pre><code>import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+
+keras.utils.set_random_seed(42)
+
+# Truth table of AND: inputs and targets
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+y = np.array([0, 0, 0, 1], dtype=float)
+
+model = keras.Sequential([
+    layers.Input(shape=(2,)),
+    layers.Dense(1, activation="sigmoid"),   # the single neuron
+])
+model.compile(optimizer=keras.optimizers.SGD(learning_rate=0.5),
+              loss="binary_crossentropy",
+              metrics=["accuracy"])
+
+model.fit(X, y, epochs=500, verbose=0)
+
+probs = model.predict(X, verbose=0).ravel()
+print("Outputs:", probs.round(3))
+print("Predicted classes:", (probs &gt; 0.5).astype(int))   # expect [0 0 0 1]
+print("Weights and bias:", model.layers[0].get_weights())
+</code></pre>
+<div class="example"><div class="label">Expected result</div>
+The predicted classes are <code>[0 0 0 1]</code>. The output for input (1, 1) is close to 1. The other outputs are close to 0.</div>
+<h3>Viva points</h3>
+<ul>
+  <li>Why can a single perceptron learn AND but not XOR?</li>
+  <li>What does the learning rate control?</li>
+  <li>Why does the sigmoid output lie between 0 and 1?</li>
+</ul>
+
+<h2>Practical 2: Multi-Layer Neural Network</h2>
+<div class="def"><b class="term">Multi-layer perceptron (MLP):</b> a network with one or more hidden layers between the input and the output. Hidden layers let the network learn non-linear patterns.</div>
+<h3>Aim</h3>
+<p>Build an MLP with one hidden layer. Train it to learn XOR. A single perceptron cannot learn XOR.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Make the XOR truth table.</li>
+  <li>Add a hidden layer with four neurons and a ReLU activation.</li>
+  <li>Add an output neuron with a sigmoid activation.</li>
+  <li>Train for enough epochs. Check the accuracy.</li>
+</ol>
+<h3>Code</h3>
+<pre><code>import numpy as np
+from tensorflow import keras
+from tensorflow.keras import layers
+
+keras.utils.set_random_seed(7)
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+y = np.array([0, 1, 1, 0], dtype=float)           # XOR
+
+mlp = keras.Sequential([
+    layers.Input(shape=(2,)),
+    layers.Dense(4, activation="relu"),        # hidden layer
+    layers.Dense(1, activation="sigmoid"),     # output layer
+])
+mlp.compile(optimizer=keras.optimizers.Adam(learning_rate=0.05),
+            loss="binary_crossentropy",
+            metrics=["accuracy"])
+
+history = mlp.fit(X, y, epochs=800, verbose=0)
+loss, acc = mlp.evaluate(X, y, verbose=0)
+print("Accuracy on XOR:", acc)
+print("Predictions:", (mlp.predict(X, verbose=0).ravel() &gt; 0.5).astype(int))  # expect [0 1 1 0]
+print("Total parameters:", mlp.count_params())
+</code></pre>
+<h3>Viva points</h3>
+<ul>
+  <li>How many parameters does the network have? Use <code>count_params()</code> to check.</li>
+  <li>Why is a hidden layer needed for XOR?</li>
+  <li>What does the number of epochs change?</li>
+</ul>
+
+<h2>Practical 4: Supervised Machine Learning</h2>
+<h3>4.1 Linear regression</h3>
+<div class="def"><b class="term">Regression:</b> predicts a number. <b>Linear regression</b> fits a straight line, or a flat plane for many features, through the data.</div>
+<div class="def"><b class="term">Coefficient:</b> the weight that one feature has in the model.</div>
+<pre><code>from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+X, y = load_diabetes(return_X_y=True)          # 442 patients, 10 features
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=0)
+
+reg = LinearRegression().fit(X_train, y_train)
+pred = reg.predict(X_test)
+print("R squared:", round(r2_score(y_test, pred), 3))
+print("Mean squared error:", round(mean_squared_error(y_test, pred), 1))
+print("Coefficients:", reg.coef_.round(1))
+</code></pre>
+
+<h3>4.2 Decision tree</h3>
+<div class="def"><b class="term">Decision tree:</b> a model that asks a series of yes-or-no questions about the features. Each leaf gives a class.</div>
+<pre><code>from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+X, y = load_iris(return_X_y=True)
+feature_names = load_iris().feature_names
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=1, stratify=y)
+
+tree = DecisionTreeClassifier(max_depth=3, random_state=1)
+tree.fit(X_train, y_train)
+print("Test accuracy:", round(accuracy_score(y_test, tree.predict(X_test)), 3))
+print(export_text(tree, feature_names=feature_names))
+</code></pre>
+<h3>Viva points</h3>
+<ul>
+  <li>What is the difference between regression and classification?</li>
+  <li>What does <code>max_depth</code> control? Why limit it?</li>
+  <li>Why is R squared close to 1 for a good model?</li>
+</ul>
+
+<h2>Practical 5: Unsupervised Machine Learning</h2>
+<div class="def"><b class="term">Unsupervised learning:</b> the data has no labels. The model finds groups or structure by itself.</div>
+<h3>5.1 K-means clustering</h3>
+<div class="def"><b class="term">K-means:</b> a method that puts each sample into one of k clusters. Each cluster has a centre. Each sample goes to the nearest centre.</div>
+<pre><code>from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+X, y_true = load_iris(return_X_y=True)
+X_s = StandardScaler().fit_transform(X)       # scale before distance-based methods
+
+km = KMeans(n_clusters=3, n_init=10, random_state=0)
+labels = km.fit_predict(X_s)
+print("Cluster sizes:", [int((labels == k).sum()) for k in range(3)])
+print("Centres (scaled):", km.cluster_centers_.round(2))
+
+plt.scatter(X[:, 2], X[:, 3], c=labels)      # petal length and petal width
+plt.xlabel("Petal length")
+plt.ylabel("Petal width")
+plt.title("K-means clusters (k = 3)")
+plt.savefig("kmeans_iris.png", dpi=150)
+</code></pre>
+
+<h3>5.2 Principal component analysis (PCA)</h3>
+<div class="def"><b class="term">PCA:</b> a method that finds new axes. The first axis holds the largest spread of the data. PCA reduces many features to a few components.</div>
+<pre><code>from sklearn.decomposition import PCA
+
+pca = PCA(n_components=2)
+X_2d = pca.fit_transform(X_s)
+print("Explained variance ratio:", pca.explained_variance_ratio_.round(3))
+print("Total kept:", round(pca.explained_variance_ratio_.sum(), 3))
+
+plt.scatter(X_2d[:, 0], X_2d[:, 1], c=y_true)
+plt.xlabel("Component 1")
+plt.ylabel("Component 2")
+plt.title("Iris after PCA")
+plt.savefig("pca_iris.png", dpi=150)
+</code></pre>
+<h3>Viva points</h3>
+<ul>
+  <li>Why is scaling needed before K-means?</li>
+  <li>How do you choose k? Name one method.</li>
+  <li>What information does the explained variance ratio show?</li>
+</ul>
+
+<h2>Practical 6: Feature Engineering (Feature Selection)</h2>
+<div class="def"><b class="term">Feature selection:</b> choosing the most useful input features. It removes features that add noise or repeat other features.</div>
+<div class="def"><b class="term">Feature engineering:</b> creating, changing, or choosing features to improve a model.</div>
+<pre><code>from sklearn.datasets import load_breast_cancer
+from sklearn.feature_selection import SelectKBest, f_classif
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import cross_val_score
+
+data = load_breast_cancer()
+X, y = data.data, data.target
+
+all_feat = make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000))
+sel_feat = make_pipeline(StandardScaler(),
+                         SelectKBest(f_classif, k=5),
+                         LogisticRegression(max_iter=5000))
+
+print("All 30 features, CV accuracy:", cross_val_score(all_feat, X, y, cv=5).mean().round(3))
+print("Best 5 features, CV accuracy:", cross_val_score(sel_feat, X, y, cv=5).mean().round(3))
+
+sel = SelectKBest(f_classif, k=5).fit(X, y)
+print("Selected features:", list(data.feature_names[sel.get_support()]))
+</code></pre>
+<div class="exam"><div class="label">Exam point</div>
+Put the scaler and the selector inside the pipeline. Then the test folds do not affect the selection. This prevents data leakage.
+</div>
+
+<h2>Case Study: AI Tools and Use of AI in a Movie (3 hours)</h2>
+<p>Each student writes a short case study. Choose one AI tool or one film that uses AI.</p>
+<ol>
+  <li>Name the AI technique used. Examples: computer vision, machine learning, natural language processing.</li>
+  <li>Describe the input, the output, and the training data.</li>
+  <li>State one benefit and one limit.</li>
+  <li>Give one question that a viewer or a user could ask about the technique.</li>
+</ol>
+<p>The report has no more than two pages. Present it in a seminar.</p>
+
+<h2>Implementation: Comparison of Two Machine Learning Algorithms (7 hours)</h2>
+<p>This is item 3 of the syllabus case study and implementation list. It asks you to compare two algorithms on one dataset.</p>
+<h3>Steps</h3>
+<ol>
+  <li>Load a dataset. Check the number of samples, features, and classes.</li>
+  <li>Choose two algorithms. Example: k-nearest neighbours and a decision tree.</li>
+  <li>Use the same 5-fold cross-validation for both.</li>
+  <li>Record the mean accuracy and the standard deviation. Report both.</li>
+  <li>Give a short conclusion. Say which algorithm is better and why.</li>
+</ol>
+<pre><code>from sklearn.datasets import load_wine
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import cross_val_score, StratifiedKFold
+
+X, y = load_wine(return_X_y=True)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+
+models = {
+    "k-NN (k=5)": make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)),
+    "Decision tree": DecisionTreeClassifier(max_depth=4, random_state=0),
+}
+for name, model in models.items():
+    scores = cross_val_score(model, X, y, cv=cv)
+    print(f"{name:14s} mean={scores.mean():.3f}  std={scores.std():.3f}")
+</code></pre>
+
+<h2>Course Project (Integrated)</h2>
+<p>The course project joins the parts of this module. It has these stages:</p>
+<ol>
+  <li><b>Problem:</b> state a question that can be answered with data.</li>
+  <li><b>Data:</b> load and clean the data with Pandas.</li>
+  <li><b>Explore:</b> plot the data with Matplotlib.</li>
+  <li><b>Features:</b> select or create features.</li>
+  <li><b>Models:</b> train and compare at least two models with scikit-learn or Keras.</li>
+  <li><b>Report:</b> give the results, the limits, and the next steps.</li>
+</ol>
+
+<h2>Lab Record and Assessment</h2>
+<table>
+  <tr><th>Item</th><th>What the examiner checks</th></tr>
+  <tr><td>Code</td><td>Runs without change. Uses clear names. Has comments.</td></tr>
+  <tr><td>Output</td><td>Shows the required numbers and graphs. Each graph has labels and a title.</td></tr>
+  <tr><td>Explanation</td><td>Says what each step does and why.</td></tr>
+  <tr><td>Viva</td><td>Answers the viva points without notes.</td></tr>
+</table>
+
+<footer class="end">Module V ends here. Practicals 1, 2, 4, 5, and 6, the case study, the comparison task, and the course project are covered.</footer>
+
+</body>
+</html>

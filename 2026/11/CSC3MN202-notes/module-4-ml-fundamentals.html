@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introduction to AI (CSC3MN202) - Module IV</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  startup: { typeset: true, ready() {
+    MathJax.startup.defaultReady();
+    MathJax.startup.promise.then(() => { document.body.setAttribute('data-math', 'done'); });
+  } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+:root { --ink:#1b1f24; --muted:#5a6470; --accent:#0b4f8a; --soft:#eef4fb; --line:#c9d4e0; --warn:#8a4b00; --warnbg:#fff6e6; }
+html, body { background:#fff; color:var(--ink); }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.3pt; line-height: 1.5; margin:0; }
+header.cover { border-bottom: 3px solid var(--accent); padding-bottom: 8px; margin-bottom: 14px; }
+header.cover .course { font-size: 9pt; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+header.cover h1 { font-size: 19pt; margin: 4px 0 2px; color: var(--accent); }
+header.cover .sub { font-size: 10pt; color: var(--muted); }
+h2 { font-size: 14pt; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 5px; color: var(--ink); page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 10px 0 3px; color: var(--accent); page-break-after: avoid; }
+p { margin: 5px 0 7px; }
+ul, ol { margin: 4px 0 8px 1.2em; padding: 0; }
+li { margin: 2px 0; }
+.unit { page-break-before: auto; }
+.unit-title { background: var(--accent); color:#fff; padding: 5px 9px; font-weight: bold; font-size: 11pt; margin: 18px 0 8px; page-break-after: avoid; }
+.unit-hrs { font-weight: normal; font-size: 9pt; opacity: .9; }
+.def { border-left: 4px solid var(--accent); background: var(--soft); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.def b.term { color: var(--accent); }
+.example { border: 1px solid var(--line); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.example .label { font-weight: bold; color: var(--accent); font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; }
+.exam { background: var(--warnbg); border-left: 4px solid var(--warn); padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+.exam .label { font-weight: bold; color: var(--warn); font-size: 9.5pt; text-transform: uppercase; }
+pre { background:#f5f7fa; border:1px solid var(--line); padding: 7px 9px; font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; margin: 6px 0 10px; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background:#f0f3f7; padding: 0 2px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.3pt; page-break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: var(--soft); color: var(--accent); }
+.note { color: var(--muted); font-size: 9pt; }
+.mjx-display, mjx-container[display="true"] { margin: 6px 0 !important; }
+.keep { page-break-inside: avoid; }
+footer.end { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="course">Introduction to AI (CSC3MN202) &middot; B. Sc. Computer Science &middot; Semester III</div>
+  <h1>Module IV: Machine Learning Fundamentals</h1>
+  <div class="sub">7 hours (theory) &middot; 15 marks &middot; Units 15 to 22</div>
+</header>
+
+<h2>How to Use This Module</h2>
+<p>This module gives the basic ideas of machine learning. Each unit has a definition, an explanation, and an example.</p>
+<p class="note">Source key: <b>Alpaydin</b> = Ethem Alpaydin, <i>Introduction to Machine Learning</i>, 2nd edition, MIT Press, 2010 (section numbers below use this edition). <b>Mitchell</b> = Tom M. Mitchell, <i>Machine Learning</i>, McGraw-Hill, 1997.</p>
+
+<h2>Unit 15: Introduction to Machine Learning (1 hour)</h2>
+<div class="def"><b class="term">Machine learning:</b> the study of computer programs that improve their performance through experience.</div>
+<div class="def"><b class="term">Learning (Mitchell's definition):</b> a computer program learns from experience E for a class of tasks T, measured by a performance measure P, if its performance at T improves with E. (Mitchell, Ch. 1)</div>
+<p>Three parts define every learning problem:</p>
+<ol>
+  <li><b>Task T:</b> the job the program does. Example: sort emails into spam and not spam.</li>
+  <li><b>Experience E:</b> the data the program sees. Example: emails with spam labels.</li>
+  <li><b>Performance P:</b> the measure of success. Example: the share of emails sorted correctly.</li>
+</ol>
+<div class="example"><div class="label">Example 15.1</div>
+A program learns to play checkers. Task T: play checkers. Experience E: games played against itself. Performance P: the share of games won. (Mitchell, Ch. 1)</div>
+
+<h2>Unit 16: Applications of Machine Learning (1 hour)</h2>
+<p>Machine learning has five main kinds of application. Alpaydin (Sec. 1.2) lists them.</p>
+<table>
+  <tr><th>Kind</th><th>What the program learns</th><th>Example</th></tr>
+  <tr><td>Learning associations</td><td>Which items often occur together</td><td>Shopping basket analysis</td></tr>
+  <tr><td>Classification</td><td>A class label for an input</td><td>Credit card fraud: fraud or not fraud</td></tr>
+  <tr><td>Regression</td><td>A number for an input</td><td>House price from size and location</td></tr>
+  <tr><td>Unsupervised learning</td><td>Groups or structure in unlabelled data</td><td>Customer groups for marketing</td></tr>
+  <tr><td>Reinforcement learning</td><td>A sequence of actions that gives reward</td><td>A game-playing program</td></tr>
+</table>
+<p>Mitchell (Ch. 1) gives more examples. Speech recognition uses learning. A vehicle learns to steer on public roads. A program learns to classify sky objects from survey images. A program learns to play backgammon at the level of world champions.</p>
+
+<h2>Unit 17: Supervised Machine Learning: Classification and Regression (2 hours)</h2>
+<div class="def"><b class="term">Supervised learning:</b> learning from examples that have correct outputs. Each example has an input and a label. A teacher gives the label.</div>
+<div class="def"><b class="term">Training set:</b> the examples used to learn. Written as \(\mathcal{X} = \{\mathbf{x}^t, r^t\}_{t=1}^{N}\), where \(\mathbf{x}^t\) is an input and \(r^t\) is its correct output. (Alpaydin, Sec. 2.6)</div>
+<div class="def"><b class="term">Feature:</b> one measured property of an input. Example: the price of a car.</div>
+<div class="def"><b class="term">Hypothesis:</b> the model that the learner builds from the training set. It predicts the output for a new input.</div>
+
+<h3>17.1 Classification</h3>
+<p>In classification, the output is a class. For two classes, the output is yes or no. A classifier learns a rule that separates the classes.</p>
+<div class="example"><div class="label">Example 17.1: family car</div>
+Alpaydin (Sec. 2.1) learns the class "family car". The two features are price and engine power. Each car has a label: positive (family car) or negative (not a family car). The learner finds a rule that fits all positive examples and no negative examples.</div>
+
+<h3>17.2 Regression</h3>
+<p>In regression, the output is a number. The learner finds a function \(f(x)\) that predicts the number.</p>
+<div class="def"><b class="term">Linear regression:</b> a model of the form \(f(x) = w_0 + w_1 x_1 + \cdots + w_d x_d\). The weights \(w_j\) are found from the training set.</div>
+<div class="example"><div class="label">Example 17.2</div>
+A model predicts the price of a used car from its age. The model learns a line. Each extra year lowers the predicted price by a fixed amount.</div>
+
+<h3>17.3 Key ideas for supervised learning</h3>
+<ul>
+  <li><b>Generalisation:</b> how well the hypothesis works on new inputs. This is the main aim.</li>
+  <li><b>Noise:</b> errors or random changes in the labels or inputs. Noise makes the true rule harder to find.</li>
+  <li><b>Overfitting:</b> the model learns the training data, including noise. It then fails on new data.</li>
+  <li><b>Test set:</b> data kept apart from training. It measures generalisation.</li>
+</ul>
+
+<div class="exam"><div class="label">Exam point</div>
+Give the difference between classification and regression. Give one example of each. Explain overfitting in two sentences.
+</div>
+
+<h2>Unit 18: Unsupervised Machine Learning (1 hour)</h2>
+<div class="def"><b class="term">Unsupervised learning:</b> learning from inputs that have no labels. The program finds structure in the inputs by itself.</div>
+<p>Unsupervised learning has two main aims. It groups similar inputs into <b>clusters</b>. It also estimates how the inputs are spread out. This is <b>density estimation</b>.</p>
+<div class="example"><div class="label">Example 18.1</div>
+Two groups of people write the digit 7 in two ways. Some write a plain stroke. Others write a bar in the middle. A sample of all 7s is not one single group. Clustering finds the two writing styles. (Alpaydin, Sec. 7.1)</div>
+<div class="exam"><div class="label">Exam point</div>
+Say what makes learning unsupervised: there are no labels. Give one clustering example.
+</div>
+
+<h2>Unit 19: Clustering and Dimensionality Reduction (concepts only) (1 hour)</h2>
+
+<h3>19.1 Clustering: the k-means method</h3>
+<div class="def"><b class="term">Cluster:</b> a group of inputs that are close to each other.</div>
+<div class="def"><b class="term">K-means:</b> a method that puts the inputs into k clusters. Each cluster has a centre. Each input belongs to its nearest centre.</div>
+<p>The steps of k-means (Alpaydin, Sec. 7.2):</p>
+<ol>
+  <li>Choose k. Place k centres at random.</li>
+  <li>Assign each input to the nearest centre.</li>
+  <li>Move each centre to the mean of the inputs assigned to it.</li>
+  <li>Repeat steps 2 and 3 until the centres stop moving.</li>
+</ol>
+<p>K-means needs the value of k. You choose k before you start.</p>
+
+<h3>19.2 Dimensionality reduction: principal component analysis</h3>
+<div class="def"><b class="term">Dimensionality reduction:</b> changing many input features to fewer new features. It keeps as much information as it can.</div>
+<div class="def"><b class="term">Principal component analysis (PCA):</b> a method that finds new axes. The first axis has the largest spread of the data. PCA is unsupervised. It does not use the labels.</div>
+<p>PCA projects each input onto a direction \(\mathbf{w}\):</p>
+\[ z = \mathbf{w}^{T}\mathbf{x} \]
+<p>PCA finds the direction \(\mathbf{w}_1\) that makes the variance of \(z_1\) largest. It keeps \(\|\mathbf{w}_1\| = 1\). With covariance matrix \(\Sigma\), the variance is \(\mathrm{Var}(z_1) = \mathbf{w}_1^{T}\Sigma\mathbf{w}_1\). (Alpaydin, Sec. 6.3)</p>
+<div class="example"><div class="label">Example 19.1</div>
+A data set has 10 features. PCA keeps 2 components. The 2 new features keep most of the spread. A scatter plot of the 2 components shows the clusters of the data.</div>
+<div class="exam"><div class="label">Exam point</div>
+Give the steps of k-means. Explain why PCA is unsupervised. Give two reasons to reduce the number of features.
+</div>
+
+<h2>Unit 20: Basics of Reinforcement Learning (1 hour)</h2>
+<div class="def"><b class="term">Reinforcement learning:</b> learning by trial and error. An agent acts in an environment. It gets a reward. It learns actions that give more reward over time.</div>
+<p>Reinforcement learning has five main parts:</p>
+<ul>
+  <li><b>Agent:</b> the decision maker.</li>
+  <li><b>Environment:</b> everything the agent acts on. Example: the maze.</li>
+  <li><b>State:</b> the situation of the environment at one time.</li>
+  <li><b>Action:</b> a choice the agent makes.</li>
+  <li><b>Reward:</b> a number that tells the agent how good the result was.</li>
+</ul>
+<p>Reinforcement learning differs from supervised learning. No teacher gives the correct action. The reward can come late. Alpaydin (Sec. 18.1) gives the chess and maze examples.</p>
+<div class="def"><b class="term">Exploration and exploitation:</b> exploration tries new actions to learn about them. Exploitation uses the action that is best so far.</div>
+<div class="example"><div class="label">Example 20.1: K-armed bandit</div>
+A slot machine has K levers. Each lever gives a reward. The agent does not know the best lever. The agent keeps a value \(Q(a)\) for each lever. It pulls the lever with the highest \(Q(a)\) most of the time. It tries other levers sometimes. (Alpaydin, Sec. 18.2)</div>
+<div class="exam"><div class="label">Exam point</div>
+Name the five parts of reinforcement learning. Explain why the reward can come late. Explain exploration and exploitation.
+</div>
+
+<h2>Unit 21: Definition and History of Deep Learning (1 hour)</h2>
+<p class="note"><b>Source note:</b> The three reference books do not cover deep learning. The text below uses general knowledge. The 2nd edition of Alpaydin and the 1997 edition of Mitchell do not discuss it.</p>
+<div class="def"><b class="term">Deep learning:</b> machine learning with neural networks that have many hidden layers. The network learns useful features from raw data.</div>
+<div class="def"><b class="term">Hidden layer:</b> a layer between the input and the output. Alpaydin (Sec. 11.5) shows that a hidden layer lets a network learn non-linear functions. XOR needs one.</div>
+<h3>History in brief</h3>
+<table>
+  <tr><th>Period</th><th>Development</th></tr>
+  <tr><td>1958</td><td>The perceptron. Rosenblatt proposes a learning neuron model. (Alpaydin, Sec. 11.2 covers the model.)</td></tr>
+  <tr><td>1969</td><td>Minsky and Papert show that one perceptron cannot learn XOR.</td></tr>
+  <tr><td>1986</td><td>Backpropagation trains multi-layer networks. (Alpaydin, Sec. 11.7)</td></tr>
+  <tr><td>1990s and 2000s</td><td>Other methods, such as support vector machines, become popular. Neural networks are used less.</td></tr>
+  <tr><td>2010s</td><td>Large data sets and fast graphics processors make deep networks practical. Deep networks win major image and speech contests.</td></tr>
+</table>
+
+<h2>Unit 22: Traditional Machine Learning and Deep Learning (1 hour)</h2>
+<p class="note"><b>Source note:</b> the books do not compare the two approaches in this way. The comparison below uses general knowledge.</p>
+<table>
+  <tr><th>Point</th><th>Traditional machine learning</th><th>Deep learning</th></tr>
+  <tr><td>Features</td><td>Made by people (feature engineering)</td><td>Learned by the network</td></tr>
+  <tr><td>Data needed</td><td>Small to medium</td><td>Large</td></tr>
+  <tr><td>Computing power</td><td>Ordinary computers</td><td>Often graphics processors</td></tr>
+  <tr><td>Models</td><td>Linear models, decision trees, k-means, PCA</td><td>Networks with many layers</td></tr>
+  <tr><td>Interpretation</td><td>Often easy to explain</td><td>Often hard to explain</td></tr>
+</table>
+<div class="exam"><div class="label">Exam point</div>
+Give two differences between traditional machine learning and deep learning. Name one model from each group.
+</div>
+
+<footer class="end">Module IV ends here. Units 15 to 22 are covered. Units 21 and 22 use general knowledge because the reference books do not cover deep learning.</footer>
+
+</body>
+</html>

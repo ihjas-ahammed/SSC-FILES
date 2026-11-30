@@ -1,126 +1,373 @@
-# Machine Learning - Tom M. Mitchell
+# Machine Learning — Tom M. Mitchell
 
-Chapter 1. Introduction  - 13-31
-   - 1.1 Well-Posed Learning Problems - 14-16
-   - 1.2 Designing a Learning System - 17-25
-   - 1.3 Perspectives and Issues in Machine Learning - 26-27
-   - 1.4 How to Read This Book - 28-28
-   - 1.5 Summary and Further Reading - 29-31
+> **PDF:** `Machine Learning (Tom M. Mitchell) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (421 pages)  
+> **Scope:** 13 Chapters · 85 Sections · Complete 3-Level Subsection Breakdown + Appendix & Indexes  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers (`PDF page = printed page + 12` for body chapters). Pages `1–58` and `421` render normally; pages `59–420` have damaged/blank page streams in this PDF file, so Chapters 3–13 and Back Matter page ranges are mapped directly from the OCR'd printed Table of Contents (`pp. 6–12`) using the verified `+12` offset, and exercise counts are only reported where readable (`Chapter 1`).
 
-Chapter 2. Concept Learning and the General-to-Specific Ordering  - 32-63
-   - 2.1 Introduction - 32-32
-   - 2.2 A Concept Learning Task - 33-36
-   - 2.3 Concept Learning as Search - 37-37
-   - 2.4 FIND-S: Finding a Maximally Specific Hypothesis - 38-40
-   - 2.5 Version Spaces and the Candidate-Elimination Algorithm - 41-48
-   - 2.6 Remarks on Version Spaces and Candidate-Elimination - 49-50
-   - 2.7 Inductive Bias - 51-56
-   - 2.8 Summary and Further Reading - 57-63
+---
 
-Chapter 3. Decision Tree Learning  - 64-84
-   - 3.1 Introduction - 64-64
-   - 3.2 Decision Tree Representation - 65-65
-   - 3.3 Appropriate Problems for Decision Tree Learning - 66-66
-   - 3.4 The Basic Decision Tree Learning Algorithm - 67-71
-   - 3.5 Hypothesis Space Search in Decision Tree Learning - 72-74
-   - 3.6 Inductive Bias in Decision Tree Learning - 75-77
-   - 3.7 Issues in Decision Tree Learning - 78-81
-   - 3.8 Summary and Further Reading - 82-84
+## Front Matter (`pp. 1–12`)
+- **Cover, Title & Preface** (`pp. 1–5`)
+- **Contents** (`pp. 6–12`)
 
-Chapter 4. Artificial Neural Networks  - 85-139
-   - 4.1 Introduction - 85-85
-   - 4.2 Neural Network Representations - 86-87
-   - 4.3 Appropriate Problems for Neural Network Learning - 88-88
-   - 4.4 Perceptrons - 89-95
-   - 4.5 Multilayer Networks and the Backpropagation Algorithm - 96-106
-   - 4.6 Remarks on the Backpropagation Algorithm - 107-112
-   - 4.7 An Illustrative Example: Face Recognition - 113-123
-   - 4.8 Advanced Topics in Artificial Neural Networks - 124-134
-   - 4.9 Summary and Further Reading - 135-139
+---
 
-Chapter 5. Evaluating Hypotheses  - 140-165
-   - 5.1 Motivation - 140-140
-   - 5.2 Estimating Hypothesis Accuracy - 141-143
-   - 5.3 Basics of Sampling Theory - 144-149
-   - 5.4 A General Approach for Deriving Confidence Intervals - 150-154
-   - 5.5 Difference in Error of Two Hypotheses - 155-156
-   - 5.6 Comparing Learning Algorithms - 157-161
-   - 5.7 Summary and Further Reading - 162-165
+## Chapter 1. Introduction (`pp. 13–31`)
+- **1.1 Well-Posed Learning Problems** (`pp. 14–16`)
+  - **1.1.1** Definition of Learning Tasks (T, P, E) & Examples (`pp. 14–16`)
+- **1.2 Designing a Learning System** (`pp. 17–25`)
+  - **1.2.1** Choosing the Training Experience (`pp. 17–18`)
+  - **1.2.2** Choosing the Target Function (`pp. 19–20`)
+  - **1.2.3** Choosing a Representation for the Target Function (`pp. 20–21`)
+  - **1.2.4** Choosing a Function Approximation Algorithm (`pp. 21–22`)
+  - **1.2.5** The Final Design (`pp. 23–25`)
+- **1.3 Perspectives and Issues in Machine Learning** (`pp. 26–27`)
+  - **1.3.1** Issues in Machine Learning (`p. 27`)
+- **1.4 How to Read This Book** (`p. 28`)
+  - **1.4.1** Chapter Dependency Map & Reading Paths (`p. 28`)
+- *1.5 Summary and Further Reading* (`pp. 29–30`)
+- **Chapter 1 Exercises** (`pp. 30–31`) — **5 questions**
+- *References* (`p. 31`)
 
-Chapter 6. Bayesian Learning  - 166-212
-   - 6.1 Introduction - 166-167
-   - 6.2 Bayes Theorem - 168-169
-   - 6.3 Bayes Theorem and Concept Learning - 170-175
-   - 6.4 Maximum Likelihood and Least-Squared Error Hypotheses - 176-178
-   - 6.5 Maximum Likelihood Hypotheses for Predicting Probabilities - 179-182
-   - 6.6 Minimum Description Length Principle - 183-185
-   - 6.7 Bayes Optimal Classifier - 186-188
-   - 6.8 Gibbs Algorithm - 189-189
-   - 6.9 Naive Bayes Classifier - 189-191
-   - 6.10 An Example: Learning to Classify Text - 192-195
-   - 6.11 Bayesian Belief Networks - 196-202
-   - 6.12 The EM Algorithm - 203-207
-   - 6.13 Summary and Further Reading - 208-212
+---
 
-Chapter 7. Computational Learning Theory  - 213-241
-   - 7.1 Introduction - 213-214
-   - 7.2 Probably Learning an Approximately Correct Hypothesis - 215-219
-   - 7.3 Sample Complexity for Finite Hypothesis Spaces - 220-225
-   - 7.4 Sample Complexity for Infinite Hypothesis Spaces - 226-231
-   - 7.5 The Mistake Bound Model of Learning - 232-236
-   - 7.6 Summary and Further Reading - 237-241
+## Chapter 2. Concept Learning and the General-to-Specific Ordering (`pp. 32–63`)
+- **2.1 Introduction** (`p. 32`)
+  - **2.1.1** Concept Learning Overview (`p. 32`)
+- **2.2 A Concept Learning Task** (`pp. 33–35`)
+  - **2.2.1** Notation (`p. 34`)
+  - **2.2.2** The Inductive Learning Hypothesis (`p. 35`)
+- **2.3 Concept Learning as Search** (`pp. 35–37`)
+  - **2.3.1** General-to-Specific Ordering of Hypotheses (`pp. 36–37`)
+- **2.4 FIND-S: Finding a Maximally Specific Hypothesis** (`pp. 38–40`)
+  - **2.4.1** The FIND-S Algorithm & Limitations (`pp. 38–40`)
+- **2.5 Version Spaces and the CANDIDATE-ELIMINATION Algorithm** (`pp. 41–48`)
+  - **2.5.1** Representation (`p. 41`)
+  - **2.5.2** The LIST-THEN-ELIMINATE Algorithm (`pp. 42–43`)
+  - **2.5.3** A More Compact Representation for Version Spaces (`pp. 43–44`)
+  - **2.5.4** CANDIDATE-ELIMINATION Learning Algorithm (`pp. 44–45`)
+  - **2.5.5** An Illustrative Example (`pp. 45–48`)
+- **2.6 Remarks on Version Spaces and CANDIDATE-ELIMINATION** (`pp. 49–50`)
+  - **2.6.1** Will the CANDIDATE-ELIMINATION Algorithm Converge to the Correct Hypothesis? (`p. 49`)
+  - **2.6.2** What Training Example Should the Learner Request Next? (`pp. 49–50`)
+  - **2.6.3** How Can Partially Learned Concepts Be Used? (`p. 50`)
+- **2.7 Inductive Bias** (`pp. 51–54`)
+  - **2.7.1** A Biased Hypothesis Space (`pp. 51–52`)
+  - **2.7.2** An Unbiased Learner (`pp. 52–53`)
+  - **2.7.3** The Futility of Bias-Free Learning (`pp. 54–54`)
+- *2.8 Summary and Further Reading* (`pp. 55–58`)
+- **Chapter 2 Exercises** (`pp. 59–61`) *(unreadable in PDF — pages 59–420 damaged)*
+- *References* (`pp. 62–63`)
 
-Chapter 8. Instance-Based Learning  - 242-260
-   - 8.1 Introduction - 242-242
-   - 8.2 k-Nearest Neighbor Learning - 243-247
-   - 8.3 Locally Weighted Regression - 248-249
-   - 8.4 Radial Basis Functions - 250-251
-   - 8.5 Case-Based Reasoning - 252-255
-   - 8.6 Remarks on Lazy and Eager Learning - 256-256
-   - 8.7 Summary and Further Reading - 257-260
+---
 
-Chapter 9. Genetic Algorithms  - 261-285
-   - 9.1 Motivation - 261-262
-   - 9.2 Genetic Algorithms - 263-265
-   - 9.3 An Illustrative Example - 266-269
-   - 9.4 Hypothesis Space Search - 270-270
-   - 9.5 Genetic Programming - 271-273
-   - 9.6 Models of Evolution and Learning - 274-275
-   - 9.7 Parallelizing Genetic Algorithms - 276-276
-   - 9.8 Summary and Further Reading - 277-285
+## Chapter 3. Decision Tree Learning (`pp. 64–92`)
+- **3.1 Introduction** (`p. 64`)
+  - **3.1.1** Decision Tree Overview (`p. 64`)
+- **3.2 Decision Tree Representation** (`pp. 64–65`)
+  - **3.2.1** Disjunctive Normal Form & Attribute Tests (`pp. 64–65`)
+- **3.3 Appropriate Problems for Decision Tree Learning** (`p. 66`)
+  - **3.3.1** Problem Characteristics (`p. 66`)
+- **3.4 The Basic Decision Tree Learning Algorithm** (`pp. 67–72`)
+  - **3.4.1** Which Attribute Is the Best Classifier? (Entropy & Information Gain) (`pp. 67–70`)
+  - **3.4.2** An Illustrative Example (`pp. 71–72`)
+- **3.5 Hypothesis Space Search in Decision Tree Learning** (`pp. 73–74`)
+  - **3.5.1** Complete Hypothesis Space & Hill-Climbing Search (`pp. 73–74`)
+- **3.6 Inductive Bias in Decision Tree Learning** (`pp. 75–77`)
+  - **3.6.1** Restriction Biases and Preference Biases (`p. 75`)
+  - **3.6.2** Why Prefer Short Hypotheses? (Occam's Razor) (`pp. 75–77`)
+- **3.7 Issues in Decision Tree Learning** (`pp. 78–87`)
+  - **3.7.1** Avoiding Overfitting the Data (`pp. 78–83`)
+  - **3.7.2** Incorporating Continuous-Valued Attributes (`pp. 84–85`)
+  - **3.7.3** Alternative Measures for Selecting Attributes (`pp. 85–86`)
+  - **3.7.4** Handling Training Examples with Missing Attribute Values (`p. 87`)
+  - **3.7.5** Handling Attributes with Differing Costs (`p. 87`)
+- *3.8 Summary and Further Reading* (`pp. 88–88`)
+- **Chapter 3 Exercises** (`p. 89`) *(unreadable in PDF)*
+- *References* (`pp. 90–92`)
 
-Chapter 10. Learning Sets of Rules  - 286-318
-   - 10.1 Introduction - 286-287
-   - 10.2 Sequential Covering Algorithms - 288-291
-   - 10.3 Learning Rule Sets: Summary - 292-294
-   - 10.4 Learning First-Order Rules - 295-298
-   - 10.5 Learning Sets of First-Order Rules: FOIL - 299-304
-   - 10.6 Induction as Inverted Deduction - 305-309
-   - 10.7 Inverting Resolution - 310-314
-   - 10.8 Summary and Further Reading - 315-318
+---
 
-Chapter 11. Analytical Learning  - 319-345
-   - 11.1 Introduction - 319-322
-   - 11.2 Learning with Perfect Domain Theories: PROLOG-EBG - 323-332
-   - 11.3 Remarks on Explanation-Based Learning - 333-336
-   - 11.4 Explanation-Based Learning of Search Control Knowledge - 337-340
-   - 11.5 Summary and Further Reading - 341-345
+## Chapter 4. Artificial Neural Networks (`pp. 93–139`)
+- **4.1 Introduction** (`pp. 93–94`)
+  - **4.1.1** Biological Motivation (`pp. 93–94`)
+- **4.2 Neural Network Representations** (`p. 94`)
+  - **4.2.1** ALVINN & Layered Units (`p. 94`)
+- **4.3 Appropriate Problems for Neural Network Learning** (`pp. 95–97`)
+  - **4.3.1** High-Dimensional Noisy Sensor Data (`pp. 95–97`)
+- **4.4 Perceptrons** (`pp. 98–106`)
+  - **4.4.1** Representational Power of Perceptrons (`pp. 98–99`)
+  - **4.4.2** The Perceptron Training Rule (`pp. 100–101`)
+  - **4.4.3** Gradient Descent and the Delta Rule (`pp. 101–105`)
+  - **4.4.4** Remarks (`p. 106`)
+- **4.5 Multilayer Networks and the BACKPROPAGATION Algorithm** (`pp. 107–115`)
+  - **4.5.1** A Differentiable Threshold Unit (`pp. 107–108`)
+  - **4.5.2** The BACKPROPAGATION Algorithm (`pp. 109–112`)
+  - **4.5.3** Derivation of the BACKPROPAGATION Rule (`pp. 113–115`)
+- **4.6 Remarks on the BACKPROPAGATION Algorithm** (`pp. 116–123`)
+  - **4.6.1** Convergence and Local Minima (`pp. 116–117`)
+  - **4.6.2** Representational Power of Feedforward Networks (`p. 117`)
+  - **4.6.3** Hypothesis Space Search and Inductive Bias (`p. 118`)
+  - **4.6.4** Hidden Layer Representations (`pp. 118–119`)
+  - **4.6.5** Generalization, Overfitting, and Stopping Criterion (`pp. 120–123`)
+- **4.7 An Illustrative Example: Face Recognition** (`pp. 124–128`)
+  - **4.7.1** The Task (`p. 124`)
+  - **4.7.2** Design Choices (`pp. 125–127`)
+  - **4.7.3** Learned Hidden Representations (`p. 128`)
+- **4.8 Advanced Topics in Artificial Neural Networks** (`pp. 129–133`)
+  - **4.8.1** Alternative Error Functions (`pp. 129–130`)
+  - **4.8.2** Alternative Error Minimization Procedures (`p. 131`)
+  - **4.8.3** Recurrent Networks (`pp. 131–132`)
+  - **4.8.4** Dynamically Modifying Network Structure (`p. 133`)
+- *4.9 Summary and Further Reading* (`pp. 134–135`)
+- **Chapter 4 Exercises** (`pp. 136–137`) *(unreadable in PDF)*
+- *References* (`pp. 138–139`)
 
-Chapter 12. Combining Inductive and Analytical Learning  - 346-378
-   - 12.1 Motivation - 346-348
-   - 12.2 Inductive-Analytical Approaches to Learning - 349-350
-   - 12.3 Using Prior Knowledge to Initialize the Hypothesis: KBANN - 351-356
-   - 12.4 Using Prior Knowledge to Alter the Search Objective: TangentProp and EBNN - 357-365
-   - 12.5 Using Prior Knowledge to Augment Search Operators: FOCL - 366-372
-   - 12.6 State of the Art - 373-373
-   - 12.7 Summary and Further Reading - 374-378
+---
 
-Chapter 13. Reinforcement Learning  - 379-421
-   - 13.1 Introduction - 379-380
-   - 13.2 The Learning Task - 381-384
-   - 13.3 Q Learning - 385-392
-   - 13.4 Nondeterministic Rewards and Actions - 393-394
-   - 13.5 Temporal Difference Learning - 395-396
-   - 13.6 Generalizing from Examples - 397-397
-   - 13.7 Relationship to Dynamic Programming - 398-398
-   - 13.8 Summary and Further Reading - 399-421
+## Chapter 5. Evaluating Hypotheses (`pp. 140–165`)
+- **5.1 Motivation** (`p. 140`)
+  - **5.1.1** Finite Sample Estimation & Hypothesis Evaluation (`p. 140`)
+- **5.2 Estimating Hypothesis Accuracy** (`pp. 141–143`)
+  - **5.2.1** Sample Error and True Error (`pp. 142–143`)
+  - **5.2.2** Confidence Intervals for Discrete-Valued Hypotheses (`p. 143`)
+- **5.3 Basics of Sampling Theory** (`pp. 144–153`)
+  - **5.3.1** Error Estimation and Estimating Binomial Proportions (`pp. 145–146`)
+  - **5.3.2** The Binomial Distribution (`pp. 147–147`)
+  - **5.3.3** Mean and Variance (`pp. 148–148`)
+  - **5.3.4** Estimators, Bias, and Variance (`pp. 149–149`)
+  - **5.3.5** Confidence Intervals (`pp. 150–152`)
+  - **5.3.6** Two-Sided and One-Sided Bounds (`p. 153`)
+- **5.4 A General Approach for Deriving Confidence Intervals** (`pp. 154–154`)
+  - **5.4.1** Central Limit Theorem (`p. 154`)
+- **5.5 Difference in Error of Two Hypotheses** (`pp. 155–156`)
+  - **5.5.1** Hypothesis Testing (`p. 156`)
+- **5.6 Comparing Learning Algorithms** (`pp. 157–161`)
+  - **5.6.1** Paired t Tests (`pp. 160–160`)
+  - **5.6.2** Practical Considerations (`p. 161`)
+- *5.7 Summary and Further Reading* (`pp. 162–163`)
+- **Chapter 5 Exercises** (`p. 164`) *(unreadable in PDF)*
+- *References* (`pp. 164–165`)
+
+---
+
+## Chapter 6. Bayesian Learning (`pp. 166–212`)
+- **6.1 Introduction** (`pp. 166–167`)
+  - **6.1.1** Features of Bayesian Learning Methods (`pp. 166–167`)
+- **6.2 Bayes Theorem** (`pp. 168–169`)
+  - **6.2.1** An Example (`pp. 169–169`)
+- **6.3 Bayes Theorem and Concept Learning** (`pp. 170–175`)
+  - **6.3.1** Brute-Force Bayes Concept Learning (`pp. 171–173`)
+  - **6.3.2** MAP Hypotheses and Consistent Learners (`pp. 174–175`)
+- **6.4 Maximum Likelihood and Least-Squared Error Hypotheses** (`pp. 176–178`)
+  - **6.4.1** Gaussian Noise & Equivalence of ML and Least Squares (`pp. 176–178`)
+- **6.5 Maximum Likelihood Hypotheses for Predicting Probabilities** (`pp. 179–182`)
+  - **6.5.1** Gradient Search to Maximize Likelihood in a Neural Net (`p. 182`)
+- **6.6 Minimum Description Length Principle** (`pp. 183–185`)
+  - **6.6.1** Information Theory & MDL Tradeoff (`pp. 183–185`)
+- **6.7 Bayes Optimal Classifier** (`pp. 186–187`)
+  - **6.7.1** Weighted Majority Vote over Hypothesis Space (`pp. 186–187`)
+- **6.8 Gibbs Algorithm** (`p. 188`)
+  - **6.8.1** Posterior Sampling Error Bound (`p. 188`)
+- **6.9 Naive Bayes Classifier** (`pp. 189–191`)
+  - **6.9.1** An Illustrative Example (`pp. 190–191`)
+- **6.10 An Example: Learning to Classify Text** (`pp. 192–195`)
+  - **6.10.1** Experimental Results (`pp. 194–195`)
+- **6.11 Bayesian Belief Networks** (`pp. 196–202`)
+  - **6.11.1** Conditional Independence (`p. 197`)
+  - **6.11.2** Representation (`pp. 198–198`)
+  - **6.11.3** Inference (`p. 199`)
+  - **6.11.4** Learning Bayesian Belief Networks (`p. 200`)
+  - **6.11.5** Gradient Ascent Training of Bayesian Networks (`pp. 200–201`)
+  - **6.11.6** Learning the Structure of Bayesian Networks (`p. 202`)
+- **6.12 The EM Algorithm** (`pp. 203–208`)
+  - **6.12.1** Estimating Means of k Gaussians (`pp. 203–205`)
+  - **6.12.2** General Statement of EM Algorithm (`p. 206`)
+  - **6.12.3** Derivation of the k Means Algorithm (`pp. 207–208`)
+- *6.13 Summary and Further Reading* (`p. 209`)
+- **Chapter 6 Exercises** (`pp. 210–210`) *(unreadable in PDF)*
+- *References* (`pp. 211–212`)
+
+---
+
+## Chapter 7. Computational Learning Theory (`pp. 213–241`)
+- **7.1 Introduction** (`pp. 213–214`)
+  - **7.1.1** Sample Complexity & Mistake Bounds Overview (`pp. 213–214`)
+- **7.2 Probably Learning an Approximately Correct Hypothesis** (`pp. 215–218`)
+  - **7.2.1** The Problem Setting (`p. 215`)
+  - **7.2.2** Error of a Hypothesis (`p. 216`)
+  - **7.2.3** PAC Learnability (`pp. 217–218`)
+- **7.3 Sample Complexity for Finite Hypothesis Spaces** (`pp. 219–225`)
+  - **7.3.1** Agnostic Learning and Inconsistent Hypotheses (`pp. 222–222`)
+  - **7.3.2** Conjunctions of Boolean Literals Are PAC-Learnable (`p. 223`)
+  - **7.3.3** PAC-Learnability of Other Concept Classes (`pp. 224–225`)
+- **7.4 Sample Complexity for Infinite Hypothesis Spaces** (`pp. 226–231`)
+  - **7.4.1** Shattering a Set of Instances (`p. 226`)
+  - **7.4.2** The Vapnik-Chervonenkis Dimension (`pp. 227–228`)
+  - **7.4.3** Sample Complexity and the VC Dimension (`p. 229`)
+  - **7.4.4** VC Dimension for Neural Networks (`pp. 230–231`)
+- **7.5 The Mistake Bound Model of Learning** (`pp. 232–234`)
+  - **7.5.1** Mistake Bound for the FIND-S Algorithm (`p. 232`)
+  - **7.5.2** Mistake Bound for the HALVING Algorithm (`p. 233`)
+  - **7.5.3** Optimal Mistake Bounds (`p. 234`)
+  - **7.5.4** WEIGHTED-MAJORITY Algorithm (`p. 234`)
+- *7.6 Summary and Further Reading* (`pp. 235–238`)
+- **Chapter 7 Exercises** (`pp. 239–240`) *(unreadable in PDF)*
+- *References* (`pp. 240–241`)
+
+---
+
+## Chapter 8. Instance-Based Learning (`pp. 242–260`)
+- **8.1 Introduction** (`p. 242`)
+  - **8.1.1** Lazy vs. Eager Generalization (`p. 242`)
+- **8.2 k-NEAREST NEIGHBOR LEARNING** (`pp. 243–247`)
+  - **8.2.1** Distance-Weighted Nearest Neighbor Algorithm (`p. 245`)
+  - **8.2.2** Remarks on k-NEAREST NEIGHBOR Algorithm (`pp. 246–247`)
+  - **8.2.3** A Note on Terminology (`p. 247`)
+- **8.3 Locally Weighted Regression** (`pp. 248–249`)
+  - **8.3.1** Locally Weighted Linear Regression (`p. 249`)
+  - **8.3.2** Remarks on Locally Weighted Regression (`p. 249`)
+- **8.4 Radial Basis Functions** (`pp. 250–251`)
+  - **8.4.1** Gaussian Kernel Networks (`pp. 250–251`)
+- **8.5 Case-Based Reasoning** (`pp. 252–255`)
+  - **8.5.1** Symbolic Relational Case Matching & Adaptation (`pp. 252–255`)
+- **8.6 Remarks on Lazy and Eager Learning** (`p. 256`)
+  - **8.6.1** Local vs. Global Approximation Tradeoffs (`p. 256`)
+- *8.7 Summary and Further Reading* (`pp. 257–258`)
+- **Chapter 8 Exercises** (`pp. 259–259`) *(unreadable in PDF)*
+- *References* (`pp. 259–260`)
+
+---
+
+## Chapter 9. Genetic Algorithms (`pp. 261–285`)
+- **9.1 Motivation** (`pp. 261–262`)
+  - **9.1.1** Evolutionary Search Inspiration (`pp. 261–262`)
+- **9.2 Genetic Algorithms** (`pp. 262–267`)
+  - **9.2.1** Representing Hypotheses (`pp. 264–264`)
+  - **9.2.2** Genetic Operators (`pp. 265–266`)
+  - **9.2.3** Fitness Function and Selection (`p. 267`)
+- **9.3 An Illustrative Example** (`pp. 268–270`)
+  - **9.3.1** Extensions (`p. 270`)
+- **9.4 Hypothesis Space Search** (`pp. 271–273`)
+  - **9.4.1** Population Evolution and the Schema Theorem (`pp. 272–273`)
+- **9.5 Genetic Programming** (`pp. 274–277`)
+  - **9.5.1** Representing Programs (`p. 274`)
+  - **9.5.2** Illustrative Example (`pp. 275–276`)
+  - **9.5.3** Remarks on Genetic Programming (`p. 277`)
+- **9.6 Models of Evolution and Learning** (`pp. 278–279`)
+  - **9.6.1** Lamarckian Evolution (`p. 278`)
+  - **9.6.2** Baldwin Effect (`p. 279`)
+- **9.7 Parallelizing Genetic Algorithms** (`p. 280`)
+  - **9.7.1** Coarse-Grained & Fine-Grained Parallel GAs (`p. 280`)
+- *9.8 Summary and Further Reading* (`pp. 280–281`)
+- **Chapter 9 Exercises** (`pp. 282–282`) *(unreadable in PDF)*
+- *References* (`pp. 282–285`)
+
+---
+
+## Chapter 10. Learning Sets of Rules (`pp. 286–318`)
+- **10.1 Introduction** (`p. 286`)
+  - **10.1.1** Propositional & First-Order Rule Learning (`p. 286`)
+- **10.2 Sequential Covering Algorithms** (`pp. 287–291`)
+  - **10.2.1** General to Specific Beam Search (`pp. 289–290`)
+  - **10.2.2** Variations (`p. 291`)
+- **10.3 Learning Rule Sets: Summary** (`pp. 292–294`)
+  - **10.3.1** Simultaneous vs. Sequential Covering & Pruning (`pp. 292–294`)
+- **10.4 Learning First-Order Rules** (`pp. 295–296`)
+  - **10.4.1** First-Order Horn Clauses (`p. 295`)
+  - **10.4.2** Terminology (`p. 296`)
+- **10.5 Learning Sets of First-Order Rules: FOIL** (`pp. 297–302`)
+  - **10.5.1** Generating Candidate Specializations in FOIL (`p. 299`)
+  - **10.5.2** Guiding the Search in FOIL (`pp. 300–301`)
+  - **10.5.3** Learning Recursive Rule Sets (`p. 302`)
+  - **10.5.4** Summary of FOIL (`p. 302`)
+- **10.6 Induction as Inverted Deduction** (`pp. 303–304`)
+  - **10.6.1** Inverse Entailment Formulation (`pp. 303–304`)
+- **10.7 Inverting Resolution** (`pp. 305–312`)
+  - **10.7.1** First-Order Resolution (`p. 308`)
+  - **10.7.2** Inverting Resolution: First-Order Case (`p. 309`)
+  - **10.7.3** Summary of Inverse Resolution (`p. 310`)
+  - **10.7.4** Generalization, theta-Subsumption, and Entailment (`p. 311`)
+  - **10.7.5** PROGOL (`p. 312`)
+- *10.8 Summary and Further Reading* (`pp. 313–314`)
+- **Chapter 10 Exercises** (`pp. 315–315`) *(unreadable in PDF)*
+- *References* (`pp. 316–318`)
+
+---
+
+## Chapter 11. Analytical Learning (`pp. 319–345`)
+- **11.1 Introduction** (`pp. 319–323`)
+  - **11.1.1** Inductive and Analytical Learning Problems (`pp. 322–323`)
+- **11.2 Learning with Perfect Domain Theories: PROLOG-EBG** (`pp. 324–330`)
+  - **11.2.1** An Illustrative Trace (`pp. 325–330`)
+- **11.3 Remarks on Explanation-Based Learning** (`pp. 331–336`)
+  - **11.3.1** Discovering New Features (`p. 332`)
+  - **11.3.2** Deductive Learning (`p. 333`)
+  - **11.3.3** Inductive Bias in Explanation-Based Learning (`p. 334`)
+  - **11.3.4** Knowledge Level Learning (`pp. 335–336`)
+- **11.4 Explanation-Based Learning of Search Control Knowledge** (`pp. 337–339`)
+  - **11.4.1** PRODIGY & SOAR Utility Problem (`pp. 337–339`)
+- *11.5 Summary and Further Reading* (`pp. 340–341`)
+- **Chapter 11 Exercises** (`p. 342`) *(unreadable in PDF)*
+- *References* (`pp. 343–345`)
+
+---
+
+## Chapter 12. Combining Inductive and Analytical Learning (`pp. 346–378`)
+- **12.1 Motivation** (`pp. 346–348`)
+  - **12.1.1** Synergistic Benefits of Data and Prior Domain Theory (`pp. 346–348`)
+- **12.2 Inductive-Analytical Approaches to Learning** (`pp. 349–351`)
+  - **12.2.1** The Learning Problem (`p. 349`)
+  - **12.2.2** Hypothesis Space Search (`pp. 350–351`)
+- **12.3 Using Prior Knowledge to Initialize the Hypothesis** (`pp. 352–357`)
+  - **12.3.1** The KBANN Algorithm (`p. 352`)
+  - **12.3.2** An Illustrative Example (`pp. 353–356`)
+  - **12.3.3** Remarks (`p. 357`)
+- **12.4 Using Prior Knowledge to Alter the Search Objective** (`pp. 358–368`)
+  - **12.4.1** The TANGENTPROP Algorithm (`p. 359`)
+  - **12.4.2** An Illustrative Example (`pp. 361–361`)
+  - **12.4.3** Remarks (`p. 362`)
+  - **12.4.4** The EBNN Algorithm (`pp. 363–366`)
+  - **12.4.5** Remarks (`pp. 367–368`)
+- **12.5 Using Prior Knowledge to Augment Search Operators** (`pp. 369–372`)
+  - **12.5.1** The FOCL Algorithm (`pp. 369–372`)
+  - **12.5.2** Remarks (`p. 372`)
+- **12.6 State of the Art** (`pp. 373–373`)
+  - **12.6.1** Open Problems in Theory-Guided Learning (`p. 373`)
+- *12.7 Summary and Further Reading* (`pp. 374–374`)
+- **Chapter 12 Exercises** (`p. 375`) *(unreadable in PDF)*
+- *References* (`pp. 376–378`)
+
+---
+
+## Chapter 13. Reinforcement Learning (`pp. 379–402`)
+- **13.1 Introduction** (`pp. 379–381`)
+  - **13.1.1** Delayed Reward Control Learning (`pp. 379–381`)
+- **13.2 The Learning Task** (`pp. 382–384`)
+  - **13.2.1** Markov Decision Processes & Discounted Cumulative Reward (`pp. 382–384`)
+- **13.3 Q Learning** (`pp. 385–392`)
+  - **13.3.1** The Q Function (`p. 386`)
+  - **13.3.2** An Algorithm for Learning Q (`pp. 386–387`)
+  - **13.3.3** An Illustrative Example (`pp. 388–388`)
+  - **13.3.4** Convergence (`pp. 389–390`)
+  - **13.3.5** Experimentation Strategies (`p. 391`)
+  - **13.3.6** Updating Sequence (`p. 392`)
+- **13.4 Nondeterministic Rewards and Actions** (`pp. 393–394`)
+  - **13.4.1** Stochastic Q-Learning Update Rule (`pp. 393–394`)
+- **13.5 Temporal Difference Learning** (`pp. 395–395`)
+  - **13.5.1** TD(0) and TD(lambda) (`p. 395`)
+- **13.6 Generalizing from Examples** (`pp. 396–396`)
+  - **13.6.1** Function Approximation in Reinforcement Learning (`p. 396`)
+- **13.7 Relationship to Dynamic Programming** (`pp. 397–397`)
+  - **13.7.1** Bellman Equations & Value Iteration (`p. 397`)
+- *13.8 Summary and Further Reading* (`pp. 398–399`)
+- **Chapter 13 Exercises** (`p. 400`) *(unreadable in PDF)*
+- *References* (`pp. 400–402`)
+
+---
+
+## Back Matter (`pp. 403–421`)
+- **Appendix: Notation** (`pp. 403–405`)
+- **Author Index** (`pp. 406–411`)
+- **Subject Index** (`pp. 412–420`)
+- **Back Cover** (`p. 421`)

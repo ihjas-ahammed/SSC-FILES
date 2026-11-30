@@ -1,193 +1,824 @@
-# Artificial Intelligence: A Modern Approach (4th Edition) - Stuart Russell, Peter Norvig
+# Artificial Intelligence: A Modern Approach (4th Edition) — Stuart Russell & Peter Norvig
 
-Chapter 1. Introduction  - 14-48
-   - 1.1 What Is AI? - 14-17
-   - 1.2 The Foundations of Artificial Intelligence - 18-29
-   - 1.3 The History of Artificial Intelligence - 30-39
-   - 1.4 The State of the Art - 40-43
-   - 1.5 Risks and Benefits of AI - 44-48
+> **PDF:** `Artificial Intelligence A Modern Approach (4th ed.) (Stuart Russell, Peter Norvig) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (1127 pages)  
+> **Scope:** 28 Chapters + 2 Appendices · 165 Sections · 467 Level-3 Subsections *(Note: AIMA 4th Ed. moved exercises to online supplemental material; see Appendix B.3, p. 1045)*  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter 2. Intelligent Agents  - 49-75
-   - 2.1 Agents and Environments - 49-51
-   - 2.2 Good Behavior: The Concept of Rationality - 52-54
-   - 2.3 The Nature of Environments - 55-59
-   - 2.4 The Structure of Agents - 60-75
+---
 
-Chapter 3. Solving Problems by Searching  - 76-122
-   - 3.1 Problem-Solving Agents - 76-78
-   - 3.2 Example Problems - 79-83
-   - 3.3 Search Algorithms - 84-88
-   - 3.4 Uninformed Search Strategies - 89-96
-   - 3.5 Informed (Heuristic) Search Strategies - 97-109
-   - 3.6 Heuristic Functions - 110-122
+## Front Matter (`pp. 1–13`)
+- **Preface & About the Authors** (`pp. 3–6`)
+- **Contents** (`pp. 7–13`)
 
-Chapter 4. Search in Complex Environments  - 123-158
-   - 4.1 Local Search and Optimization Problems - 123-131
-   - 4.2 Local Search in Continuous Spaces - 132-134
-   - 4.3 Search with Nondeterministic Actions - 135-138
-   - 4.4 Search in Partially Observable Environments - 139-146
-   - 4.5 Online Search Agents and Unknown Environments - 147-158
+---
 
-Chapter 5. Adversarial Search and Games  - 159-192
-   - 5.1 Game Theory - 159-160
-   - 5.2 Optimal Decisions in Games - 161-192
+## Chapter 1. Introduction (`pp. 14–48`)
+- **1.1 What Is AI?** (`pp. 14–18`)
+  - **1.1.1** Acting humanly: The Turing test approach (`p. 15`)
+  - **1.1.2** Thinking humanly: The cognitive modeling approach (`pp. 15–16`)
+  - **1.1.3** Thinking rationally: The “laws of thought” approach (`p. 16`)
+  - **1.1.4** Acting rationally: The rational agent approach (`pp. 16–17`)
+  - **1.1.5** Beneficial machines (`pp. 17–18`)
+- **1.2 The Foundations of Artificial Intelligence** (`pp. 18–30`)
+  - **1.2.1** Philosophy (`pp. 19–21`)
+  - **1.2.2** Mathematics (`pp. 21–22`)
+  - **1.2.3** Economics (`pp. 22–23`)
+  - **1.2.4** Neuroscience (`pp. 24–25`)
+  - **1.2.5** Psychology (`pp. 25–27`)
+  - **1.2.6** Computer engineering (`pp. 27–28`)
+  - **1.2.7** Control theory and cybernetics (`pp. 28–29`)
+  - **1.2.8** Linguistics (`pp. 29–30`)
+- **1.3 The History of Artificial Intelligence** (`pp. 30–40`)
+  - **1.3.1** The inception of artificial intelligence (1943–1956) (`pp. 30–31`)
+  - **1.3.2** Early enthusiasm, great expectations (1952–1969) (`pp. 31–34`)
+  - **1.3.3** A dose of reality (1966–1973) (`pp. 34–35`)
+  - **1.3.4** Expert systems (1969–1986) (`pp. 35–37`)
+  - **1.3.5** The return of neural networks (1986–present) (`p. 37`)
+  - **1.3.6** Probabilistic reasoning and machine learning (1987–present) (`pp. 37–38`)
+  - **1.3.7** Big data (2001–present) (`p. 39`)
+  - **1.3.8** Deep learning (2011–present) (`pp. 39–40`)
+- **1.4 The State of the Art** (`pp. 40–43`)
+  - **1.4.1** Vision, Speech, Games, Autonomous Vehicles & Robotics Milestones (`pp. 40–43`)
+- **1.5 Risks and Benefits of AI** (`pp. 44–47`)
+  - **1.5.1** AI Safety, Fairness, Accountability & Value Alignment (`pp. 44–47`)
+- *Summary* (`pp. 47–48`)
+- *Bibliographical and Historical Notes* (`p. 48`)
 
-Chapter 6. Constraint Satisfaction Problems  - 193-220
-   - 6.1 Defining Constraint Satisfaction Problems - 193-197
-   - 6.2 Constraint Propagation: Inference in CSPs - 198-203
-   - 6.3 Backtracking Search for CSPs - 204-209
-   - 6.4 Local Search for CSPs - 210-211
-   - 6.5 The Structure of Problems - 212-220
+---
 
-Chapter 7. Logical Agents  - 221-263
-   - 7.1 Knowledge-Based Agents - 222-222
-   - 7.2 The Wumpus World - 223-226
-   - 7.3 Logic - 227-229
-   - 7.4 Propositional Logic: A Very Simple Logic - 230-234
-   - 7.5 Propositional Theorem Proving - 235-244
-   - 7.6 Effective Propositional Model Checking - 245-249
-   - 7.7 Agents Based on Propositional Logic - 250-263
+## Chapter 2. Intelligent Agents (`pp. 49–75`)
+- **2.1 Agents and Environments** (`pp. 49–51`)
+  - **2.1.1** Agents, Sensors, Actuators, Percepts & Agent Functions (`pp. 49–51`)
+- **2.2 Good Behavior: The Concept of Rationality** (`pp. 52–55`)
+  - **2.2.1** Performance measures (`p. 52`)
+  - **2.2.2** Rationality (`p. 53`)
+  - **2.2.3** Omniscience, learning, and autonomy (`pp. 53–55`)
+- **2.3 The Nature of Environments** (`pp. 55–60`)
+  - **2.3.1** Specifying the task environment (`pp. 55–56`)
+  - **2.3.2** Properties of task environments (`pp. 56–60`)
+- **2.4 The Structure of Agents** (`pp. 60–73`)
+  - **2.4.1** Agent programs (`pp. 61–62`)
+  - **2.4.2** Simple reflex agents (`pp. 62–64`)
+  - **2.4.3** Model-based reflex agents (`pp. 64–66`)
+  - **2.4.4** Goal-based agents (`pp. 66–67`)
+  - **2.4.5** Utility-based agents (`pp. 67–69`)
+  - **2.4.6** Learning agents (`pp. 69–71`)
+  - **2.4.7** How the components of agent programs work (`pp. 71–73`)
+- *Summary* (`p. 73`)
+- *Bibliographical and Historical Notes* (`pp. 73–75`)
 
-Chapter 8. First-Order Logic  - 264-292
-   - 8.1 Representation Revisited - 264-268
-   - 8.2 Syntax and Semantics of First-Order Logic - 269-277
-   - 8.3 Using First-Order Logic - 278-283
-   - 8.4 Knowledge Engineering in First-Order Logic - 284-292
+---
 
-Chapter 9. Inference in First-Order Logic  - 293-326
-   - 9.2 Unification and First-Order Inference - 295-298
-   - 9.3 Forward Chaining - 299-305
-   - 9.4 Backward Chaining - 306-310
-   - 9.5 Resolution - 311-326
+## Chapter 3. Solving Problems by Searching (`pp. 76–122`)
+- **3.1 Problem-Solving Agents** (`pp. 76–79`)
+  - **3.1.1** Search problems and solutions (`p. 78`)
+  - **3.1.2** Formulating problems (`p. 79`)
+- **3.2 Example Problems** (`pp. 79–83`)
+  - **3.2.1** Standardized problems (`pp. 79–82`)
+  - **3.2.2** Real-world problems (`pp. 82–83`)
+- **3.3 Search Algorithms** (`pp. 84–89`)
+  - **3.3.1** Best-first search (`p. 86`)
+  - **3.3.2** Search data structures (`pp. 86–87`)
+  - **3.3.3** Redundant paths (`pp. 87–88`)
+  - **3.3.4** Measuring problem-solving performance (`pp. 88–89`)
+- **3.4 Uninformed Search Strategies** (`pp. 89–97`)
+  - **3.4.1** Breadth-first search (`pp. 89–90`)
+  - **3.4.2** Dijkstra’s algorithm or uniform-cost search (`pp. 90–91`)
+  - **3.4.3** Depth-first search and the problem of memory (`pp. 91–93`)
+  - **3.4.4** Depth-limited and iterative deepening search (`pp. 93–95`)
+  - **3.4.5** Bidirectional search (`pp. 95–97`)
+  - **3.4.6** Comparing uninformed search algorithms (`p. 97`)
+- **3.5 Informed (Heuristic) Search Strategies** (`pp. 97–110`)
+  - **3.5.1** Greedy best-first search (`p. 98`)
+  - **3.5.2** A*search (`pp. 98–102`)
+  - **3.5.3** Search contours (`pp. 102–103`)
+  - **3.5.4** Satisficing search: Inadmissible heuristics and weighted A* (`pp. 103–105`)
+  - **3.5.5** Memory-bounded search (`pp. 105–108`)
+  - **3.5.6** Bidirectional heuristic search (`pp. 109–110`)
+- **3.6 Heuristic Functions** (`pp. 110–117`)
+  - **3.6.1** The effect of heuristic accuracy on performance (`pp. 111–112`)
+  - **3.6.2** Generating heuristics from relaxed problems (`pp. 112–113`)
+  - **3.6.3** Generating heuristics from subproblems: Pattern databases (`pp. 113–115`)
+  - **3.6.4** Generating heuristics with landmarks (`pp. 115–116`)
+  - **3.6.5** Learning to search better (`pp. 116–117`)
+  - **3.6.6** Learning heuristics from experience (`p. 117`)
+- *Summary* (`pp. 117–119`)
+- *Bibliographical and Historical Notes* (`pp. 119–122`)
 
-Chapter 10. Knowledge Representation  - 327-356
-   - 10.1 Ontological Engineering - 327-329
-   - 10.2 Categories and Objects - 330-334
-   - 10.3 Events - 335-338
-   - 10.4 Mental Objects and Modal Logic - 339-341
-   - 10.5 Reasoning Systems for Categories - 342-345
-   - 10.6 Reasoning with Default Information - 346-356
+---
 
-Chapter 11. Automated Planning  - 357-397
-   - 11.1 Definition of Classical Planning - 357-360
-   - 11.2 Algorithms for Classical Planning - 361-365
-   - 11.3 Heuristics for Planning - 366-368
-   - 11.4 Hierarchical Planning - 369-377
-   - 11.5 Planning and Acting in Nondeterministic Domains - 378-386
-   - 11.6 Time, Schedules, and Resources - 387-390
-   - 11.7 Analysis of Planning Approaches - 391-397
+## Chapter 4. Search in Complex Environments (`pp. 123–158`)
+- **4.1 Local Search and Optimization Problems** (`pp. 123–132`)
+  - **4.1.1** Hill-climbing search (`pp. 124–127`)
+  - **4.1.2** Simulated annealing (`pp. 127–128`)
+  - **4.1.3** Local beam search (`p. 128`)
+  - **4.1.4** Evolutionary algorithms (`pp. 128–132`)
+- **4.2 Local Search in Continuous Spaces** (`pp. 132–135`)
+  - **4.2.1** Empirical Gradient Descent, Line Search & Newton-Raphson in R^n (`pp. 132–135`)
+- **4.3 Search with Nondeterministic Actions** (`pp. 135–139`)
+  - **4.3.1** The erratic vacuum world (`pp. 135–136`)
+  - **4.3.2** AND–OR search trees (`pp. 136–138`)
+  - **4.3.3** Try, try again (`pp. 138–139`)
+- **4.4 Search in Partially Observable Environments** (`pp. 139–147`)
+  - **4.4.1** Searching with no observation (`pp. 139–142`)
+  - **4.4.2** Searching in partially observable environments (`pp. 143–144`)
+  - **4.4.3** Solving partially observable problems (`p. 145`)
+  - **4.4.4** An agent for partially observable environments (`pp. 145–147`)
+- **4.5 Online Search Agents and Unknown Environments** (`pp. 147–154`)
+  - **4.5.1** Online search problems (`pp. 148–150`)
+  - **4.5.2** Online search agents (`pp. 150–151`)
+  - **4.5.3** Online local search (`pp. 151–153`)
+  - **4.5.4** Learning in online search (`pp. 153–154`)
+- *Summary* (`p. 154`)
+- *Bibliographical and Historical Notes* (`pp. 155–158`)
 
-Chapter 12. Quantifying Uncertainty  - 398-424
-   - 12.1 Acting under Uncertainty - 398-400
-   - 12.2 Basic Probability Notation - 401-407
-   - 12.3 Inference Using Full Joint Distributions - 408-409
-   - 12.4 Independence - 410-411
-   - 12.5 Bayes Rule and Its Use - 412-414
-   - 12.6 Naive Bayes Models - 415-416
-   - 12.7 The Wumpus World Revisited - 417-424
+---
 
-Chapter 13. Probabilistic Reasoning  - 425-473
-   - 13.1 Representing Knowledge in an Uncertain Domain - 425-426
-   - 13.2 The Semantics of Bayesian Networks - 427-439
-   - 13.3 Exact Inference in Bayesian Networks - 440-447
-   - 13.4 Approximate Inference for Bayesian Networks - 448-461
-   - 13.5 Causal Networks - 462-473
+## Chapter 5. Adversarial Search and Games (`pp. 159–192`)
+- **5.1 Game Theory** (`pp. 159–161`)
+  - **5.1.1** Two-player zero-sum games (`pp. 160–161`)
+- **5.2 Optimal Decisions in Games** (`pp. 161–168`)
+  - **5.2.1** The minimax search algorithm (`pp. 162–164`)
+  - **5.2.2** Optimal decisions in multiplayer games (`pp. 164–165`)
+  - **5.2.3** Alpha–Beta Pruning (`pp. 165–166`)
+  - **5.2.4** Move ordering (`pp. 166–168`)
+- **5.3 Heuristic Alpha–Beta Tree Search** (`pp. 169–174`)
+  - **5.3.1** Evaluation functions (`pp. 169–170`)
+  - **5.3.2** Cutting off search (`pp. 171–172`)
+  - **5.3.3** Forward pruning (`pp. 172–173`)
+  - **5.3.4** Search versus lookup (`pp. 173–174`)
+- **5.4 Monte Carlo Tree Search** (`pp. 174–177`)
+  - **5.4.1** UCB Selection, Rollout Policy & Backpropagation in MCTS (`pp. 174–177`)
+- **5.5 Stochastic Games** (`pp. 177–181`)
+  - **5.5.1** Evaluation functions for games of chance (`pp. 179–181`)
+- **5.6 Partially Observable Games** (`pp. 181–186`)
+  - **5.6.1** Kriegspiel: Partially observable chess (`pp. 181–184`)
+  - **5.6.2** Card games (`pp. 184–186`)
+- **5.7 Limitations of Game Search Algorithms** (`pp. 186–187`)
+  - **5.7.1** Horizon Effect, Forward Pruning & Computational Limits in Games (`pp. 186–187`)
+- *Summary* (`pp. 187–188`)
+- *Bibliographical and Historical Notes* (`pp. 188–192`)
 
-Chapter 14. Probabilistic Reasoning over Time  - 474-512
-   - 14.1 Time and Uncertainty - 474-477
-   - 14.2 Inference in Temporal Models - 478-512
+---
 
-Chapter 15. Probabilistic Programming  - 513-540
-   - 15.1 Relational Probability Models - 514-519
-   - 15.2 Open-Universe Probability Models - 520-526
-   - 15.3 Keeping Track of a Complex World - 527-531
-   - 15.4 Programs as Probability Models - 532-540
+## Chapter 6. Constraint Satisfaction Problems (`pp. 193–220`)
+- **6.1 Defining Constraint Satisfaction Problems** (`pp. 193–198`)
+  - **6.1.1** Example problem: Map coloring (`pp. 194–195`)
+  - **6.1.2** Example problem: Job-shop scheduling (`pp. 195–196`)
+  - **6.1.3** Variations on the CSP formalism (`pp. 196–198`)
+- **6.2 Constraint Propagation: Inference in CSPs** (`pp. 198–204`)
+  - **6.2.1** Node consistency (`p. 199`)
+  - **6.2.2** Arc consistency (`pp. 199–200`)
+  - **6.2.3** Path consistency (`pp. 200–201`)
+  - **6.2.4** K-consistency (`p. 201`)
+  - **6.2.5** Global constraints (`pp. 201–202`)
+  - **6.2.6** Sudoku (`pp. 202–204`)
+- **6.3 Backtracking Search for CSPs** (`pp. 204–210`)
+  - **6.3.1** Variable and value ordering (`pp. 206–207`)
+  - **6.3.2** Interleaving search and inference (`pp. 207–208`)
+  - **6.3.3** Intelligent backtracking: Looking backward (`pp. 208–209`)
+  - **6.3.4** Constraint learning (`pp. 209–210`)
+- **6.4 Local Search for CSPs** (`pp. 210–212`)
+  - **6.4.1** Min-Conflicts Heuristic for Local Search in CSPs (`pp. 210–212`)
+- **6.5 The Structure of Problems** (`pp. 212–216`)
+  - **6.5.1** Cutset conditioning (`pp. 213–214`)
+  - **6.5.2** Tree decomposition (`pp. 214–216`)
+  - **6.5.3** Value symmetry (`p. 216`)
+- *Summary* (`pp. 216–217`)
+- *Bibliographical and Historical Notes* (`pp. 217–220`)
 
-Chapter 16. Making Simple Decisions  - 541-574
-   - 16.1 Combining Beliefs and Desires under Uncertainty - 541-541
-   - 16.2 The Basis of Utility Theory - 542-544
-   - 16.3 Utility Functions - 545-552
-   - 16.4 Multiattribute Utility Functions - 553-556
-   - 16.5 Decision Networks - 557-559
-   - 16.6 The Value of Information - 560-565
-   - 16.7 Unknown Preferences - 566-574
+---
 
-Chapter 17. Making Complex Decisions  - 575-611
-   - 17.1 Sequential Decision Problems - 575-584
-   - 17.2 Algorithms for MDPs - 585-593
-   - 17.3 Bandit Problems - 594-600
-   - 17.4 Partially Observable MDPs - 601-602
-   - 17.5 Algorithms for Solving POMDPs - 603-611
+## Chapter 7. Logical Agents (`pp. 221–263`)
+- **7.1 Knowledge-Based Agents** (`pp. 222–223`)
+  - **7.1.1** TELL/ASK Interface & Knowledge-Based Agent Loop (`pp. 222–223`)
+- **7.2 The Wumpus World** (`pp. 223–226`)
+  - **7.2.1** PEAS Description & Logic in the Wumpus World (`pp. 223–226`)
+- **7.3 Logic** (`pp. 227–230`)
+  - **7.3.1** Syntax, Semantics, Models, Entailment & Soundness/Completeness (`pp. 227–230`)
+- **7.4 Propositional Logic: A Very Simple Logic** (`pp. 230–235`)
+  - **7.4.1** Syntax (`pp. 230–231`)
+  - **7.4.2** Semantics (`pp. 231–233`)
+  - **7.4.3** A simple knowledge base (`p. 233`)
+  - **7.4.4** A simple inference procedure (`pp. 233–235`)
+- **7.5 Propositional Theorem Proving** (`pp. 235–245`)
+  - **7.5.1** Inference and proofs (`pp. 236–238`)
+  - **7.5.2** Proof by resolution (`pp. 238–242`)
+  - **7.5.3** Horn clauses and definite clauses (`pp. 242–243`)
+  - **7.5.4** Forward and backward chaining (`pp. 243–245`)
+- **7.6 Effective Propositional Model Checking** (`pp. 245–250`)
+  - **7.6.1** A complete backtracking algorithm (`pp. 246–248`)
+  - **7.6.2** Local search algorithms (`pp. 248–249`)
+  - **7.6.3** The landscape of random SAT problems (`pp. 249–250`)
+- **7.7 Agents Based on Propositional Logic** (`pp. 250–259`)
+  - **7.7.1** The current state of the world (`pp. 250–254`)
+  - **7.7.2** A hybrid agent (`p. 254`)
+  - **7.7.3** Logical state estimation (`pp. 254–257`)
+  - **7.7.4** Making plans by propositional inference (`pp. 257–259`)
+- *Summary* (`pp. 259–260`)
+- *Bibliographical and Historical Notes* (`pp. 260–263`)
 
-Chapter 18. Multiagent Decision Making  - 612-663
-   - 18.1 Properties of Multiagent Environments - 612-617
-   - 18.2 Non-Cooperative Game Theory - 618-638
-   - 18.3 Cooperative Game Theory - 639-644
-   - 18.4 Making Collective Decisions - 645-663
+---
 
-Chapter 19. Learning from Examples  - 664-733
-   - 19.1 Forms of Learning - 664-733
+## Chapter 8. First-Order Logic (`pp. 264–292`)
+- **8.1 Representation Revisited** (`pp. 264–269`)
+  - **8.1.1** The language of thought (`pp. 265–266`)
+  - **8.1.2** Combining the best of formal and natural languages (`pp. 267–269`)
+- **8.2 Syntax and Semantics of First-Order Logic** (`pp. 269–278`)
+  - **8.2.1** Models for first-order logic (`pp. 269–270`)
+  - **8.2.2** Symbols and interpretations (`pp. 270–272`)
+  - **8.2.3** Terms (`pp. 272–273`)
+  - **8.2.4** Atomic sentences (`p. 273`)
+  - **8.2.5** Complex sentences (`p. 273`)
+  - **8.2.6** Quantifiers (`pp. 273–276`)
+  - **8.2.7** Equality (`p. 277`)
+  - **8.2.8** Database semantics (`pp. 277–278`)
+- **8.3 Using First-Order Logic** (`pp. 278–284`)
+  - **8.3.1** Assertions and queries in first-order logic (`pp. 278–279`)
+  - **8.3.2** The kinship domain (`pp. 279–281`)
+  - **8.3.3** Numbers, sets, and lists (`pp. 281–282`)
+  - **8.3.4** The wumpus world (`pp. 283–284`)
+- **8.4 Knowledge Engineering in First-Order Logic** (`pp. 284–290`)
+  - **8.4.1** The knowledge engineering process (`pp. 285–286`)
+  - **8.4.2** The electronic circuits domain (`pp. 286–290`)
+- *Summary* (`p. 290`)
+- *Bibliographical and Historical Notes* (`pp. 291–292`)
 
-Chapter 20. Learning Probabilistic Models  - 734-762
-   - 20.1 Statistical Learning - 734-736
-   - 20.2 Learning with Complete Data - 737-749
-   - 20.3 Learning with Hidden Variables: The EM Algorithm - 750-762
+---
 
-Chapter 21. Deep Learning  - 763-801
-   - 21.1 Simple Feedforward Networks - 764-768
-   - 21.2 Computation Graphs for Deep Learning - 769-772
-   - 21.3 Convolutional Networks - 773-777
-   - 21.4 Learning Algorithms - 778-780
-   - 21.5 Generalization - 781-784
-   - 21.6 Recurrent Neural Networks - 785-787
-   - 21.7 Unsupervised Learning and Transfer Learning - 788-794
-   - 21.8 Applications - 795-801
+## Chapter 9. Inference in First-Order Logic (`pp. 293–326`)
+- **9.1 Propositional vs. First-Order Inference** (`pp. 293–295`)
+  - **9.1.1** Reduction to propositional inference (`pp. 294–295`)
+- **9.2 Unification and First-Order Inference** (`pp. 295–299`)
+  - **9.2.1** Unification (`pp. 296–297`)
+  - **9.2.2** Storage and retrieval (`pp. 297–299`)
+- **9.3 Forward Chaining** (`pp. 299–306`)
+  - **9.3.1** First-order definite clauses (`pp. 299–300`)
+  - **9.3.2** A simple forward-chaining algorithm (`pp. 300–302`)
+  - **9.3.3** Efficient forward chaining (`pp. 302–306`)
+- **9.4 Backward Chaining** (`pp. 306–311`)
+  - **9.4.1** A backward-chaining algorithm (`pp. 306–307`)
+  - **9.4.2** Logic programming (`pp. 307–308`)
+  - **9.4.3** Redundant inference and infinite loops (`pp. 308–310`)
+  - **9.4.4** Database semantics of Prolog (`p. 310`)
+  - **9.4.5** Constraint logic programming (`p. 311`)
+- **9.5 Resolution** (`pp. 311–322`)
+  - **9.5.1** Conjunctive normal form for first-order logic (`pp. 312–313`)
+  - **9.5.2** The resolution inference rule (`pp. 313–314`)
+  - **9.5.3** Example proofs (`pp. 314–316`)
+  - **9.5.4** Completeness of resolution (`pp. 316–319`)
+  - **9.5.5** Equality (`pp. 319–320`)
+  - **9.5.6** Resolution strategies (`pp. 321–322`)
+- *Summary* (`pp. 322–323`)
+- *Bibliographical and Historical Notes* (`pp. 323–326`)
 
-Chapter 22. Reinforcement Learning  - 802-835
-   - 22.1 Learning from Rewards - 802-803
-   - 22.2 Passive Reinforcement Learning - 804-809
-   - 22.3 Active Reinforcement Learning - 810-815
-   - 22.4 Generalization in Reinforcement Learning - 816-822
-   - 22.5 Policy Search - 823-824
-   - 22.6 Apprenticeship and Inverse Reinforcement Learning - 825-827
-   - 22.7 Applications of Reinforcement Learning - 828-835
+---
 
-Chapter 23. Natural Language Processing  - 836-868
-   - 23.1 Language Models - 836-845
-   - 23.2 Grammar - 846-868
+## Chapter 10. Knowledge Representation (`pp. 327–356`)
+- **10.1 Ontological Engineering** (`pp. 327–329`)
+  - **10.1.1** Upper Ontology, Categories, Measures & Composite Objects (`pp. 327–329`)
+- **10.2 Categories and Objects** (`pp. 330–335`)
+  - **10.2.1** Physical composition (`pp. 331–332`)
+  - **10.2.2** Measurements (`pp. 332–334`)
+  - **10.2.3** Objects: Things and stuff (`pp. 334–335`)
+- **10.3 Events** (`pp. 335–339`)
+  - **10.3.1** Time (`pp. 337–338`)
+  - **10.3.2** Fluents and objects (`pp. 338–339`)
+- **10.4 Mental Objects and Modal Logic** (`pp. 339–341`)
+  - **10.4.1** Other modal logics (`p. 341`)
+- **10.5 Reasoning Systems for Categories** (`pp. 342–346`)
+  - **10.5.1** Semantic networks (`pp. 342–344`)
+  - **10.5.2** Description logics (`pp. 344–346`)
+- **10.6 Reasoning with Default Information** (`pp. 346–350`)
+  - **10.6.1** Circumscription and default logic (`pp. 346–348`)
+  - **10.6.2** Truth maintenance systems (`pp. 348–350`)
+- *Summary* (`pp. 350–351`)
+- *Bibliographical and Historical Notes* (`pp. 351–356`)
 
-Chapter 24. Deep Learning for Natural Language Processing  - 869-893
-   - 24.1 Word Embeddings - 869-872
-   - 24.2 Recurrent Neural Networks for NLP - 873-876
-   - 24.3 Sequence-to-Sequence Models - 877-880
-   - 24.4 The Transformer Architecture - 881-883
-   - 24.5 Pretraining and Transfer Learning - 884-887
-   - 24.6 State of the art - 888-893
+---
 
-Chapter 25. Computer Vision  - 894-937
-   - 25.1 Introduction - 894-894
-   - 25.2 Image Formation - 895-900
-   - 25.3 Simple Image Features - 901-907
-   - 25.4 Classifying Images - 908-911
-   - 25.5 Detecting Objects - 912-913
-   - 25.6 The 3D World - 914-918
-   - 25.7 Using Computer Vision - 919-937
+## Chapter 11. Automated Planning (`pp. 357–397`)
+- **11.1 Definition of Classical Planning** (`pp. 357–361`)
+  - **11.1.1** Example domain: Air cargo transport (`pp. 358–359`)
+  - **11.1.2** Example domain: The spare tire problem (`p. 359`)
+  - **11.1.3** Example domain: The blocks world (`pp. 359–361`)
+- **11.2 Algorithms for Classical Planning** (`pp. 361–365`)
+  - **11.2.1** Forward state-space search for planning (`pp. 361–363`)
+  - **11.2.2** Backward search for planning (`pp. 363–364`)
+  - **11.2.3** Planning as Boolean satisfiability (`p. 364`)
+  - **11.2.4** Other classical planning approaches (`p. 365`)
+- **11.3 Heuristics for Planning** (`pp. 366–369`)
+  - **11.3.1** Domain-independent pruning (`pp. 367–368`)
+  - **11.3.2** State abstraction in planning (`pp. 368–369`)
+- **11.4 Hierarchical Planning** (`pp. 369–378`)
+  - **11.4.1** High-level actions (`pp. 370–371`)
+  - **11.4.2** Searching for primitive solutions (`pp. 371–373`)
+  - **11.4.3** Searching for abstract solutions (`pp. 373–378`)
+- **11.5 Planning and Acting in Nondeterministic Domains** (`pp. 378–387`)
+  - **11.5.1** Sensorless planning (`pp. 380–383`)
+  - **11.5.2** Contingent planning (`pp. 383–384`)
+  - **11.5.3** Online planning (`pp. 384–387`)
+- **11.6 Time, Schedules, and Resources** (`pp. 387–391`)
+  - **11.6.1** Representing temporal and resource constraints (`pp. 388–389`)
+  - **11.6.2** Solving scheduling problems (`pp. 389–391`)
+- **11.7 Analysis of Planning Approaches** (`pp. 391–392`)
+  - **11.7.1** Complexity & Expressiveness Tradeoffs in Automated Planning (`pp. 391–392`)
+- *Summary* (`pp. 392–393`)
+- *Bibliographical and Historical Notes* (`pp. 393–397`)
 
-Chapter 26. Robotics  - 938-993
-   - 26.1 Robots - 938-938
-   - 26.2 Robot Hardware - 939-942
-   - 26.3 What kind of problem is robotics solving? - 943-943
-   - 26.4 Robotic Perception - 944-950
-   - 26.5 Planning and Control - 951-968
-   - 26.6 Planning Uncertain Movements - 969-970
-   - 26.7 Reinforcement Learning in Robotics - 971-973
-   - 26.8 Humans and Robots - 974-980
-   - 26.9 Alternative Robotic Frameworks - 981-983
-   - 26.10 Application Domains - 984-993
+---
 
-Chapter 27. Philosophy, Ethics, and Safety of AI  - 994-1024
-   - 27.1 The Limits of AI - 994-1024
+## Chapter 12. Quantifying Uncertainty (`pp. 398–424`)
+- **12.1 Acting under Uncertainty** (`pp. 398–401`)
+  - **12.1.1** Summarizing uncertainty (`pp. 399–400`)
+  - **12.1.2** Uncertainty and rational decisions (`pp. 400–401`)
+- **12.2 Basic Probability Notation** (`pp. 401–408`)
+  - **12.2.1** What probabilities are about (`pp. 401–403`)
+  - **12.2.2** The language of propositions in probability assertions (`pp. 403–406`)
+  - **12.2.3** Probability axioms and their reasonableness (`pp. 406–408`)
+- **12.3 Inference Using Full Joint Distributions** (`pp. 408–410`)
+  - **12.3.1** Full Joint Probability Distribution Inference & Marginalization (`pp. 408–410`)
+- **12.4 Independence** (`pp. 410–412`)
+  - **12.4.1** Marginal & Conditional Independence Assumptions (`pp. 410–412`)
+- **12.5 Bayes’ Rule and Its Use** (`pp. 412–415`)
+  - **12.5.1** Applying Bayes’ rule: The simple case (`pp. 412–413`)
+  - **12.5.2** Using Bayes’ rule: Combining evidence (`pp. 413–415`)
+- **12.6 Naive Bayes Models** (`pp. 415–417`)
+  - **12.6.1** Text classification with naive Bayes (`pp. 416–417`)
+- **12.7 The Wumpus World Revisited** (`pp. 417–420`)
+  - **12.7.1** Probabilistic Wumpus World Inference (`pp. 417–420`)
+- *Summary* (`pp. 420–421`)
+- *Bibliographical and Historical Notes* (`pp. 421–424`)
 
-Chapter 28. The Future of AI  - 1025-1127
-   - 28.1 AI Components - 1025-1030
-   - 28.2 AI Architectures - 1031-1127
+---
+
+## Chapter 13. Probabilistic Reasoning (`pp. 425–473`)
+- **13.1 Representing Knowledge in an Uncertain Domain** (`pp. 425–427`)
+  - **13.1.1** Uncertainty, Qualification Problem & Bayesian Knowledge Representation (`pp. 425–427`)
+- **13.2 The Semantics of Bayesian Networks** (`pp. 427–440`)
+  - **13.2.1** Conditional independence relations in Bayesian networks (`pp. 431–433`)
+  - **13.2.2** Efficient Representation of Conditional Distributions (`pp. 433–434`)
+  - **13.2.3** Bayesian nets with continuous variables (`pp. 435–437`)
+  - **13.2.4** Case study: Car insurance (`pp. 437–440`)
+- **13.3 Exact Inference in Bayesian Networks** (`pp. 440–448`)
+  - **13.3.1** Inference by enumeration (`pp. 440–442`)
+  - **13.3.2** The variable elimination algorithm (`pp. 443–446`)
+  - **13.3.3** The complexity of exact inference (`pp. 446–447`)
+  - **13.3.4** Clustering algorithms (`pp. 447–448`)
+- **13.4 Approximate Inference for Bayesian Networks** (`pp. 448–462`)
+  - **13.4.1** Direct sampling methods (`pp. 449–454`)
+  - **13.4.2** Inference by Markov chain simulation (`pp. 454–461`)
+  - **13.4.3** Compiling approximate inference (`pp. 461–462`)
+- **13.5 Causal Networks** (`pp. 462–466`)
+  - **13.5.1** Representing actions: The do-operator (`pp. 464–466`)
+  - **13.5.2** The back-door criterion (`p. 466`)
+- *Summary* (`pp. 466–467`)
+- *Bibliographical and Historical Notes* (`pp. 467–473`)
+
+---
+
+## Chapter 14. Probabilistic Reasoning over Time (`pp. 474–512`)
+- **14.1 Time and Uncertainty** (`pp. 474–478`)
+  - **14.1.1** States and observations (`pp. 475–476`)
+  - **14.1.2** Transition and sensor models (`pp. 476–478`)
+- **14.2 Inference in Temporal Models** (`pp. 478–486`)
+  - **14.2.1** Filtering and prediction (`pp. 479–481`)
+  - **14.2.2** Smoothing (`pp. 481–484`)
+  - **14.2.3** Finding the most likely sequence (`pp. 484–486`)
+- **14.3 Hidden Markov Models** (`pp. 486–491`)
+  - **14.3.1** Simplified matrix algorithms (`pp. 487–489`)
+  - **14.3.2** Hidden Markov model example: Localization (`pp. 489–491`)
+- **14.4 Kalman Filters** (`pp. 492–498`)
+  - **14.4.1** Updating Gaussian distributions (`pp. 492–493`)
+  - **14.4.2** A simple one-dimensional example (`pp. 493–495`)
+  - **14.4.3** The general case (`pp. 495–496`)
+  - **14.4.4** Applicability of Kalman filtering (`pp. 496–498`)
+- **14.5 Dynamic Bayesian Networks** (`pp. 498–509`)
+  - **14.5.1** Constructing DBNs (`pp. 499–502`)
+  - **14.5.2** Exact inference in DBNs (`pp. 502–504`)
+  - **14.5.3** Approximate inference in DBNs (`pp. 504–509`)
+- *Summary* (`pp. 509–510`)
+- *Bibliographical and Historical Notes* (`pp. 510–512`)
+
+---
+
+## Chapter 15. Probabilistic Programming (`pp. 513–540`)
+- **15.1 Relational Probability Models** (`pp. 514–520`)
+  - **15.1.1** Syntax and semantics (`pp. 515–518`)
+  - **15.1.2** Example: Rating player skill levels (`pp. 518–519`)
+  - **15.1.3** Inference in relational probability models (`pp. 519–520`)
+- **15.2 Open-Universe Probability Models** (`pp. 520–527`)
+  - **15.2.1** Syntax and semantics (`pp. 521–523`)
+  - **15.2.2** Inference in open-universe probability models (`pp. 523–524`)
+  - **15.2.3** Examples (`pp. 524–527`)
+- **15.3 Keeping Track of a Complex World** (`pp. 527–532`)
+  - **15.3.1** Example: Multitarget tracking (`pp. 528–531`)
+  - **15.3.2** Example: Traffic monitoring (`pp. 531–532`)
+- **15.4 Programs as Probability Models** (`pp. 532–536`)
+  - **15.4.1** Example: Reading text (`pp. 532–533`)
+  - **15.4.2** Syntax and semantics (`pp. 533–534`)
+  - **15.4.3** Inference results (`p. 535`)
+  - **15.4.4** Improving the generative program to incorporate a Markov model (`p. 535`)
+  - **15.4.5** Inference in generative programs (`pp. 535–536`)
+- *Summary* (`pp. 536–537`)
+- *Bibliographical and Historical Notes* (`pp. 537–540`)
+
+---
+
+## Chapter 16. Making Simple Decisions (`pp. 541–574`)
+- **16.1 Combining Beliefs and Desires under Uncertainty** (`pp. 541–542`)
+  - **16.1.1** Maximum Expected Utility (MEU) Principle (`pp. 541–542`)
+- **16.2 The Basis of Utility Theory** (`pp. 542–545`)
+  - **16.2.1** Constraints on rational preferences (`pp. 543–544`)
+  - **16.2.2** Rational preferences lead to utility (`pp. 544–545`)
+- **16.3 Utility Functions** (`pp. 545–552`)
+  - **16.3.1** Utility assessment and utility scales (`pp. 546–547`)
+  - **16.3.2** The utility of money (`pp. 547–549`)
+  - **16.3.3** Expected utility and post-decision disappointment (`pp. 549–550`)
+  - **16.3.4** Human judgment and irrationality (`pp. 551–552`)
+- **16.4 Multiattribute Utility Functions** (`pp. 553–557`)
+  - **16.4.1** Dominance (`pp. 553–555`)
+  - **16.4.2** Preference structure and multiattribute utility (`pp. 556–557`)
+- **16.5 Decision Networks** (`pp. 557–560`)
+  - **16.5.1** Representing a decision problem with a decision network (`pp. 558–559`)
+  - **16.5.2** Evaluating decision networks (`pp. 559–560`)
+- **16.6 The Value of Information** (`pp. 560–566`)
+  - **16.6.1** A simple example (`pp. 560–561`)
+  - **16.6.2** A general formula for perfect information (`pp. 561–562`)
+  - **16.6.3** Properties of the value of information (`pp. 562–563`)
+  - **16.6.4** Implementation of an information-gathering agent (`pp. 563–564`)
+  - **16.6.5** Nonmyopic information gathering (`pp. 564–565`)
+  - **16.6.6** Sensitivity analysis and robust decisions (`pp. 565–566`)
+- **16.7 Unknown Preferences** (`pp. 566–569`)
+  - **16.7.1** Uncertainty about one’s own preferences (`pp. 566–567`)
+  - **16.7.2** Deference to humans (`pp. 567–569`)
+- *Summary* (`p. 570`)
+- *Bibliographical and Historical Notes* (`pp. 570–574`)
+
+---
+
+## Chapter 17. Making Complex Decisions (`pp. 575–611`)
+- **17.1 Sequential Decision Problems** (`pp. 575–585`)
+  - **17.1.1** Utilities over time (`pp. 577–580`)
+  - **17.1.2** Optimal policies and the utilities of states (`pp. 580–582`)
+  - **17.1.3** Reward scales (`pp. 582–583`)
+  - **17.1.4** Representing MDPs (`pp. 583–585`)
+- **17.2 Algorithms for MDPs** (`pp. 585–594`)
+  - **17.2.1** Value Iteration (`pp. 585–589`)
+  - **17.2.2** Policy iteration (`pp. 589–591`)
+  - **17.2.3** Linear programming (`p. 591`)
+  - **17.2.4** Online algorithms for MDPs (`pp. 591–594`)
+- **17.3 Bandit Problems** (`pp. 594–600`)
+  - **17.3.1** Calculating the Gittins index (`pp. 596–597`)
+  - **17.3.2** The Bernoulli bandit (`pp. 597–598`)
+  - **17.3.3** Approximately optimal bandit policies (`pp. 598–599`)
+  - **17.3.4** Non-indexable variants (`pp. 599–600`)
+- **17.4 Partially Observable MDPs** (`pp. 601–603`)
+  - **17.4.1** Definition of POMDPs (`pp. 601–603`)
+- **17.5 Algorithms for Solving POMDPs** (`pp. 603–608`)
+  - **17.5.1** Value iteration for POMDPs (`pp. 603–606`)
+  - **17.5.2** Online algorithms for POMDPs (`pp. 606–608`)
+- *Summary* (`p. 608`)
+- *Bibliographical and Historical Notes* (`pp. 609–611`)
+
+---
+
+## Chapter 18. Multiagent Decision Making (`pp. 612–663`)
+- **18.1 Properties of Multiagent Environments** (`pp. 612–618`)
+  - **18.1.1** One decision maker (`p. 612`)
+  - **18.1.2** Multiple decision makers (`pp. 613–614`)
+  - **18.1.3** Multiagent planning (`pp. 614–617`)
+  - **18.1.4** Planning with multiple agents: Cooperation and coordination (`pp. 617–618`)
+- **18.2 Non-Cooperative Game Theory** (`pp. 618–638`)
+  - **18.2.1** Games with a single move: Normal form games (`pp. 618–622`)
+  - **18.2.2** Social welfare (`pp. 622–626`)
+  - **18.2.3** Repeated games (`pp. 627–630`)
+  - **18.2.4** Sequential games: The extensive form (`pp. 630–636`)
+  - **18.2.5** Uncertain payoffs and assistance games (`pp. 636–638`)
+- **18.3 Cooperative Game Theory** (`pp. 639–645`)
+  - **18.3.1** Coalition structures and outcomes (`pp. 639–640`)
+  - **18.3.2** Strategy in cooperative games (`pp. 640–642`)
+  - **18.3.3** Computation in cooperative games (`pp. 643–645`)
+- **18.4 Making Collective Decisions** (`pp. 645–658`)
+  - **18.4.1** Allocating tasks with the contract net (`pp. 645–647`)
+  - **18.4.2** Allocating scarce resources with auctions (`pp. 647–651`)
+  - **18.4.3** Voting (`pp. 651–654`)
+  - **18.4.4** Bargaining (`pp. 654–658`)
+- *Summary* (`p. 658`)
+- *Bibliographical and Historical Notes* (`pp. 659–663`)
+
+---
+
+## Chapter 19. Learning From Examples (`pp. 664–733`)
+- **19.1 Forms of Learning** (`pp. 664–666`)
+  - **19.1.1** Supervised, Unsupervised & Reinforcement Learning Forms (`pp. 664–666`)
+- **19.2 Supervised Learning** (`pp. 666–670`)
+  - **19.2.1** Example problem: Restaurant waiting (`pp. 669–670`)
+- **19.3 Learning Decision Trees** (`pp. 670–678`)
+  - **19.3.1** Expressiveness of decision trees (`pp. 670–671`)
+  - **19.3.2** Learning decision trees from examples (`pp. 671–674`)
+  - **19.3.3** Choosing attribute tests (`pp. 674–675`)
+  - **19.3.4** Generalization and overfitting (`pp. 676–677`)
+  - **19.3.5** Broadening the applicability of decision trees (`pp. 677–678`)
+- **19.4 Model Selection and Optimization** (`pp. 678–685`)
+  - **19.4.1** Model selection (`pp. 680–682`)
+  - **19.4.2** From error rates to loss (`pp. 682–683`)
+  - **19.4.3** Regularization (`p. 684`)
+  - **19.4.4** Hyperparameter tuning (`pp. 684–685`)
+- **19.5 The Theory of Learning** (`pp. 685–689`)
+  - **19.5.1** PAC learning example: Learning decision lists (`pp. 687–689`)
+- **19.6 Linear Regression and Classification** (`pp. 689–699`)
+  - **19.6.1** Univariate linear regression (`pp. 689–690`)
+  - **19.6.2** Gradient descent (`pp. 690–692`)
+  - **19.6.3** Multivariable linear regression (`pp. 692–695`)
+  - **19.6.4** Linear classifiers with a hard threshold (`pp. 695–697`)
+  - **19.6.5** Linear classification with logistic regression (`pp. 697–699`)
+- **19.7 Nonparametric Models** (`pp. 699–709`)
+  - **19.7.1** Nearest-neighbor models (`pp. 700–701`)
+  - **19.7.2** Finding nearest neighbors with k-d trees (`pp. 701–702`)
+  - **19.7.3** Locality-sensitive hashing (`pp. 702–703`)
+  - **19.7.4** Nonparametric regression (`pp. 704–705`)
+  - **19.7.5** Support vector machines (`pp. 705–708`)
+  - **19.7.6** The kernel trick (`pp. 708–709`)
+- **19.8 Ensemble Learning** (`pp. 709–717`)
+  - **19.8.1** Bagging (`p. 710`)
+  - **19.8.2** Random forests (`pp. 710–711`)
+  - **19.8.3** Stacking (`p. 712`)
+  - **19.8.4** Boosting (`pp. 712–714`)
+  - **19.8.5** Gradient boosting (`pp. 714–715`)
+  - **19.8.6** Online learning (`pp. 715–717`)
+- **19.9 Developing Machine Learning Systems** (`pp. 717–726`)
+  - **19.9.1** Problem formulation (`pp. 717–718`)
+  - **19.9.2** Data collection, assessment, and management (`pp. 718–722`)
+  - **19.9.3** Model selection and training (`pp. 722–723`)
+  - **19.9.4** Trust, interpretability, and explainability (`pp. 723–725`)
+  - **19.9.5** Operation, monitoring, and maintenance (`pp. 725–726`)
+- *Summary* (`pp. 727–728`)
+- *Bibliographical and Historical Notes* (`pp. 728–733`)
+
+---
+
+## Chapter 20. Learning Probabilistic Models (`pp. 734–762`)
+- **20.1 Statistical Learning** (`pp. 734–737`)
+  - **20.1.1** Bayesian Parameter Learning, Hypothesis Priors & MAP/ML (`pp. 734–737`)
+- **20.2 Learning with Complete Data** (`pp. 737–750`)
+  - **20.2.1** Maximum-likelihood parameter learning: Discrete models (`pp. 738–740`)
+  - **20.2.2** Naive Bayes models (`p. 740`)
+  - **20.2.3** Generative and discriminative models (`pp. 740–741`)
+  - **20.2.4** Maximum-likelihood parameter learning: Continuous models (`pp. 741–743`)
+  - **20.2.5** Bayesian parameter learning (`pp. 743–745`)
+  - **20.2.6** Bayesian linear regression (`pp. 745–747`)
+  - **20.2.7** Learning Bayes net structures (`pp. 747–749`)
+  - **20.2.8** Density estimation with nonparametric models (`pp. 749–750`)
+- **20.3 Learning with Hidden Variables: The EM Algorithm** (`pp. 750–759`)
+  - **20.3.1** Unsupervised clustering: Learning mixtures of Gaussians (`pp. 751–754`)
+  - **20.3.2** Learning Bayes net parameter values for hidden variables (`pp. 754–757`)
+  - **20.3.3** Learning hidden Markov models (`p. 757`)
+  - **20.3.4** The general form of the EM algorithm (`pp. 757–758`)
+  - **20.3.5** Learning Bayes net structures with hidden variables (`pp. 758–759`)
+- *Summary* (`pp. 759–760`)
+- *Bibliographical and Historical Notes* (`pp. 760–762`)
+
+---
+
+## Chapter 21. Deep Learning (`pp. 763–801`)
+- **21.1 Simple Feedforward Networks** (`pp. 764–769`)
+  - **21.1.1** Networks as complex functions (`pp. 764–767`)
+  - **21.1.2** Gradients and learning (`pp. 767–769`)
+- **21.2 Computation Graphs for Deep Learning** (`pp. 769–772`)
+  - **21.2.1** Input encoding (`pp. 769–770`)
+  - **21.2.2** Output layers and loss functions (`pp. 770–772`)
+  - **21.2.3** Hidden layers (`p. 772`)
+- **21.3 Convolutional Networks** (`pp. 773–778`)
+  - **21.3.1** Pooling and downsampling (`pp. 775–776`)
+  - **21.3.2** Tensor operations in CNNs (`pp. 776–777`)
+  - **21.3.3** Residual networks (`pp. 777–778`)
+- **21.4 Learning Algorithms** (`pp. 778–781`)
+  - **21.4.1** Computing gradients in computation graphs (`pp. 779–780`)
+  - **21.4.2** Batch normalization (`p. 781`)
+- **21.5 Generalization** (`pp. 781–785`)
+  - **21.5.1** Choosing a network architecture (`pp. 781–783`)
+  - **21.5.2** Neural architecture search (`pp. 783–784`)
+  - **21.5.3** Weight decay (`p. 784`)
+  - **21.5.4** Dropout (`p. 785`)
+- **21.6 Recurrent Neural Networks** (`pp. 785–788`)
+  - **21.6.1** Training a basic RNN (`pp. 786–787`)
+  - **21.6.2** Long short-term memory RNNs (`p. 788`)
+- **21.7 Unsupervised Learning and Transfer Learning** (`pp. 788–795`)
+  - **21.7.1** Unsupervised learning (`pp. 789–793`)
+  - **21.7.2** Transfer learning and multitask learning (`pp. 794–795`)
+- **21.8 Applications** (`pp. 795–797`)
+  - **21.8.1** Vision (`p. 795`)
+  - **21.8.2** Natural language processing (`p. 796`)
+  - **21.8.3** Reinforcement learning (`pp. 796–797`)
+- *Summary* (`p. 797`)
+- *Bibliographical and Historical Notes* (`pp. 798–801`)
+
+---
+
+## Chapter 22. Reinforcement Learning (`pp. 802–835`)
+- **22.1 Learning from Rewards** (`pp. 802–804`)
+  - **22.1.1** Deep Feedforward & Convolutional Architectures Overview (`pp. 802–804`)
+- **22.2 Passive Reinforcement Learning** (`pp. 804–810`)
+  - **22.2.1** Direct utility estimation (`p. 805`)
+  - **22.2.2** Adaptive dynamic programming (`p. 806`)
+  - **22.2.3** Temporal-difference learning (`pp. 806–810`)
+- **22.3 Active Reinforcement Learning** (`pp. 810–816`)
+  - **22.3.1** Exploration (`pp. 810–812`)
+  - **22.3.2** Safe exploration (`pp. 812–814`)
+  - **22.3.3** Temporal-difference Q-learning (`pp. 814–816`)
+- **22.4 Generalization in Reinforcement Learning** (`pp. 816–823`)
+  - **22.4.1** Approximating direct utility estimation (`pp. 817–818`)
+  - **22.4.2** Approximating temporal-difference learning (`pp. 818–819`)
+  - **22.4.3** Deep reinforcement learning (`pp. 819–820`)
+  - **22.4.4** Reward shaping (`p. 820`)
+  - **22.4.5** Hierarchical reinforcement learning (`pp. 820–823`)
+- **22.5 Policy Search** (`pp. 823–825`)
+  - **22.5.1** Autoencoders, GANs & Unsupervised Deep Learning (`pp. 823–825`)
+- **22.6 Apprenticeship and Inverse Reinforcement Learning** (`pp. 825–828`)
+  - **22.6.1** Deep Reinforcement Learning Overview (`pp. 825–828`)
+- **22.7 Applications of Reinforcement Learning** (`pp. 828–830`)
+  - **22.7.1** Applications in game playing (`pp. 828–829`)
+  - **22.7.2** Application to robot control (`pp. 829–830`)
+- *Summary* (`pp. 831–832`)
+- *Bibliographical and Historical Notes* (`pp. 832–835`)
+
+---
+
+## Chapter 23. Natural Language Processing (`pp. 836–868`)
+- **23.1 Language Models** (`pp. 836–846`)
+  - **23.1.1** The bag-of-words model (`pp. 837–838`)
+  - **23.1.2** N-gram word models (`p. 839`)
+  - **23.1.3** Other n-gram models (`p. 839`)
+  - **23.1.4** Smoothing n-gram models (`pp. 840–841`)
+  - **23.1.5** Word representations (`pp. 841–842`)
+  - **23.1.6** Part-of-speech (POS) tagging (`pp. 842–845`)
+  - **23.1.7** Comparing language models (`pp. 845–846`)
+- **23.2 Grammar** (`pp. 846–848`)
+  - **23.2.1** The lexicon of E0 (`p. 848`)
+- **23.3 Parsing** (`pp. 848–853`)
+  - **23.3.1** Dependency parsing (`pp. 851–852`)
+  - **23.3.2** Learning a parser from examples (`pp. 852–853`)
+- **23.4 Augmented Grammars** (`pp. 854–858`)
+  - **23.4.1** Semantic interpretation (`pp. 856–857`)
+  - **23.4.2** Learning semantic grammars (`p. 858`)
+- **23.5 Complications of Real Natural Language** (`pp. 858–862`)
+  - **23.5.1** Ambiguity, Idioms, Anaphora & Lexical Challenges (`pp. 858–862`)
+- **23.6 Natural Language Tasks** (`pp. 862–863`)
+  - **23.6.1** Information Extraction, Machine Translation & Question Answering (`pp. 862–863`)
+- *Summary* (`pp. 863–864`)
+- *Bibliographical and Historical Notes* (`pp. 864–868`)
+
+---
+
+## Chapter 24. Deep Learning for Natural Language Processing (`pp. 869–893`)
+- **24.1 Word Embeddings** (`pp. 869–873`)
+  - **24.1.1** Static & Contextual Word Embeddings (Word2Vec, GloVe) (`pp. 869–873`)
+- **24.2 Recurrent Neural Networks for NLP** (`pp. 873–877`)
+  - **24.2.1** Language models with recurrent neural networks (`pp. 873–875`)
+  - **24.2.2** Classification with recurrent neural networks (`pp. 875–876`)
+  - **24.2.3** LSTMs for NLP tasks (`pp. 876–877`)
+- **24.3 Sequence-to-Sequence Models** (`pp. 877–881`)
+  - **24.3.1** Attention (`pp. 878–880`)
+  - **24.3.2** Decoding (`pp. 880–881`)
+- **24.4 The Transformer Architecture** (`pp. 881–884`)
+  - **24.4.1** Self-attention (`pp. 881–882`)
+  - **24.4.2** From self-attention to transformer (`pp. 882–884`)
+- **24.5 Pretraining and Transfer Learning** (`pp. 884–888`)
+  - **24.5.1** Pretrained word embeddings (`pp. 884–886`)
+  - **24.5.2** Pretrained contextual representations (`p. 886`)
+  - **24.5.3** Masked language models (`pp. 886–888`)
+- **24.6 State of the art** (`pp. 888–891`)
+  - **24.6.1** Large Pretrained NLP Benchmarks & State of the Art (`pp. 888–891`)
+- *Summary* (`p. 891`)
+- *Bibliographical and Historical Notes* (`pp. 891–893`)
+
+---
+
+## Chapter 25. Computer Vision (`pp. 894–937`)
+- **25.1 Introduction** (`pp. 894–895`)
+  - **25.1.1** Goals & Challenges of Computer Vision (`pp. 894–895`)
+- **25.2 Image Formation** (`pp. 895–901`)
+  - **25.2.1** Images without lenses: The pinhole camera (`pp. 895–897`)
+  - **25.2.2** Lens systems (`pp. 897–898`)
+  - **25.2.3** Scaled orthographic projection (`p. 898`)
+  - **25.2.4** Light and shading (`pp. 899–900`)
+  - **25.2.5** Color (`p. 901`)
+- **25.3 Simple Image Features** (`pp. 901–908`)
+  - **25.3.1** Edges (`pp. 902–905`)
+  - **25.3.2** Texture (`pp. 905–906`)
+  - **25.3.3** Optical flow (`pp. 906–907`)
+  - **25.3.4** Segmentation of natural images (`pp. 907–908`)
+- **25.4 Classifying Images** (`pp. 908–912`)
+  - **25.4.1** Image classification with convolutional neural networks (`pp. 909–910`)
+  - **25.4.2** Why convolutional neural networks classify images well (`pp. 910–912`)
+- **25.5 Detecting Objects** (`pp. 912–914`)
+  - **25.5.1** Region Proposals, Bounding-Box Regression & Object Detection (`pp. 912–914`)
+- **25.6 The 3D World** (`pp. 914–919`)
+  - **25.6.1** 3D cues from multiple views (`pp. 914–915`)
+  - **25.6.2** Binocular stereopsis (`pp. 915–917`)
+  - **25.6.3** 3D cues from a moving camera (`pp. 917–918`)
+  - **25.6.4** 3D cues from one view (`pp. 918–919`)
+- **25.7 Using Computer Vision** (`pp. 919–932`)
+  - **25.7.1** Understanding what people are doing (`pp. 919–922`)
+  - **25.7.2** Linking pictures and words (`pp. 922–923`)
+  - **25.7.3** Reconstruction from many views (`p. 924`)
+  - **25.7.4** Geometry from a single view (`pp. 924–926`)
+  - **25.7.5** Making pictures (`pp. 926–929`)
+  - **25.7.6** Controlling movement with vision (`pp. 930–932`)
+- *Summary* (`p. 932`)
+- *Bibliographical and Historical Notes* (`pp. 933–937`)
+
+---
+
+## Chapter 26. Robotics (`pp. 938–993`)
+- **26.1 Robots** (`pp. 938–939`)
+  - **26.1.1** Robotic Agents & Physical Embodiment Overview (`pp. 938–939`)
+- **26.2 Robot Hardware** (`pp. 939–943`)
+  - **26.2.1** Types of robots from the hardware perspective (`pp. 939–940`)
+  - **26.2.2** Sensing the world (`pp. 940–942`)
+  - **26.2.3** Producing motion (`pp. 942–943`)
+- **26.3 What kind of problem is robotics solving?** (`pp. 943–944`)
+  - **26.3.1** Degrees of Freedom, Configuration Space & Uncertainty in Robotics (`pp. 943–944`)
+- **26.4 Robotic Perception** (`pp. 944–951`)
+  - **26.4.1** Localization and mapping (`pp. 945–948`)
+  - **26.4.2** Other types of perception (`pp. 948–950`)
+  - **26.4.3** Supervised and unsupervised learning in robot perception (`pp. 950–951`)
+- **26.5 Planning and Control** (`pp. 951–968`)
+  - **26.5.1** Configuration space (`pp. 952–955`)
+  - **26.5.2** Motion planning (`pp. 955–963`)
+  - **26.5.3** Trajectory tracking control (`pp. 963–967`)
+  - **26.5.4** Optimal control (`pp. 967–968`)
+- **26.6 Planning Uncertain Movements** (`pp. 969–971`)
+  - **26.6.1** POMDPs, Belief-Space & Conformant Motion Planning (`pp. 969–971`)
+- **26.7 Reinforcement Learning in Robotics** (`pp. 971–973`)
+  - **26.7.1** Exploiting models (`pp. 972–973`)
+  - **26.7.2** Exploiting other information (`p. 973`)
+- **26.8 Humans and Robots** (`pp. 974–981`)
+  - **26.8.1** Coordination (`pp. 974–978`)
+  - **26.8.2** Learning to do what humans want (`pp. 978–981`)
+- **26.9 Alternative Robotic Frameworks** (`pp. 981–984`)
+  - **26.9.1** Reactive controllers (`pp. 981–982`)
+  - **26.9.2** Subsumption architectures (`pp. 982–984`)
+- **26.10 Application Domains** (`pp. 984–987`)
+  - **26.10.1** Autonomous Vehicles, Healthcare, Manufacturing & Space Robotics (`pp. 984–987`)
+- *Summary* (`pp. 987–988`)
+- *Bibliographical and Historical Notes* (`pp. 988–993`)
+
+---
+
+## Chapter 27. Philosophy, Ethics, and Safety of AI (`pp. 994–1024`)
+- **27.1 The Limits of AI** (`pp. 994–997`)
+  - **27.1.1** The argument from informality (`pp. 994–995`)
+  - **27.1.2** The argument from disability (`pp. 995–996`)
+  - **27.1.3** The mathematical objection (`p. 996`)
+  - **27.1.4** Measuring AI (`p. 997`)
+- **27.2 Can Machines Really Think?** (`pp. 997–999`)
+  - **27.2.1** The Chinese room (`p. 998`)
+  - **27.2.2** Consciousness and qualia (`pp. 998–999`)
+- **27.3 The Ethics of AI** (`pp. 999–1018`)
+  - **27.3.1** Lethal autonomous weapons (`pp. 1000–1003`)
+  - **27.3.2** Surveillance, security, and privacy (`pp. 1003–1005`)
+  - **27.3.3** Fairness and bias (`pp. 1005–1009`)
+  - **27.3.4** Trust and transparency (`pp. 1009–1011`)
+  - **27.3.5** The future of work (`pp. 1011–1013`)
+  - **27.3.6** Robot rights (`pp. 1013–1014`)
+  - **27.3.7** AI Safety (`pp. 1014–1018`)
+- *Summary* (`pp. 1018–1019`)
+- *Bibliographical and Historical Notes* (`pp. 1019–1024`)
+
+---
+
+## Chapter 28. The Future of AI (`pp. 1025–1035`)
+- **28.1 AI Components** (`pp. 1025–1031`)
+  - **28.1.1** Sensors, Representations, Planning & Learning Integration (`pp. 1025–1031`)
+- **28.2 AI Architectures** (`pp. 1031–1035`)
+  - **28.2.1** Cognitive & Hybrid AI Architectures (`pp. 1031–1035`)
+
+---
+
+## Appendix A. Mathematical Background (`pp. 1036–1042`)
+- **A.1 Complexity Analysis and O() Notation** (`pp. 1036–1038`)
+  - **A.1.1** Asymptotic analysis (`pp. 1036–1037`)
+  - **A.1.2** NP and inherently hard problems (`pp. 1037–1038`)
+- **A.2 Vectors, Matrices, and Linear Algebra** (`pp. 1038–1039`)
+  - **A.2.1** Vectors, Matrices, Eigenvalues & Linear Transformations (`pp. 1038–1039`)
+- **A.3 Probability Distributions** (`pp. 1040–1042`)
+  - **A.3.1** Discrete & Continuous Probability Distributions (`pp. 1040–1042`)
+- *Bibliographical and Historical Notes* (`p. 1042`)
+
+---
+
+## Appendix B. Notes on Languages and Algorithms (`pp. 1043–1045`)
+- **B.1 Defining Languages with Backus–Naur Form (BNF)** (`p. 1043`)
+  - **B.1.1** BNF Grammars for Formal Languages (`p. 1043`)
+- **B.2 Describing Algorithms with Pseudocode** (`pp. 1044–1045`)
+  - **B.2.1** Pseudocode Conventions Used in AIMA (`pp. 1044–1045`)
+- **B.3 Online Supplemental Material** (`p. 1045`)
+  - **B.3.1** Online Code, Exercises & Supplemental Resources (`p. 1045`)
+
+---
+
+## Back Matter (`pp. 1046–1127`)
+- **Bibliography** (`pp. 1046–1081`)
+- **Index** (`pp. 1082–1127`)

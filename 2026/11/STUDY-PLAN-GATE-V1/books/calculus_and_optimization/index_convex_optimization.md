@@ -1,69 +1,446 @@
-# Convex Optimization - Stephen Boyd, Lieven Vandenberghe
+# Convex Optimization — Stephen Boyd & Lieven Vandenberghe
 
-Chapter 1. Introduction  - 16-35
-   - 1.1 Mathematical optimization - 16-18
-   - 1.2 Least-squares and linear programming - 19-21
-   - 1.3 Convex optimization - 22-23
-   - 1.4 Nonlinear optimization - 24-25
-   - 1.5 Outline - 26-28
-   - 1.6 Notation - 29-35
+> **PDF:** `Convex Optimization (Stephen Boyd, Lieven Vandenberghe) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (732 pages)  
+> **Scope:** 11 Chapters · 71 Sections · 3 Appendices · 337 Exercise Problems  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter 2. Convex sets  - 36-81
-   - 2.1 Affine and convex sets - 36-41
-   - 2.2 Some important examples - 42-49
-   - 2.3 Operations that preserve convexityIn - 50-57
-   - 2.4 Generalized inequalities - 58-60
-   - 2.5 Separating and supporting hyperplanes - 61-65
-   - 2.6 Dual cones and generalized inequalities - 66-81
+---
 
-Chapter 3. Convex functions  - 82-141
-   - 3.1 Basic properties and examples - 82-93
-   - 3.2 Operations that preserve convexity - 94-104
-   - 3.3 The conjugate function - 105-109
-   - 3.4 Quasiconvex functions - 110-118
-   - 3.5 Log-concave and log-convex functions - 119-122
-   - 3.6 Convexity with respect to generalized inequalities - 123-141
+## Front Matter (`pp. 1–15`)
+- **Contents** (`pp. 8–11`)
+- **Preface** (`pp. 12–15`)
 
-Chapter 4. Convex optimization problems  - 142-229
-   - 4.1 Optimization problems - 142-150
-   - 4.2 Convex optimization - 151-160
-   - 4.3 Linear optimization problems - 161-166
-   - 4.4 Quadratic optimization problems - 167-174
-   - 4.5 Geometric programming - 175-181
-   - 4.6 Generalized inequality constraints - 182-188
-   - 4.7 Vector optimization - 189-229
+---
 
-Chapter 5. Duality  - 230-305
-   - 5.1 The Lagrange dual function - 230-237
-   - 5.2 The Lagrange dual problem - 238-246
-   - 5.3 Geometric interpretation - 247-251
-   - 5.4 Saddle-point interpretation - 252-255
-   - 5.5 Optimality conditions - 256-263
-   - 5.6 Perturbation and sensitivity analysis - 264-267
-   - 5.7 Examples - 268-272
-   - 5.8 Theorems of alternatives - 273-278
-   - 5.9 Generalized inequalities - 279-305
+## Chapter 1. Introduction (`pp. 16–33`)
+- **1.1 Mathematical optimization** (`pp. 16–18`)
+  - **1.1.1** Applications (`p. 17`)
+  - **1.1.2** Solving optimization problems (`p. 18`)
+- **1.2 Least-squares and linear programming** (`pp. 19–21`)
+  - **1.2.1** Least-squares problems (`pp. 19–20`)
+  - **1.2.2** Linear programming (`p. 21`)
+- **1.3 Convex optimization** (`pp. 22–23`)
+  - **1.3.1** Solving convex optimization problems (`p. 22`)
+  - **1.3.2** Using convex optimization (`p. 23`)
+- **1.4 Nonlinear optimization** (`pp. 24–25`)
+  - **1.4.1** Local optimization (`p. 24`)
+  - **1.4.2** Global optimization (`p. 25`)
+  - **1.4.3** Role of convex optimization in nonconvex problems (`p. 25`)
+- **1.5 Outline** (`pp. 26–29`)
+  - **1.5.1** Part I: Theory (`p. 26`)
+  - **1.5.2** Part II: Applications (`p. 27`)
+  - **1.5.3** Part III: Algorithms (`p. 27`)
+  - **1.5.4** Appendices (`p. 28`)
+  - **1.5.5** Comments on examples (`p. 28`)
+  - **1.5.6** Comments on exercises (`p. 29`)
+- **1.6 Notation** (`pp. 29–30`)
+- *Bibliography* (`pp. 31–33`)
 
-Chapter 6. Approximation and fitting  - 306-365
-   - 6.1 Norm approximation - 306-316
-   - 6.2 Least-norm problems - 317-319
-   - 6.3 Regularized approximation - 320-332
-   - 6.4 Robust approximation - 333-338
-   - 6.5 Function fitting and interpolation - 339-365
+---
 
-Chapter 7. Statistical estimation  - 366-411
-   - 7.1 Parametric distribution estimation - 366-373
-   - 7.2 Nonparametric distribution estimation - 374-378
-   - 7.3 Optimal detector design and hypothesis testing - 379-388
-   - 7.4 Chebyshev and Chernoff bounds - 389-398
-   - 7.5 Experiment design - 399-411
+## Chapter 2. Convex sets (`pp. 36–81`)
+- **2.1 Affine and convex sets** (`pp. 36–41`)
+  - **2.1.1** Lines and line segments (`p. 36`)
+  - **2.1.2** Affine sets (`pp. 36–37`)
+  - **2.1.3** Affine dimension and relative interior (`p. 38`)
+  - **2.1.4** Convex sets (`pp. 38–39`)
+  - **2.1.5** Cones (`pp. 40–41`)
+- **2.2 Some important examples** (`pp. 42–49`)
+  - **2.2.1** Hyperplanes and halfspaces (`pp. 42–43`)
+  - **2.2.2** Euclidean balls and ellipsoids (`p. 44`)
+  - **2.2.3** Norm balls and norm cones (`p. 45`)
+  - **2.2.4** Polyhedra (`pp. 46–48`)
+  - **2.2.5** The positive semidefinite cone (`p. 49`)
+- **2.3 Operations that preserve convexity** (`pp. 50–57`)
+  - **2.3.1** Intersection (`p. 51`)
+  - **2.3.2** Affine functions (`pp. 51–53`)
+  - **2.3.3** Linear-fractional and perspective functions (`pp. 54–57`)
+- **2.4 Generalized inequalities** (`pp. 58–60`)
+  - **2.4.1** Proper cones and generalized inequalities (`pp. 58–59`)
+  - **2.4.2** Minimum and minimal elements (`p. 60`)
+- **2.5 Separating and supporting hyperplanes** (`pp. 61–65`)
+  - **2.5.1** Separating hyperplane theorem (`pp. 61–64`)
+  - **2.5.2** Supporting hyperplanes (`p. 65`)
+- **2.6 Dual cones and generalized inequalities** (`pp. 66–73`)
+  - **2.6.1** Dual cones (`pp. 66–67`)
+  - **2.6.2** Dual generalized inequalities (`p. 68`)
+  - **2.6.3** Minimum and minimal elements via dual inequalities (`pp. 69–73`)
+- *Bibliography* (`p. 74`)
+- **Chapter 2 Exercises** (`pp. 75–81`) — **39 questions**
 
-Chapter 8. Geometric problems  - 412-732
-   - 8.1 Projection on a set - 412-416
-   - 8.2 Distance between sets - 417-419
-   - 8.3 Euclidean distance and angle problems - 420-424
-   - 8.4 Extremal volume ellipsoids - 425-430
-   - 8.5 Centering - 431-436
-   - 8.6 Classification - 437-446
-   - 8.7 Placement and location - 447-452
-   - 8.8 Floor planning - 453-732
+---
+
+## Chapter 3. Convex functions (`pp. 82–141`)
+- **3.1 Basic properties and examples** (`pp. 82–93`)
+  - **3.1.1** Definition (`p. 82`)
+  - **3.1.2** Extended-value extensions (`p. 83`)
+  - **3.1.3** First-order conditions (`pp. 84–85`)
+  - **3.1.4** Second-order conditions (`p. 86`)
+  - **3.1.5** Examples (`pp. 86–89`)
+  - **3.1.6** Sublevel sets (`p. 90`)
+  - **3.1.7** Epigraph (`pp. 90–91`)
+  - **3.1.8** Jensen’s inequality and extensions (`p. 92`)
+  - **3.1.9** Inequalities (`p. 93`)
+- **3.2 Operations that preserve convexity** (`pp. 94–104`)
+  - **3.2.1** Nonnegative weighted sums (`p. 94`)
+  - **3.2.2** Composition with an affine mapping (`p. 94`)
+  - **3.2.3** Pointwise maximum and supremum (`pp. 95–97`)
+  - **3.2.4** Composition (`pp. 98–101`)
+  - **3.2.5** Minimization (`pp. 102–103`)
+  - **3.2.6** Perspective of a function (`p. 104`)
+- **3.3 The conjugate function** (`pp. 105–109`)
+  - **3.3.1** Definition and examples (`pp. 106–108`)
+  - **3.3.2** Basic properties (`p. 109`)
+- **3.4 Quasiconvex functions** (`pp. 110–118`)
+  - **3.4.1** Definition and examples (`pp. 110–112`)
+  - **3.4.2** Basic properties (`p. 113`)
+  - **3.4.3** Differentiable quasiconvex functions (`pp. 114–115`)
+  - **3.4.4** Operations that preserve quasiconvexity (`pp. 116–117`)
+  - **3.4.5** Representation via family of convex functions (`p. 118`)
+- **3.5 Log-concave and log-convex functions** (`pp. 119–122`)
+  - **3.5.1** Definition (`p. 119`)
+  - **3.5.2** Properties (`pp. 120–122`)
+- **3.6 Convexity with respect to generalized inequalities** (`pp. 123–126`)
+  - **3.6.1** Monotonicity with respect to a generalized inequality (`p. 123`)
+  - **3.6.2** Convexity with respect to a generalized inequality (`pp. 124–126`)
+- *Bibliography* (`p. 127`)
+- **Chapter 3 Exercises** (`pp. 128–141`) — **60 questions**
+
+---
+
+## Chapter 4. Convex optimization problems (`pp. 142–229`)
+- **4.1 Optimization problems** (`pp. 142–151`)
+  - **4.1.1** Basic terminology (`pp. 142–143`)
+  - **4.1.2** Expressing problems in standard form (`p. 144`)
+  - **4.1.3** Equivalent problems (`pp. 145–150`)
+  - **4.1.4** Parameter and oracle problem descriptions (`p. 151`)
+- **4.2 Convex optimization** (`pp. 151–160`)
+  - **4.2.1** Convex optimization problems in standard form (`pp. 151–152`)
+  - **4.2.2** Local and global optima (`p. 153`)
+  - **4.2.3** An optimality criterion for differentiable f_0 (`pp. 154–156`)
+  - **4.2.4** Equivalent convex problems (`pp. 157–158`)
+  - **4.2.5** Quasiconvex optimization (`pp. 159–160`)
+- **4.3 Linear optimization problems** (`pp. 161–166`)
+  - **4.3.1** Examples (`pp. 163–165`)
+  - **4.3.2** Linear-fractional programming (`p. 166`)
+- **4.4 Quadratic optimization problems** (`pp. 167–174`)
+  - **4.4.1** Examples (`pp. 168–170`)
+  - **4.4.2** Second-order cone programming (`pp. 171–174`)
+- **4.5 Geometric programming** (`pp. 175–181`)
+  - **4.5.1** Monomials and posynomials (`p. 175`)
+  - **4.5.2** Geometric programming (`p. 176`)
+  - **4.5.3** Geometric program in convex form (`p. 177`)
+  - **4.5.4** Examples (`pp. 178–181`)
+- **4.6 Generalized inequality constraints** (`pp. 182–188`)
+  - **4.6.1** Conic form problems (`p. 183`)
+  - **4.6.2** Semidefinite programming (`p. 183`)
+  - **4.6.3** Examples (`pp. 184–188`)
+- **4.7 Vector optimization** (`pp. 189–202`)
+  - **4.7.1** General and convex vector optimization problems (`p. 189`)
+  - **4.7.2** Optimal points and values (`pp. 190–191`)
+  - **4.7.3** Pareto optimal points and values (`p. 192`)
+  - **4.7.4** Scalarization (`pp. 193–195`)
+  - **4.7.5** Multicriterion optimization (`pp. 196–198`)
+  - **4.7.6** Examples (`pp. 199–202`)
+- *Bibliography* (`p. 203`)
+- **Chapter 4 Exercises** (`pp. 204–229`) — **65 questions**
+
+---
+
+## Chapter 5. Duality (`pp. 230–303`)
+- **5.1 The Lagrange dual function** (`pp. 230–237`)
+  - **5.1.1** The Lagrangian (`p. 230`)
+  - **5.1.2** The Lagrange dual function (`p. 231`)
+  - **5.1.3** Lower bounds on optimal value (`p. 231`)
+  - **5.1.4** Linear approximation interpretation (`pp. 231–232`)
+  - **5.1.5** Examples (`pp. 233–235`)
+  - **5.1.6** The Lagrange dual function and conjugate functions (`pp. 236–237`)
+- **5.2 The Lagrange dual problem** (`pp. 238–246`)
+  - **5.2.1** Making dual constraints explicit (`p. 239`)
+  - **5.2.2** Weak duality (`p. 240`)
+  - **5.2.3** Strong duality and Slater’s constraint qualification (`p. 241`)
+  - **5.2.4** Examples (`pp. 242–244`)
+  - **5.2.5** Mixed strategies for matrix games (`pp. 245–246`)
+- **5.3 Geometric interpretation** (`pp. 247–251`)
+  - **5.3.1** Weak and strong duality via set of values (`pp. 247–248`)
+  - **5.3.2** Proof of strong duality under constraint qualification (`pp. 249–250`)
+  - **5.3.3** Multicriterion interpretation (`p. 251`)
+- **5.4 Saddle-point interpretation** (`pp. 252–255`)
+  - **5.4.1** Max-min characterization of weak and strong duality (`p. 252`)
+  - **5.4.2** Saddle-point interpretation (`p. 253`)
+  - **5.4.3** Game interpretation (`p. 254`)
+  - **5.4.4** Price or tax interpretation (`p. 255`)
+- **5.5 Optimality conditions** (`pp. 256–263`)
+  - **5.5.1** Certificate of suboptimality and stopping criteria (`p. 256`)
+  - **5.5.2** Complementary slackness (`p. 257`)
+  - **5.5.3** KKT optimality conditions (`pp. 258–260`)
+  - **5.5.4** Mechanics interpretation of KKT conditions (`pp. 261–262`)
+  - **5.5.5** Solving the primal problem via the dual (`p. 263`)
+- **5.6 Perturbation and sensitivity analysis** (`pp. 264–267`)
+  - **5.6.1** The perturbed problem (`p. 264`)
+  - **5.6.2** A global inequality (`p. 265`)
+  - **5.6.3** Local sensitivity analysis (`pp. 266–267`)
+- **5.7 Examples** (`pp. 268–272`)
+  - **5.7.1** Introducing new variables and equality constraints (`pp. 268–270`)
+  - **5.7.2** Transforming the objective (`p. 271`)
+  - **5.7.3** Implicit constraints (`p. 272`)
+- **5.8 Theorems of alternatives** (`pp. 273–278`)
+  - **5.8.1** Weak alternatives via the dual function (`pp. 273–274`)
+  - **5.8.2** Strong alternatives (`p. 275`)
+  - **5.8.3** Examples (`pp. 276–278`)
+- **5.9 Generalized inequalities** (`pp. 279–286`)
+  - **5.9.1** The Lagrange dual (`pp. 279–280`)
+  - **5.9.2** Optimality conditions (`pp. 281–282`)
+  - **5.9.3** Perturbation and sensitivity analysis (`p. 283`)
+  - **5.9.4** Theorems of alternatives (`pp. 284–286`)
+- *Bibliography* (`p. 287`)
+- **Chapter 5 Exercises** (`pp. 288–303`) — **44 questions**
+
+---
+
+## Chapter 6. Approximation and fitting (`pp. 306–365`)
+- **6.1 Norm approximation** (`pp. 306–316`)
+  - **6.1.1** Basic norm approximation problem (`pp. 306–308`)
+  - **6.1.2** Penalty function approximation (`pp. 309–315`)
+  - **6.1.3** Approximation with constraints (`p. 316`)
+- **6.2 Least-norm problems** (`pp. 317–319`)
+- **6.3 Regularized approximation** (`pp. 320–332`)
+  - **6.3.1** Bi-criterion formulation (`p. 320`)
+  - **6.3.2** Regularization (`pp. 321–324`)
+  - **6.3.3** Reconstruction, smoothing, and de-noising (`pp. 325–332`)
+- **6.4 Robust approximation** (`pp. 333–338`)
+  - **6.4.1** Stochastic robust approximation (`p. 333`)
+  - **6.4.2** Worst-case robust approximation (`pp. 334–338`)
+- **6.5 Function fitting and interpolation** (`pp. 339–357`)
+  - **6.5.1** Function families (`pp. 341–343`)
+  - **6.5.2** Constraints (`pp. 344–345`)
+  - **6.5.3** Fitting and interpolation problems (`pp. 346–347`)
+  - **6.5.4** Sparse descriptions and basis pursuit (`pp. 348–351`)
+  - **6.5.5** Interpolation with convex functions (`pp. 352–357`)
+- *Bibliography* (`p. 358`)
+- **Chapter 6 Exercises** (`pp. 359–365`) — **14 questions**
+
+---
+
+## Chapter 7. Statistical estimation (`pp. 366–411`)
+- **7.1 Parametric distribution estimation** (`pp. 366–373`)
+  - **7.1.1** Maximum likelihood estimation (`pp. 366–371`)
+  - **7.1.2** Maximum a posteriori probability estimation (`pp. 372–373`)
+- **7.2 Nonparametric distribution estimation** (`pp. 374–378`)
+- **7.3 Optimal detector design and hypothesis testing** (`pp. 379–388`)
+  - **7.3.1** Deterministic and randomized detectors (`p. 380`)
+  - **7.3.2** Detection probability matrix (`p. 381`)
+  - **7.3.3** Optimal detector design (`pp. 381–382`)
+  - **7.3.4** Multicriterion formulation and scalarization (`pp. 383–384`)
+  - **7.3.5** Binary hypothesis testing (`pp. 385–386`)
+  - **7.3.6** Robust detectors (`pp. 387–388`)
+- **7.4 Chebyshev and Chernoff bounds** (`pp. 389–398`)
+  - **7.4.1** Chebyshev bounds (`pp. 389–393`)
+  - **7.4.2** Chernoff bounds (`pp. 394–395`)
+  - **7.4.3** Example (`pp. 396–398`)
+- **7.5 Experiment design** (`pp. 399–406`)
+  - **7.5.1** The relaxed experiment design problem (`p. 400`)
+  - **7.5.2** Scalarizations (`pp. 401–404`)
+  - **7.5.3** Extensions (`pp. 405–406`)
+- *Bibliography* (`p. 407`)
+- **Chapter 7 Exercises** (`pp. 408–411`) — **13 questions**
+
+---
+
+## Chapter 8. Geometric problems (`pp. 412–469`)
+- **8.1 Projection on a set** (`pp. 412–416`)
+  - **8.1.1** Projecting a point on a convex set (`p. 413`)
+  - **8.1.2** Separating a point and a convex set (`pp. 414–415`)
+  - **8.1.3** Projection and separation via indicator and support functions (`p. 416`)
+- **8.2 Distance between sets** (`pp. 417–419`)
+  - **8.2.1** Computing the distance between convex sets (`pp. 417–418`)
+  - **8.2.3** Distance and separation via indicator and support functions (`p. 419`)
+- **8.3 Euclidean distance and angle problems** (`pp. 420–424`)
+  - **8.3.1** Gram matrix and realizability (`pp. 420–422`)
+  - **8.3.2** Problems involving angles only (`p. 423`)
+  - **8.3.3** Euclidean distance problems (`p. 424`)
+- **8.4 Extremal volume ellipsoids** (`pp. 425–430`)
+  - **8.4.1** The Lowner-John ellipsoid (`pp. 425–428`)
+  - **8.4.2** Maximum volume inscribed ellipsoid (`p. 429`)
+  - **8.4.3** Affine invariance of extremal volume ellipsoids (`p. 430`)
+- **8.5 Centering** (`pp. 431–436`)
+  - **8.5.1** Chebyshev center (`pp. 431–432`)
+  - **8.5.2** Maximum volume ellipsoid center (`p. 433`)
+  - **8.5.3** Analytic center of a set of inequalities (`pp. 434–436`)
+- **8.6 Classification** (`pp. 437–446`)
+  - **8.6.1** Linear discrimination (`pp. 438–443`)
+  - **8.6.2** Nonlinear discrimination (`pp. 444–446`)
+- **8.7 Placement and location** (`pp. 447–452`)
+  - **8.7.1** Linear facility location problems (`p. 447`)
+  - **8.7.2** Placement constraints (`p. 448`)
+  - **8.7.3** Nonlinear facility location problems (`pp. 449–450`)
+  - **8.7.4** Location problems with path constraints (`pp. 451–452`)
+- **8.8 Floor planning** (`pp. 453–460`)
+  - **8.8.1** Relative positioning constraints (`pp. 454–455`)
+  - **8.8.2** Floor planning via convex optimization (`pp. 456–458`)
+  - **8.8.3** Floor planning via geometric programming (`pp. 459–460`)
+- *Bibliography* (`p. 461`)
+- **Chapter 8 Exercises** (`pp. 462–469`) — **30 questions**
+
+---
+
+## Chapter 9. Unconstrained minimization (`pp. 472–535`)
+- **9.1 Unconstrained minimization problems** (`pp. 472–477`)
+  - **9.1.1** Examples (`p. 473`)
+  - **9.1.2** Strong convexity and implications (`pp. 474–477`)
+- **9.2 Descent methods** (`pp. 478–480`)
+- **9.3 Gradient descent method** (`pp. 481–489`)
+  - **9.3.1** Convergence analysis (`pp. 481–483`)
+  - **9.3.2** Examples (`pp. 484–489`)
+- **9.4 Steepest descent method** (`pp. 490–498`)
+  - **9.4.1** Steepest descent for Euclidean and quadratic norms (`p. 491`)
+  - **9.4.2** Steepest descent for l_1-norm (`pp. 492–493`)
+  - **9.4.3** Convergence analysis (`p. 494`)
+  - **9.4.4** Discussion and examples (`pp. 495–498`)
+- **9.5 Newton’s method** (`pp. 499–510`)
+  - **9.5.1** The Newton step (`pp. 499–501`)
+  - **9.5.2** Newton’s method (`p. 502`)
+  - **9.5.3** Convergence analysis (`pp. 503–506`)
+  - **9.5.4** Examples (`pp. 507–510`)
+- **9.6 Self-concordance** (`pp. 511–522`)
+  - **9.6.1** Definition and examples (`pp. 512–513`)
+  - **9.6.2** Self-concordant calculus (`pp. 514–515`)
+  - **9.6.3** Properties of self-concordant functions (`pp. 516–517`)
+  - **9.6.4** Analysis of Newton’s method for self-concordant functions (`pp. 518–520`)
+  - **9.6.5** Discussion and numerical examples (`pp. 521–522`)
+- **9.7 Implementation** (`pp. 523–527`)
+  - **9.7.1** Pre-computation for line searches (`p. 523`)
+  - **9.7.2** Computing the Newton step (`pp. 524–527`)
+- *Bibliography* (`p. 528`)
+- **Chapter 9 Exercises** (`pp. 529–535`) — **32 questions**
+
+---
+
+## Chapter 10. Equality constrained minimization (`pp. 536–575`)
+- **10.1 Equality constrained minimization problems** (`pp. 536–539`)
+  - **10.1.1** Equality constrained convex quadratic minimization (`p. 537`)
+  - **10.1.2** Eliminating equality constraints (`p. 538`)
+  - **10.1.3** Solving equality constrained problems via the dual (`p. 539`)
+- **10.2 Newton’s method with equality constraints** (`pp. 540–545`)
+  - **10.2.1** The Newton step (`pp. 541–542`)
+  - **10.2.2** Newton’s method with equality constraints (`p. 543`)
+  - **10.2.3** Newton’s method and elimination (`p. 543`)
+  - **10.2.4** Convergence analysis (`pp. 544–545`)
+- **10.3 Infeasible start Newton method** (`pp. 546–556`)
+  - **10.3.1** Newton step at infeasible points (`pp. 546–548`)
+  - **10.3.2** Infeasible start Newton method (`pp. 549–550`)
+  - **10.3.3** Convergence analysis (`pp. 551–554`)
+  - **10.3.4** Convex-concave games (`p. 555`)
+  - **10.3.5** Examples (`p. 556`)
+- **10.4 Implementation** (`pp. 557–570`)
+  - **10.4.1** Elimination (`p. 557`)
+  - **10.4.2** Solving KKT systems (`pp. 557–561`)
+  - **10.4.3** Examples (`pp. 562–570`)
+- *Bibliography* (`p. 571`)
+- **Chapter 10 Exercises** (`pp. 572–575`) — **16 questions**
+
+---
+
+## Chapter 11. Interior-point methods (`pp. 576–645`)
+- **11.1 Inequality constrained minimization problems** (`p. 576`)
+- **11.2 Logarithmic barrier function and central path** (`pp. 577–582`)
+  - **11.2.1** Logarithmic barrier (`p. 578`)
+  - **11.2.2** Central path (`pp. 579–582`)
+- **11.3 The barrier method** (`pp. 583–593`)
+  - **11.3.1** The barrier method (`pp. 584–585`)
+  - **11.3.2** Examples (`pp. 586–591`)
+  - **11.3.3** Convergence analysis (`p. 592`)
+  - **11.3.4** Newton step for modified KKT equations (`pp. 592–593`)
+- **11.4 Feasibility and phase I methods** (`pp. 594–599`)
+  - **11.4.1** Basic phase I method (`pp. 594–596`)
+  - **11.4.2** Phase I via infeasible start Newton method (`p. 597`)
+  - **11.4.3** Examples (`pp. 597–599`)
+- **11.5 Complexity analysis via self-concordance** (`pp. 600–610`)
+  - **11.5.1** Self-concordance assumption (`p. 601`)
+  - **11.5.2** Newton iterations per centering step (`pp. 602–604`)
+  - **11.5.3** Total number of Newton iterations (`pp. 605–606`)
+  - **11.5.4** Feasibility problems (`pp. 607–608`)
+  - **11.5.5** Combined phase I/phase II complexity (`p. 609`)
+  - **11.5.6** Summary (`p. 610`)
+- **11.6 Problems with generalized inequalities** (`pp. 611–623`)
+  - **11.6.1** Logarithmic barrier and central path (`pp. 612–615`)
+  - **11.6.2** Barrier method (`p. 616`)
+  - **11.6.3** Examples (`pp. 616–619`)
+  - **11.6.4** Complexity analysis via self-concordance (`pp. 620–623`)
+- **11.7 Primal-dual interior-point methods** (`pp. 624–629`)
+  - **11.7.1** Primal-dual search direction (`pp. 624–626`)
+  - **11.7.2** The surrogate duality gap (`p. 627`)
+  - **11.7.3** Primal-dual interior-point method (`p. 627`)
+  - **11.7.4** Examples (`pp. 628–629`)
+- **11.8 Implementation** (`pp. 630–635`)
+  - **11.8.1** Standard form linear programming (`p. 631`)
+  - **11.8.2** l_1-norm approximation (`p. 632`)
+  - **11.8.3** Semidefinite programming in inequality form (`p. 633`)
+  - **11.8.4** Network rate optimization (`pp. 634–635`)
+- *Bibliography* (`pp. 636–637`)
+- **Chapter 11 Exercises** (`pp. 638–645`) — **24 questions**
+
+---
+
+## Appendix A. Mathematical background (`pp. 648–667`)
+- **A.1 Norms** (`pp. 648–652`)
+  - **A.1.1** Inner product, Euclidean norm, and angle (`p. 648`)
+  - **A.1.2** Norms, distance, and unit ball (`p. 649`)
+  - **A.1.3** Examples (`p. 650`)
+  - **A.1.4** Equivalence of norms (`p. 651`)
+  - **A.1.5** Operator norms (`p. 651`)
+  - **A.1.6** Dual norm (`p. 652`)
+- **A.2 Analysis** (`pp. 652–653`)
+  - **A.2.1** Open and closed sets (`p. 652`)
+  - **A.2.2** Supremum and infimum (`p. 653`)
+- **A.3 Functions** (`p. 654`)
+  - **A.3.1** Function notation (`p. 654`)
+  - **A.3.2** Continuity (`p. 654`)
+  - **A.3.3** Closed functions (`p. 654`)
+- **A.4 Derivatives** (`pp. 655–660`)
+  - **A.4.1** Derivative and gradient (`pp. 655–656`)
+  - **A.4.2** Chain rule (`p. 657`)
+  - **A.4.3** Second derivative (`pp. 658–659`)
+  - **A.4.4** Chain rule for second derivative (`p. 660`)
+- **A.5 Linear algebra** (`pp. 660–666`)
+  - **A.5.1** Range and nullspace (`p. 660`)
+  - **A.5.2** Symmetric eigenvalue decomposition (`p. 661`)
+  - **A.5.3** Generalized eigenvalue decomposition (`p. 662`)
+  - **A.5.4** Singular value decomposition (`pp. 663–666`)
+- *Bibliography* (`p. 667`)
+
+---
+
+## Appendix B. Problems involving two quadratic functions (`pp. 668–675`)
+- **B.1 Single constraint quadratic optimization** (`pp. 668–669`)
+- **B.2 The S-procedure** (`p. 670`)
+- **B.3 The field of values of two symmetric matrices** (`p. 671`)
+- **B.4 Proofs of the strong duality results** (`pp. 672–673`)
+- *Bibliography* (`pp. 674–675`)
+
+---
+
+## Appendix C. Numerical linear algebra background (`pp. 676–699`)
+- **C.1 Matrix structure and algorithm complexity** (`pp. 676–678`)
+  - **C.1.1** Complexity analysis via flop count (`p. 677`)
+  - **C.1.2** Cost of basic matrix-vector operations (`p. 678`)
+- **C.2 Solving linear equations with factored matrices** (`pp. 679–682`)
+  - **C.2.1** Linear equations that are easy to solve (`pp. 679–680`)
+  - **C.2.2** The factor-solve method (`pp. 681–682`)
+- **C.3 LU, Cholesky, and LDLT factorization** (`pp. 683–686`)
+  - **C.3.1** LU factorization (`p. 683`)
+  - **C.3.2** Cholesky factorization (`pp. 684–685`)
+  - **C.3.3** LDLT factorization (`p. 686`)
+- **C.4 Block elimination and Schur complements** (`pp. 687–695`)
+  - **C.4.1** Eliminating a block of variables (`pp. 687–690`)
+  - **C.4.2** Block elimination and structure (`pp. 691–692`)
+  - **C.4.3** The matrix inversion lemma (`pp. 693–695`)
+- **C.5 Solving underdetermined linear equations** (`pp. 696–698`)
+- *Bibliography* (`p. 699`)
+
+---
+
+## Back Matter (`pp. 700–731`)
+- **References** (`pp. 700–711`)
+- **Notation** (`pp. 712–715`)
+- **Index** (`pp. 716–731`)

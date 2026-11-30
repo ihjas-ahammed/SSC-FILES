@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE DA Derived (1994) &mdash; From CS 1994 PYQ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'none'
+      }
+    };
+    function loadMathJaxFallback() {
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onerror="loadMathJaxFallback()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 13mm 14mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: #111111;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 10.8pt;
+      line-height: 1.48;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar-title { font-weight: 700; letter-spacing: 0.01em; }
+    .toolbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px auto;
+      background: #ffffff;
+      padding: 13mm 14mm 15mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    }
+
+    /* Official GATE QP Header */
+    .qp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .qp-badge-box {
+      border: 1.5px solid #000000;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .qp-paper-title {
+      text-align: right;
+    }
+    .qp-paper-title .main-t {
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .qp-paper-title .sub-t {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      margin-top: 2px;
+    }
+
+    .qp-summary {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+    .qp-summary strong { color: #000000; }
+    .summary-counts {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sec-heading {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 14px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-sub {
+      font-size: 10pt;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Official 2-column Question Table */
+    table.q-box {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid #222222;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.q-box td {
+      border: 1px solid #444444;
+      vertical-align: top;
+      padding: 6px 9px;
+    }
+    td.q-num-col {
+      width: 58px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: left;
+      background: #ffffff;
+    }
+    td.q-opt-label {
+      width: 58px;
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td.q-stem p {
+      margin: 0 0 5px 0;
+    }
+    td.q-stem p:last-child {
+      margin-bottom: 0;
+    }
+    td.q-stem ol, td.q-stem ul {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+    }
+    td.q-stem li {
+      margin: 2px 0;
+    }
+    pre.code {
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      margin: 5px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diagram {
+      margin: 6px 0;
+      text-align: center;
+    }
+    .diagram img {
+      max-width: 92%;
+      max-height: 240px;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      padding: 2px;
+      background: #ffffff;
+    }
+    table.inner-table {
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.8pt;
+      width: auto;
+    }
+    table.inner-table th, table.inner-table td {
+      border: 1px solid #555555;
+      padding: 3px 8px;
+      text-align: left;
+    }
+    table.inner-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    tr.q-meta-row td {
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.38;
+      color: #1f2937;
+      padding: 5px 9px;
+      border-top: 1px solid #444444;
+    }
+    .meta-tag {
+      display: inline-block;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 7.6pt;
+      margin-right: 4px;
+    }
+    body.hide-meta tr.q-meta-row {
+      display: none;
+    }
+    .qp-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #333333;
+    }
+
+    @media screen and (max-width: 220mm) {
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-shadow: none;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 10.2pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .qp-summary, tr.q-meta-row td, table.inner-table th, pre.code {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="toolbar-title">GATE DA Derived &mdash; CS 1994</span>
+      <span>(32 Questions)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" onclick="document.body.classList.toggle('hide-meta')">Toggle Key &amp; Textbook Index</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="qp-top">
+      <div class="qp-badge-box">GATE 1994 &bull; CS &rarr; DA</div>
+      <div class="qp-paper-title">
+        <div class="main-t">Data Science and Artificial Intelligence (DA) &mdash; Derived PYQ</div>
+        <div class="sub-t">Source: <code>PYQ/CS/CS1994.pdf</code> &bull; Official GATE DA Syllabus (<code>DA_GATE2027_Syllabus.pdf</code> + GA)</div>
+      </div>
+    </div>
+
+    <div class="qp-summary">
+      <div><strong>Paper Coverage:</strong> 32 question(s) extracted from GATE CS 1994 strictly matching the official GATE DA syllabus.</div>
+      <div class="summary-counts"><span><strong>General Aptitude:</strong> 1</span> <span><strong>Sec 1: Probability &amp; Statistics:</strong> 5</span> <span><strong>Sec 2: Linear Algebra:</strong> 3</span> <span><strong>Sec 4: PDSA:</strong> 15</span> <span><strong>Sec 4: PDSA &amp; Sec 2: Linear Algebra:</strong> 1</span> <span><strong>Sec 5: DBMS:</strong> 6</span> <span><strong>Sec 7: AI:</strong> 1</span></div>
+    </div>
+
+    <div class="sec-heading">SECTION A</div>
+<div class="sec-sub">Questions 1.1 – 8</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.2</td><td class="q-stem"><p>Let $A$ and $B$ be real symmetric matrices of size $n \times n$. Then which one of the following is true?</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$AA' = I$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$A = A^{-1}$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$AB = BA$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$(AB)' = BA$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Matrices</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 2.7: Transposes and Permutations</em> (pp. 119&ndash;130) &amp; <em>Ch 6.4: Symmetric Matrices</em> (pp. 341&ndash;352).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.4</td><td class="q-stem"><p>Let $A$ and $B$ be any two arbitrary events, then, which one of the following is true?</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$P(A \cap B) = P(A)P(B)$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$P(A \cup B) = P(A) + P(B)$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$P(A \mid B) = P(A \cap B)P(B)$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$P(A \cup B) \le P(A) + P(B)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Probability Axioms</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 2.3&ndash;2.4: Axioms of Probability &amp; Propositions</em> (pp. 48&ndash;55).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.6</td><td class="q-stem"><p>The number of distinct simple graphs with up to three nodes is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">15</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">10</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">7</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">9</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 10.1&ndash;10.3: Graphs &amp; Graph Isomorphism</em> (pp. 382&ndash;407).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.7</td><td class="q-stem"><p>The recurrence relation that arises in relation with the complexity of binary search is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$T(n) = T(n/2) + k$, $k$ a constant</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$T(n) = 2T(n/2) + k$, $k$ a constant</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$T(n) = T(n/2) + \log n$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$T(n) = T(n/2) + n$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Search Algorithms (Binary Search)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 4.1&ndash;4.2: Binary Search &amp; Recursion Analysis</em> (pp. 172&ndash;186); CLRS (3rd Ed.) &rarr; <em>Ch 2.3 &amp; 4</em> (pp. 50&ndash;63, 104&ndash;134).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.9</td><td class="q-stem"><p>The rank of matrix $\begin{bmatrix} 0 &amp; 0 &amp; -3 \\ 9 &amp; 3 &amp; 5 \\ 3 &amp; 1 &amp; 1 \end{bmatrix}$ is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">0</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">1</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">2</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">3</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Rank</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 3.3: The Rank and the Row Reduced Form</em> (pp. 155&ndash;165).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.11</td><td class="q-stem"><p>In a compact single dimensional array representation for lower triangular matrices (i.e. all the elements above the diagonal are zero) of size $n \times n$, non-zero elements (i.e. elements of the lower triangle) of each row are stored one after another, starting from the first row, the index of the $(i, j)^{\text{th}}$ element of the lower triangular matrix in this new representation is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$i + j$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$i + j - 1$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$j + \dfrac{i(i - 1)}{2}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$i + \dfrac{j(j - 1)}{2}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA &amp; Sec 2: Linear Algebra — Triangular Matrices</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 5.6: Multidimensional Data Sets</em> (pp. 241&ndash;245); Strang (4th Ed.) &rarr; <em>Ch 1.3: Matrices</em> (pp. 33&ndash;41).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.14</td><td class="q-stem"><p>Which of the following permutations can be obtained in the output (in the same order) using a stack assuming that the input is the sequence $1, 2, 3, 4, 5$ in that order?</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">3, 4, 5, 1, 2</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">3, 4, 5, 2, 1</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">1, 5, 2, 3, 4</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">5, 4, 3, 1, 2</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Basic Data Structures (Stacks)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 6.1: Stacks</em> (pp. 251&ndash;260); CLRS (3rd Ed.) &rarr; <em>Ch 10.1: Stacks and queues</em> (pp. 253&ndash;256).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.15</td><td class="q-stem"><p>The number of substrings (of all lengths inclusive) that can be formed from a character string of length $n$ is:</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$n$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$n^2$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$\dfrac{n(n - 1)}{2}$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$\dfrac{n(n + 1)}{2}$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 1.2: Basic Principle of Counting</em> (pp. 18&ndash;19); Rosen (7th Ed.) &rarr; <em>Ch 6.1: The Basics of Counting</em> (pp. 210&ndash;219).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.17</td><td class="q-stem"><p>Linked lists are not suitable data structures for which one of the following problems?</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">Insertion sort</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">Binary search</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">Radix sort</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">Polynomial manipulation</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Linked Lists &amp; Binary Search</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 7.7: Link-Based vs. Array-Based Sequences</em> (pp. 314&ndash;315); CLRS (3rd Ed.) &rarr; <em>Ch 10.2: Linked lists</em> (pp. 257&ndash;261).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.19</td><td class="q-stem"><p>Which of the following algorithm design techniques is used in the quicksort algorithm?</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">Dynamic programming</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">Backtracking</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">Divide and conquer</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">Greedy method</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Divide &amp; Conquer (Quicksort)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 7.1: Description of quicksort</em> (pp. 191&ndash;194); Goodrich &rarr; <em>Ch 12.3: Quick-Sort</em> (pp. 572&ndash;583).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.22</td><td class="q-stem"><p>Which one of the following statements is false?</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">Optimal binary search tree construction can be performed efficiently using dynamic programming.</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">Breadth-first search cannot be used to find connected components of a graph.</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">Given the prefix and postfix walks over a binary tree, the binary tree cannot be uniquely constructed.</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">Depth-first search can be used to find connected components of a graph.</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees &amp; Graph Traversals</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 22: Elementary Graph Algorithms</em> (pp. 610&ndash;632); Goodrich &rarr; <em>Ch 8.4: Tree Traversal</em> (pp. 350&ndash;369) &amp; <em>Ch 14.3</em> (pp. 655&ndash;668).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.1.23</td><td class="q-stem"><p>Consider the following two functions:<br>$$g_1(n) = \begin{cases} n^3 &amp; \text{for } 0 \le n \le 10,000 \\ n^2 &amp; \text{for } n \ge 10,000 \end{cases} \qquad g_2(n) = \begin{cases} n &amp; \text{for } 0 \le n \le 100 \\ n^3 &amp; \text{for } n &gt; 100 \end{cases}$$<br>Which of the following is true?</p></td></tr>
+<tr><td class="q-opt-label">(a)</td><td class="q-stem">$g_1(n)$ is $O(g_2(n))$</td></tr>
+<tr><td class="q-opt-label">(b)</td><td class="q-stem">$g_1(n)$ is $O(n^3)$</td></tr>
+<tr><td class="q-opt-label">(c)</td><td class="q-stem">$g_2(n)$ is $O(g_1(n))$</td></tr>
+<tr><td class="q-opt-label">(d)</td><td class="q-stem">$g_2(n)$ is $O(n)$</td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Asymptotic Complexity</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 3.1: Asymptotic notation</em> (pp. 64&ndash;73); Goodrich &rarr; <em>Ch 3.3: Asymptotic Analysis</em> (pp. 145&ndash;158).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.4</td><td class="q-stem"><p>The number of subsets of $\{1, 2, \dots, n\}$ with odd cardinality is _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Counting</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 6.4: Binomial Coefficients and Identities</em> (pp. 231&ndash;235).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.5</td><td class="q-stem"><p>The number of edges in a regular graph of degree $d$ and $n$ vertices is _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Introduction to Graph Theory</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 10.2: Graph Terminology</em> (pp. 389&ndash;400).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.6</td><td class="q-stem"><p>The probability of an event $B$ is $P_1$. The probability that events $A$ and $B$ occur together is $P_2$ while the probability that $A$ and $\overline{B}$ occur together is $P_3$. The probability of the event $A$ in terms of $P_1, P_2$ and $P_3$ is _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Probability Axioms</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 2.4: Some Simple Propositions</em> (pp. 51&ndash;55).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.2.8</td><td class="q-stem"><p>Let $A, B$ and $C$ be independent events which occur with probabilities $0.8, 0.5$ and $0.3$ respectively. The probability of occurrence of at least one of the events is _________.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 1: Probability &amp; Statistics — Independent Events</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Ross (10th Ed.) &rarr; <em>Ch 3.4: Independent Events</em> (pp. 93&ndash;101).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3.6</td><td class="q-stem"><p>State True or False with reason: There is always a decomposition into Boyce-Codd normal form (BCNF) that is lossless and dependency preserving.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Normal Forms (BCNF)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 7.5&ndash;7.6: Desirable Properties of Decomposition &amp; BCNF</em> (pp. 282&ndash;290).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3.7</td><td class="q-stem"><p>An instance of a relational scheme $R(A, B, C)$ has distinct values for attribute $A$. Can you conclude that $A$ is a candidate key for $R$?</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Model &amp; Integrity Constraints</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 2.3 &amp; 3.1: Keys &amp; Structure of Relational Databases</em> (pp. 48&ndash;49, 91&ndash;100).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3.8</td><td class="q-stem"><p>Give a relational algebra expression using only the minimum number of operators from $(\cup, -)$ which is equivalent to $R \cap S$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 3.2: The Relational Algebra</em> (pp. 101&ndash;114).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3.11</td><td class="q-stem"><p>State True or False with reason: Logical data independence is easier to achieve than physical data independence.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Model (Data Independence)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 1.3: View of Data</em> (pp. 19&ndash;20).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3.12</td><td class="q-stem"><p>Find the inverse of the matrix $\begin{bmatrix} 1 &amp; 0 &amp; 1 \\ -1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 2: Linear Algebra — Matrices &amp; Inverse</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Strang (4th Ed.) &rarr; <em>Ch 2.5: Inverse Matrices</em> (pp. 93&ndash;106).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.3.13</td><td class="q-stem"><p>Let $p$ and $q$ be propositions. Using only the truth table decide whether $p \iff q$ does not imply $p \to \neg q$ is true or false.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 7: AI — Propositional Logic</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Russell &amp; Norvig (AIMA 4th Ed.) &rarr; <em>Ch 7.4: Propositional Logic</em> (pp. 230&ndash;234); Rosen (7th Ed.) &rarr; <em>Ch 1.1</em> (pp. 10&ndash;16).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.5</td><td class="q-stem"><p>A 3-ary tree is a tree in which every internal node has exactly three children. Use induction to prove that the number of leaves in a 3-ary tree with $n$ internal nodes is $2n + 1$ <em>[printed as $2(n-1)+3$]</em>.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Rosen (7th Ed.) &rarr; <em>Ch 11.1: Introduction to Trees</em> (pp. 452&ndash;460); Goodrich &rarr; <em>Ch 8.1&ndash;8.2</em> (pp. 322&ndash;338).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.6</td><td class="q-stem"><p>What function of $x, n$ is computed by this program?</p><pre class="code">Function what (x, n: integer): integer;
+Var value : integer;
+begin
+    value := 1;
+    if n &gt; 0 then
+    begin
+        if n mod 2 = 1 then
+            value := value * x;
+        value := value * what(x * x, n div 2);
+    end;
+    what := value
+end;</pre></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming &amp; Recursion</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 4.1&ndash;4.2: Recursion</em> (pp. 172&ndash;186).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.7</td><td class="q-stem"><p>An array $A$ contains $n$ integers in locations $A[0], A[1], \dots, A[n-1]$. It is required to shift the elements of the array cyclically to the left by $K$ places, where $1 \le K \le n-1$. An incomplete algorithm for doing this in linear time, without using another array, is given below. Complete the algorithm by filling in the blanks. Assume all variables are suitably declared.</p><pre class="code">min := n;
+i := 0;
+while _____ do
+begin
+    temp := A[i];
+    j := i;
+    while _____ do
+    begin
+        A[j] := _____;
+        j := (j + K) mod n;
+        if j &lt; min then min := j;
+    end;
+    A[(n + i - K) mod n] := _____;
+    i := _____;
+end;</pre></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Programming &amp; Arrays</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 5.2: Low-Level Arrays</em> (pp. 207&ndash;213).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.8</td><td class="q-stem"><p>A rooted tree with $12$ nodes has its nodes numbered $1$ to $12$ in pre-order. When the tree is traversed in post-order, the nodes are visited in the order $3, 5, 4, 2, 7, 8, 6, 10, 11, 12, 9, 1$. Reconstruct the original tree from this information, that is, find the parent of each node, and show the tree diagrammatically.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Trees (Traversals &amp; Reconstruction)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 8.4: Tree Traversal Algorithms</em> (pp. 350&ndash;369); Rosen (7th Ed.) &rarr; <em>Ch 11.3: Tree Traversal</em> (pp. 472&ndash;481).</td></tr>
+</table>
+<div class="sec-heading">SECTION B</div>
+<div class="sec-sub">Subjective / Long-Answer Questions</div>
+<table class="q-box">
+<tr><td class="q-num-col">Q.13</td><td class="q-stem"><p>Consider the following relational schema:</p><pre class="code">COURSES         (<u>cno</u>, cname)
+STUDENTS        (<u>rollno</u>, sname, age, year)
+REGISTERED FOR  (<u>cno</u>, <u>rollno</u>)</pre><p>The underlined attributes indicate the primary keys for the relations. The <code>year</code> attribute for the <code>STUDENTS</code> relation indicates the year in which the student is currently studying (First year, Second year etc.).<br><strong>(a)</strong> Write a relational algebra query to: Print the roll number of students who have registered for <code>cno</code> 322.<br><strong>(b)</strong> Write a SQL query to: Print the age and year of the youngest student in each year.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Relational Algebra &amp; SQL</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 3.2: The Relational Algebra</em> (pp. 101&ndash;114) &amp; <em>Ch 4.4: Aggregate Functions</em> (pp. 156&ndash;157).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.14</td><td class="q-stem"><p>Consider $B^+$-tree of order $d$ shown in figure:<br>(A) $B^+$-tree of order $d$ contains between $d$ and $2d$ keys in each node<br><strong>(a)</strong> Draw the resulting $B^+$-tree after <em>[insertion]</em> in the figure.</p><div class="diagram"><img src="src/1994/q14.png" alt="B+ tree of order d with root 25, 38, 69, 93"></div><p><strong>(b)</strong> For a $B^+$-tree of order $d$ with $n$ leaf nodes, the number of nodes accessed during a search is $O(-)$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 5: DBMS — Indexing (B+ Tree)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Silberschatz (4th Ed.) &rarr; <em>Ch 12.3&ndash;12.4: B+-Tree &amp; B-Tree Index Files</em> (pp. 460&ndash;469).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.15</td><td class="q-stem"><p><strong>(a)</strong> Use the patterns given to prove that $\displaystyle \sum_{i=0}^{n-1} (2i + 1) = n^2$ (You are not permitted to employ induction):</p><div class="diagram"><img src="src/1994/q15.png" alt="Square grid patterns 1, 4, 9"></div><p><strong>(b)</strong> Use the result obtained in (a) to prove that $\displaystyle \sum_{i=1}^{n} i = \frac{n(n+1)}{2}$.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">General Aptitude — Quantitative (Series &amp; Patterns)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Dinesh Khattar (4th Ed.) &rarr; <em>Ch 1: Numbers</em> (pp. 20&ndash;25); Rosen (7th Ed.) &rarr; <em>Ch 2.4: Sequences and Summations</em> (pp. 77&ndash;83).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.21</td><td class="q-stem"><p>Consider the following recursive function:</p><pre class="code">function fib (n: integer): integer;
+begin
+    if (n = 0) or (n = 1) then fib := 1
+    else fib := fib(n - 1) + fib(n - 2)
+end;</pre><p>The above function is run on a computer with a stack of $64$ bytes. Assuming that only return address and parameter are passed on the stack, and that an integer value and an address take $2$ bytes each, estimate the maximum value of $n$ for which the stack will not overflow. Give reasons for your answer.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Recursion &amp; Stacks</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 4.2&ndash;4.3: Analyzing Recursive Algorithms</em> (pp. 183&ndash;190) &amp; <em>Ch 6.1: Stacks</em> (pp. 251&ndash;260).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.25</td><td class="q-stem"><p>An array $A$ contains $n$ integers in non-decreasing order, $A[1] \le A[2] \le \dots \le A[n]$. Describe, using Pascal-like pseudo code, a linear-time algorithm to find $i, j$ such that $A[i] + A[j] = M$, a given integer $M$, if such $i, j$ exist.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Search &amp; Arrays (Two-Pointer)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> CLRS (3rd Ed.) &rarr; <em>Ch 2.3: Designing algorithms</em> (pp. 50&ndash;63); Goodrich &rarr; <em>Ch 3.3: Asymptotic Analysis</em> (pp. 145&ndash;158).</td></tr>
+</table>
+<table class="q-box">
+<tr><td class="q-num-col">Q.26</td><td class="q-stem"><p>A queue $Q$ containing $n$ items and an empty stack $S$ are given. It is required to transfer all the items from the queue to the stack, so that the item at the front of the queue is on the top of the stack, and the order of all other items is preserved. Show how this can be done in $O(n)$ time using only a constant amount of additional storage. Note that the only operations which can be performed on the queue and stack are <code>Delete</code>, <code>Insert</code>, <code>Push</code> and <code>Pop</code>. Do not assume any implementation of the queue or stack.</p></td></tr>
+<tr class="q-meta-row"><td colspan="2"><span class="meta-tag">Sec 4: PDSA — Basic Data Structures (Stacks &amp; Queues)</span> <strong>Key:</strong> Not included in <code>CS1994.pdf</code> &nbsp;|&nbsp; <strong>Textbook Index:</strong> Goodrich &rarr; <em>Ch 6.1&ndash;6.2: Stacks &amp; Queues</em> (pp. 251&ndash;268); CLRS (3rd Ed.) &rarr; <em>Ch 10.1: Stacks and queues</em> (pp. 253&ndash;256).</td></tr>
+</table>
+
+    <div class="qp-footer">
+      <span>Derived from GATE CS 1994 Question Paper</span>
+      <span>Official GATE DA Syllabus &amp; Textbook Index Mapping</span>
+    </div>
+  </div>
+</body>
+</html>

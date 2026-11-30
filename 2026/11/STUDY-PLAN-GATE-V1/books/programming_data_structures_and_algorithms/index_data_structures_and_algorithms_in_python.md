@@ -1,134 +1,386 @@
-# Data Structures and Algorithms in Python - Michael T. Goodrich, Roberto Tamassia, Michael H. Goldwasser
+# Data Structures and Algorithms in Python — Michael T. Goodrich, Roberto Tamassia & Michael H. Goldwasser
 
-Chapter 1. Python Primer  - 23-77
-   - 1.1 Python Overview - 24-25
-   - 1.2 Objects in Python - 26-33
-   - 1.3 Expressions, Operators, and Precedence - 34-39
-   - 1.4 Control Flow - 40-44
-   - 1.5 Functions - 45-51
-   - 1.6 Simple Input and Output - 52-54
-   - 1.7 Exception Handling - 55-60
-   - 1.8 Iterators and Generators - 61-63
-   - 1.9 Additional Python Conveniences - 64-67
-   - 1.10 Scopes and Namespaces - 68-69
-   - 1.11 Modules and the Import Statement - 70-72
-   - 1.12 Exercises - 73-77
+> **PDF:** `Data Structures and Algorithms in Python (Michael T. Goodrich, Roberto Tamassia etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (770 pages)  
+> **Scope:** 15 Chapters · 87 Sections · 2 Appendices · 758 Exercises (Reinforcement, Creativity & Projects)  
+> **Note:** All page numbers (`p.` / `pp.`) are 1-based PDF page numbers.
 
-Chapter 2. Object-Oriented Programming  - 78-130
-   - 2.1 Goals, Principles, and Patterns - 79-83
-   - 2.2 Software Development - 84-90
-   - 2.3 Class Definitions - 91-103
-   - 2.4 Inheritance - 104-117
-   - 2.5 Namespaces and Object-Orientation - 118-122
-   - 2.6 Shallow and Deep Copying - 123-124
-   - 2.7 Exercises - 125-130
+---
 
-Chapter 3. Algorithm Analysis  - 131-169
-   - 3.1 Experimental Studies - 133-136
-   - 3.2 The Seven Functions Used in This Book - 137-144
-   - 3.3 Asymptotic Analysis - 145-158
-   - 3.4 Simple Justification Techniques - 159-162
-   - 3.5 Exercises - 163-169
+## Front Matter (`pp. 1–22`)
+- **Cover, Title & Copyright** (`pp. 1–6`)
+- **Preface** (`pp. 7–12`)
+- **Contents** (`pp. 13–22`)
 
-Chapter 4. Recursion  - 170-204
-   - 4.1 Illustrative Examples - 172-182
-   - 4.2 Analyzing Recursive Algorithms - 183-186
-   - 4.3 Recursion Run Amok - 187-190
-   - 4.4 Further Examples of Recursion - 191-198
-   - 4.5 Designing Recursive Algorithms - 199-199
-   - 4.6 Eliminating Tail Recursion - 200-201
-   - 4.7 Exercises - 202-204
+---
 
-Chapter 5. Array-Based Sequences  - 205-249
-   - 5.1 Pythons Sequence Types - 206-206
-   - 5.2 Low-Level Arrays - 207-213
-   - 5.3 Dynamic Arrays and Amortization - 214-223
-   - 5.4 Efficiency of Pythons Sequence Types - 224-231
-   - 5.5 Using Array-Based Sequences - 232-240
-   - 5.6 Multidimensional Data Sets - 241-245
-   - 5.7 Exercises - 246-249
+## Chapter 1. Python Primer (`pp. 23–77`)
+- **1.1 Python Overview** (`pp. 24–25`)
+  - **1.1.1** The Python Interpreter (`p. 24`)
+  - **1.1.2** Preview of a Python Program (`p. 25`)
+- **1.2 Objects in Python** (`pp. 26–33`)
+  - **1.2.1** Identifiers, Objects, and the Assignment Statement (`pp. 26–27`)
+  - **1.2.2** Creating and Using Objects (`p. 28`)
+  - **1.2.3** Python’s Built-In Classes (`pp. 29–33`)
+- **1.3 Expressions, Operators, and Precedence** (`pp. 34–39`)
+  - **1.3.1** Compound Expressions and Operator Precedence (`p. 39`)
+- **1.4 Control Flow** (`pp. 40–44`)
+  - **1.4.1** Conditionals (`pp. 40–41`)
+  - **1.4.2** Loops (`pp. 42–44`)
+- **1.5 Functions** (`pp. 45–51`)
+  - **1.5.1** Information Passing (`pp. 46–49`)
+  - **1.5.2** Python’s Built-In Functions (`pp. 50–51`)
+- **1.6 Simple Input and Output** (`pp. 52–54`)
+  - **1.6.1** Console Input and Output (`p. 52`)
+  - **1.6.2** Files (`pp. 53–54`)
+- **1.7 Exception Handling** (`pp. 55–60`)
+  - **1.7.1** Raising an Exception (`pp. 56–57`)
+  - **1.7.2** Catching an Exception (`pp. 58–60`)
+- **1.8 Iterators and Generators** (`pp. 61–63`)
+  - **1.8.1** Iterators (__iter__, __next__) & Generators (yield) (`pp. 61–63`)
+- **1.9 Additional Python Conveniences** (`pp. 64–67`)
+  - **1.9.1** Conditional Expressions (`p. 64`)
+  - **1.9.2** Comprehension Syntax (`p. 65`)
+  - **1.9.3** Packing and Unpacking of Sequences (`pp. 66–67`)
+- **1.10 Scopes and Namespaces** (`pp. 68–69`)
+  - **1.10.1** Name Resolution, LEGB Scopes & Namespaces (`pp. 68–69`)
+- **1.11 Modules and the Import Statement** (`pp. 70–72`)
+  - **1.11.1** Existing Modules (`pp. 71–72`)
+- **1.12 Exercises** (`pp. 73–77`) — **36 questions** *(Reinforcement: 12, Creativity: 16, Projects: 8)*
 
-Chapter 6. Stacks, Queues, and Deques  - 250-276
-   - 6.1 Stacks - 251-260
-   - 6.2 Queues - 261-268
-   - 6.3 Double-Ended Queues - 269-271
-   - 6.4 Exercises - 272-276
+---
 
-Chapter 7. Linked Lists  - 277-320
-   - 7.1 Singly Linked Lists - 278-287
-   - 7.2 Circularly Linked Lists - 288-291
-   - 7.3 Doubly Linked Lists - 292-298
-   - 7.4 The Positional List ADT - 299-306
-   - 7.5 Sorting a Positional List - 307-307
-   - 7.6 Case Study: Maintaining Access Frequencies - 308-313
-   - 7.7 Link-Based vs. Array-Based Sequences - 314-315
-   - 7.8 Exercises - 316-320
+## Chapter 2. Object-Oriented Programming (`pp. 78–130`)
+- **2.1 Goals, Principles, and Patterns** (`pp. 79–83`)
+  - **2.1.1** Object-Oriented Design Goals (`p. 79`)
+  - **2.1.2** Object-Oriented Design Principles (`pp. 80–82`)
+  - **2.1.3** Design Patterns (`p. 83`)
+- **2.2 Software Development** (`pp. 84–90`)
+  - **2.2.1** Design (`pp. 84–85`)
+  - **2.2.2** Pseudo-Code (`p. 86`)
+  - **2.2.3** Coding Style and Documentation (`pp. 86–88`)
+  - **2.2.4** Testing and Debugging (`pp. 89–90`)
+- **2.3 Class Definitions** (`pp. 91–103`)
+  - **2.3.1** Example: CreditCard Class (`pp. 91–95`)
+  - **2.3.2** Operator Overloading and Python’s Special Methods (`pp. 96–98`)
+  - **2.3.3** Example: Multidimensional Vector Class (`pp. 99–100`)
+  - **2.3.4** Iterators (`p. 101`)
+  - **2.3.5** Example: Range Class (`pp. 102–103`)
+- **2.4 Inheritance** (`pp. 104–117`)
+  - **2.4.1** Extending the CreditCard Class (`pp. 105–108`)
+  - **2.4.2** Hierarchy of Numeric Progressions (`pp. 109–114`)
+  - **2.4.3** Abstract Base Classes (`pp. 115–117`)
+- **2.5 Namespaces and Object-Orientation** (`pp. 118–122`)
+  - **2.5.1** Instance and Class Namespaces (`pp. 118–121`)
+  - **2.5.2** Name Resolution and Dynamic Dispatch (`p. 122`)
+- **2.6 Shallow and Deep Copying** (`pp. 123–124`)
+  - **2.6.1** Aliasing, Shallow Copy & Deep Copy (`pp. 123–124`)
+- **2.7 Exercises** (`pp. 125–130`) — **39 questions** *(Reinforcement: 23, Creativity: 9, Projects: 7)*
 
-Chapter 8. Trees  - 321-383
-   - 8.1 General Trees - 322-332
-   - 8.2 Binary Trees - 333-338
-   - 8.3 Implementing Trees - 339-349
-   - 8.4 Tree Traversal Algorithms - 350-369
-   - 8.5 Case Study: An Expression Tree - 370-373
-   - 8.6 Exercises - 374-383
+---
 
-Chapter 9. Priority Queues  - 384-422
-   - 9.1 The Priority Queue Abstract Data Type - 385-386
-   - 9.2 Implementing a Priority Queue - 387-391
-   - 9.3 Heaps - 392-406
-   - 9.4 Sorting with a Priority Queue - 407-411
-   - 9.5 Adaptable Priority Queues - 412-416
-   - 9.6 Exercises - 417-422
+## Chapter 3. Algorithm Analysis (`pp. 131–169`)
+- **3.1 Experimental Studies** (`pp. 133–136`)
+  - **3.1.1** Moving Beyond Experimental Analysis (`pp. 135–136`)
+- **3.2 The Seven Functions Used in This Book** (`pp. 137–144`)
+  - **3.2.1** Comparing Growth Rates (`p. 144`)
+- **3.3 Asymptotic Analysis** (`pp. 145–158`)
+  - **3.3.1** The “Big-Oh” Notation (`pp. 145–149`)
+  - **3.3.2** Comparative Analysis (`pp. 150–151`)
+  - **3.3.3** Examples of Algorithm Analysis (`pp. 152–158`)
+- **3.4 Simple Justification Techniques** (`pp. 159–162`)
+  - **3.4.1** By Example (`p. 159`)
+  - **3.4.2** The “Contra” Attack (`p. 159`)
+  - **3.4.3** Induction and Loop Invariants (`pp. 160–162`)
+- **3.5 Exercises** (`pp. 163–169`) — **58 questions** *(Reinforcement: 34, Creativity: 20, Projects: 4)*
 
-Chapter 10. Maps, Hash Tables, and Skip Lists  - 423-480
-   - 10.1 Maps and Dictionaries - 424-431
-   - 10.2 Hash Tables - 432-448
-   - 10.3 Sorted Maps - 449-458
-   - 10.4 Skip Lists - 459-467
-   - 10.5 Sets, Multisets, and Multimaps - 468-473
-   - 10.6 Exercises - 474-480
+---
 
-Chapter 11. Search Trees  - 481-557
-   - 11.1 Binary Search Trees - 482-496
-   - 11.2 Balanced Search Trees - 497-502
-   - 11.3 AVL Trees - 503-509
-   - 11.3.2 Python Implementation - 510-511
-   - 11.4 Splay Trees - 512-523
-   - 11.5 (2,4) Trees - 524-533
-   - 11.6 Red-Black Trees - 534-549
-   - 11.7 Exercises - 550-557
+## Chapter 4. Recursion (`pp. 170–204`)
+- **4.1 Illustrative Examples** (`pp. 172–182`)
+  - **4.1.1** The Factorial Function (`pp. 172–173`)
+  - **4.1.2** Drawing an English Ruler (`pp. 174–176`)
+  - **4.1.3** Binary Search (`pp. 177–178`)
+  - **4.1.4** File Systems (`pp. 179–182`)
+- **4.2 Analyzing Recursive Algorithms** (`pp. 183–186`)
+  - **4.2.1** Recursion Traces & Asymptotic Analysis (`pp. 183–186`)
+- **4.3 Recursion Run Amok** (`pp. 187–190`)
+  - **4.3.1** Maximum Recursive Depth in Python (`p. 190`)
+- **4.4 Further Examples of Recursion** (`pp. 191–198`)
+  - **4.4.1** Linear Recursion (`pp. 191–195`)
+  - **4.4.2** Binary Recursion (`p. 196`)
+  - **4.4.3** Multiple Recursion (`pp. 197–198`)
+- **4.5 Designing Recursive Algorithms** (`p. 199`)
+  - **4.5.1** Base Cases & Recursive Decomposition (`p. 199`)
+- **4.6 Eliminating Tail Recursion** (`pp. 200–201`)
+  - **4.6.1** Converting Tail Recursion to Iteration (`pp. 200–201`)
+- **4.7 Exercises** (`pp. 202–204`) — **27 questions** *(Reinforcement: 8, Creativity: 14, Projects: 5)*
 
-Chapter 12. Sorting and Selection  - 558-602
-   - 12.1 Why Study Sorting Algorithms? - 559-559
-   - 12.2 Merge-Sort - 560-571
-   - 12.3 Quick-Sort - 572-583
-   - 12.4 Studying Sorting through an Algorithmic Lens - 584-588
-   - 12.5 Comparing Sorting Algorithms - 589-590
-   - 12.6 Pythons Built-In Sorting Functions - 591-592
-   - 12.7 Selection - 593-595
-   - 12.8 Exercises - 596-602
+---
 
-Chapter 13. Text Processing  - 603-640
-   - 13.1 Abundance of Digitized Text - 604-605
-   - 13.2 Pattern-Matching Algorithms - 606-615
-   - 13.3 Dynamic Programming - 616-622
-   - 13.4 Text Compression and the Greedy Method - 623-625
-   - 13.5 Tries - 626-634
-   - 13.6 Exercises - 635-640
+## Chapter 5. Array-Based Sequences (`pp. 205–249`)
+- **5.1 Python’s Sequence Types** (`p. 206`)
+  - **5.1.1** Python Sequence Types (list, tuple, str) (`p. 206`)
+- **5.2 Low-Level Arrays** (`pp. 207–213`)
+  - **5.2.1** Referential Arrays (`pp. 209–211`)
+  - **5.2.2** Compact Arrays in Python (`pp. 212–213`)
+- **5.3 Dynamic Arrays and Amortization** (`pp. 214–223`)
+  - **5.3.1** Implementing a Dynamic Array (`pp. 217–218`)
+  - **5.3.2** Amortized Analysis of Dynamic Arrays (`pp. 219–222`)
+  - **5.3.3** Python’s List Class (`p. 223`)
+- **5.4 Efficiency of Python’s Sequence Types** (`pp. 224–231`)
+  - **5.4.1** Python’s List and Tuple Classes (`pp. 224–229`)
+  - **5.4.2** Python’s String Class (`pp. 230–231`)
+- **5.5 Using Array-Based Sequences** (`pp. 232–240`)
+  - **5.5.1** Storing High Scores for a Game (`pp. 232–235`)
+  - **5.5.2** Sorting a Sequence (`pp. 236–237`)
+  - **5.5.3** Simple Cryptography (`pp. 238–240`)
+- **5.6 Multidimensional Data Sets** (`pp. 241–245`)
+  - **5.6.1** Two-Dimensional Lists & Nested Comprehensions (`pp. 241–245`)
+- **5.7 Exercises** (`pp. 246–249`) — **37 questions** *(Reinforcement: 12, Creativity: 19, Projects: 6)*
 
-Chapter 14. Graph Algorithms  - 641-718
-   - 14.1 Graphs - 642-648
-   - 14.2 Data Structures for Graphs - 649-659
-   - 14.3 Graph Traversals - 660-672
-   - 14.4 Transitive Closure - 673-676
-   - 14.5 Directed Acyclic Graphs - 677-680
-   - 14.6 Shortest Paths - 681-691
-   - 14.7 Minimum Spanning Trees - 692-707
-   - 14.8 Exercises - 708-718
+---
 
-Chapter 15. Memory Management and B-Trees  - 719-770
-   - 15.1 Memory Management - 720-726
-   - 15.2 Memory Hierarchies and Caching - 727-732
-   - 15.3 External Searching and B-Trees - 733-736
-   - 15.4 External-Memory Sorting - 737-738
-   - 15.5 Exercises - 739-770
+## Chapter 6. Stacks, Queues, and Deques (`pp. 250–276`)
+- **6.1 Stacks** (`pp. 251–260`)
+  - **6.1.1** The Stack Abstract Data Type (`p. 252`)
+  - **6.1.2** Simple Array-Based Stack Implementation (`pp. 253–256`)
+  - **6.1.3** Reversing Data Using a Stack (`p. 257`)
+  - **6.1.4** Matching Parentheses and HTML Tags (`pp. 258–260`)
+- **6.2 Queues** (`pp. 261–268`)
+  - **6.2.1** The Queue Abstract Data Type (`p. 262`)
+  - **6.2.2** Array-Based Queue Implementation (`pp. 263–268`)
+- **6.3 Double-Ended Queues** (`pp. 269–271`)
+  - **6.3.1** The Deque Abstract Data Type (`p. 269`)
+  - **6.3.2** Implementing a Deque with a Circular Array (`p. 270`)
+  - **6.3.3** Deques in the Python Collections Module (`p. 271`)
+- **6.4 Exercises** (`pp. 272–276`) — **37 questions** *(Reinforcement: 14, Creativity: 17, Projects: 6)*
+
+---
+
+## Chapter 7. Linked Lists (`pp. 277–320`)
+- **7.1 Singly Linked Lists** (`pp. 278–287`)
+  - **7.1.1** Implementing a Stack with a Singly Linked List (`pp. 283–285`)
+  - **7.1.2** Implementing a Queue with a Singly Linked List (`pp. 286–287`)
+- **7.2 Circularly Linked Lists** (`pp. 288–291`)
+  - **7.2.1** Round-Robin Schedulers (`p. 289`)
+  - **7.2.2** Implementing a Queue with a Circularly Linked List (`pp. 290–291`)
+- **7.3 Doubly Linked Lists** (`pp. 292–298`)
+  - **7.3.1** Basic Implementation of a Doubly Linked List (`pp. 295–296`)
+  - **7.3.2** Implementing a Deque with a Doubly Linked List (`pp. 297–298`)
+- **7.4 The Positional List ADT** (`pp. 299–306`)
+  - **7.4.1** The Positional List Abstract Data Type (`pp. 301–302`)
+  - **7.4.2** Doubly Linked List Implementation (`pp. 303–306`)
+- **7.5 Sorting a Positional List** (`p. 307`)
+  - **7.5.1** Insertion-Sort on Positional Lists (`p. 307`)
+- **7.6 Case Study: Maintaining Access Frequencies** (`pp. 308–313`)
+  - **7.6.1** Using a Sorted List (`pp. 308–310`)
+  - **7.6.2** Using a List with the Move-to-Front Heuristic (`pp. 311–313`)
+- **7.7 Link-Based vs. Array-Based Sequences** (`pp. 314–315`)
+  - **7.7.1** Array-Based vs. Link-Based Sequence Tradeoffs (`pp. 314–315`)
+- **7.8 Exercises** (`pp. 316–320`) — **47 questions** *(Reinforcement: 23, Creativity: 20, Projects: 4)*
+
+---
+
+## Chapter 8. Trees (`pp. 321–383`)
+- **8.1 General Trees** (`pp. 322–332`)
+  - **8.1.1** Tree Definitions and Properties (`pp. 323–326`)
+  - **8.1.2** The Tree Abstract Data Type (`pp. 327–329`)
+  - **8.1.3** Computing Depth and Height (`pp. 330–332`)
+- **8.2 Binary Trees** (`pp. 333–338`)
+  - **8.2.1** The Binary Tree Abstract Data Type (`pp. 335–336`)
+  - **8.2.2** Properties of Binary Trees (`pp. 337–338`)
+- **8.3 Implementing Trees** (`pp. 339–349`)
+  - **8.3.1** Linked Structure for Binary Trees (`pp. 339–346`)
+  - **8.3.2** Array-Based Representation of a Binary Tree (`pp. 347–348`)
+  - **8.3.3** Linked Structure for General Trees (`p. 349`)
+- **8.4 Tree Traversal Algorithms** (`pp. 350–369`)
+  - **8.4.1** Preorder and Postorder Traversals of General Trees (`pp. 350–351`)
+  - **8.4.2** Breadth-First Tree Traversal (`p. 352`)
+  - **8.4.3** Inorder Traversal of a Binary Tree (`pp. 353–354`)
+  - **8.4.4** Implementing Tree Traversals in Python (`pp. 355–358`)
+  - **8.4.5** Applications of Tree Traversals (`pp. 359–362`)
+  - **8.4.6** Euler Tours and the Template Method Pattern (`pp. 363–369`)
+- **8.5 Case Study: An Expression Tree** (`pp. 370–373`)
+  - **8.5.1** ExpressionTree Class, Parsing & Evaluation (`pp. 370–373`)
+- **8.6 Exercises** (`pp. 374–383`) — **70 questions** *(Reinforcement: 30, Creativity: 33, Projects: 7)*
+
+---
+
+## Chapter 9. Priority Queues (`pp. 384–422`)
+- **9.1 The Priority Queue Abstract Data Type** (`pp. 385–386`)
+  - **9.1.1** Priorities (`p. 385`)
+  - **9.1.2** The Priority Queue ADT (`p. 386`)
+- **9.2 Implementing a Priority Queue** (`pp. 387–391`)
+  - **9.2.1** The Composition Design Pattern (`p. 387`)
+  - **9.2.2** Implementation with an Unsorted List (`pp. 388–389`)
+  - **9.2.3** Implementation with a Sorted List (`pp. 390–391`)
+- **9.3 Heaps** (`pp. 392–406`)
+  - **9.3.1** The Heap Data Structure (`pp. 392–393`)
+  - **9.3.2** Implementing a Priority Queue with a Heap (`pp. 394–397`)
+  - **9.3.3** Array-Based Representation of a Complete Binary Tree (`p. 398`)
+  - **9.3.4** Python Heap Implementation (`pp. 398–400`)
+  - **9.3.5** Analysis of a Heap-Based Priority Queue (`p. 401`)
+  - **9.3.6** Bottom-Up Heap Construction (`pp. 402–405`)
+  - **9.3.7** Python’s heapq Module (`p. 406`)
+- **9.4 Sorting with a Priority Queue** (`pp. 407–411`)
+  - **9.4.1** Selection-Sort and Insertion-Sort (`pp. 408–409`)
+  - **9.4.2** Heap-Sort (`pp. 410–411`)
+- **9.5 Adaptable Priority Queues** (`pp. 412–416`)
+  - **9.5.1** Locators (`p. 412`)
+  - **9.5.2** Implementing an Adaptable Priority Queue (`pp. 413–416`)
+- **9.6 Exercises** (`pp. 417–422`) — **58 questions** *(Reinforcement: 25, Creativity: 27, Projects: 6)*
+
+---
+
+## Chapter 10. Maps, Hash Tables, and Skip Lists (`pp. 423–480`)
+- **10.1 Maps and Dictionaries** (`pp. 424–431`)
+  - **10.1.1** The Map ADT (`pp. 425–426`)
+  - **10.1.2** Application: Counting Word Frequencies (`p. 427`)
+  - **10.1.3** Python’s MutableMapping Abstract Base Class (`p. 428`)
+  - **10.1.4** Our MapBase Class (`p. 429`)
+  - **10.1.5** Simple Unsorted Map Implementation (`pp. 430–431`)
+- **10.2 Hash Tables** (`pp. 432–448`)
+  - **10.2.1** Hash Functions (`pp. 433–438`)
+  - **10.2.2** Collision-Handling Schemes (`pp. 439–441`)
+  - **10.2.3** Load Factors, Rehashing, and Efficiency (`pp. 442–443`)
+  - **10.2.4** Python Hash Table Implementation (`pp. 444–448`)
+- **10.3 Sorted Maps** (`pp. 449–458`)
+  - **10.3.1** Sorted Search Tables (`pp. 450–455`)
+  - **10.3.2** Two Applications of Sorted Maps (`pp. 456–458`)
+- **10.4 Skip Lists** (`pp. 459–467`)
+  - **10.4.1** Search and Update Operations in a Skip List (`pp. 461–464`)
+  - **10.4.2** Probabilistic Analysis of Skip Lists (`pp. 465–467`)
+- **10.5 Sets, Multisets, and Multimaps** (`pp. 468–473`)
+  - **10.5.1** The Set ADT (`pp. 468–469`)
+  - **10.5.2** Python’s MutableSet Abstract Base Class (`pp. 470–471`)
+  - **10.5.3** Implementing Sets, Multisets, and Multimaps (`pp. 472–473`)
+- **10.6 Exercises** (`pp. 474–480`) — **55 questions** *(Reinforcement: 27, Creativity: 22, Projects: 6)*
+
+---
+
+## Chapter 11. Search Trees (`pp. 481–557`)
+- **11.1 Binary Search Trees** (`pp. 482–496`)
+  - **11.1.1** Navigating a Binary Search Tree (`pp. 483–484`)
+  - **11.1.2** Searches (`pp. 485–486`)
+  - **11.1.3** Insertions and Deletions (`pp. 487–489`)
+  - **11.1.4** Python Implementation (`pp. 490–494`)
+  - **11.1.5** Performance of a Binary Search Tree (`pp. 495–496`)
+- **11.2 Balanced Search Trees** (`pp. 497–502`)
+  - **11.2.1** Python Framework for Balancing Search Trees (`pp. 500–502`)
+- **11.3 AVL Trees** (`pp. 503–511`)
+  - **11.3.1** Update Operations (`pp. 505–509`)
+  - **11.3.2** Python Implementation (`pp. 510–511`)
+- **11.4 Splay Trees** (`pp. 512–523`)
+  - **11.4.1** Splaying (`pp. 512–515`)
+  - **11.4.2** When to Splay (`pp. 516–517`)
+  - **11.4.3** Python Implementation (`p. 518`)
+  - **11.4.4** Amortized Analysis of Splaying (`pp. 519–523`)
+- **11.5 (2,4) Trees** (`pp. 524–533`)
+  - **11.5.1** Multiway Search Trees (`pp. 524–526`)
+  - **11.5.2** (2,4)-Tree Operations (`pp. 527–533`)
+- **11.6 Red-Black Trees** (`pp. 534–549`)
+  - **11.6.1** Red-Black Tree Operations (`pp. 536–546`)
+  - **11.6.2** Python Implementation (`pp. 547–549`)
+- **11.7 Exercises** (`pp. 550–557`) — **70 questions** *(Reinforcement: 28, Creativity: 32, Projects: 10)*
+
+---
+
+## Chapter 12. Sorting and Selection (`pp. 558–602`)
+- **12.1 Why Study Sorting Algorithms?** (`p. 559`)
+  - **12.1.1** Sorting Terminology & Overview (`p. 559`)
+- **12.2 Merge-Sort** (`pp. 560–571`)
+  - **12.2.1** Divide-and-Conquer (`pp. 560–564`)
+  - **12.2.2** Array-Based Implementation of Merge-Sort (`p. 565`)
+  - **12.2.3** The Running Time of Merge-Sort (`pp. 566–567`)
+  - **12.2.4** Merge-Sort and Recurrence Equations (`p. 568`)
+  - **12.2.5** Alternative Implementations of Merge-Sort (`pp. 569–571`)
+- **12.3 Quick-Sort** (`pp. 572–583`)
+  - **12.3.1** Randomized Quick-Sort (`pp. 579–580`)
+  - **12.3.2** Additional Optimizations for Quick-Sort (`pp. 581–583`)
+- **12.4 Studying Sorting through an Algorithmic Lens** (`pp. 584–588`)
+  - **12.4.1** Lower Bound for Sorting (`pp. 584–585`)
+  - **12.4.2** Linear-Time Sorting: Bucket-Sort and Radix-Sort (`pp. 586–588`)
+- **12.5 Comparing Sorting Algorithms** (`pp. 589–590`)
+  - **12.5.1** Asymptotic & Practical Sorting Comparison (`pp. 589–590`)
+- **12.6 Python’s Built-In Sorting Functions** (`pp. 591–592`)
+  - **12.6.1** Sorting According to a Key Function (`pp. 591–592`)
+- **12.7 Selection** (`pp. 593–595`)
+  - **12.7.1** Prune-and-Search (`p. 593`)
+  - **12.7.2** Randomized Quick-Select (`p. 594`)
+  - **12.7.3** Analyzing Randomized Quick-Select (`p. 595`)
+- **12.8 Exercises** (`pp. 596–602`) — **62 questions** *(Reinforcement: 24, Creativity: 31, Projects: 7)*
+
+---
+
+## Chapter 13. Text Processing (`pp. 603–640`)
+- **13.1 Abundance of Digitized Text** (`pp. 604–605`)
+  - **13.1.1** Notations for Strings and the Python str Class (`p. 605`)
+- **13.2 Pattern-Matching Algorithms** (`pp. 606–615`)
+  - **13.2.1** Brute Force (`pp. 606–607`)
+  - **13.2.2** The Boyer-Moore Algorithm (`pp. 608–611`)
+  - **13.2.3** The Knuth-Morris-Pratt Algorithm (`pp. 612–615`)
+- **13.3 Dynamic Programming** (`pp. 616–622`)
+  - **13.3.1** Matrix Chain-Product (`pp. 616–618`)
+  - **13.3.2** DNA and Text Sequence Alignment (`pp. 619–622`)
+- **13.4 Text Compression and the Greedy Method** (`pp. 623–625`)
+  - **13.4.1** The Huffman Coding Algorithm (`p. 624`)
+  - **13.4.2** The Greedy Method (`p. 625`)
+- **13.5 Tries** (`pp. 626–634`)
+  - **13.5.1** Standard Tries (`pp. 626–629`)
+  - **13.5.2** Compressed Tries (`pp. 630–631`)
+  - **13.5.3** Suffix Tries (`pp. 632–633`)
+  - **13.5.4** Search Engine Indexing (`p. 634`)
+- **13.6 Exercises** (`pp. 635–640`) — **57 questions** *(Reinforcement: 14, Creativity: 31, Projects: 12)*
+
+---
+
+## Chapter 14. Graph Algorithms (`pp. 641–718`)
+- **14.1 Graphs** (`pp. 642–648`)
+  - **14.1.1** The Graph ADT (`p. 648`)
+- **14.2 Data Structures for Graphs** (`pp. 649–659`)
+  - **14.2.1** Edge List Structure (`pp. 650–651`)
+  - **14.2.2** Adjacency List Structure (`pp. 652–653`)
+  - **14.2.3** Adjacency Map Structure (`p. 654`)
+  - **14.2.4** Adjacency Matrix Structure (`p. 655`)
+  - **14.2.5** Python Implementation (`pp. 656–659`)
+- **14.3 Graph Traversals** (`pp. 660–672`)
+  - **14.3.1** Depth-First Search (`pp. 661–665`)
+  - **14.3.2** DFS Implementation and Extensions (`pp. 666–669`)
+  - **14.3.3** Breadth-First Search (`pp. 670–672`)
+- **14.4 Transitive Closure** (`pp. 673–676`)
+  - **14.4.1** Floyd–Warshall Transitive Closure Algorithm (`pp. 673–676`)
+- **14.5 Directed Acyclic Graphs** (`pp. 677–680`)
+  - **14.5.1** Topological Ordering (`pp. 677–680`)
+- **14.6 Shortest Paths** (`pp. 681–691`)
+  - **14.6.1** Weighted Graphs (`pp. 681–682`)
+  - **14.6.2** Dijkstra’s Algorithm (`pp. 683–691`)
+- **14.7 Minimum Spanning Trees** (`pp. 692–707`)
+  - **14.7.1** Prim-Jarník Algorithm (`pp. 694–697`)
+  - **14.7.2** Kruskal’s Algorithm (`pp. 698–702`)
+  - **14.7.3** Disjoint Partitions and Union-Find Structures (`pp. 703–707`)
+- **14.8 Exercises** (`pp. 708–718`) — **81 questions** *(Reinforcement: 36, Creativity: 37, Projects: 8)*
+
+---
+
+## Chapter 15. Memory Management and B-Trees (`pp. 719–742`)
+- **15.1 Memory Management** (`pp. 720–726`)
+  - **15.1.1** Memory Allocation (`p. 721`)
+  - **15.1.2** Garbage Collection (`pp. 722–724`)
+  - **15.1.3** Additional Memory Used by the Python Interpreter (`pp. 725–726`)
+- **15.2 Memory Hierarchies and Caching** (`pp. 727–732`)
+  - **15.2.1** Memory Systems (`p. 727`)
+  - **15.2.2** Caching Strategies (`pp. 728–732`)
+- **15.3 External Searching and B-Trees** (`pp. 733–736`)
+  - **15.3.1** (a,b) Trees (`pp. 734–735`)
+  - **15.3.2** B-Trees (`p. 736`)
+- **15.4 External-Memory Sorting** (`pp. 737–738`)
+  - **15.4.1** Multiway Merging (`p. 738`)
+- **15.5 Exercises** (`pp. 739–742`) — **24 questions** *(Reinforcement: 8, Creativity: 13, Projects: 3)*
+
+---
+
+## Back Matter (`pp. 743–770`)
+- **Appendix A. Character Strings in Python** (`pp. 743–746`)
+- **Appendix B. Useful Mathematical Facts** (`pp. 747–753`)
+- **Bibliography** (`pp. 754–758`)
+- **Index** (`pp. 759–770`)
