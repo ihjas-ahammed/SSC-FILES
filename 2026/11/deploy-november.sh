@@ -22,6 +22,7 @@ ACCOUNT="ihjas.two@gmail.com"
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 V2="$HERE/STUDY-PLAN-GATE-V2"
 V1="$HERE/STUDY-PLAN-GATE-V1"
+[ -d "$V1" ] || V1="$HERE/../12/STUDY-PLAN-GATE-V1"
 PAGE="$V2/study-plan-gate-v2.html"
 
 PREPARE_DIR=""
