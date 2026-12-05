@@ -46,8 +46,14 @@ The supplied Rosen volume is Grossman’s student solutions guide. [Exact source
 
 [GATE 2024 final answer key](https://gate2024.iisc.ac.in/wp-content/uploads/2024/DAFinalAnswerKey.pdf) · [GATE 2025 DA answer key](https://gate2025.iitr.ac.in/doc/2025/2025_Key/DA_Keys.pdf#page=1)
 
+## Definition image sheets
+
+The 24 visual cues are placed beside their definitions in both editions. [Sheet 1](assets/term-cues/sheet-01.png) · [Sheet 2](assets/term-cues/sheet-02.png) · [Sheet 3](assets/term-cues/sheet-03.png)
+
 ## Textbook editions
 
 - [Single-column PDF](day5_textbook.pdf)
 - [Two-column PDF](day5_textbook_adapt.pdf)
 - [Cover](textbook-designs/cover.jpg) · [Single-column design](textbook-designs/interior-single.png) · [Two-column design](textbook-designs/interior-two-column.png) · [Teaching figure sheet](textbook-designs/figure-sheet.png)
+
+[Continue to Week 2, Day 1](../../week2/day1/index.md)

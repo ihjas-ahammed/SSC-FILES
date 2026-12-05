@@ -17,17 +17,21 @@ Note: The figure shown is representative.
 
 ### Read a frequency chart
 
-An **observation** is one recorded value. Its **frequency** is the number of times that value occurs in the data. In a vertical frequency chart for distinct values, the horizontal axis gives the values and the vertical axis gives their counts. Read each bar height against the labelled scale. If there are $f$ observations at a value $v$, that value contributes $fv$ to the total of the observations.
+![Visual example of observation](assets/term-cues/observation.png) An **observation** is one recorded value.
+
+![Visual example of frequency](assets/term-cues/frequency.png) Its **frequency** is the number of times that value occurs in the data.
+
+In a vertical frequency chart for distinct values, the horizontal axis gives the values and the vertical axis gives their counts. Read each bar height against the labelled scale. If there are $f$ observations at a value $v$, that value contributes $fv$ to the total of the observations.
 
 ### Weight each value by how often it occurs
 
-The **arithmetic mean** is the total of the observations divided by their number. If the distinct values are $v_1,\ldots,v_k$ and their frequencies are $f_1,\ldots,f_k$, the total observation count is $n=\sum_i f_i$. The mean is
+![Stacks of two, four, and six blocks redistributed into three stacks of four](assets/term-cues/arithmetic-mean.png) The **arithmetic mean** is the total of the observations divided by their number. If the distinct values are $v_1,\ldots,v_k$ and their frequencies are $f_1,\ldots,f_k$, the total observation count is $n=\sum_i f_i$. The mean is
 
 $$
 \bar x=\frac{\sum_i f_i v_i}{n}.
 $$
 
-Here $i$ runs over the distinct values. The fraction $f_i/n$ is the **relative frequency** of $v_i$. It is the weight given to that value. These fractions sum to 1.
+![Visual example of relative frequency](assets/term-cues/relative-frequency.png) Here $i$ runs over the distinct values. The fraction $f_i/n$ is the **relative frequency** of $v_i$. It is the weight given to that value. These fractions sum to 1.
 
 **Worked example.** The ages of 54 orchestra members had these frequencies.
 
@@ -39,7 +43,7 @@ Multiplying each age by its frequency gives a total of $985$ years. Dividing by 
 
 ### Average after a change of scale
 
-An **affine transformation** sends every value $x$ to $ax+b$ using the same fixed multiplier $a$ and offset $b$. Let $y_i=ax_i+b$ for each observation. Distributing the sum across terms shows that
+![Two number lines show one mapping to five and three mapping to nine](assets/term-cues/affine-transformation.png) An **affine transformation** sends every value $x$ to $ax+b$ using the same fixed multiplier $a$ and offset $b$. Let $y_i=ax_i+b$ for each observation. Distributing the sum across terms shows that
 
 $$
 \bar y=a\bar x+b.

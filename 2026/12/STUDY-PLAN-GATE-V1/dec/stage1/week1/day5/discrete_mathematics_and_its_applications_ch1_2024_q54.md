@@ -28,15 +28,27 @@ Which of the following choices is/are logical representations of the assertion, 
 
 ### Predicates and their domain
 
-The **domain** is the set of objects being discussed. A **predicate** is a condition that becomes true or false when its arguments are specified. For instance, $P(x)$ could mean “device $x$ is online”, and $L(x,y)$ could mean “device $x$ is located in room $y$”. The expression $L(x,\text{lab})$ asks about a particular room while leaving the device variable free.
+![Visual example of domain](assets/term-cues/domain.png) The **domain** is the set of objects being discussed.
 
-The **universal quantifier** $\forall x$ means “for every $x$ in the domain”. The **existential quantifier** $\exists x$ means “for at least one $x$ in the domain”. Put parentheses around the entire formula covered by a quantifier. For example, $\forall x(L(x,\text{lab})\implies P(x))$ says every lab device is online. To show that this is false, one lab device offline is enough. Negating an existential claim gives a universal negation. For example, “Some devices are online” is false exactly when every device is offline.
+![The even-number test accepts the die showing two and rejects the die showing three](assets/term-cues/predicate.png) A **predicate** is a condition that becomes true or false when its arguments are specified.
+
+For instance, $P(x)$ could mean “device $x$ is online”, and $L(x,y)$ could mean “device $x$ is located in room $y$”. The expression $L(x,\text{lab})$ asks about a particular room while leaving the device variable free.
+
+![Visual example of universal quantifier](assets/term-cues/universal-quantifier.png) The **universal quantifier** $\forall x$ means “for every $x$ in the domain”.
+
+![Visual example of existential quantifier](assets/term-cues/existential-quantifier.png) The **existential quantifier** $\exists x$ means “for at least one $x$ in the domain”.
+
+Put parentheses around the entire formula covered by a quantifier. For example, $\forall x(L(x,\text{lab})\implies P(x))$ says every lab device is online. To show that this is false, one lab device offline is enough. Negating an existential claim gives a universal negation. For example, “Some devices are online” is false exactly when every device is offline.
 
 ### Translate “if” and “only if”
 
-In $P\implies Q$, the condition $P$ is the **hypothesis** and $Q$ is the **conclusion**. “$P$ only if $Q$” means that $Q$ must hold whenever $P$ holds. The implication fails precisely when $P$ is true and $Q$ is false. The symbol $\neg P$ means “not $P$”, and $P\land Q$ means both conditions hold.
+![The doorway is highlighted as the hypothesis in “If someone enters, then they have a pass”](assets/term-cues/hypothesis.png) ![The pass is highlighted as the conclusion of the implication about entering the workshop](assets/term-cues/conclusion.png) In $P\implies Q$, the condition $P$ is the **hypothesis** and $Q$ is the **conclusion**.
 
-The **contrapositive** of $P\implies Q$ is $\neg Q\implies\neg P$. Both formulas fail on the same assignment, so they are logically equivalent. The **converse** is $Q\implies P$. It is a different requirement in general.
+“$P$ only if $Q$” means that $Q$ must hold whenever $P$ holds. The implication fails precisely when $P$ is true and $Q$ is false. The symbol $\neg P$ means “not $P$”, and $P\land Q$ means both conditions hold.
+
+![Entering implies having a pass, so having no pass implies no entry](assets/term-cues/contrapositive.png) The **contrapositive** of $P\implies Q$ is $\neg Q\implies\neg P$. Both formulas fail on the same assignment, so they are logically equivalent.
+
+![The arrow from the doorway to the pass is reversed to point from the pass to the doorway](assets/term-cues/converse.png) The **converse** is $Q\implies P$. It is a different requirement in general.
 
 **Worked example.** Suppose reaching the workshop requires a pass. “If someone enters, then they have a pass” is equivalent to “if they have no pass, then they do not enter”. A pass holder can still decide to stay outside, so reversing the direction needs another premise.
 

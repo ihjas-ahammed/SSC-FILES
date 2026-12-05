@@ -100,6 +100,16 @@ p { margin: 0 0 1.6mm; orphans: 2; widows: 2 }
 ul { margin: 0 0 1.5mm; padding-left: 5mm }
 li { margin: 0 0 1mm; break-inside: avoid }
 li::marker { color: #a34433 }
+.term-definition {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2mm; align-items: center; break-inside: avoid;
+}
+.term-cue-images { display: grid; gap: .6mm }
+.term-cue-images img { display: block; width: 26mm; height: auto }
+.two .term-cue-images img { width: 21mm }
+.term-cue-images:has(img + img) { grid-template-columns: repeat(2, auto) }
+.term-cue-images:has(img + img) img { width: 20mm }
+.two .term-cue-images:has(img + img) img { width: 16mm }
 .question {
   background: #e7eef8; padding: 2.6mm 3.3mm 2mm; margin: 0 0 2.5mm;
   border-radius: 1mm; border-left: .8mm solid #4d6c9a; break-inside: avoid;
@@ -124,7 +134,10 @@ figure img { width: auto; max-width: 80%; max-height: 25mm; display: block; marg
 .math-display { margin: 0; break-inside: avoid }
 .katex { font-size: 1.07em !important }
 .katex-display { margin: 1.2mm 0 2mm !important }
-.two { font-size: 10.1pt; line-height: 1.32 }
+.two { font-size: 10.1pt; line-height: 1.26 }
+.two p { margin-bottom: 1.2mm }
+.two h3 { margin-top: 1.7mm }
+.two .practice li { margin-bottom: .7mm }
 .two .chapter-body {
   column-count: 2; column-gap: 7mm; column-rule: .23mm solid #c0cce1;
   column-fill: balance;
@@ -136,12 +149,17 @@ figure img[src*="q10-chart"] { max-height: 56mm; max-width: 100% }
   grid-template-rows: auto auto; align-items: center;
 }
 .two .question-chart figure { grid-area: 1 / 2 / 3 / 3; margin: 0; min-width: 0 }
-.two .question-chart figure img { width: auto; height: auto; max-height: 44mm }
+.two .question-chart figure img { width: auto; height: auto; max-height: 39mm }
 .two .question-chart .options { grid-area: 2 / 1 / 3 / 2 }
 .two .question-logic .math-display { grid-area: 1 / 2 / 3 / 3; }
+.two .chapter:has(.question-logic) { zoom: .95 }
 .two .chapter:has(.question-logic) h1 { font-size: 20pt }
-.two .chapter:has(.question-logic) .chapter-body { font-size: 9.7pt; line-height: 1.29 }
+.two .chapter:has(.question-logic) .chapter-body { font-size: 9.7pt; line-height: 1.23 }
 .two .chapter:has(.question-logic) .chapter-body h3 { font-size: 10.5pt }
+.two .chapter:has(.question-logic) .reading p { margin-bottom: .9mm }
+.two .chapter:has(.question-logic) .term-cue-images img { width: 18mm }
+.two .chapter:has(.question-logic) .term-cue-images:has(img + img) img { width: 15mm }
+.two .chapter > .practice ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm }
 
 .two .wide .options { display: flex; gap: 0 4mm }
 .two .reading p:has(+ .math-display) { break-after: avoid }
@@ -203,6 +221,15 @@ def format_markdown(source):
         r'<(div|span) data-math-placeholder="(\d+)"></\1>',
         lambda m: formulae[int(m[2])], html,
     )
+    html = re.sub(
+        r'<(p|li)>((?:<img [^>]*src="assets/term-cues/[^"]+"[^>]*> ?)+)(.+?)</\1>',
+        lambda m: (
+            f'<{m[1]}><span class="term-definition"><span>{m[3]}</span>'
+            f'<span class="term-cue-images">{m[2]}</span></span></{m[1]}>'
+        ),
+        html,
+        flags=re.DOTALL,
+    )
     return re.sub(r"<p>(<img [^>]+ />)</p>", r"<figure>\1</figure>", html)
 
 
@@ -214,7 +241,7 @@ def chapter_html(number, discipline, exam, filename, two_columns):
     break_titles = [
         "Recognise disjoint events",
         "Subtract the product of the means",
-        "Average after a change of scale",
+        "",
         "Translate “if” and “only if”",
     ]
     split = break_titles[number - 1]
@@ -222,6 +249,12 @@ def chapter_html(number, discipline, exam, filename, two_columns):
         f"<h3>{split}</h3>",
         f'<h3 class="single-break">{split}</h3>',
     )
+    if number == 3:
+        reading_html = reading_html.replace(
+            "<p><strong>Worked example.</strong> The ages",
+            '<p class="single-break"><strong>Worked example.</strong> The ages',
+            1,
+        )
     question_html = format_markdown(question).replace("<ul>", '<ul class="options short">', 1)
     wide = two_columns and number in (3, 4)
     if two_columns and number == 3:
@@ -239,6 +272,7 @@ def chapter_html(number, discipline, exam, filename, two_columns):
             f'<div class="math-display"{formula}</div><div>{tail}</div></div>'
         )
     practice_box = f'<div class="practice"><h2>Practice</h2>{format_markdown(practice)}</div>'
+    practice_below_columns = two_columns and number == 4
     question_box = f"""
         <div class="question">
           <h2>Previous-year question · GATE DA <span style="white-space: nowrap">{exam}</span></h2>
@@ -254,8 +288,9 @@ def chapter_html(number, discipline, exam, filename, two_columns):
       <div class="chapter-body">
         {'' if wide else question_box}
         <div class="reading"><h2>Reading</h2>{reading_html}</div>
-        {practice_box}
+        {"" if practice_below_columns else practice_box}
       </div>
+      {practice_box if practice_below_columns else ""}
     </article>"""
 
 

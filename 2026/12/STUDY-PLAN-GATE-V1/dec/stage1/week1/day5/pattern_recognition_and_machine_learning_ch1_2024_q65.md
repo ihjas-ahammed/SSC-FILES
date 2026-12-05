@@ -10,9 +10,13 @@ The value of the covariance of $X$ and $Y$ is ______ (rounded off to **three** d
 
 ### Turn an event into a number
 
-A **random variable** assigns a numerical value to each outcome of an experiment. An **indicator** $I_A$ for an event $A$ equals $1$ when $A$ occurs and $0$ otherwise. For example, for a fair six-sided die, the indicator of an even result is one on $\{2,4,6\}$.
+![Visual example of random variable](assets/term-cues/random-variable.png) A **random variable** assigns a numerical value to each outcome of an experiment.
 
-The **expectation** $\mathbb E[Z]$ of a discrete random variable $Z$ is the average of its possible values, weighted by their probabilities. Writing $p(z)=P(Z=z)$ gives
+![An even die face switches the indicator on and an odd die face switches it off](assets/term-cues/indicator.png) An **indicator** $I_A$ for an event $A$ equals $1$ when $A$ occurs and $0$ otherwise.
+
+For example, for a fair six-sided die, the indicator of an even result is one on $\{2,4,6\}$.
+
+![One empty stack and three stacks of four blocks average to a stack of three](assets/term-cues/expectation.png) The **expectation** $\mathbb E[Z]$ of a discrete random variable $Z$ is the average of its possible values, weighted by their probabilities. Writing $p(z)=P(Z=z)$ gives
 
 $$
 \mathbb E[Z]=\sum_z z\,p(z).
