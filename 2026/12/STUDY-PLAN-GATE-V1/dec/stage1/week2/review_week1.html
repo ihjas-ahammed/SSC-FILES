@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GATE DA Week 1 — 4×4 Printable Pocket Review Cards</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  svg: {
+    fontCache: 'none',
+    scale: 0.88
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+
+:root {
+  --page-margin: 5mm;
+  --cols: 4;
+  --tile-w: 71.5mm;         /* 4 * 71.5mm = 286mm <= 287mm printable A4-L width */
+  --tile-h: 49.7mm;         /* 4 * 49.7mm = 198.8mm <= 200mm printable A4-L height */
+  --cut-pad-x: 1.6mm;
+  --cut-pad-y: 1.15mm;
+  --fs: 4.9pt;
+  --lh: 1.14;
+}
+
+@page {
+  size: A4 landscape;
+  margin: var(--page-margin);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  background: #e5e7eb;
+  color: #111827;
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fs);
+  line-height: var(--lh);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  html, body {
+    background: #ffffff;
+  }
+}
+
+.deck {
+  width: calc(var(--cols) * var(--tile-w));
+  margin: 0 auto;
+}
+
+/* Four rows and four columns of cut-out cards on each A4 landscape sheet. */
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--tile-w));
+  grid-auto-rows: var(--tile-h);
+  break-after: page;
+}
+
+.sheet:last-child { break-after: auto; }
+
+@media screen {
+  .sheet + .sheet { margin-top: 4mm; }
+}
+
+.tile {
+  width: var(--tile-w);
+  height: var(--tile-h);
+  padding: var(--cut-pad-y) var(--cut-pad-x);
+  border-right: 0.3pt dashed #a2adbc;
+  border-bottom: 0.3pt dashed #a2adbc;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  background: #ffffff;
+}
+
+.tile:nth-child(-n+4) { border-top: 0.3pt dashed #a2adbc; }
+.tile:nth-child(4n+1) { border-left: 0.3pt dashed #a2adbc; }
+
+.card {
+  --card-font: var(--fs);
+  --card-air: 0px;
+  width: 100%;
+  height: 100%;
+  border: 0.65pt solid var(--acc);
+  border-radius: 1.4mm;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  font-size: var(--card-font);
+}
+
+/* Subject color themes */
+.s-calc { --acc: #0f5c52; --tint: #edf7f5; --pill: #d3eee9; }
+.s-la   { --acc: #1d4e89; --tint: #eef4fb; --pill: #d6e6f7; }
+.s-dm   { --acc: #a64b2a; --tint: #fdf2ee; --pill: #f8dfd5; }
+.s-ml   { --acc: #6a2c70; --tint: #f8f0fa; --pill: #ecd8f0; }
+.s-ai   { --acc: #2f4868; --tint: #eef3f8; --pill: #d8e3ef; }
+.s-ga   { --acc: #8c5a0b; --tint: #fcf6eb; --pill: #f5e5c6; }
+.s-ps   { --acc: #8e243b; --tint: #fbf0f2; --pill: #f3d5dc; }
+.s-py   { --acc: #1e6b45; --tint: #eef8f2; --pill: #d3edde; }
+
+/* Card Header */
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1mm;
+  padding: 0.75mm 1.45mm;
+  font-size: clamp(6.1pt, 1.18em, 7.7pt);
+  font-weight: 700;
+  line-height: 1.12;
+  flex-shrink: 0;
+  background: var(--tint);
+  color: var(--acc);
+  border-bottom: 0.5pt solid var(--acc);
+  border-radius: 1.1mm 1.1mm 0 0;
+}
+
+.card.exam .hd {
+  background: var(--acc);
+  color: #ffffff;
+}
+
+.hd-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9mm;
+  min-width: 0;
+}
+
+.tag-id {
+  display: inline-block;
+  padding: 0.15mm 0.8mm;
+  border-radius: 0.6mm;
+  font-size: 0.85em;
+  font-weight: 800;
+  background: var(--acc);
+  color: #ffffff;
+  white-space: nowrap;
+  flex: none;
+}
+
+.card.exam .tag-id {
+  background: #f59e0b;
+  color: #111827;
+}
+
+.card-no {
+  font-size: 0.82em;
+  opacity: 0.85;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Card Body */
+.bd {
+  padding: 0.75mm 1.15mm;
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.64mm + var(--card-air));
+  flex: 1;
+  min-height: 0;
+}
+
+.blk {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.36mm + var(--card-air) / 2);
+}
+
+.bd > *, .blk > * { flex-shrink: 0; }
+.bd b, .bd strong, .bd code { color: var(--acc); }
+
+.bd > .blk + .blk:has(> .p > .lbl-q, > .row-flex > .grow > .p > .lbl-q) {
+  border-top: 0.25pt solid var(--pill);
+  padding-top: 0.22mm;
+}
+
+.p {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.lbl {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 0.92em;
+  text-transform: uppercase;
+  letter-spacing: 0.12pt;
+  padding: 0.05mm 0.65mm;
+  border-radius: 0.5mm;
+  margin-right: 0.6mm;
+  vertical-align: 0.1pt;
+}
+
+.lbl-q   { background: var(--acc); color: #ffffff; }
+.lbl-th  { background: var(--pill); color: var(--acc); }
+.lbl-st  { background: #edf1f6; color: #304459; }
+.lbl-ans { background: var(--acc); color: #ffffff; }
+
+.try {
+  background: var(--tint);
+  border-left: 1.2pt solid var(--acc);
+  padding: 0.1em 0.17em;
+  border-radius: 0 0.6mm 0.6mm 0;
+  font-size: 0.98em;
+  line-height: 1.16;
+}
+
+.try-lbl {
+  font-weight: 800;
+  color: var(--acc);
+  text-transform: uppercase;
+  font-size: 0.93em;
+  margin-right: 0.6mm;
+}
+
+.try-item + .try-item { margin-inline-start: 0.2em; }
+
+.hint {
+  color: #603908;
+  background: #fff5df;
+  padding: 0.15em 0.2em;
+  border-left: 1pt solid #a96917;
+}
+
+.hint b { color: #603908; }
+
+.row-flex {
+  display: flex;
+  gap: 1.2mm;
+  align-items: flex-start;
+}
+
+.row-flex > .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.code-and-question {
+  display: grid;
+  gap: calc(0.36mm + var(--card-air));
+}
+
+.fig {
+  flex-shrink: 0;
+  border: 0.3pt solid #d1d5db;
+  border-radius: 0.7mm;
+  background: #fafafa;
+  padding: 0.3mm;
+}
+
+code, pre {
+  font-family: "Consolas", "Liberation Mono", "Courier New", monospace;
+  font-size: 0.99em;
+  line-height: 1.14;
+}
+
+code {
+  background: #f3f4f6;
+  padding: 0 0.35mm;
+  border-radius: 0.4mm;
+}
+
+pre {
+  background: #f8fafc;
+  border: 0.3pt solid #cbd5e1;
+  border-radius: 0.6mm;
+  padding: 0.5mm 0.8mm;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+table.ct {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.06em;
+  line-height: 1.15;
+  margin: 0.2mm 0;
+}
+
+table.ct th, table.ct td {
+  border: 0.25pt solid #cbd5e1;
+  padding: 0.2mm 0.45mm;
+  text-align: center;
+}
+
+table.ct th {
+  background: var(--pill);
+  color: var(--acc);
+  font-weight: 700;
+}
+
+table.trace th, table.trace td { padding-block: 0.43mm; }
+
+.vocab {
+  font-size: 1.06em;
+  line-height: 1.19;
+  background: #fffbeb;
+  border: 0.25pt solid #fcd34d;
+  border-radius: 0.5mm;
+  padding: 0.35mm 0.7mm;
+}
+
+mjx-container {
+  font-size: 94% !important;
+  vertical-align: -0.05em;
+}
+
+mjx-container[display="true"] {
+  margin: 0.3mm 0 !important;
+  text-align: left !important;
+}
+
+</style>
+</head>
+<body>
+<div class="deck">
+
+
+<section class="sheet" aria-label="Sheet 1">
+
+<div class="tile"><div class="card exam s-ai" style="--card-font: 5.25pt; --card-air: 1.8px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.1 GATE</span><span>2024 Q.23 · Admissible Heuristic Bounds</span></span><span class="card-no">01/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Let \(h_1, h_2\) be two admissible heuristics in \(A^*\) search. Which ONE expression is ALWAYS an admissible heuristic? (A) \(h_1+h_2\) (B) \(h_1\times h_2\) (C) \(h_1/h_2\ (h_2\neq 0)\) (D) \(|h_1-h_2|\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>A* score:</b> \(f(n)=g(n)+h(n)\), with \(g\) the cost so far. Here <b>admissibility</b> means \(0\le h(n)\le h^*(n)\), where \(h^*\) is the cheapest remaining cost. If \(a,b\in[0,M]\), then \(|a-b|\in[0,M]\).</div>
+      <div class="hint"><b>Derive it</b> · Compare the priority of a costlier goal with a frontier node on an optimal path reached at its optimal cost. For the interval bound, consider \(a\ge b\) and \(b\ge a\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span><span class="lbl lbl-ans">Ans</span><b>(D)</b> follows from the interval bound with \(M=h^*\). When \(h^*=3\), choosing \(h_1=h_2=3\) defeats (A) and (B). For (C), choose \(h_1=3,h_2=0.5\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Suppose \(h_1,h_2\) are nonnegative admissible heuristics for \(A^*\). Which ONE is ALWAYS admissible? (A) \(h_1+h_2\) (B) \(2\min(h_1,h_2)\) (C) \(\tfrac{1}{3}h_1+\tfrac{2}{3}h_2\) (D) \(\max(h_1,h_2)+1\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ai" style="--card-font: 5.25pt; --card-air: 1.8px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.1</span><span>A* Heuristics</span></span><span class="card-no">02/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>On unique path \(S\to A\to G\) with costs \(c(S,A)=2, c(A,G)=3\), find \(h^*\) at \(S,A,G\) and check if \(h(S)=4, h(A)=1, h(G)=0\) are admissible.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>\(h^*(n)\) is the sum of action costs on the cheapest path from \(n\) to a goal; \(h^*(G)=0\). Test \(0\le h(n)\le h^*(n)\) at every node.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>Compute backward from \(G\): \(h^*(G)=\mathbf{0}\); \(h^*(A)=3\); \(h^*(S)=2+3=\mathbf{5}\). Test bounds: \(0\le 4\le 5\), \(0\le 1\le 3\), \(0\le 0\le 0\). All hold, so \(h\) is <b>admissible</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>At \(h^*=7\), \(h_1=2\) and \(h_2=6\). Find \(\min(h_1,h_2)\) and \(\max(h_1,h_2)\), and compare both with \(h^*\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>The pointwise <b>minimum</b> and <b>maximum</b> of two admissible heuristics are admissible. If \(h_a\ge h_b\) everywhere, \(h_a\) <b>dominates</b> \(h_b\).</div>
+      <div class="hint"><b>Derive it</b> · Both extrema select one input. To compare A* expansion priorities, hold \(g\) fixed and compare \(g+h_a\) with \(g+h_b\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>\(\min(2,6)=\mathbf{2}\le 7\) (gap \(5\)); \(\max(2,6)=\mathbf{6}\le 7\) (gap \(1\)). Both are admissible; \(\max\) gives the tighter bound.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ai" style="--card-font: 5.25pt; --card-air: 1.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.1</span><span>A* Heuristics</span></span><span class="card-no">03/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1</span><span class="try-item"><b>1.1</b> Unique path \(S\to B\to G\) with costs \(4,7\): find \(h^*(S),h^*(B),h^*(G)\).</span> <span class="try-item"><b>1.2</b> Only path \(A\to G\) costs \(5\): which \(h(A)\in\{0,4,6\}\) fail?</span> <span class="try-item"><b>1.3</b> Two routes \(S\to G\) cost \(9,6\): is \(h(S)=7\) admissible?</span> <span class="try-item"><b>1.4</b> \(h^*=(8,3,0)\) at \(S,A,G\); \(h=(8,3,1)\): which node fails?</span></div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2</span><span class="try-item"><b>2.1</b> At \(h^*=10\), compare underestimation gaps of \(h_1=3, h_2=9\).</span> <span class="try-item"><b>2.2</b> At \((A,B)\), \(h_1=(4,8), h_2=(6,5)\): find pointwise \(\max\).</span> <span class="try-item"><b>2.3</b> At \(h^*=6\), give admissible \(h_1,h_2\) where \(\sqrt{h_1h_2}\) passes but \(h_1+h_2\) fails.</span> <span class="try-item"><b>2.4</b> Why does \(\max(h_1,h_2)\) dominate \(h_1,h_2\) in \(A^*\)?</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Prove that the arithmetic mean \(\tfrac{h_1+h_2}{2}\) of two nonnegative admissible heuristics is admissible, and find its value at a goal state \(G\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Order axioms: adding two inequalities \(a\le c\) and \(b\le d\) gives \(a+b\le c+d\); dividing by \(2&gt;0\) keeps the inequality direction. At any goal \(G\), \(h^*(G)=0\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span><b>The mean is admissible</b> and equals \(0\) at a goal. To prove it, add the two admissibility inequalities, divide by \(2\), then set \(h^*(G)=0\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ai" style="--card-font: 5.2pt; --card-air: 2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.1</span><span>A* Heuristics</span></span><span class="card-no">04/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> Prove \(0.2h_1+0.8h_2\) is admissible for nonnegative admissible \(h_1,h_2\).</span> <span class="try-item"><b>3.2</b> \(h^*=5\): find mean of \(1,4,4\) and check admissibility.</span> <span class="try-item"><b>3.3</b> Give numbers where \(1.5h_1+0.5h_2\) fails.</span> <span class="try-item"><b>3.4</b> Can \((h_1(G)+h_2(G))/2=0\) if negative values were allowed?</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>Explain why misplaced-tile count is an admissible lower bound for the 8-puzzle when each move slides one tile into the blank square.</div>
+      <div class="p"><span class="lbl lbl-th">Theory (Relaxed Problem)</span>Removing movement constraints adds edges to the state-space graph, so the optimal cost in the relaxed problem is \(\le h^*\) of the original problem.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. Let \(m\) tiles sit outside their goal squares. 2. One legal move changes the square of only one numbered tile, so it corrects at most \(1\) misplaced tile. 3. Therefore fixing \(m\) misplaced tiles takes at least \(m\) moves: \(0\le m\le h^*\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> In 15-puzzle, \(7\) tiles are misplaced: lower bound?</span> <span class="try-item"><b>4.2</b> If 1 swap fixes up to \(2\) adjacent tiles and \(7\) are misplaced: valid lower bound?</span> <span class="try-item"><b>4.3</b> Why is sum of Manhattan distances admissible on \(3\times 3\)?</span> <span class="try-item"><b>4.4</b> If a rule allows swapping any 2 tiles in 1 move, show by example why misplaced count fails.</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-ga" style="--card-font: 5.25pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.2 GATE</span><span>2024 Q.1 · Word Intensity &amp; Analogy</span></span><span class="card-no">05/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>If ‘\(\to\)’ denotes increasing order of intensity, then <code>[sick -&gt; infirm -&gt; moribund]</code> is analogous to <code>[silly -&gt; ___ -&gt; daft]</code>. Choose: (A) frown (B) fawn (C) vein (D) vain.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>An analogy \(A:B::C:D\) preserves both the <strong>semantic relation</strong> and its direction. An intensity sequence moves along one shared quality from mild to extreme. To avoid sound-alike (<strong>homophone</strong>) traps, test each option's dictionary meaning against the shared quality and remove unrelated meanings.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. First scale: <i>sick</i> (unwell) \(\to\) <i>infirm</i> (physically weak) \(\to\) <i>moribund</i> (near death) rises in ill-health severity. 2. Second scale: <i>silly</i> (lacking sense) \(\to\) blank \(\to\) <i>daft</i> (very foolish). 3. Test options: <i>frown</i> = facial expression (unrelated); <i>fawn</i> = flatter excessively (unrelated); <i>vein</i> = blood vessel (homophone distractor); <i>vain</i> = overly proud / futile / foolish (only option linked to lack of sense after eliminating unrelated distractors). <span class="lbl lbl-ans">Ans</span><b>(D) vain</b>.</div>
+      <div class="vocab"><b>Key Vocab:</b> <i>Infirm</i>=weak/frail · <i>Moribund</i>=near death · <i>Daft</i>=very foolish · <i>Vain</i>=overly proud/futile · <i>Vein</i>=blood vessel · <i>Fawn</i>=flatter to gain favor.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ga" style="--card-font: 5.35pt; --card-air: 0.2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.2</span><span>Word Intensity &amp; Analogies</span></span><span class="card-no">06/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>If ‘\(\to\)’ denotes increasing intensity, <code>[warm -&gt; hot -&gt; scorching]</code> is analogous to <code>[annoyed -&gt; ___ -&gt; furious]</code>. (A) angry (B) calm (C) weary (D) alert.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Complete <code>Skirmish : War :: Disease : ?</code> from <i>medicine, patient, epidemic, infection</i>.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Identify the exact relation \(R(A,B)\) before testing candidates for \(D\). Here \(R\) is scale escalation: \(A\) is a small, localized form and \(B\) is a large, widespread form of the same phenomenon.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>1. <i>Skirmish</i> = small brief fight; <i>War</i> = large conflict. 2. Apply small \(\to\) widespread to <i>Disease</i>: <i>medicine</i> = cure, <i>patient</i> = person, <i>infection</i> = cause/process, <b>epidemic</b> = widespread disease outbreak. <span class="lbl lbl-ans">Ans</span><b>epidemic</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1</span><span class="try-item"><b>1.1</b> <code>Drizzle:Downpour :: Breeze:?</code> (<i>gale, cloud, mist, storm-drain</i>).</span> <span class="try-item"><b>1.2</b> Exact relation between <i>ripple</i> and <i>wave</i>?</span> <span class="try-item"><b>1.3</b> <code>Spark:Wildfire :: Outbreak:?</code> (<i>epidemic, vaccine, doctor, fever</i>).</span> <span class="try-item"><b>1.4</b> <code>Whisper:Shout :: Glimmer:?</code> (<i>glare, shadow, mirror, spark</i>).</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ga" style="--card-font: 4.9pt; --card-air: 1px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.2</span><span>Word Intensity &amp; Analogies</span></span><span class="card-no">07/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Classify as <b>S</b> (same/synonym), <b>O</b> (opposite), or <b>D</b> (merely different): <i>danger/peril, help/hinder, want/desire, chair/table</i>.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>S</b>: both words name the same concept. <b>O</b>: both sit at opposite poles of one axis. <b>D</b>: words share a category or differ without matching or opposing.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span><i>danger/peril</i> = both mean risk/harm \(\Rightarrow\) <b>S</b>; <i>help/hinder</i> = aid vs obstruct \(\Rightarrow\) <b>O</b>; <i>want/desire</i> = both mean wish for \(\Rightarrow\) <b>S</b>; <i>chair/table</i> = two distinct furniture items \(\Rightarrow\) <b>D</b>.</div>
+      <div class="vocab"><b>Vocab:</b> <i>Gale</i>=very strong wind · <i>Glimmer</i>=faint light · <i>Glare</i>=harsh bright light · <i>Peril</i>=serious danger · <i>Hinder</i>=obstruct · <i>Vigilant</i>=watchful.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2 2.1</span>Classify <i>vigilant/watchful</i>, <i>brave/timid</i>, and <i>pen/paper</i> as <b>S</b>, <b>O</b>, or <b>D</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Arrange <i>furious, annoyed, angry</i> from weakest to strongest, and name their shared quality.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>A valid <strong>intensity scale</strong> keeps one constant dimension and orders definitions from low degree to medium degree to extreme degree.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>Define each: <i>annoyed</i> = mildly irritated; <i>angry</i> = strongly displeased; <i>furious</i> = extreme rage. Order: <b>annoyed \(\to\) angry \(\to\) furious</b> (shared quality: <b>anger</b>).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ga" style="--card-font: 5.25pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.2</span><span>Word Intensity &amp; Analogies</span></span><span class="card-no">08/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3 3.1</span>Order <i>scorching, warm, hot</i> from weakest to strongest.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>Build a three-step ascending intensity scale for fear from the Vocabulary Reference, and explain each step.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Select three terms on the exact fear axis such that each step strictly increases intensity and does not shift to another emotion (such as anger or calm).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. Mild: <i>uneasy</i> (slightly worried/uncomfortable). 2. Medium: <i>frightened</i> (plainly afraid). 3. Extreme: <i>terrified</i> (extreme fear). Scale: <b>uneasy \(\to\) frightened \(\to\) terrified</b>.</div>
+      <div class="vocab"><b>Vocab:</b> <i>Apprehensive</i>=anxious about bad outcome · <i>Alarmed</i>=suddenly alerted to danger · <i>Astonished</i>=strong surprise · <i>Dumbfounded</i>=shocked speechless.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> Order <i>terrified, apprehensive, frightened</i> weakest to strongest.</span> <span class="try-item"><b>4.2</b> Order <i>dumbfounded, surprised, astonished</i> by shock.</span> <span class="try-item"><b>4.3</b> Best middle step between <i>uneasy</i> and <i>terrified</i>: (<i>alarmed, calm, bored</i>).</span> <span class="try-item"><b>4.4</b> Which word breaks <code>[uneasy -&gt; frightened -&gt; furious]</code> and why?</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-ps" style="--card-font: 5.65pt; --card-air: 0.6000000000000001px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.3 GATE</span><span>2024 Q.3 · Permutations &amp; Divisibility by 3</span></span><span class="card-no">09/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>How many 4-digit positive integers divisible by \(3\) can be formed using only digits \(\{1,3,4,6,7\}\) with no repetition? (A) \(24\) (B) \(48\) (C) \(72\) (D) \(12\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Divisibility by 3</b> depends on the digit sum. The <b>product rule</b> gives \(k!\) orders of \(k\) distinct items.</div>
+      <div class="hint"><b>Derive it</b> · Reduce each place value \(10^j\) modulo \(3\). For the factorial, count the available digits at each successive slot.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. Sum all 5 digits: \(1+3+4+6+7=21\). 2. Choosing 4 digits leaves 1 digit \(x\) out, giving 4-digit sum \(21-x\). 3. Because \(3\mid 21\), \(3\mid(21-x)\iff 3\mid x\). In \(\{1,3,4,6,7\}\), only \(x=3\) or \(x=6\) works. 4. Valid subsets: \(\{1,4,6,7\}\) (sum \(18\)) gives \(4!=24\); \(\{1,3,4,7\}\) (sum \(15\)) gives \(4!=24\). 5. Zero is absent, so all leading digits are valid. Total \(=24+24=\mathbf{48}\). <span class="lbl lbl-ans">Ans</span><b>(B) 48</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>How many 4-digit positive integers divisible by \(3\) can be formed using only \(\{0,1,3,4,7\}\) without repeating any digit? (A) \(24\) (B) \(36\) (C) \(42\) (D) \(48\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 5.7pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.3</span><span>Counting Principles &amp; Permutations</span></span><span class="card-no">10/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>How many 7-place license plates have 2 letters then 5 digits (a) with repetition allowed, (b) with no letter or digit repeated?</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Counting principle:</b> If stage \(j\) always has \(n_j\) choices, the total is \(\prod_j n_j\).</div>
+      <div class="hint"><b>Derive it</b> · Start with a two-stage row-by-column grid.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>(a) \(26\times 26\times 10^5=\mathbf{67{,}600{,}000}\). (b) Reduce choices by 1 per slot: \(26\times 25\times 10\times 9\times 8\times 7\times 6=\mathbf{19{,}656{,}000}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Assign \(20\) workers to \(20\) distinct jobs, one per job. How many assignments? <span class="lbl lbl-q">Q3</span>Distinct arrangements of all letters of <i>Fluke</i>?</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Permutations:</b> \(n\) distinct objects can be placed in \(n\) positions in \(n!\) ways.</div>
+      <div class="hint"><b>Derive it</b> · Count the choices left at each successive position.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span><b>Q2:</b> \(20\times 19\times\cdots\times 1=\mathbf{20!}\). <b>Q3:</b> <code>F,l,u,k,e</code> are \(5\) distinct letters, giving \(5!=5\cdot 4\cdot 3\cdot 2\cdot 1=\mathbf{120}\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 6.15pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.3</span><span>Counting Practice &amp; Digit Sums</span></span><span class="card-no">11/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>How many 4-character codes have 1 letter followed by 3 distinct digits?</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2</span><span class="try-item"><b>2.1</b> Assign \(6\) speakers to \(6\) distinct time slots: how many schedules?</span> <span class="try-item"><b>3.1</b> Distinct arrangements of all letters of <i>Propose</i> (watch repeated <code>p</code> and <code>o</code>)?</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>Find all digits \(d\in\{0,\dots,9\}\) such that the 4-digit integer \(53d7\) is divisible by \(3\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>By the base-10 <strong>divisibility</strong> rule, \(53d7\equiv 5+3+d+7\pmod 3\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>Sum known digits: \(5+3+7=15\equiv 0\pmod 3\). Thus \(15+d\equiv d\equiv 0\pmod 3\). Multiples of \(3\) in \(\{0,\dots,9\}\) are \(\mathbf{d\in\{0,3,6,9\}}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4 4.1</span>Find all digits \(d\) such that \(4d7\) is divisible by \(3\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 6pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.3</span><span>Leading Zero &amp; Divisibility</span></span><span class="card-no">12/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q5</span>How many 3-digit positive integers divisible by \(3\) can be formed using distinct digits from \(\{0,1,2,4\}\)?</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>When a \(k\)-digit subset contains \(0\), it makes \(k!-(k-1)!\) valid \(k\)-digit integers. Apply the <b>digit-sum test</b> before arranging any subset.</div>
+      <div class="hint"><b>Derive it</b> · Count all permutations, then count those with zero fixed in the leading slot.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q5 · Steps</span>1. Total sum \(0+1+2+4=7\). Omit one digit: omit \(0\to 7\); omit \(1\to 6\) (valid: \(\{0,2,4\}\)); omit \(2\to 5\); omit \(4\to 3\) (valid: \(\{0,1,2\}\)). 2. Both subsets contain \(0\), so each gives \((3-1)\cdot 2!=2\times 2=4\) integers. 3. Total \(=4+4=\mathbf{8}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q5</span>Count distinct-digit multiples of \(3\): <b>5.1</b> 3-digit from \(\{0,1,2,3,5\}\); <b>5.2</b> 4-digit from \(\{0,2,3,5,8\}\); <b>5.3</b> 2-digit from \(\{0,1,2,4,5\}\); <b>5.4</b> 3-digit from \(\{0,3,6,9\}\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-py" style="--card-font: 5.00pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.4 GATE</span><span>2025 Q.23 · Growing Python Lists</span></span><span class="card-no">13/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Given <code>A = [1, 2, 3]</code> and <code>B = [4, 5, 6]</code>, which statement produces <code>A = [1, 2, 3, 4, 5, 6]</code>? (A) <code>A.extend(B)</code> (B) <code>A.append(B)</code> (C) <code>A.update(B)</code> (D) <code>A.insert(B)</code>.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>A Python <code>list</code> is a <strong>mutable</strong> dynamic array of object references. <b>Method rules:</b> 1. <code>L.append(obj)</code> adds one single reference slot at the end of <code>L</code>. 2. <code>L.extend(iterable)</code> iterates through <code>iterable</code> and executes <code>L.append(e)</code> for each element <code>e</code> in order. 3. <code>L.insert(i, obj)</code> requires two arguments (index and object). 4. <code>list</code> has no <code>update</code> method (<code>set</code> and <code>dict</code> have <code>update</code>).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>Test each option on <code>A=[1,2,3]</code>, <code>B=[4,5,6]</code>: (A) <code>A.extend(B)</code> appends <code>4</code>, then <code>5</code>, then <code>6</code> in place \(\Rightarrow\) <code>[1,2,3,4,5,6]</code>. (B) <code>A.append(B)</code> inserts list <code>B</code> as one nested item \(\Rightarrow\) <code>[1,2,3,[4,5,6]]</code>. (C) raises <code>AttributeError</code>. (D) raises <code>TypeError</code> (missing argument). <span class="lbl lbl-ans">Ans</span><b>(A) <code>A.extend(B)</code></b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Consider <code>X = [10, 20]</code> and <code>Y = [30, 40]</code>. After executing <code>Z = X; X.append(Y); X.extend([50])</code>, what is <code>Z</code>? (A) <code>[10, 20]</code> (B) <code>[10, 20, 30, 40, 50]</code> (C) <code>[10, 20, [30, 40], 50]</code> (D) <code>[10, 20, [30, 40]]</code>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-py" style="--card-font: 5.4pt; --card-air: 0.6px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.4</span><span>Python Lists</span></span><span class="card-no">14/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Starting separately from <code>x = [10]</code> and <code>y = [20, 30]</code>, find <code>x</code> and <code>len(x)</code> after (a) <code>x.append(y)</code> and (b) <code>x.extend(y)</code>.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><code>len(x)</code> counts top-level slots in the referential array. <code>append(y)</code> increases <code>len(x)</code> by \(1\); <code>extend(y)</code> increases <code>len(x)</code> by <code>len(y)</code>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>(a) <code>x.append(y)</code> stores one reference to list <code>y</code> at index \(1\): <code>x = [10, [20, 30]]</code>, <code>len(x) = 2</code>. (b) <code>x.extend(y)</code> appends <code>20</code> then <code>30</code>: <code>x = [10, 20, 30]</code>, <code>len(x) = 3</code>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Start with <code>letters = ['a', 'c']</code>. Write the <code>insert</code> call that places <code>'b'</code> between <code>'a'</code> and <code>'c'</code>.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Python lists use zero-based indices \(0,1,\dots,n-1\). <code>L.insert(k, val)</code> shifts elements at indices \(k,\dots,n-1\) right by one slot (to \(k+1,\dots,n\)) and writes <code>val</code> into slot \(k\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. Current slots: index \(0\) holds <code>'a'</code>, index \(1\) holds <code>'c'</code>. 2. To place <code>'b'</code> before <code>'c'</code>, insert at index \(k=1\): <code>letters.insert(1, 'b')</code> \(\Rightarrow\) <code>['a', 'b', 'c']</code>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-py" style="--card-font: 5.9pt; --card-air: 0.2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.4</span><span>Python Lists</span></span><span class="card-no">15/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>Start with <code>a = [1, 2]</code> and run <code>a.extend([3, [4, 5]])</code>. What are <code>a</code> and <code>len(a)</code>?</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2 2.1</span>Starting with <code>nums = [10, 30]</code>, write an <code>insert</code> call to make <code>nums</code> equal <code>[10, 20, 30]</code>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Write a Python function reversing a list of integers; contrast in-place reversal with returning a new list.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><strong>In-place mutation</strong> edits slots inside the existing list object and returns <code>None</code> (like <code>xs.reverse()</code>). Slice <code>xs[::-1]</code> allocates a new list object and keeps <code>xs</code> unchanged.</div>
+      <pre>def rev_inplace(xs):
+  i, j = 0, len(xs)-1
+  while i &lt; j: xs[i], xs[j] = xs[j], xs[i]; i += 1; j -= 1
+def rev_copy(xs): return xs[::-1]</pre>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-py" style="--card-font: 5.6pt; --card-air: 1.6px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">2.4</span><span>Python Lists</span></span><span class="card-no">16/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> <code>a=[4,7,1]; r=a.reverse()</code>: find <code>a,r</code>.</span> <span class="try-item"><b>3.2</b> <code>a=[1,2,3]; b=a[::-1]; b.append(9)</code>: find <code>a,b</code>.</span> <span class="try-item"><b>3.3</b> <code>a=[5,8]; b=a; a.reverse()</code>: find <code>b</code>.</span> <span class="try-item"><b>3.4</b> Does <code>for val in data: val *= 2</code> double elements in <code>data</code>? Why/why not?</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>Given <code>p = [0]; q = p</code>, find <code>q</code> after <code>p.append(1)</code>. On a fresh start, find <code>q</code> after <code>p.extend([1, 2])</code>.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Assignment <code>q = p</code> binds <code>q</code> to the same memory object as <code>p</code> (an alias). Methods <code>append</code>, <code>extend</code>, and <code>+=</code> mutate that shared object in place; rebinding (<code>p = p + [...]</code>) creates a new list and breaks the alias.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. <code>p.append(1)</code> mutates shared list \(\Rightarrow\) <code>q</code> is <b><code>[0, 1]</code></b>. 2. Fresh start, <code>p.extend([1, 2])</code> mutates shared list \(\Rightarrow\) <code>q</code> is <b><code>[0, 1, 2]</code></b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> <code>a=[4]; b=a[:]; a.append(5)</code>: find <code>b</code>.</span> <span class="try-item"><b>4.2</b> <code>a=[1]; b=a; a=a+[2]</code>: find <code>b</code>.</span> <span class="try-item"><b>4.3</b> <code>a=[1]; b=a; a+=[2]</code>: find <code>b</code>.</span> <span class="try-item"><b>4.4</b> In <code>data[j] *= factor</code>, ints are immutable; why does an alias still see changes?</span></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<section class="sheet" aria-label="Sheet 2">
+
+<div class="tile"><div class="card exam s-ps" style="--card-font: 5.05pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.1 GATE</span><span>2024 Q.7 · Equally Likely &amp; Binomial</span></span><span class="card-no">17/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>The probability of a boy or a girl being born is \(1/2\). For a family having only three children, what is the probability of having two girls and one boy? (A) \(3/8\) (B) \(1/8\) (C) \(1/4\) (D) \(1/2\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>For \(n\) independent Bernoulli trials with common success probability \(p\), the <b>binomial PMF</b> is \(P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}\). Here \(\binom{n}{k}=\tfrac{n!}{k!(n-k)!}\).</div>
+      <div class="hint"><b>Derive it</b> · Count ordered choices and remove the repeated orders of each subset. For the PMF, multiply one pattern’s probability by the number of possible patterns.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. Model \(n=3\) births as independent trials with \(p=P(B)=1/2\), \(1-p=1/2\). Total equally likely ordered sequences \(=2^3=8\) (each prob \(1/8\)). 2. Count sequences with \(k=1\) boy and \(2\) girls: \(\binom{3}{1}=\tfrac{3!}{1!2!}=3\) (<code>BGG, GBG, GGB</code>). 3. Multiply: \(P(X=1)=3\times(1/2)^1(1/2)^2=\mathbf{3/8}\). <span class="lbl lbl-ans">Ans</span><b>(A) 3/8</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>A fair coin is tossed independently \(4\) times. What is the probability of obtaining exactly \(3\) heads and \(1\) tail? (A) \(1/16\) (B) \(1/4\) (C) \(3/8\) (D) \(1/2\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 5.25pt; --card-air: 1.8px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.1</span><span>Sample Spaces &amp; Binomial Trials</span></span><span class="card-no">18/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>A fair six-sided die is rolled independently \(4\) times and the sequence is recorded. Find \(|\Omega|\) and the probability of one specific sequence.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>For \(n\) independent trials each with \(m\) equally likely outcomes, there are \(m^n\) sequences, each with probability \(m^{-n}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>1. With \(m=6, n=4\): \(|\Omega|=6^4=6\cdot 6\cdot 6\cdot 6=\mathbf{1296}\). 2. Because all \(1296\) sequences are equally likely and sum to \(1\), any one specific sequence has probability \(\mathbf{1/1296}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Toss a fair coin independently \(3\) times. List \(\Omega\), identify outcomes with strictly more heads than tails, and find the probability.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>For <b>equally likely outcomes</b>, \(P(E)=|E|/|\Omega|\).</div>
+      <div class="hint"><b>Derive it</b> · Sum the probability of each outcome in \(E\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. List all \(2^3=8\) sequences: \(\Omega=\{HHH,HHT,HTH,THH,HTT,THT,TTH,TTT\}\). 2. Strictly more H than T requires \(2\) or \(3\) heads: \(E=\{HHH,HHT,HTH,THH\}\) (\(m=4\)). 3. Compute \(P(E)=4/8=\mathbf{1/2}\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 6.5pt; --card-air: 1px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.1</span><span>Sample Spaces &amp; Binomial Trials</span></span><span class="card-no">19/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>A fair die is rolled independently \(3\) times. Find the probability of obtaining the exact sequence \((2, 4, 6)\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2 2.1</span>In \(3\) independent fair coin tosses, list all outcomes having at least two tails and find the probability.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>From a pool of \(8\) women and \(6\) men, how many distinct committees consist of \(3\) women and \(3\) men?</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Order inside a committee does not matter, so choose \(r\) from \(n\) in \(\binom{n}{r}=\tfrac{n!}{r!(n-r)!}\) ways. Because the two group choices are independent, multiply counts by the Basic Counting Principle.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>Women: \(\binom{8}{3}=\tfrac{8\cdot 7\cdot 6}{3\cdot 2\cdot 1}=56\). Men: \(\binom{6}{3}=\tfrac{6\cdot 5\cdot 4}{3\cdot 2\cdot 1}=20\). Total \(=56\times 20=\mathbf{1120}\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 6.35pt; --card-air: 3.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.1</span><span>Sample Spaces &amp; Binomial Trials</span></span><span class="card-no">20/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3 3.1</span>From \(5\) women and \(4\) men, how many committees of \(2\) women and \(2\) men can be formed?</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>An independent trial succeeds with \(p=1/4\). Using the binomial distribution, find \(P(\text{exact }2\text{ successes in }4\text{ trials})\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Binomial PMF:</b> \(P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. Failure prob \(1-p=3/4\). One pattern (e.g., <code>SSFF</code>) has prob \((1/4)^2(3/4)^2=9/256\). 2. Number of patterns: \(\binom{4}{2}=\tfrac{4\cdot 3}{2}=6\). 3. Multiply: \(P(X=2)=6\times\tfrac{9}{256}=\tfrac{54}{256}=\mathbf{\tfrac{27}{128}}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> Fair coin \(5\) tosses: \(P(\text{3H})\).</span> <span class="try-item"><b>4.2</b> \(n=4, p=1/3\): \(P(\text{1 succ})\).</span> <span class="try-item"><b>4.3</b> \(n=3, p=0.2\): \(P(\ge 1\text{ succ})\).</span> <span class="try-item"><b>4.4</b> \(n=6, p=1/3\): compute and compare \(P(X=2)\) and \(P(X=4)\).</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-la" style="--card-font: 5.65pt; --card-air: 3px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.2 GATE</span><span>2025 Q.55 · Nearest-Mean Affine Classifier</span></span><span class="card-no">21/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Two classes in \(\mathbb{R}^d\) have means \(\mu_r, \mu_g\). Classifier computes \(f(x)=\|\mu_r-x\|^2-\|\mu_g-x\|^2\), assigns red if \(f(x)&lt;0\), else green. Correct statement(s): (A) \(x=0\) is green if \(\|\mu_r\|&lt;\|\mu_g\|\) (B) \(f\) is linear in \(x\) (C) \(f(x)=w^\top x+b\) with \(w,b\) functions of \(\mu_r,\mu_g\) (D) \(f\) is quadratic in \(x\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>The <b>squared distance</b> is \(\|a-x\|^2=\|a\|^2-2a^\top x+\|x\|^2\). A function \(w^\top x+b\) is <b>affine</b> and is linear in the algebraic sense when \(b=0\).</div>
+      <div class="hint"><b>Derive it</b> · Write the squared norm as a self-dot product. When you subtract two such distances, look for the shared quadratic term.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. Use the squared-distance identity on each term. The \(\|x\|^2\) terms cancel. 2. Read off \(w=2(\mu_g-\mu_r)\) and \(b=\|\mu_r\|^2-\|\mu_g\|^2\). This gives <b>(C)</b> and rules out (D). 3. At the origin, \(f(0)=b\). If \(\|\mu_r\|&lt;\|\mu_g\|\), then \(b&lt;0\) and the class is <b>red</b>, ruling out (A). <span class="lbl lbl-ans">Ans</span><b>(B), (C)</b> in the ML sense of a linear classifier.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-la" style="--card-font: 5.05pt; --card-air: 1.2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.2</span><span>Nearest-Mean Classifiers</span></span><span class="card-no">22/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>In \(\mathbb{R}^d\), \(g(x)=\|\mu_1-x\|^2-\|\mu_2-x\|^2=w^\top x+b\). Find \(w,b\): (A) \(\mu_2-\mu_1,\ \|\mu_1\|^2-\|\mu_2\|^2\) (B) \(2(\mu_2-\mu_1),\ \|\mu_1\|^2-\|\mu_2\|^2\) (C) \(2(\mu_1-\mu_2),\ \|\mu_2\|^2-\|\mu_1\|^2\) (D) \(2(\mu_2-\mu_1),\ \|\mu_2-\mu_1\|^2\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>For \(u=(3,4)\) and \(v=(8,6)\), compute \(u\cdot v\) and \(\|u-v\|^2\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Coordinate-wise dot product \(u\cdot v=\sum u_iv_i\). Vector difference \(u-v=(u_1-v_1,u_2-v_2)\). Squared <strong>Euclidean distance</strong> is \((u-v)\cdot(u-v)=\sum (u_i-v_i)^2\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>1. \(u\cdot v=3(8)+4(6)=24+24=\mathbf{48}\). 2. \(u-v=(3-8,4-6)=(-5,-2)\). 3. \(\|u-v\|^2=(-5)^2+(-2)^2=25+4=\mathbf{29}\). (Check via identity: \(\|u\|^2-2u\cdot v+\|v\|^2=25-96+100=29\).)</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Using symmetry and distributivity of the dot product, derive the expansion for \(\|v+w\|^2\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Norm squared is self-dot product \(\|x\|^2=x\cdot x\). Dot product satisfies distributivity over addition and symmetry \(w\cdot v=v\cdot w\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-la" style="--card-font: 5.6pt; --card-air: 0.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.2</span><span>Nearest-Mean Classifiers</span></span><span class="card-no">23/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>For \(p=(2,4)\) and \(q=(5,0)\), compute \(p\cdot q\) and \(\|p-q\|^2\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. Write \(\|v+w\|^2=(v+w)\cdot(v+w)\). 2. Distribute: \(v\cdot v+v\cdot w+w\cdot v+w\cdot w\). 3. Substitute \(w\cdot v=v\cdot w\), \(v\cdot v=\|v\|^2\), \(w\cdot w=\|w\|^2\): \(\mathbf{\|v+w\|^2=\|v\|^2+2v\cdot w+\|w\|^2}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2 2.1</span>Compute \(\|v+w\|^2\) when \(\|v\|^2=9\), \(\|w\|^2=4\), and \(v\cdot w=1\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Means \(p=(2,0)\) (class 1), \(q=(0,4)\) (class 2). Write \(f(x)=\|p-x\|^2-\|q-x\|^2\) as \(w^\top x+b\), find boundary, classify \((0,0)\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>\(w=2(q-p)\) and \(b=\|p\|^2-\|q\|^2\). Equal-distance boundary is \(w^\top x+b=0\); \(f(x)&lt;0\) means closer to \(p\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>1. \(q-p=(-2,4)\Rightarrow w=\mathbf{(-4,8)}\). 2. \(\|p\|^2=4, \|q\|^2=16\Rightarrow b=4-16=\mathbf{-12}\). So \(f(x)=-4x_1+8x_2-12\). 3. Boundary \(f=0\): \(8x_2=4x_1+12\Rightarrow \mathbf{x_2=\tfrac{1}{2}x_1+\tfrac{3}{2}}\). 4. At \((0,0)\): \(f(0,0)=b=-12&lt;0\Rightarrow\) <b>class 1 (\(p\))</b>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-la" style="--card-font: 5.3pt; --card-air: 1.6px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.2</span><span>Nearest-Mean Classifiers</span></span><span class="card-no">24/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> \(p=(0,0), q=(6,0)\): find \(w,b\), boundary.</span> <span class="try-item"><b>3.2</b> \(p=(1,1), q=(1,5)\): find \(w,b\), boundary.</span> <span class="try-item"><b>3.3</b> \(p=(2,0), q=(0,2)\): find \(w,b\), classify \(x=(3,1)\) via \(f(x)\).</span> <span class="try-item"><b>3.4</b> \(p=(-1,0), q=(3,2)\): find \(w,b\), equal-distance line.</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>For distinct \(p,q\) with \(\|p\|=\|q\|\), show the equal-distance boundary passes through \((0,0)\) and explain \(w\) and \(b\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>\(f(0)=\|p\|^2-\|q\|^2=b\). A <strong>hyperplane</strong> \(w^\top x+b=0\) is non-degenerate if \(w\neq 0\), and passes through \(0\) iff \(b=0\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. \(\|p\|=\|q\|\Rightarrow b=\|p\|^2-\|q\|^2=\mathbf{0}\), so \(f(0)=0\) and \(0\) lies on boundary \(w^\top x=0\) (\(f\) is strictly linear). 2. Because \(p\neq q\), \(w=2(q-p)\neq \mathbf{0}\), so \(w^\top x=0\) is a true hyperplane.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> Does bisector of \(p=(3,4), q=(0,5)\) pass through \((0,0)\)? Use \(b\).</span> <span class="try-item"><b>4.2</b> \(p=(1,0), q=(0,2)\): find \(b=f(0)\) &amp; nearer mean.</span> <span class="try-item"><b>4.3</b> \(p=(a,0), q=(0,2)\): real \(a\) so boundary hits \((0,0)\)?</span> <span class="try-item"><b>4.4</b> Can distinct equal-norm \(p\neq q\) give \(f(x)=0\ \forall x\)?</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-dm" style="--card-font: 5.25pt; --card-air: 0.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.3 GATE</span><span>2024 Q.63 · \(k\)-NN Distance &amp; Majority Vote</span></span><span class="card-no">25/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="row-flex">
+      <div class="grow blk">
+        <div class="p"><span class="lbl lbl-q">Q</span>Given 5 labelled 2D points (Euclidean distance), find minimum odd \(k\) in \(k\)-NN so diamond query \(q=(2,1)\) gets label <b>square</b>.</div>
+        <div class="p"><span class="lbl lbl-th">Theory</span>\(d(x,q)=\sqrt{\sum(x_j-q_j)^2}\). Because \(\sqrt{u}\) strictly increases on \([0,\infty)\), \(d(x,q)&lt;d(y,q)\iff d^2(x,q)&lt;d^2(y,q)\). In \(k\)-NN (Bayes estimate \(p(C_c|q)=K_c/k\)), assign the class with largest count among the \(k\) nearest points.</div>
+      </div>
+      <svg class="fig" width="18mm" height="17.5mm" viewBox="0 0 84 82">
+        <line x1="12" y1="70" x2="78" y2="70" stroke="#334155" stroke-width="1"/>
+        <line x1="12" y1="70" x2="12" y2="6" stroke="#334155" stroke-width="1"/>
+        <g stroke="#e2e8f0" stroke-width="0.6">
+          <line x1="28" y1="70" x2="28" y2="10"/><line x1="48" y1="70" x2="48" y2="10"/><line x1="68" y1="70" x2="68" y2="10"/>
+          <line x1="12" y1="54" x2="74" y2="54"/><line x1="12" y1="34" x2="74" y2="34"/><line x1="12" y1="14" x2="74" y2="14"/>
+        </g>
+        <circle cx="28" cy="54" r="3" fill="#0f5c52"/><text x="20" y="63" font-size="5.5">(1,1)</text>
+        <circle cx="28" cy="34" r="3" fill="#0f5c52"/><text x="15" y="30" font-size="5.5">(1,2)</text>
+        <rect x="45" y="11" width="6" height="6" fill="#1e293b"/><text x="36" y="10" font-size="5.5">(2,3)</text>
+        <rect x="65" y="11" width="6" height="6" fill="#1e293b"/><text x="61" y="10" font-size="5.5">(3,3)</text>
+        <rect x="65" y="31" width="6" height="6" fill="#1e293b"/><text x="63" y="44" font-size="5.5">(3,2)</text>
+        <polygon points="48,50 52,54 48,58 44,54" fill="none" stroke="#a64b2a" stroke-width="1.6"/>
+        <text x="43" y="65" font-size="5.5" fill="#a64b2a" font-weight="bold">(2,1)</text>
+        <text x="26" y="79" font-size="5.5">1</text><text x="46" y="79" font-size="5.5">2</text><text x="66" y="79" font-size="5.5">3</text>
+        <text x="4" y="56" font-size="5.5">1</text><text x="4" y="36" font-size="5.5">2</text><text x="4" y="16" font-size="5.5">3</text>
+      </svg>
+    </div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>Compute \(d^2=(x_1-2)^2+(x_2-1)^2\): Circle \((1,1)\to 1\); Circle \((1,2)\to 2\); Square \((3,2)\to 2\); Square \((2,3)\to 4\); Square \((3,3)\to 5\). Test odd \(k\): \(k=1\): \((1,1)\Rightarrow\) circle. \(k=3\): top 3 include both tied \(d^2=2\) points \(\Rightarrow\) 2 circles vs 1 square \(\Rightarrow\) circle. \(k=5\): all 5 vote \(\Rightarrow\) 3 squares vs 2 circles \(\Rightarrow\) <b>square</b>. <span class="lbl lbl-ans">Ans</span><b>5</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Training points: circles \((0,0),(1,0),(0,2)\); squares \((2,1),(3,0)\). Using Euclidean distance for query \(q=(2,0)\), what is the minimum odd \(k\) in \(k\)-NN that assigns <b>circle</b> to \(q\)?</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-dm" style="--card-font: 5.35pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.3</span><span>Nearest Neighbors</span></span><span class="card-no">26/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Compute squared Euclidean distance and Euclidean distance between \((22,1,42,10)\) and \((20,0,36,8)\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Euclidean distance:</b> \(d(x,y)=\sqrt{\sum_{j=1}^p (x_j-y_j)^2}\).</div>
+      <div class="hint"><b>Derive it</b> · Apply Pythagoras successively along the orthogonal coordinate axes.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>1. Differences: \(22-20=2\), \(1-0=1\), \(42-36=6\), \(10-8=2\). 2. Sum squares: \(d^2=2^2+1^2+6^2+2^2=4+1+36+4=\mathbf{45}\). 3. Root: \(d=\sqrt{45}=\mathbf{3\sqrt{5}\approx 6.71}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Rank \(x_1=(1.5,1.7), x_2=(2,1.9), x_3=(1.6,1.8), x_4=(1.2,1.5), x_5=(1.5,1.0)\) in ascending Euclidean distance from \(q=(1.4,1.6)\); note any ties.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Sorting by <b>squared distance</b> preserves the distance order and all ties.</div>
+      <div class="hint"><b>Derive it</b> · Use monotonicity of the square root on \([0,\infty)\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-dm" style="--card-font: 5.4pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.3</span><span>Nearest Neighbors</span></span><span class="card-no">27/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>Compute squared Euclidean distance and Euclidean distance between \((1,3,0)\) and \((4,3,4)\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>\(d^2(x_1)=0.1^2+0.1^2=0.02\); \(d^2(x_2)=0.6^2+0.3^2=0.45\); \(d^2(x_3)=0.2^2+0.2^2=0.08\); \(d^2(x_4)=(-0.2)^2+(-0.1)^2=0.05\); \(d^2(x_5)=0.1^2+(-0.6)^2=0.37\). Ascending order: \(\mathbf{x_1, x_4, x_3, x_5, x_2}\) (no ties).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2 2.1</span>Rank \((2,0)\), \((0,1)\), and \((1,1)\) by distance from the origin \((0,0)\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Query \((0,0)\); circles at \((0,1),(0,4)\); squares at \((2,0),(0,3),(5,0)\). Find \(k\)-NN prediction for \(k=1,3,5\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Sort all training points once by \(d^2(x,q)\). For each \(k\), tally class labels in the first \(k\) ranked entries and select the mode.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>Sorted \(d^2\) from \((0,0)\): 1. \((0,1)\) cir (\(1\)); 2. \((2,0)\) sq (\(4\)); 3. \((0,3)\) sq (\(9\)); 4. \((0,4)\) cir (\(16\)); 5. \((5,0)\) sq (\(25\)). Prefix votes: \(k=1\): #1 \(\Rightarrow\) <b>circle</b>; \(k=3\): 1 cir, 2 sq \(\Rightarrow\) <b>square</b>; \(k=5\): 2 cir, 3 sq \(\Rightarrow\) <b>square</b>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-dm" style="--card-font: 5.3pt; --card-air: 0.8px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.3</span><span>Nearest Neighbors</span></span><span class="card-no">28/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3 3.1</span>Five neighbors sorted by distance have labels <code>A, B, A, B, B</code>. Predict class for \(k=1,3,5\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>A query is equidistant from two nearest points with opposite labels, and all others are farther. Why does \(k=1\) still need a tie-break rule despite \(1\) being odd?</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>\(k\)-NN has two stages: (1) neighbor selection by distance, (2) majority voting among the \(k\) chosen neighbors. Odd \(k\) eliminates 2-class <i><strong>vote ties</strong></i> in stage 2, not <i><strong>distance ties</strong></i> at the \(k\)-th boundary in stage 1.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. Both nearest points tie for slot \(1\) with opposite labels. 2. \(k=1\) selects only one neighbor, so the chosen label changes with which tied point enters. 3. A deterministic distance tie-break rule (e.g., smaller index) is required before voting.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> Line query \(0\), \(-2\)(red), \(+2\)(blue), \(k=1\), smaller coord wins ties: prediction?</span> <span class="try-item"><b>4.2</b> Query \(0\), \(-1\)(red), \(+1\)(red), \(+3\)(blue): is \(k=1\) ambiguous?</span> <span class="try-item"><b>4.3</b> Distances \(1,2,2,2\) with <code>A,A,B,B</code>: why does \(k=3\) depend on tie order?</span> <span class="try-item"><b>4.4</b> Give 3-class example (\(k=3\), distinct distances) with vote tie.</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-ml" style="--card-font: 5.7pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.4 GATE</span><span>2024 Q.62 · Entropy &amp; Information Gain</span></span><span class="card-no">29/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Ten cricket matches (Table C, Pitch \(S\)/\(F\), Format \(O\)/\(T\), Winner Green/Blue). Find \(\text{InformationGain}(C,\text{Pitch})\) wrt Winner (2 dec).</div>
+      <table class="ct">
+      <tr><th>Match</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><th>Pitch / Fmt</th><td>S/T</td><td>S/T</td><td>F/O</td><td>S/O</td><td>F/T</td><td>F/O</td><td>S/O</td><td>F/T</td><td>F/O</td><td>S/O</td></tr>
+      <tr><th>Winner</th><td>G</td><td>B</td><td>B</td><td>B</td><td>G</td><td>B</td><td>G</td><td>B</td><td>B</td><td>G</td></tr>
+    </table>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Self-information:</b> \(-\log_2 p\) bits. <b>Entropy:</b> \(H(Y)=-\sum_y p(y)\log_2 p(y)\), with \(0\log_2 0=0\). <b>Conditional entropy:</b> \(H(Y|X)=\sum_x p(x)H(Y|X=x)\). <b>Gain:</b> \(H(Y)-H(Y|X)\).</div>
+      <div class="hint"><b>Derive it</b> · Find a decreasing function that turns products into sums. Then average the information over the possible outcomes.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>Parent: <b>4G, 6B</b>, so \(H(Y)=0.97095\). Spin: <b>3G, 2B</b>, so \(H(Y\mid S)=0.97095\). Pace: <b>1G, 4B</b>, so \(H(Y\mid F)=0.72193\). The groups have five matches each, so their weighted entropy is \(0.84644\). <span class="lbl lbl-ans">Ans</span>\(0.97095-0.84644\approx\mathbf{0.12}\) bits.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ml" style="--card-font: 5.05pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.4</span><span>Entropy &amp; Information Gain</span></span><span class="card-no">30/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Compute entropy (bits) of target counts \((5,5)\), \((9,1)\), \((10,0)\), and order from lowest to highest uncertainty.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Binary entropy \(H(p,1-p)=-p\log_2 p-(1-p)\log_2(1-p)\) is symmetric, concave, minimum \(0\) at \(p\in\{0,1\}\) (using \(\lim_{p\to 0}p\log_2 p=0\)), and maximum \(1\) bit at \(p=0.5\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>\((10,0)\): \(-1\log_2 1=\mathbf{0}\). \((9,1)\): \(-0.9\log_2 0.9-0.1\log_2 0.1\approx\mathbf{0.469}\). \((5,5)\): \(-0.5(-1)-0.5(-1)=\mathbf{1}\). Order: \(\mathbf{(10,0)&lt;(9,1)&lt;(5,5)}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>\((X,Y)\) takes \((0,0),(0,1),(1,1)\) with probability \(1/3\) each. Find \(H(Y)\), \(H(Y|X)\), and \(\text{Gain}(Y;X)\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Marginalize \(p(y)=\sum_x p(x,y)\) for \(H(Y)\). Condition \(p(y|x)=p(x,y)/p(x)\) for each \(x\), then weight by \(p(x)\) to get \(H(Y|X)\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. \(Y=0\) has prob \(1/3\), \(Y=1\) has \(2/3\Rightarrow H(Y)=-\tfrac{1}{3}\log_2\tfrac{1}{3}-\tfrac{2}{3}\log_2\tfrac{2}{3}\approx\mathbf{0.9183}\). 2. \(X=0\) (\(p=\tfrac{2}{3}\)): \(Y\) is 50–50 \(\Rightarrow H(Y|X=0)=1\). \(X=1\) (\(p=\tfrac{1}{3}\)): \(Y=1\) surely \(\Rightarrow H(Y|X=1)=0\). 3. \(H(Y|X)=\tfrac{2}{3}(1)+\tfrac{1}{3}(0)=\mathbf{0.6667}\). 4. \(\text{Gain}=0.9183-0.6667=\mathbf{0.2516}\) bits.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ml" style="--card-font: 5pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.4</span><span>Entropy &amp; Information Gain</span></span><span class="card-no">31/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>A 12-row dataset has target counts \((6,6)\). Split \(A\) gives \((3,0),(3,6)\); split \(B\) gives \((3,3),(3,3)\). Compare information gains.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Weighted child entropy \(H(Y|X)=\sum (n_x/N)H(Y|X=x)\) uses exact child size weights \(n_x/N\), never unweighted child means.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>Parent \((6,6)\): \(H(Y)=1\) bit. <b>Split A:</b> Child 1 \((3,0)\) weight \(3/12=1/4\), pure \(H=0\). Child 2 \((3,6)\) weight \(9/12=3/4\), ratio \((1/3,2/3)\Rightarrow H=0.9183\). \(H(Y|A)=\tfrac{1}{4}(0)+\tfrac{3}{4}(0.9183)=0.6887\Rightarrow \text{Gain}_A=\mathbf{0.3113}\). <b>Split B:</b> Both \((3,3)\) have \(H=1\Rightarrow H(Y|B)=1\Rightarrow \text{Gain}_B=\mathbf{0}\). Split A is strictly better.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>If every nonempty child of attribute \(X\) is pure, express \(\text{Gain}(Y;X)\) in terms of \(H(Y)\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>A <b>pure child</b> has entropy \(0\).</div>
+      <div class="hint"><b>Derive it</b> · Insert its class probabilities, \(1\) for one class and \(0\) for all others, in the entropy formula.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. For every nonempty branch \(x\), \(H(Y|X=x)=0\). 2. Weighted sum: \(H(Y|X)=\sum_x p(x)\cdot 0=0\). 3. Subtract: \(\text{Gain}(Y;X)=H(Y)-0=\mathbf{H(Y)}\) (100% uncertainty removed).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ml" style="--card-font: 5.3pt; --card-air: 0.8px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">3.4</span><span>Entropy &amp; Information Gain</span></span><span class="card-no">32/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Dataset \(D\) (\(8\) rows: 4 Yes, 4 No) splits on \(A\) into \(A=1\): (3 Yes, 1 No) and \(A=0\): (1 Yes, 3 No). Compute \(\text{InformationGain}(D,A)\) in bits (3 dec).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1</span><span class="try-item"><b>1.1</b> Entropy of \((2,2)\).</span> <span class="try-item"><b>1.2</b> Compare entropies of \((8,2)\) and \((2,8)\).</span> <span class="try-item"><b>1.3</b> Entropy of pure \((0,7)\).</span> <span class="try-item"><b>1.4</b> Without full logs, which has greater entropy: \((7,3)\) or \((6,4)\)? Why?</span></div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2</span><span class="try-item"><b>2.1</b> Independent fair bits \(X,Y\): find \(H(Y|X)\).</span> <span class="try-item"><b>2.2</b> Fair bit \(X\), \(Y=X\): find \(H(Y)-H(Y|X)\).</span> <span class="try-item"><b>2.3</b> \(P(X=0)=1/4\) (\(Y\) 50–50), \(P(X=1)=3/4\) (\(Y=1\)): find \(H(Y|X)\).</span> <span class="try-item"><b>2.4</b> Two equal groups (\(X=0,1\)) have positive fractions \(1/4, 3/4\): find \(H(Y)\) and \(H(Y|X)\).</span></div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> Parent \((4,4)\): compare \((4,0),(0,4)\) vs \((2,2),(2,2)\).</span> <span class="try-item"><b>3.2</b> Parent \((3,1)\to(2,0),(1,1)\): find gain.</span> <span class="try-item"><b>3.3</b> On \((4,4)\), compare \((3,1),(1,3)\) vs \((2,2),(2,2)\).</span> <span class="try-item"><b>3.4</b> 9 rows split into 3-row (\(H=1\)) &amp; 6-row pure: find \(H(Y|X)\).</span></div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> 1-bit parent \(\to\) 2 pure children: gain?</span> <span class="try-item"><b>4.2</b> Pure parent \(\to\) 2 nonempty children: gain?</span> <span class="try-item"><b>4.3</b> \(H(Y)=0.72, \text{Gain}=0.72\): what holds for every nonempty child?</span> <span class="try-item"><b>4.4</b> 4 equal classes split into 4 pure children: gain?</span></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<section class="sheet" aria-label="Sheet 3">
+
+<div class="tile"><div class="card exam s-calc" style="--card-font: 5pt; --card-air: 2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.1 GATE</span><span>2024 Q.4 · Interleaved Geometric Series</span></span><span class="card-no">33/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Find the sum of the infinite series \(2+\tfrac{1}{2}+\tfrac{1}{3}+\tfrac{1}{4}+\tfrac{1}{8}+\tfrac{1}{9}+\tfrac{1}{16}+\tfrac{1}{27}+\cdots\). (A) \(11/3\) (B) \(7/2\) (C) \(13/4\) (D) \(9/2\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Geometric sums:</b> \(S_N=\tfrac{a(1-r^N)}{1-r}\) for \(r\neq 1\), and \(S=\tfrac{a}{1-r}\) for \(|r|<1\). Use the <b>sum law</b> for two convergent streams in an order-preserving merge.</div>
+      <div class="hint"><b>Derive it</b> · Shift the finite series by multiplying by \(r\), then subtract. For the infinite series, take the limit of the remainder.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. Separate standalone leading constant: \(2\). 2. Powers of \(1/2\): \(\tfrac{1}{2}+\tfrac{1}{4}+\tfrac{1}{8}+\cdots\) has \(a=1/2, r=1/2\Rightarrow \tfrac{1/2}{1-1/2}=1\). 3. Powers of \(1/3\): \(\tfrac{1}{3}+\tfrac{1}{9}+\tfrac{1}{27}+\cdots\) has \(a=1/3, r=1/3\Rightarrow \tfrac{1/3}{1-1/3}=\tfrac{1}{2}\). 4. Add all three parts: \(2+1+\tfrac{1}{2}=\mathbf{7/2}\). <span class="lbl lbl-ans">Ans</span><b>(B) 7/2</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Evaluate the infinite sum \(1+\tfrac{1}{3}+\tfrac{1}{4}+\tfrac{1}{9}+\tfrac{1}{16}+\tfrac{1}{27}+\tfrac{1}{64}+\cdots\): (A) \(11/6\) (B) \(7/6\) (C) \(5/3\) (D) \(13/6\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-calc" style="--card-font: 5.1pt; --card-air: 2.2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.1</span><span>Geometric Series</span></span><span class="card-no">34/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Find the sum of \(1+\tfrac{1}{3}+\tfrac{1}{9}+\tfrac{1}{27}+\cdots\), then find the sum of the tail starting at \(\tfrac{1}{9}\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Every tail of a <strong>geometric series</strong> starting at \(a_k=ar^k\) is itself geometric with first term \(a_k\) and same ratio \(r\). Deleting finite terms also satisfies \(\sum_{j=k}^\infty ar^j=S-\sum_{j=0}^{k-1}ar^j\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>Full sum (\(a=1, r=1/3\)): \(S=\tfrac{1}{1-1/3}=\tfrac{1}{2/3}=\mathbf{3/2}\). Tail (\(a=1/9, r=1/3\)): \(S_{\text{tail}}=\tfrac{1/9}{1-1/3}=\mathbf{1/6}\). Check: \(\tfrac{3}{2}-(1+\tfrac{1}{3})=\tfrac{3}{2}-\tfrac{4}{3}=\tfrac{1}{6}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Compute the first four partial sums of \(4-2+1-\tfrac{1}{2}+\cdots\) and find its infinite sum.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><strong>Partial sum</strong> \(S_k=\sum_{j=1}^k t_j\). Geometric formula \(S=\tfrac{a}{1-r}\) holds for negative \(r\) whenever \(|r|&lt;1\) (because \(|r|^N\to 0\Rightarrow r^N\to 0\)).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-calc" style="--card-font: 5.3pt; --card-air: 2.8px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.1</span><span>Geometric Series</span></span><span class="card-no">35/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>Evaluate \(\tfrac{1}{4}+\tfrac{1}{16}+\tfrac{1}{64}+\cdots\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>Partial sums: \(S_1=\mathbf{4}\), \(S_2=4-2=\mathbf{2}\), \(S_3=2+1=\mathbf{3}\), \(S_4=3-\tfrac{1}{2}=\mathbf{5/2}\). Ratio \(r=-2/4=-1/2\) (\(|r|=1/2&lt;1\)), \(a=4\). Infinite sum: \(S=\tfrac{4}{1-(-1/2)}=\tfrac{4}{3/2}=\mathbf{8/3}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Express the repeating decimal \(0.171717\dots\) as a reduced fraction using a geometric series.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>A decimal with repeating \(m\)-digit block \(B\) expands in base \(10^m\) as \(\sum_{k=1}^\infty B\cdot 10^{-mk}\), a <strong>geometric series</strong> with \(a=B/10^m\) and \(r=1/10^m&lt;1\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>1. Expand: \(0.1717\dots=\tfrac{17}{100}+\tfrac{17}{100^2}+\tfrac{17}{100^3}+\cdots\). 2. Identify \(a=17/100, r=1/100\). 3. Sum: \(\tfrac{17/100}{1-1/100}=\tfrac{17/100}{99/100}=\mathbf{17/99}\). Because \(\gcd(17,99)=1\), it is reduced.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-calc" style="--card-font: 5.5pt; --card-air: 2.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.1</span><span>Geometric Series</span></span><span class="card-no">36/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2 2.1</span>Find the infinite sum of \(6-2+\tfrac{2}{3}-\tfrac{2}{9}+\cdots\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3 3.1</span>Express \(0.272727\dots\) as a reduced fraction.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>A series starts with \(3\) followed by two merged streams \(\tfrac{1}{5},\tfrac{1}{25},\tfrac{1}{125},\dots\) and \(\tfrac{1}{2},\tfrac{1}{4},\tfrac{1}{8},\dots\). Find total sum and explain the role of \(3\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Adding a finite constant \(c\) shifts every <strong>partial sum</strong> by \(c\), so by the Limit Sum Law \(\lim(c+A_n+B_n)=c+A+B\) when both series converge.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. Standalone constant \(3\) is not part of either ratio pattern; add it once. 2. Fifths (\(a=\tfrac{1}{5},r=\tfrac{1}{5}\)): \(\tfrac{1/5}{4/5}=\tfrac{1}{4}\). 3. Halves (\(a=\tfrac{1}{2},r=\tfrac{1}{2}\)): \(\tfrac{1/2}{1/2}=1\). 4. Total \(=3+\tfrac{1}{4}+1=\mathbf{17/4}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4 4.1</span>Find the sum of \(5+\tfrac{1}{3}+\tfrac{1}{5}+\tfrac{1}{9}+\tfrac{1}{25}+\tfrac{1}{27}+\tfrac{1}{125}+\cdots\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-ga" style="--card-font: 5.25pt; --card-air: 1px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.2 GATE</span><span>2024 Q.29 · Implication &amp; Tautologies</span></span><span class="card-no">37/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Let \(x,y\) be propositions. Which statement(s) is/are tautologies? (A) \((\neg x\land y)\Rightarrow(y\Rightarrow x)\) (B) \((x\land\neg y)\Rightarrow(\neg x\Rightarrow y)\) (C) \((\neg x\land y)\Rightarrow(\neg x\Rightarrow y)\) (D) \((x\land\neg y)\Rightarrow(y\Rightarrow x)\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>An <b>implication</b> \(P\Rightarrow Q\) is false precisely at \(P=T,Q=F\). A <b>tautology</b> is true in every row.</div>
+      <div class="hint"><b>Derive it</b> · Compare the four truth values of \(P\Rightarrow Q\) and \(\neg P\lor Q\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. (A) \(A=\neg x\land y=T\) only at \((F,T)\). Then \(y\Rightarrow x\) is \(T\Rightarrow F=F\). Counterexample \((F,T)\): <b>not a tautology</b>. 2. (B) \(A=x\land\neg y=T\) only at \((T,F)\). Then \(\neg x\Rightarrow y\) is \(F\Rightarrow F=T\) (vacuous). <b>Tautology</b>. 3. (C) \(A=T\) only at \((F,T)\). Then \(\neg x\Rightarrow y\) is \(T\Rightarrow T=T\). <b>Tautology</b>. 4. (D) \(A=T\) only at \((T,F)\). Then \(y\Rightarrow x\) is \(F\Rightarrow T=T\) (vacuous). <b>Tautology</b>. <span class="lbl lbl-ans">Ans</span><b>(B), (C), (D)</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Build the full truth table for \(p\Rightarrow(p\lor q)\) and classify it (tautology, contradiction, or contingency).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>OR:</b> \(p\lor q\) is true when at least one operand is true.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>For rows \(TT,TF,FT,FF\), the inner OR gives \(T,T,T,F\), and the full implication gives \(T,T,T,T\). <b>Tautology.</b></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ga" style="--card-font: 5.2pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.2</span><span>Implication &amp; Tautologies</span></span><span class="card-no">38/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Which is NOT a tautology? (A) \((p\land q)\Rightarrow(p\lor q)\) (B) \((p\land\neg q)\Rightarrow(q\Rightarrow p)\) (C) \((\neg p\land\neg q)\Rightarrow(p\Rightarrow q)\) (D) \((\neg p\land q)\Rightarrow(p\land q)\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1</span><span class="try-item"><b>1.1</b> Classify \(q\Rightarrow(p\lor q)\).</span> <span class="try-item"><b>1.2</b> Truth column of \((p\land q)\Rightarrow q\) in \((TT,TF,FT,FF)\).</span> <span class="try-item"><b>1.3</b> Is \((p\lor q)\Rightarrow p\) a tautology? Counterexample if not.</span> <span class="try-item"><b>1.4</b> Direct proof (no table) that \(p\Rightarrow(p\lor r)\) is a tautology.</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Build the truth table for \((p\Rightarrow q)\Rightarrow p\), classify it, and give a counterexample if it is not a tautology.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>A <b>contingency</b> has both true and false rows.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>For rows \(TT,TF,FT,FF\), the inner column is \(T,F,T,T\) and the outer column is \(T,T,F,F\). This is a <b>contingency</b>. Both rows with \(p=F\) are counterexamples.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Find a truth assignment that makes \((p\lor q)\Rightarrow(p\land q)\) false.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>An implication is false only with a <b>true hypothesis</b> and a <b>false conclusion</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>Set <b>exactly one variable true</b>. Both \(TF\) and \(FT\) make the OR true and the AND false.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ga" style="--card-font: 5.3pt; --card-air: 2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.2</span><span>Implication &amp; Tautologies</span></span><span class="card-no">39/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2</span><span class="try-item"><b>2.1</b> Classify \((q\Rightarrow p)\Rightarrow q\).</span> <span class="try-item"><b>2.2</b> Value of \((p\Rightarrow q)\Rightarrow q\) at \(p=F,q=T\).</span> <span class="try-item"><b>2.3</b> Column of \(p\Rightarrow(q\Rightarrow p)\) in \((TT,TF,FT,FF)\).</span> <span class="try-item"><b>2.4</b> Assignment falsifying \((p\Rightarrow q)\Rightarrow(q\Rightarrow p)\).</span></div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> Counterexample to \(p\Rightarrow(p\land q)\).</span> <span class="try-item"><b>3.2</b> All rows in \((TT,TF,FT,FF)\) where \((p\lor q)\Rightarrow(p\land q)\) is false.</span> <span class="try-item"><b>3.3</b> Counterexample to \((p\lor q)\Rightarrow\neg p\).</span> <span class="try-item"><b>3.4</b> Counterexample to \((p\land q)\Rightarrow r\).</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>Classify \((p\land q)\Rightarrow(q\lor r)\) and explain why no counterexample can exist.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Proof by contradiction on truth values: assume \(A\Rightarrow B\) is \(F\), which forces \(A=T\) and \(B=F\). If these two requirements contradict each other, no falsifying assignment exists and the formula is a <strong>tautology</strong>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span><b>Tautology.</b> Assume the antecedent is true, then use its shared variable to establish the consequent.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> Classify \((a\land b)\Rightarrow(b\lor c)\).</span> <span class="try-item"><b>4.2</b> Is \((a\land b)\Rightarrow(b\land c)\) a tautology? Counterexample if not.</span> <span class="try-item"><b>4.3</b> Which single variable in \((p\land r)\) forces \((q\lor r)\) true?</span> <span class="try-item"><b>4.4</b> Prove directly that \(((a\Rightarrow b)\land a)\Rightarrow b\) is a tautology.</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-py" style="--card-font: 6.8pt; --card-air: 1.6px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.3 GATE</span><span>2025 Q.47 · Python Sets &amp; Loop Trace</span></span><span class="card-no">40/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="code-and-question">
+      <pre>A={"this","that"}
+B={"that","other"}
+C={"other","this"}
+while "other" in C:
+  if "this" in A:
+    A,B,C = A-B,B-C,C-A
+  if "that" in B:
+    A,B,C = C|A,A|B,B|C</pre>
+      <div class="grow blk">
+        <div class="p"><span class="lbl lbl-q">Q</span>At termination, which set(s) contain <code>"this"</code>? (A) Only A (B) Only B (C) Only C (D) A, C.</div>
+        <div class="p"><span class="lbl lbl-th">Theory</span><code>X-Y</code> is set difference and <code>X|Y</code> is union. Evaluate all right-hand sides before assigning. Each <code>if</code> runs its own test.</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-py" style="--card-font: 5.4pt; --card-air: 4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.3</span><span>GATE Q.47 · Worked Loop Trace</span></span><span class="card-no">41/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <table class="ct trace">
+      <tr><th>Stage</th><th>Test</th><th>A</th><th>B</th><th>C</th></tr>
+      <tr><td>Start</td><td>—</td><td>{this,<wbr>that}</td><td>{that,<wbr>other}</td><td>{other,<wbr>this}</td></tr>
+      <tr><td>Pass 1, if 1</td><td>"other"∈C, "this"∈A (T)</td><td>{this}</td><td>{that}</td><td>{other}</td></tr>
+      <tr><td>Pass 1, if 2</td><td>"that"∈B (T)</td><td>{other,<wbr>this}</td><td>{this,<wbr>that}</td><td>{that,<wbr>other}</td></tr>
+      <tr><td>Pass 2, if 1</td><td>"other"∈C, "this"∈A (T)</td><td>{other}</td><td><b>{this}</b></td><td>{that}</td></tr>
+      <tr><td>Pass 2, if 2</td><td>"that"∈B (F) → skip</td><td>{other}</td><td><b>{this}</b></td><td>{that}</td></tr>
+    </table>
+      <div class="p"><span class="lbl lbl-st">Stop</span>Top of Pass 3: <code>"other" in C</code> is False \(\Rightarrow\) loop stops. Only <code>B</code> contains <code>"this"</code>. <span class="lbl lbl-ans">Ans</span><b>(B) Only B</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Trace <code>A, B = {1, 2}, {2, 3}; while 2 in A: A, B = A - B, A | B</code>. At termination, what is <code>A</code>? (A) <code>{1}</code> (B) <code>{1, 2}</code> (C) <code>set()</code> (D) <code>{1, 3}</code>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-py" style="--card-font: 5.5pt; --card-air: 2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.3</span><span>Set Operators &amp; Assignment</span></span><span class="card-no">42/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>For sets <code>A = {1, 4, 5}</code> and <code>B = {4, 6}</code>, compute <code>A - B</code>, <code>B - A</code>, and <code>A | B</code>.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>A Python <code>set</code> stores distinct unordered elements. Definitions: \(A-B=\{x\in A\mid x\notin B\}\) (non-commutative), \(A\cup B=\{x\mid x\in A\lor x\in B\}\) (duplicates removed).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>1. Common element is \(4\). Remove \(4\) from \(A\): <code>A - B = {1, 5}</code>. 2. Remove \(4\) from \(B\): <code>B - A = {6}</code>. 3. Combine distinct elements: <code>A | B = {1, 4, 5, 6}</code>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>With <code>A = {1, 3}</code> and <code>B = {3, 8}</code>, find <code>B - A</code> and <code>A | B</code>.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Starting from <code>S = {1, 2}</code> and <code>T = {2, 3}</code>, trace <code>S, T = T - S, S | T</code>, then trace <code>S, T = T, S</code> on the new sets.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>In <code>x, y = e1, e2</code>, Python evaluates both <code>e1</code> and <code>e2</code> using the current bindings, packs `(val1, val2)` into a temporary tuple, then unpacks into <code>x</code> and <code>y</code>. Neither new value leaks into the other right-hand expression.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-py" style="--card-font: 5.4pt; --card-air: 0.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.3</span><span>Assignment &amp; Branching</span></span><span class="card-no">43/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. Evaluate RHS with old <code>S={1,2}, T={2,3}</code>: <code>T-S = {3}</code> and <code>S|T = {1,2,3}</code>. Bind \(\Rightarrow\) <code>S={3}, T={1,2,3}</code>. 2. Evaluate <code>T, S</code> as <code>({1,2,3}, {3})</code>. Unpack \(\Rightarrow\) <b><code>S={1,2,3}, T={3}</code></b>.</div>
+    </div>
+    <div class="blk">
+      <div class="row-flex">
+        <pre style="width:27mm;flex-shrink:0">todo, done = {1, 2}, set()
+while 1 in todo:
+  if 2 in todo:
+    todo,done=todo-{1},done|{1}
+  if 1 in done:   # Q3: elif
+    done = done | {3}</pre>
+        <div class="grow">
+          <div class="p"><span class="lbl lbl-q">Q3</span>Replace <code>if 1 in done:</code> with <code>elif 1 in done:</code> at the same indent and trace final <code>todo</code> and <code>done</code>.</div>
+          <div class="p"><span class="lbl lbl-th">Theory</span>In an <code>if...elif</code> chain, Python executes at most ONE branch. If the <code>if</code> condition is True, Python skips all following <code>elif</code> tests in that chain.</div>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>Pass 1: <code>1 in {1,2}</code> is True. Test <code>if 2 in todo</code> is True \(\Rightarrow\) <code>todo={2}, done={1}</code>. Because <code>if</code> ran, Python skips <code>elif 1 in done</code> (<code>3</code> is not added). Top of Pass 2: <code>1 in {2}</code> is False \(\Rightarrow\) stop. Final: <b><code>todo={2}, done={1}</code></b>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-py" style="--card-font: 5.25pt; --card-air: 0.8px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.3</span><span>Branch Practice &amp; Loop Termination</span></span><span class="card-no">44/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2 2.1</span>Starting from <code>S = {4}</code> and <code>T = {4, 5}</code>, trace <code>S, T = T - S, S</code>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3 3.1</span>Start with <code>x = 1</code> and run <code>if x == 1: x = 2</code> followed by <code>elif x == 2: x = 3</code>. What is <code>x</code>?</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>In the original loop (both <code>if</code> blocks), change the condition to <code>while 2 in todo:</code>. Does the loop terminate? Explain.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>A <code>while</code> loop retests its Boolean condition before each pass. Termination requires the loop body to eventually change program state so the condition becomes False (loop invariant check).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>Pass 1: <code>2 in {1,2}</code> is True \(\Rightarrow\) <code>todo={2}, done={1}</code>, then 2nd <code>if</code> sets <code>done={1,3}</code>. Every later pass executes <code>{2}-{1}={2}</code> and <code>{1,3}|{1}|{3}={1,3}</code>. Invariant: <code>2 in todo</code> stays True forever. Thus the loop <b>does not terminate</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4 4.1</span>Starting with <code>S = {1, 2}</code>, trace <code>while 1 in S: S.discard(2)</code>. Does it terminate?</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-ai" style="--card-font: 5.05pt; --card-air: 0.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.4 GATE</span><span>2024 Q.44 · BFS vs DFS Expansion Count</span></span><span class="card-no">45/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Start state is \(1\). Successor function for state \(n\) returns \(n+1\) and \(n+2\). Unexpanded states are expanded in ascending order of numbers, and previously expanded states are never re-added to the unexpanded list. Reaching goal \(6\): (A) BFS expands more than DFS (B) DFS expands more than BFS (C) Both expand equal number of states (D) Neither reaches \(6\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>BFS uses a <strong>FIFO</strong> queue (shallowest first); DFS uses a <strong>LIFO</strong> stack (deepest first; push larger child first to pop smaller first). A graph search tracks reached/expanded states to block re-expansion. Compare algorithms using the same selection-time goal test and the exact problem ordering rule.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. <b>BFS (FIFO, ascending):</b> expand \(1\to[2,3]\); expand \(2\to[3,4]\); expand \(3\to[4,5]\); expand \(4\to[5,6]\); expand \(5\to[6,7]\); pop \(6\) (goal). Expanded: <code>1,2,3,4,5</code> (<b>5 states</b>). 2. <b>DFS (LIFO, push \(n+2\) then \(n+1\) so smaller \(n+1\) pops first):</b> expand \(1\) (stack <code>[3,2]</code>); expand \(2\) (push \(4,3\to\) top \(3\)); expand \(3\) (top \(4\)); expand \(4\) (top \(5\)); expand \(5\) (top \(6\)); pop \(6\) (goal). Expanded: <code>1,2,3,4,5</code> (<b>5 states</b>). <span class="lbl lbl-ans">Ans</span><b>(C) Equal number</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Start at \(1\), goal \(5\). Successors of \(n\) are \(n+1, n+2\) (smaller popped first, no re-expansion of visited states). How many states are expanded before \(5\) is popped by (i) BFS and (ii) DFS? (A) 4, 4 (B) 4, 3 (C) 3, 4 (D) 5, 4.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ai" style="--card-font: 5.1pt; --card-air: 2.2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.4</span><span>Breadth-First &amp; Depth-First Search</span></span><span class="card-no">46/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="row-flex">
+        <div class="grow">
+          <div class="p"><span class="lbl lbl-q">Q1</span>On 7-node tree \(S\to(A,B), A\to(C,D), B\to(E,F)\) (left-first, selection goal test), list nodes expanded by BFS and DFS before selecting goal \(E\).</div>
+          <div class="p"><span class="lbl lbl-th">Theory</span>Selection-time test checks a node when popped; a goal node is not expanded. BFS pops level by level (<strong>FIFO</strong>); DFS plunges down the leftmost branch (<strong>LIFO</strong>).</div>
+        </div>
+        <svg class="fig" width="16.5mm" height="11.5mm" viewBox="0 0 82 56">
+          <g stroke="#2f4868" stroke-width="1">
+            <line x1="41" y1="10" x2="22" y2="27"/><line x1="41" y1="10" x2="60" y2="27"/>
+            <line x1="22" y1="27" x2="11" y2="46"/><line x1="22" y1="27" x2="33" y2="46"/>
+            <line x1="60" y1="27" x2="49" y2="46"/><line x1="60" y1="27" x2="71" y2="46"/>
+          </g>
+          <g font-size="6.5" text-anchor="middle" font-weight="bold">
+            <circle cx="41" cy="10" r="6" fill="#eef3f8" stroke="#2f4868"/><text x="41" y="12.2">S</text>
+            <circle cx="22" cy="27" r="6" fill="#eef3f8" stroke="#2f4868"/><text x="22" y="29.2">A</text>
+            <circle cx="60" cy="27" r="6" fill="#eef3f8" stroke="#2f4868"/><text x="60" y="29.2">B</text>
+            <circle cx="11" cy="46" r="6" fill="#eef3f8" stroke="#2f4868"/><text x="11" y="48.2">C</text>
+            <circle cx="33" cy="46" r="6" fill="#eef3f8" stroke="#2f4868"/><text x="33" y="48.2">D</text>
+            <circle cx="49" cy="46" r="6" fill="#f59e0b" stroke="#8c5a0b"/><text x="49" y="48.2">E</text>
+            <circle cx="71" cy="46" r="6" fill="#eef3f8" stroke="#2f4868"/><text x="71" y="48.2">F</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span><b>BFS:</b> expand \(S\to[A,B]\), \(A\to[B,C,D]\), \(B\to[C,D,E,F]\), \(C\), \(D\), then pop \(E\) \(\Rightarrow\) <b><code>S,A,B,C,D</code></b> (5). <b>DFS:</b> expand \(S\to\) go \(A\to C\) (leaf) \(\to D\) (leaf) \(\to\) backtrack \(B\to\) pop \(E\) \(\Rightarrow\) <b><code>S,A,C,D,B</code></b> (5).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>\(S\to(A,B)\), and both \(A,B\to C\) (goal). Trace BFS with <code>reached={S}</code> (mark on generation, test on selection) until \(C\) is selected.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Marking on generation adds each new state to <code>reached</code> immediately when created, ensuring each state enters the queue at most once.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. <code>Q=[S], R={S}</code>. 2. Pop \(S\): gen \(A,B\Rightarrow\) <code>Q=[A,B], R={S,A,B}</code>. 3. Pop \(A\): gen \(C\Rightarrow\) <code>Q=[B,C], R={S,A,B,C}</code>. 4. Pop \(B\): gen \(C\), already in <code>R</code> \(\Rightarrow\) skip! <code>Q=[C]</code>. 5. Pop \(C\): goal passes.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ai" style="--card-font: 5.25pt; --card-air: 1.6px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.4</span><span>Breadth-First &amp; Depth-First Search</span></span><span class="card-no">47/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1</span><span class="try-item"><b>1.1</b> Same tree: BFS expansions before goal \(D\).</span> <span class="try-item"><b>1.2</b> \(S\to(A,B), A\to G\): left-first DFS before \(G\).</span> <span class="try-item"><b>1.3</b> \(S\to(A,B), B\to G\) (\(A\) leaf): left-first BFS before \(G\).</span> <span class="try-item"><b>1.4</b> \(S\to(A,B), A\to C, B=G\): compare left-first BFS and DFS.</span></div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2</span><span class="try-item"><b>2.1</b> \(S\to(A,B)\) both \(\to D\): how many copies of \(D\) enter queue if marked on insertion?</span> <span class="try-item"><b>2.2</b> On cycle \(S\to A\to S\), what stops re-enqueuing \(S\)?</span> <span class="try-item"><b>2.3</b> \(S\to(A,B), A\to C, B\to(C,D)\): BFS queue right after expanding \(B\).</span> <span class="try-item"><b>2.4</b> Paths to \(G\) at depths \(2,3\): which does unit-cost BFS find first?</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>In infinite binary tree \(m\to(2m,2m+1)\), start at \(1\), left-first, selection test. Compare BFS and DFS traces up to goal \(4\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>BFS explores every depth systematically (complete on infinite trees). DFS follows left child \(2m\) first (incomplete in general on infinite trees, though it finds goals lying on the leftmost spine \(1\to 2\to 4\to\cdots\)).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>Children: \(1\to(2,3)\), \(2\to(4,5)\), \(3\to(6,7)\). <b>BFS (FIFO):</b> pop \(1\to[2,3]\); pop \(2\to[3,4,5]\); pop \(3\to[4,5,6,7]\); pop \(4\) (goal). Expanded: <b><code>1, 2, 3</code></b>. <b>DFS (LIFO):</b> pop \(1\) (push \(3,2\)); pop \(2\) (push \(5,4\)); pop \(4\) (goal). Expanded: <b><code>1, 2</code></b>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ai" style="--card-font: 5.3pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">4.4</span><span>Breadth-First &amp; Depth-First Search</span></span><span class="card-no">48/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> Same tree: BFS expansions before goal \(5\).</span> <span class="try-item"><b>3.2</b> Lower-first DFS expansions before goal \(8\).</span> <span class="try-item"><b>3.3</b> Depth of node \(6\) from root \(1\)?</span> <span class="try-item"><b>3.4</b> Can lower-first DFS from \(1\) ever reach goal \(3\)? Explain.</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>Start \(S\) has two leaf children \((A,G)\) left-to-right, goal \(G\). Compare BFS expansion counts under generation-time vs selection-time goal tests.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Early (generation-time) test checks each child inside <code>EXPAND(parent)</code> and returns immediately when a goal child appears. Late (selection-time) test checks only when popped from the <strong>FIFO</strong> queue, so earlier siblings in the queue get expanded first.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span><b>Generation-time:</b> expand \(S\), generate \(A\) (not goal) then \(G\) (goal \(\Rightarrow\) stop). Total: <b>1 expansion (<code>S</code>)</b>. <b>Selection-time:</b> expand \(S\to[A,G]\); pop/expand \(A\) (not goal) \(\to[G]\); pop \(G\) (goal). Total: <b>2 expansions (<code>S, A</code>)</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> On \(S\to G\) alone: compare BFS expansions (gen vs sel).</span> <span class="try-item"><b>4.2</b> \(S\) has leaf children \(A,B,G\): compare BFS expansions.</span> <span class="try-item"><b>4.3</b> If \(S=G\) (with initial check): how many expansions?</span> <span class="try-item"><b>4.4</b> Chain \(S\to A\to G\): compare both conventions.</span></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<section class="sheet" aria-label="Sheet 4">
+
+<div class="tile"><div class="card exam s-ps" style="--card-font: 6.6pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.1 GATE</span><span>2024 Q.12 · Disjoint Events by Count</span></span><span class="card-no">49/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Three fair coins are tossed independently. \(T\) is the event of two or more heads, and \(S\) is the event of two or more tails. What is \(P(T\cap S)\)? (A) \(0\) (B) \(0.5\) (C) \(0.25\) (D) \(1\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>For <b>disjoint events</b>, \(A\cap B=\emptyset\), and \(P(\emptyset)=0\). In \(n\) coin tosses, \(n_H+n_T=n\).</div>
+      <div class="hint"><b>Derive it</b> · Apply additivity to the disjoint union of the sample space and the empty set.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>Both events together require at least \(2+2=4\) tosses. There are only three, so \(T\cap S=\emptyset\). <span class="lbl lbl-ans">Ans</span><b>(A) 0</b>.</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Four fair coins are tossed independently. Let \(A\) be at least three heads and \(B\) be at least two tails. What is \(P(A\cap B)\)? (A) \(0\) (B) \(1/16\) (C) \(3/8\) (D) \(1/4\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 5.4pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.1</span><span>Set Operations &amp; Ordered Tosses</span></span><span class="card-no">50/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Roll a fair six-sided die. List \(\Omega\), \(A=\{\text{even}\}\), \(B=\{&gt;3\}\), and find \(A\cap B\), \(A\cup B\), and \(A^c\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Set operations on \(\Omega\): intersection \(A\cap B=\{\omega:\omega\in A\land\omega\in B\}\); union \(A\cup B=\{\omega:\omega\in A\lor\omega\in B\}\) (no duplicates); complement \(A^c=\{\omega\in\Omega:\omega\notin A\}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>\(\Omega=\{1,2,3,4,5,6\}\), \(A=\{2,4,6\}\), \(B=\{4,5,6\}\). Thus \(A\cap B=\mathbf{\{4,6\}}\); \(A\cup B=\mathbf{\{2,4,5,6\}}\); \(A^c=\mathbf{\{1,3,5\}}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>For a six-sided die, find the intersection of "odd" and "at least \(4\)".</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>In \(3\) independent fair coin tosses, find the probability that the first two tosses are heads and the last is tails (\(HHT\)).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>For independent tosses of a fair coin, each ordered sequence of three results has probability \(1/8\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>Single toss probs: \(P(H_1)=\tfrac{1}{2}, P(H_2)=\tfrac{1}{2}, P(T_3)=\tfrac{1}{2}\). Multiply: \(P(HHT)=\tfrac{1}{2}\cdot\tfrac{1}{2}\cdot\tfrac{1}{2}=\mathbf{1/8}\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 5.9pt; --card-air: 0.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.1</span><span>Coin-Toss Counts &amp; Overlap</span></span><span class="card-no">51/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2</span><span class="try-item"><b>2.1</b> \(4\) fair coin tosses: find \(P(THTH)\).</span> <span class="try-item"><b>2.2</b> \(4\) fair tosses: prob first is \(H\) and last is \(T\).</span> <span class="try-item"><b>2.3</b> Biased coin \(P(H)=0.7\): find \(P(HHT)\).</span> <span class="try-item"><b>2.4</b> List all outcomes of \(3\) fair coin tosses that begin with \(H\) and end with \(T\).</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>In \(4\) independent fair coin tosses, \(A=\) "at least 2H" and \(B=\) "at least 2T". Describe \(A\cap B\) and find \(P(A\cap B)\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Use the <b>count invariant</b> \(n_H+n_T=4\) and the binomial count for each allowed number of heads.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>The overlap is <b>exactly 2 heads and 2 tails</b>. Choose the two head positions in \(\binom42=6\) ways. Of \(2^4=16\) outcomes, six qualify, so \(P(A\cap B)=\mathbf{3/8}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> \(5\) fair tosses: \(P(\ge 2\text{H and }\ge 2\text{T})\).</span> <span class="try-item"><b>3.2</b> \(4\) fair tosses: \(P(\ge 3\text{H and }\ge 2\text{T})\).</span> <span class="try-item"><b>3.3</b> \(6\) fair tosses: \(P(\ge 3\text{H and }\ge 3\text{T})\).</span> <span class="try-item"><b>3.4</b> Biased coin \(P(H)=1/3\), \(4\) tosses: \(P(\text{exact 2H and 2T})\).</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ps" style="--card-font: 6.3pt; --card-air: 0.6000000000000001px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.1</span><span>Disjoint &amp; Independent Events</span></span><span class="card-no">52/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>On one fair die, compare ("even","odd") and ("even","at least 3"). Identify which pair is disjoint and which is independent.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Disjoint:</b> \(A\cap B=\emptyset\). <b>Independent:</b> \(P(A\cap B)=P(A)P(B)\). Positive-probability disjoint events are dependent.</div>
+      <div class="hint"><b>Derive it</b> · Compare the joint probability to the product of the marginals.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. Even \(\{2,4,6\}\), Odd \(\{1,3,5\}\): empty overlap \(\Rightarrow\) <b>disjoint</b> (not independent). 2. Even \(\{2,4,6\}\) (\(P=\tfrac{1}{2}\)), \(\ge 3\) \(\{3,4,5,6\}\) (\(P=\tfrac{4}{6}=\tfrac{2}{3}\)): overlap \(\{4,6\}\) has \(P=\tfrac{2}{6}=\tfrac{1}{3}=\tfrac{1}{2}\cdot\tfrac{2}{3}\) \(\Rightarrow\) <b>independent</b> (not disjoint).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4 4.1</span>On a fair die, check whether "even" and "greater than \(4\)" are independent.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-ml" style="--card-font: 5.25pt; --card-air: 1.6px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.2 GATE</span><span>2024 Q.65 · Indicator Covariance</span></span><span class="card-no">53/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Two fair coins are tossed independently. \(X=1\) if both tosses are heads else \(0\). \(Y=1\) if at least one toss is heads else \(0\). Find \(\text{Cov}(X,Y)\) to three decimal places.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Indicators:</b> \(\mathbb E[I_A]=P(A)\), and \(I_A I_B=I_{A\cap B}\). <b>Covariance:</b> \(\operatorname{Cov}(X,Y)=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\).</div>
+      <div class="hint"><b>Derive it</b> · Check the indicator product for all four combinations of event membership. Expand the product of centered variables and use linearity of expectation.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. \(\Omega=\{HH,HT,TH,TT\}\) (each prob \(1/4\)). 2. \(X=I_{\{HH\}}\Rightarrow\mathbb{E}[X]=1/4\). 3. \(Y=I_{\{HH,HT,TH\}}\Rightarrow\mathbb{E}[Y]=3/4\). 4. \(XY=I_{\{HH\}\cap\{HH,HT,TH\}}=I_{\{HH\}}\Rightarrow\mathbb{E}[XY]=1/4\). 5. \(\text{Cov}(X,Y)=\tfrac{1}{4}-(\tfrac{1}{4})(\tfrac{3}{4})=\tfrac{4}{16}-\tfrac{3}{16}=\tfrac{1}{16}=0.0625\approx\mathbf{0.063}\). <span class="lbl lbl-ans">Ans</span><b>0.063</b> (0.0625).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>A fair six-sided die is rolled once. \(X=1\) if outcome \(\le 2\) else \(0\); \(Y=1\) if outcome is even else \(0\). Compute \(\text{Cov}(X,Y)\) (3 dec).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ml" style="--card-font: 5.6pt; --card-air: 0.8px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.2</span><span>Indicator Covariance</span></span><span class="card-no">54/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>On one fair die roll, \(X\) indicates "odd" and \(Y\) indicates "even". Compute \(\mathbb{E}[X], \mathbb{E}[Y], \mathbb{E}[XY]\), and \(\text{Cov}(X,Y)\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>When events \(A,B\) are <strong>disjoint</strong> (\(A\cap B=\emptyset\)), \(I_AI_B=I_\emptyset=0\) on every outcome, so \(\text{Cov}(I_A,I_B)=0-P(A)P(B)=-P(A)P(B)\le 0\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>\(\mathbb{E}[X]=P(\{1,3,5\})=\mathbf{1/2}\); \(\mathbb{E}[Y]=P(\{2,4,6\})=\mathbf{1/2}\). Odd and even are disjoint \(\Rightarrow XY=0\Rightarrow\mathbb{E}[XY]=\mathbf{0}\). Subtract: \(\text{Cov}(X,Y)=0-(\tfrac{1}{2})(\tfrac{1}{2})=\mathbf{-1/4}\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>For any event \(A\) with \(P(A)=p\), compute \(\text{Cov}(I_A,I_A)=\text{Var}(I_A)\) using \(I_A^2=I_A\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>An indicator satisfies \(I_A^2=I_A\). Its <b>variance</b> is \(p(1-p)\), with \(p=P(A)\).</div>
+      <div class="hint"><b>Derive it</b> · Check the two possible indicator values, then use \(\operatorname{Var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ml" style="--card-font: 5.1pt; --card-air: 1.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.2</span><span>Indicator Covariance</span></span><span class="card-no">55/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>On one fair die roll, let \(X\) indicate \(\{1\}\) and \(Y\) indicate \(\{6\}\). Find \(\text{Cov}(X,Y)\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. \(\mathbb{E}[I_A]=p\). 2. \(\mathbb{E}[I_A^2]=\mathbb{E}[I_A]=p\). 3. Substitute: \(\text{Var}(I_A)=p-p^2=\mathbf{p(1-p)}\) (variance of a Bernoulli(\(p\)) variable).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2</span><span class="try-item"><b>2.1</b> Find \(\text{Var}(I_A)\) when \(P(A)=0.2\).</span> <span class="try-item"><b>2.2</b> Which \(p\in[0,1]\) maximizes \(p(1-p)\)?</span> <span class="try-item"><b>2.3</b> Find \(\text{Var}(I_\Omega)\) (\(P(\Omega)=1\)).</span> <span class="try-item"><b>2.4</b> If \(P(A)=1/4\), find \(\text{Cov}(I_A,I_{A^c})\).</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Two fair coins tossed independently: \(X=I_{\text{H on toss 1}}\), \(Y=I_{\text{H on toss 2}}\). Find \(\text{Cov}(X,Y)\) directly from all four outcomes.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>For independent events, \(P(A\cap B)=P(A)P(B)\Rightarrow\text{Cov}(I_A,I_B)=0\). Direct check averages \(X,Y,XY\) over \(\Omega\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>Over \((HH,HT,TH,TT)\): \(X=(1,1,0,0)\Rightarrow\mathbb{E}[X]=\tfrac{1}{2}\); \(Y=(1,0,1,0)\Rightarrow\mathbb{E}[Y]=\tfrac{1}{2}\); \(XY=(1,0,0,0)\Rightarrow\mathbb{E}[XY]=\tfrac{1}{4}\). Compute \(\text{Cov}(X,Y)=\tfrac{1}{4}-(\tfrac{1}{2})(\tfrac{1}{2})=\mathbf{0}\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ml" style="--card-font: 5.45pt; --card-air: 2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.2</span><span>Indicator Covariance</span></span><span class="card-no">56/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> Independent \(X,Y\) with \(\mathbb{E}[X]=0.2,\mathbb{E}[Y]=0.7\): find \(\mathbb{E}[XY]\).</span> <span class="try-item"><b>3.2</b> One fair coin: \(\text{Cov}(I_H,I_T)\).</span> <span class="try-item"><b>3.3</b> Two fair tosses, \(A=\) first H, \(B=\) both H: \(\text{Cov}(I_A,I_B)\).</span> <span class="try-item"><b>3.4</b> \(P(A)=\tfrac{1}{2}, P(B)=\tfrac{1}{2}, P(A\cap B)=\tfrac{3}{8}\): \(\text{Cov}(I_A,I_B)\).</span></div>
+    </div>
+    <div class="blk">
+      <div class="row-flex">
+        <div class="grow">
+          <div class="p"><span class="lbl lbl-q">Q4</span>Suppose \(A\subseteq B\) with \(P(A)=0.2\) and \(P(B)=0.6\). Compute \(\text{Cov}(I_A,I_B)\).</div>
+          <div class="p"><span class="lbl lbl-th">Theory</span>For <b>nested events</b> \(A\subseteq B\), \(\operatorname{Cov}(I_A,I_B)=P(A)(1-P(B))\ge0\).</div><div class="hint"><b>Derive it</b> · Identify \(A\cap B\) and apply the indicator covariance formula.</div>
+        </div>
+        <svg class="fig" width="14.5mm" height="9.5mm" viewBox="0 0 72 46">
+          <ellipse cx="36" cy="23" rx="31" ry="18" fill="#f8f0fa" stroke="#6a2c70" stroke-width="1.2"/>
+          <ellipse cx="26" cy="24" rx="14" ry="9" fill="#ecd8f0" stroke="#6a2c70" stroke-width="1.2"/>
+          <text x="26" y="26" font-size="6.5" text-anchor="middle" fill="#6a2c70" font-weight="bold">A .2</text>
+          <text x="53" y="25" font-size="6.5" text-anchor="middle" fill="#6a2c70" font-weight="bold">B .6</text>
+        </svg>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. \(A\cap B=A\Rightarrow \mathbb{E}[I_AI_B]=P(A)=0.2\). 2. \(\text{Cov}(I_A,I_B)=0.2-(0.2)(0.6)=0.2-0.12=\mathbf{0.08}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4 4.1</span>If \(A\subseteq B\) with \(P(A)=1/4\) and \(P(B)=3/4\), compute \(\text{Cov}(I_A,I_B)\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-dm" style="--card-font: 5.55pt; --card-air: 1.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.3 GATE</span><span>2025 Q.10 · Weighted Mean &amp; Affine Pay</span></span><span class="card-no">57/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="row-flex">
+      <div class="grow blk">
+        <div class="p"><span class="lbl lbl-q">Q</span>Patients per shift (\(X\)) for Dr. Gita over \(100\) shifts are shown. If she earns ₹\(1000(X-0.2)\) per shift, find her average earnings (in ₹) per shift: (A) \(6{,}100\) (B) \(6{,}300\) (C) \(6{,}000\) (D) \(6{,}500\).</div>
+        <div class="p"><span class="lbl lbl-th">Theory</span><b>Frequency mean:</b> \(\bar X=\tfrac{\sum_i f_iv_i}{\sum_i f_i}\). Under <b>affine rescaling</b> \(Y_j=aX_j+b\), \(\bar Y=a\bar X+b\).</div>
+    <div class="hint"><b>Derive it</b> · Group repeated values in the sum. For the rescaling rule, count how many times the offset \(b\) is added.</div>
+      </div>
+      <svg class="fig" width="20mm" height="15mm" viewBox="0 0 96 72">
+        <line x1="14" y1="58" x2="92" y2="58" stroke="#334155" stroke-width="1"/>
+        <line x1="14" y1="58" x2="14" y2="8" stroke="#334155" stroke-width="1"/>
+        <rect x="20" y="38" width="13" height="20" fill="#a64b2a"/><text x="26.5" y="35.5" font-size="6" text-anchor="middle">20</text><text x="26.5" y="66" font-size="6" text-anchor="middle">5</text>
+        <rect x="38" y="18" width="13" height="40" fill="#a64b2a"/><text x="44.5" y="15.5" font-size="6" text-anchor="middle">40</text><text x="44.5" y="66" font-size="6" text-anchor="middle">6</text>
+        <rect x="56" y="28" width="13" height="30" fill="#a64b2a"/><text x="62.5" y="25.5" font-size="6" text-anchor="middle">30</text><text x="62.5" y="66" font-size="6" text-anchor="middle">7</text>
+        <rect x="74" y="48" width="13" height="10" fill="#a64b2a"/><text x="80.5" y="45.5" font-size="6" text-anchor="middle">10</text><text x="80.5" y="66" font-size="6" text-anchor="middle">8</text>
+        <text x="11" y="18" font-size="5" text-anchor="end">40</text><text x="11" y="38" font-size="5" text-anchor="end">20</text><text x="11" y="58" font-size="5" text-anchor="end">0</text>
+        <text x="53" y="71.5" font-size="5" text-anchor="middle" fill="#475569">Patients X</text>
+      </svg>
+    </div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. Verify total shifts: \(n=20+40+30+10=100\). 2. Total patients: \(5(20)+6(40)+7(30)+8(10)=100+240+210+80=630\). 3. Mean patients: \(\bar{X}=630/100=6.3\). 4. Apply affine pay \(Y=1000X-200\): \(\bar{Y}=1000(6.3-0.2)=1000(6.1)=\mathbf{6{,}100}\). <span class="lbl lbl-ans">Ans</span><b>(A) ₹6,100</b>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-dm" style="--card-font: 5.6pt; --card-air: 0.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.3</span><span>Weighted Means &amp; Affine Scaling</span></span><span class="card-no">58/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>Deliveries/day \(X\) over \(50\) days: \(X=2\) (\(10\)d), \(X=3\) (\(25\)d), \(X=4\) (\(15\)d). Daily bonus is ₹\(500(X+0.4)\). Average bonus (₹)? (A) \(1{,}550\) (B) \(1{,}750\) (C) \(1{,}650\) (D) \(1{,}800\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Travel times of \(10, 15, 20\) minutes occur on \(2, 5, 3\) days respectively. Find total days, total travel time, and mean travel time per day.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><strong>Weighted mean</strong> from frequencies: \(n=\sum f_i\), total \(T=\sum f_iv_i\), and mean \(\bar{x}=T/n=\sum (f_i/n)v_i\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>1. Total days: \(n=2+5+3=\mathbf{10}\). 2. Total time: \(2(10)+5(15)+3(20)=20+75+60=\mathbf{155}\) min. 3. Mean: \(\bar{x}=155/10=\mathbf{15.5}\) min/day.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Convert the Q1 travel times (\(10,15,20\) min on \(2,5,3\) days) to seconds and verify that the mean in seconds equals \(60\) times the mean in minutes.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Scaling:</b> If \(y_i=ax_i\), then \(\bar y=a\bar x\).</div>
+      <div class="hint"><b>Derive it</b> · Factor the common multiplier out of the weighted sum.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-dm" style="--card-font: 5.25pt; --card-air: 2.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.3</span><span>Weighted Means &amp; Affine Scaling</span></span><span class="card-no">59/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1 1.1</span>Durations of \(4\) minutes and \(10\) minutes occur \(2\) times and \(1\) time respectively. Find the mean duration.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. Convert \(10,15,20\) minutes to \(600,900,1200\) seconds. 2. Weight by the frequencies \(2,5,3\). The total is \(2(600)+5(900)+3(1200)=9300\) s. Divide by \(10\) to get <b>930 s</b>. 3. Check with \(60\times 15.5=930\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2 2.1</span>Trips last \(1\) hour on \(1\) day and \(2\) hours on \(3\) days. Find the mean trip duration in minutes.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Daily output is \(30\) (\(2\)d), \(40\) (\(5\)d), \(50\) (\(3\)d). If daily revenue is \(6x-20\) for \(x\) units, find mean daily revenue.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Because \(R(x)=6x-20\) is <strong>affine</strong> (\(a=6, b=-20\)), linearity of average gives \(\bar{R}=6\bar{x}-20\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>1. \(n=2+5+3=10\). 2. \(\bar{x}=\tfrac{2(30)+5(40)+3(50)}{10}=\tfrac{60+200+150}{10}=41\). 3. \(\bar{R}=6(41)-20=246-20=\mathbf{226}\) units.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-dm" style="--card-font: 5.45pt; --card-air: 0.2px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.3</span><span>Weighted Means &amp; Affine Scaling</span></span><span class="card-no">60/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3 3.1</span>Output is \(2\) units on \(1\) day and \(5\) units on \(2\) days, with revenue \(3x+2\). Find the mean daily revenue.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>A machine runs \(2\text{h}\) (\(1\)d), \(3\text{h}\) (\(2\)d), \(5\text{h}\) (\(1\)d). Cost is \(x^2\). Compute average daily cost and compare with \((\bar{x})^2\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span><b>Squaring and averaging:</b> \(\overline{x^2}-(\bar x)^2=\tfrac{1}{n}\sum_i(x_i-\bar x)^2\ge0\). Equality holds when all observations coincide.</div>
+      <div class="hint"><b>Derive it</b> · Expand the squared deviations and substitute \(\sum_i x_i=n\bar x\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. Square first: \(2^2=4, 3^2=9, 3^2=9, 5^2=25\). Average cost: \(\overline{x^2}=(4+9+9+25)/4=47/4=\mathbf{11.75}\). 2. Mean time: \(\bar{x}=(2+3+3+5)/4=3.25\Rightarrow (\bar{x})^2=\mathbf{10.5625}\). 3. Gap \(11.75-10.5625=1.1875=\text{Var}(X)&gt;0\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4 4.1</span>A device runs \(1\) hour on \(2\) days and \(3\) hours on \(2\) days. Find both \(\overline{x^2}\) and \((\bar{x})^2\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card exam s-ga" style="--card-font: 5.75pt; --card-air: 3.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.4 GATE</span><span>2024 Q.54 · Quantifiers &amp; Exception Rules</span></span><span class="card-no">61/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q</span>Let \(G(x)=\text{game}(x,\text{rugby})\), \(R(x)=\text{shape}(x,\text{round})\). Consider \(s_1:\forall x(\neg G\Rightarrow R)\), \(s_2:\forall x(\neg R\Rightarrow G)\), \(s_3:\forall x(G\Rightarrow\neg R)\), \(s_4:\forall x(R\Rightarrow\neg G)\). Which choice(s) represent "All balls are round except balls used in rugby"? (A) \(s_1\land s_3\) (B) \(s_1\land s_2\) (C) \(s_2\land s_3\) (D) \(s_3\land s_4\).</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>An implication \(P\Rightarrow Q\) is equivalent to its <b>contrapositive</b> \(\neg Q\Rightarrow\neg P\). A <b>strict exception</b> requires a rule for the exception group and a rule for everyone outside it.</div>
+      <div class="hint"><b>Derive it</b> · Compare the falsifying assignment for the implication and its contrapositive. Check each side of the exception separately.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">GATE · Steps</span>1. Non-rugby group: \(\neg G\Rightarrow R\) (\(s_1\)). Its contrapositive is \(\neg R\Rightarrow G\) (\(s_2\)). So \(s_1\equiv s_2\). 2. Rugby group: \(G\Rightarrow\neg R\) (\(s_3\)). Its contrapositive is \(R\Rightarrow\neg G\) (\(s_4\)). So \(s_3\equiv s_4\). 3. We must conjoin one from \(\{s_1,s_2\}\) AND one from \(\{s_3,s_4\}\): (A) \(s_1\land s_3\) and (C) \(s_2\land s_3\) work; (B) repeats group 1; (D) repeats group 2. <span class="lbl lbl-ans">Ans</span><b>(A) and (C)</b>.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ga" style="--card-font: 5.25pt; --card-air: 0.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.4</span><span>Quantifiers &amp; Exceptions</span></span><span class="card-no">62/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · GATE-style</span>\(t_1:\forall d(\neg\text{lab}(d)\Rightarrow\text{on}(d))\), \(t_2:\forall d(\text{on}(d)\Rightarrow\neg\text{lab}(d))\), \(t_3:\forall d(\text{lab}(d)\Rightarrow\neg\text{on}(d))\). Which captures "All devices are online except lab devices"? (A) \(t_1\land t_2\) (B) \(t_1\land t_3\) (C) \(t_2\land t_3\) (D) \(t_1\) alone.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q1</span>Over all people, formalize "Every comedian is funny" with \(C(x), F(x)\), state its contrapositive, and describe a counterexample.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Universal domain restriction uses \(\Rightarrow\): \(\forall x(C(x)\Rightarrow F(x))\). Negation flips \(\forall\) to \(\exists\) and uses \(\neg(P\Rightarrow Q)\equiv P\land\neg Q\): \(\exists x(C(x)\land\neg F(x))\).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q1 · Steps</span>1. Formula: \(\mathbf{\forall x(C(x)\Rightarrow F(x))}\). 2. Contrapositive: \(\mathbf{\forall x(\neg F(x)\Rightarrow\neg C(x))}\) ("No unfunny person is a comedian"). 3. Counterexample: one person who is a comedian and is not funny (\(C(x)=T, F(x)=F\)).</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q2</span>Translate "Some library books are digital" (1) over library books, (2) over all objects, and negate both.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>Existential restriction MUST use \(\land\), NOT \(\Rightarrow\): \(\exists x(L(x)\Rightarrow D(x))\) would become <strong>vacuously</strong> true if any non-book (\(L(x)=F\)) existed. Quantifier De Morgan: \(\neg\exists x\,P(x)\equiv\forall x\,\neg P(x)\).</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ga" style="--card-font: 5.1pt">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.4</span><span>Quantifiers &amp; Exceptions</span></span><span class="card-no">63/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q1</span><span class="try-item"><b>1.1</b> Formalize "Every pilot is licensed" and write contrapositive.</span> <span class="try-item"><b>1.2</b> Counterexample to "All birds can fly".</span> <span class="try-item"><b>1.3</b> Does "All poets read" imply "All readers are poets"? Explain.</span> <span class="try-item"><b>1.4</b> Negate "Every laboratory is open".</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q2 · Steps</span>1. Domain = library books: \(\mathbf{\exists x\,D(x)}\); negation \(\mathbf{\forall x\,\neg D(x)}\). 2. Domain = all objects: \(\mathbf{\exists x(L(x)\land D(x))}\); negation \(\forall x\,\neg(L(x)\land D(x))\equiv\forall x(\neg L(x)\lor\neg D(x))\equiv\mathbf{\forall x(L(x)\Rightarrow\neg D(x))}\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q2</span><span class="try-item"><b>2.1</b> Negate "Some ticket is expired".</span> <span class="try-item"><b>2.2</b> Over all people, formalize "Some doctor sings" using \(D(x),S(x)\).</span> <span class="try-item"><b>2.3</b> Negate "No parcel is damaged".</span> <span class="try-item"><b>2.4</b> Does one printed book refute "Some books are digital"?</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q3</span>Write formulas for "Every exhibit outside the annex is open" and "Every annex exhibit is closed"; state if either alone determines both groups.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>By <strong>vacuous truth</strong>, \(\forall x(P(x)\Rightarrow Q(x))\) places ZERO constraint on elements where \(P(x)=F\). Partition \(\{\neg A, A\}\) requires one rule per part.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q3 · Steps</span>1. Non-annex: \(\mathbf{\forall x(\neg\text{Annex}(x)\Rightarrow\text{Open}(x))}\). 2. Annex: \(\mathbf{\forall x(\text{Annex}(x)\Rightarrow\neg\text{Open}(x))}\). 3. Neither alone determines the other group because the other group makes its hypothesis false (vacuously satisfied whether open or closed). Both are needed.</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tile"><div class="card s-ga" style="--card-font: 5.25pt; --card-air: 0.4px">
+  <div class="hd"><span class="hd-left"><span class="tag-id">5.4</span><span>Quantifiers &amp; Exceptions</span></span><span class="card-no">64/64</span></div>
+  <div class="bd">
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q3</span><span class="try-item"><b>3.1</b> Write both formulas for "All nonmembers pay, and all members enter free".</span> <span class="try-item"><b>3.2</b> If all outdoor lamps are on, does that determine indoor lamps?</span> <span class="try-item"><b>3.3</b> Given "All restricted rooms are locked", deduce status of an unlocked room.</span> <span class="try-item"><b>3.4</b> Give two scenarios showing "All non-staff must sign in" leaves staff unspecified.</span></div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-q">Q4</span>For "If someone enters (\(E\)), they hold a pass (\(P\))", write its converse and give a case where the original holds and the converse fails.</div>
+      <div class="p"><span class="lbl lbl-th">Theory</span>The <strong>converse</strong> of \(P\Rightarrow Q\) is \(Q\Rightarrow P\). Truth check: at \((E=F, P=T)\), original \(E\Rightarrow P\) is \(F\Rightarrow T=T\), while <strong>converse</strong> \(P\Rightarrow E\) is \(T\Rightarrow F=F\). Thus <strong>converse</strong> is NOT equivalent.</div>
+    </div>
+    <div class="blk">
+      <div class="p"><span class="lbl lbl-st">Q4 · Steps</span>1. Original: \(\forall x(E(x)\Rightarrow P(x))\). 2. Converse: \(\mathbf{\forall x(P(x)\Rightarrow E(x))}\) ("Anyone holding a pass enters"). 3. Case: a person holds a valid pass (\(P=T\)) but stays outside (\(E=F\)). Original is \(T\); converse is \(F\).</div>
+    </div>
+    <div class="blk">
+      <div class="try"><span class="try-lbl">Try · Q4</span><span class="try-item"><b>4.1</b> Converse &amp; counterexample of "If square, then rectangle".</span> <span class="try-item"><b>4.2</b> Contrapositive of "Every accepted file is signed".</span> <span class="try-item"><b>4.3</b> Which of \(Q\Rightarrow P\) and \(\neg Q\Rightarrow\neg P\) equals \(P\Rightarrow Q\)?</span> <span class="try-item"><b>4.4</b> "A student submits only if registered": does being registered guarantee submission?</span></div>
+    </div>
+  </div>
+</div></div>
+</section>
+</div>
+</body>
+</html>

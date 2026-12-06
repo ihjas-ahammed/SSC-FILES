@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APY 3C 03 — OP-AMP AND APPLICATIONS (November 2020)</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    @page {
+      size: A4;
+      margin: 13mm 16mm 14mm 16mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #e9ecef;
+      color: #000;
+      font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+      font-size: 10.5pt;
+      line-height: 1.38;
+    }
+    .paper-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 18px auto;
+      padding: 13mm 16mm 14mm 16mm;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    .page-body { flex: 1; }
+    .top-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      font-size: 10pt;
+      margin-bottom: 6px;
+    }
+    .qp-code { font-weight: bold; }
+    .pages-count { text-align: center; }
+    .candidate-box {
+      justify-self: end;
+      text-align: left;
+      line-height: 1.45;
+    }
+    .exam-header {
+      text-align: center;
+      margin: 4px 0 8px 0;
+    }
+    .exam-header .title { font-weight: bold; font-size: 11pt; }
+    .exam-header .sub { font-size: 10.5pt; }
+    .exam-header .course { font-weight: bold; font-size: 10.5pt; margin-top: 2px; }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10pt;
+      margin: 6px 0;
+    }
+    .cont-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      font-size: 10pt;
+      margin-bottom: 10px;
+    }
+    .cont-header .pno { grid-column: 2; text-align: center; }
+    .cont-header .qpc { grid-column: 3; text-align: right; font-weight: bold; }
+    .sec-head {
+      text-align: center;
+      font-weight: bold;
+      font-size: 10.5pt;
+      margin: 10px 0 2px 0;
+    }
+    .sec-inst {
+      text-align: center;
+      font-style: italic;
+      font-size: 9.8pt;
+      margin: 0 0 8px 0;
+    }
+    .q-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      column-gap: 6px;
+      margin: 0 0 6px 0;
+      align-items: start;
+      break-inside: avoid;
+    }
+    .q-num { font-weight: normal; }
+    .q-text { text-align: justify; }
+    .opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 16px;
+      margin-top: 3px;
+    }
+    .opts-stack {
+      margin-top: 3px;
+    }
+    .opts-stack div { margin: 2px 0; }
+    .blank {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 1px solid #000;
+      vertical-align: baseline;
+    }
+    .marks-end {
+      text-align: right;
+      font-size: 10pt;
+      margin: 4px 0 8px 0;
+    }
+    .turn-over {
+      text-align: right;
+      font-weight: bold;
+      font-style: normal;
+      font-size: 10pt;
+      margin-top: 8px;
+    }
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+      .paper-page {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+      }
+      .paper-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="paper-page">
+    <div class="page-body">
+      <div class="top-bar">
+        <div class="qp-code">D 91758</div>
+        <div class="pages-count">(Pages : 3)</div>
+        <div class="candidate-box">
+          Name........................................<br>
+          Reg. No.....................................
+        </div>
+      </div>
+
+      <div class="exam-header">
+        <div class="title">THIRD SEMESTER (CUCBCSS—UG) DEGREE EXAMINATION</div>
+        <div class="title">NOVEMBER 2020</div>
+        <div class="sub">Applied Physics</div>
+        <div class="course">APY 3C 03—OP-AMP AND APPLICATIONS</div>
+      </div>
+
+      <div class="meta-row">
+        <div>Time : Three Hours</div>
+        <div>Maximum : 64 Marks</div>
+      </div>
+
+      <div class="sec-head">Section A</div>
+      <div class="sec-inst">
+        Answer <strong>all</strong> questions.<br>
+        Each question carries 1 mark.
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">1.</div>
+        <div class="q-text">
+          In a typical 8 pin linear op-amp the supply voltages + V<sub>CC</sub> and – V<sub>CC</sub> are applied to the pins <span class="blank"></span> respectively.
+          <div class="opts-grid">
+            <div>(a) 5 and 2.</div>
+            <div>(b) 6 and 3.</div>
+            <div>(c) 7 and 4.</div>
+            <div>(d) 8 and 1.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">2.</div>
+        <div class="q-text">
+          Which of the following is a true statement :
+          <div class="opts-stack">
+            <div>(a) An op-amp amplifies the two input voltages.</div>
+            <div>(b) An op-amp amplifies the difference of two input voltages.</div>
+            <div>(c) An op-amp amplifies the sum of two input voltages.</div>
+            <div>(d) An op-amp amplifies the average of two input voltages.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">3.</div>
+        <div class="q-text">
+          Gain of an op-amp in inverting mode with R<sub>F</sub> = 20 K and R<sub>1</sub> = 10 K is :
+          <div class="opts-grid">
+            <div>(a) + 0.5.</div>
+            <div>(b) – 0.5.</div>
+            <div>(c) + 2.0.</div>
+            <div>(d) – 2.0.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">4.</div>
+        <div class="q-text">
+          Value of CMRR for a typical IC 741 is about :
+          <div class="opts-grid">
+            <div>(a) 1 dB.</div>
+            <div>(b) 100 dB.</div>
+            <div>(c) 1000 dB</div>
+            <div>(d) 1000,000 dB.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">5.</div>
+        <div class="q-text">
+          The output voltage of an op-amp changes by 20 V in μs. The slew rate is :
+          <div class="opts-grid">
+            <div>(a) 80 Vμs.</div>
+            <div>(b) 4V/μs.</div>
+            <div>(c) 0.25 μs/V.</div>
+            <div>(d) 0.01 (Vμs)<sup>–1</sup>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="turn-over">Turn over</div>
+  </section>
+
+  <section class="paper-page">
+    <div class="page-body">
+      <div class="cont-header">
+        <span class="pno">2</span>
+        <span class="qpc">D 91758</span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">6.</div>
+        <div class="q-text">
+          Maximum gain of a filter is 6 dB. The gain at the cutoff frequency will be :
+          <div class="opts-grid">
+            <div>(a 12 dB.</div>
+            <div>(b) 9 dB.</div>
+            <div>(c) 3 dB.</div>
+            <div>(d) 0 dB.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">7.</div>
+        <div class="q-text">
+          The output waveform of a differentiator amplifier with square wave input will be :
+          <div class="opts-grid">
+            <div>(a) Spike.</div>
+            <div>(b) Saw tooth.</div>
+            <div>(c) Triangular.</div>
+            <div>(d) Sinusodial.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">8.</div>
+        <div class="q-text">
+          In an integrator using op-amp after gain limiting frequency the gain decreases at a rate of :
+          <div class="opts-grid">
+            <div>(a) 3 dB/decade.</div>
+            <div>(b) 10 dB/decade.</div>
+            <div>(c) 20 dB/decade.</div>
+            <div>(d) 40 dB/decade.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">9.</div>
+        <div class="q-text">
+          A device used to convert one form of energy to another form is called :
+          <div class="opts-grid">
+            <div>(a) Instrumentation amplifier.</div>
+            <div>(b) Comparator.</div>
+            <div>(c) Transducer.</div>
+            <div>(d) Oscillator.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-row">
+        <div class="q-num">10.</div>
+        <div class="q-text">
+          In a second order low pass filter an input resistance 27K is used. The resistance to be choosed as feedback resistance is about :
+          <div class="opts-grid">
+            <div>(a) 10 K.</div>
+            <div>(b) 15 K.</div>
+            <div>(c) 48 K.</div>
+            <div>(d) 100 K.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marks-end">(10 × 1 = 10 marks)</div>
+
+      <div class="sec-head">Section B</div>
+      <div class="sec-inst">
+        Answer <strong>all</strong> questions.<br>
+        Each question carries 2 marks.
+      </div>
+
+      <div class="q-row"><div class="q-num">11.</div><div class="q-text">Draw the pinout diagram of IC 741 and lebel its terminals.</div></div>
+      <div class="q-row"><div class="q-num">12.</div><div class="q-text">Explain the virtulal ground of an operational amplifier.</div></div>
+      <div class="q-row"><div class="q-num">13.</div><div class="q-text">Draw the circuit of a unity follower.</div></div>
+      <div class="q-row"><div class="q-num">14.</div><div class="q-text">Draw the output waveform of an integrator amplifier using op-amp for a square wave input signal.</div></div>
+      <div class="q-row"><div class="q-num">15.</div><div class="q-text">Write the expressions for gain and cutoff frequency of a second order high pass filter.</div></div>
+      <div class="q-row"><div class="q-num">16.</div><div class="q-text">What is a triangular wave generator. Draw the input and output wave form.</div></div>
+      <div class="q-row"><div class="q-num">17.</div><div class="q-text">What are voltage limiters ?</div></div>
+
+      <div class="marks-end">(7 × 2 = 14 marks)</div>
+    </div>
+  </section>
+
+  <section class="paper-page">
+    <div class="page-body">
+      <div class="cont-header">
+        <span class="pno">3</span>
+        <span class="qpc">D 91758</span>
+      </div>
+
+      <div class="sec-head">Section C</div>
+      <div class="sec-inst">
+        Answer any <strong>three</strong> questions.<br>
+        Each question carries 4 marks.
+      </div>
+
+      <div class="q-row"><div class="q-num">18.</div><div class="q-text">Draw and explain equivalent circuit of an operational amplifier.</div></div>
+      <div class="q-row"><div class="q-num">19.</div><div class="q-text">Explain open loop differential amplifier.</div></div>
+      <div class="q-row"><div class="q-num">20.</div><div class="q-text">Discuss voltage transfer curve of an operational amplifier.</div></div>
+      <div class="q-row"><div class="q-num">21.</div><div class="q-text">Explain summing amplifier in non invering configuaration with three input voltages.</div></div>
+      <div class="q-row"><div class="q-num">22.</div><div class="q-text">Explain intergrator circuit with an operational amplifier.</div></div>
+
+      <div class="marks-end">(3 × 4 = 12 marks)</div>
+
+      <div class="sec-head">Section D</div>
+      <div class="sec-inst">
+        Answer any <strong>three</strong> questions.<br>
+        Each question carries 4 marks.
+      </div>
+
+      <div class="q-row"><div class="q-num">23.</div><div class="q-text">In an op-amp circuit, the common mode gain is 10 and the closed loop gain is 0.001. Calculate CMRR. Also express it in dB.</div></div>
+      <div class="q-row"><div class="q-num">24.</div><div class="q-text">An operational amplifier in non inverting mode with input resistance is 2.2K and a feedback resistance is 22K. An alternating signal of 0.2V peak to peak is applied to it. Calculate output voltage and volage gain in dB.</div></div>
+      <div class="q-row"><div class="q-num">25.</div><div class="q-text">Draw the frequecy response of a low pass filter for a cutoff frequency =1000 Hz and maximum gain = 2. Explain how can you determine cutoff frequency and rolloff rate from the graph ?</div></div>
+      <div class="q-row"><div class="q-num">26.</div><div class="q-text">A summing operational amplifier circuit in inverting mode, three input voltages + 0.1V, + 0.2V and -0.3V are applied through 200 ohm, 100 ohm and 600 ohm respectively. Calculate the output voltage if the feedback resistance used is 1000 ohm.</div></div>
+      <div class="q-row"><div class="q-num">27.</div><div class="q-text">Briefly explain comparator characteristics.</div></div>
+
+      <div class="marks-end">(3 × 4 = 12 marks)</div>
+
+      <div class="sec-head">Section E</div>
+      <div class="sec-inst">
+        Answer any <strong>two</strong> questions.<br>
+        Each question carries 8 marks.
+      </div>
+
+      <div class="q-row"><div class="q-num">28.</div><div class="q-text">Breifly explain important parameters of a typical practical operational amplifier.</div></div>
+      <div class="q-row"><div class="q-num">29.</div><div class="q-text">Explain with circuit in inverting configuration with three inputs that can be used as summing amplifier, scaling amplifier and averaging amplifier.</div></div>
+      <div class="q-row"><div class="q-num">30.</div><div class="q-text">Explain the circuit of a first and second order low pass filters using operational amplifier. Draw the frequency response.</div></div>
+      <div class="q-row"><div class="q-num">31.</div><div class="q-text">Explain Schmitt trigger circuit using operational amplifier. Draw the input and output waveforms.</div></div>
+
+      <div class="marks-end">(2 × 8 = 16 marks)</div>
+    </div>
+  </section>
+</body>
+</html>
