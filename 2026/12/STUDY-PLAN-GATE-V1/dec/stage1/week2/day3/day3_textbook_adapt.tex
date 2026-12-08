@@ -1,0 +1,324 @@
+
+\documentclass[a4paper]{article}
+\usepackage[a4paper,top=21mm,bottom=19mm,left=15mm,right=15mm,headsep=6mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{FiraSans}[Extension=.otf,UprightFont=*-Book,BoldFont=*-SemiBold,ItalicFont=*-BookItalic,BoldItalicFont=*-SemiBoldItalic]
+\setmonofont{FiraMono}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Medium,Scale=0.9]
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage{xcolor,graphicx,tikz,multicol,needspace,array,booktabs,enumitem,fancyhdr,listings,ragged2e,tabularx,colortbl}
+\raggedcolumns
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,bookmarksnumbered=false]{hyperref}
+\definecolor{plum}{HTML}{5A2453}\definecolor{forest}{HTML}{2A6342}\definecolor{coral}{HTML}{B9432B}
+\definecolor{mustard}{HTML}{D9A21B}\definecolor{slate}{HTML}{5F7184}\definecolor{ink}{HTML}{2A2230}
+\definecolor{exambg}{HTML}{EEE8F1}\definecolor{practice}{HTML}{FCF3DC}\definecolor{rulegrey}{HTML}{B9C2CE}
+\definecolor{codebg}{HTML}{F5F3F7}\definecolor{numcol}{HTML}{1F6F8B}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\columnsep}{7mm}
+\setlength{\columnseprule}{0.4pt}
+\renewcommand{\columnseprulecolor}{\color{rulegrey}}
+\linespread{1.0}
+\newcommand{\term}[1]{\textbf{\color{forest}#1}}
+\newcommand{\method}[1]{\textbf{\color{plum}#1}}
+\newcommand{\warnmark}[1]{\textbf{\color{coral}#1}}
+\newcommand{\lab}[1]{\textbf{\color{plum}#1}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{plum}GATE DATA SCIENCE \& AI}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{plum}WEEK 2  /  DAY 3}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}\MakeUppercase{Where each thing belongs}}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{plum}\thepage}
+\fancyhead[C]{\begin{tikzpicture}[remember picture,overlay]\draw[mustard,line width=0.9pt]
+  ([xshift=15mm,yshift=-15.5mm]current page.north west) -- ([xshift=-15mm,yshift=-15.5mm]current page.north east);\end{tikzpicture}}
+\lstdefinestyle{py}{language=Python,basicstyle=\ttfamily\fontsize{9.8}{12.2}\selectfont,backgroundcolor=\color{codebg},
+  keywordstyle=\color{plum}\bfseries,stringstyle=\color{coral},commentstyle=\color{forest}\itshape,
+  showstringspaces=false,frame=leftline,rulecolor=\color{mustard},
+  framerule=1.6pt,xleftmargin=7pt,framexleftmargin=3pt,aboveskip=5pt,belowskip=5pt,columns=fixed,keepspaces=true,
+  basewidth=0.53em,
+  emph={print,len,range,append,list,dict,set,None,True,False},emphstyle=\color{mustard!65!black}\bfseries,
+  literate={0}{{\textcolor{numcol}{0}}}1 {1}{{\textcolor{numcol}{1}}}1 {2}{{\textcolor{numcol}{2}}}1
+    {3}{{\textcolor{numcol}{3}}}1 {4}{{\textcolor{numcol}{4}}}1 {5}{{\textcolor{numcol}{5}}}1
+    {6}{{\textcolor{numcol}{6}}}1 {7}{{\textcolor{numcol}{7}}}1 {8}{{\textcolor{numcol}{8}}}1
+    {9}{{\textcolor{numcol}{9}}}1}
+\newtcolorbox{exambox}[2][]{enhanced,breakable,colback=exambg,colframe=plum,boxrule=0pt,leftrule=3.2pt,
+  arc=0pt,left=9pt,right=9pt,top=7pt,bottom=7pt,fontupper=\fontsize{9.8}{13.0}\selectfont,
+  title={\sffamily\bfseries\footnotesize\color{coral}PREVIOUS-YEAR QUESTION \ \textcolor{mustard}{\textbullet}\ \color{plum}#2},
+  coltitle=plum,colbacktitle=exambg,attach title to upper,after title={\par\smallskip},#1}
+\newtcolorbox{practicepart}[1][]{enhanced,colback=practice,frame hidden,boxrule=0pt,sharp corners,
+  left=9pt,right=9pt,top=3pt,bottom=3pt,before skip=0pt,after skip=0pt,#1}
+\newcommand{\readinghead}{\par\needspace{4\baselineskip}\medskip\leavevmode{\sffamily\Large\bfseries\color{plum}Reading}\par
+  \nobreak\vspace{-2pt}\leavevmode{\color{mustard}\rule{18mm}{1.4pt}}\par\nobreak\smallskip}
+\newcommand{\topic}[1]{\par\medskip\leavevmode{\sffamily\large\bfseries\color{plum}#1}\par\nobreak
+  \vspace{1pt}}
+\clubpenalty=10000 \widowpenalty=10000
+\begin{document}
+\fontsize{9.8}{13.0}\selectfont
+
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=center,inner sep=0] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false,trim=0 40 0 40,clip]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/textbook-designs/cover.jpg}};
+\end{tikzpicture}
+\vspace*{2mm}\hspace*{4mm}\begin{minipage}{168mm}\raggedright
+{\sffamily\bfseries\small\color{coral}GATE DATA SCIENCE \& AI \quad/\quad WEEK 2 / DAY 3}\par\vspace{5mm}
+{\color{mustard}\rule{34mm}{2.2pt}}\par\vspace{9mm}
+{\sffamily\fontsize{38}{44}\selectfont\bfseries\color{plum}Where each thing belongs\par}\vspace{6mm}
+{\large\itshape\color{forest}Search strategies, word relations, Venn regions and closures\par}\vspace{4mm}
+{\sffamily\small\color{slate}Two-column edition\par}
+\end{minipage}
+\clearpage
+
+\par\needspace{0.42\textheight}\bigskip
+\pdfbookmark[1]{What a search knows about the goal}{uninformed-search}
+{\sffamily\bfseries\footnotesize\color{coral}\MakeUppercase{Artificial Intelligence}}\par\smallskip\noindent\colorbox{plum}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{2pt}{\sffamily\fontsize{20}{24}\selectfont\bfseries\color{white}What a search knows about the goal}\vspace{4pt}}}\par\medskip
+\begin{exambox}{GATE DA 2026 · Q.13}\par Which of the following algorithms is \textbf{NOT} an example of uninformed search?\par
+\par\noindent\begin{tabular*}{\linewidth}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}(A) Breadth First Search & (B) Depth First Search\\[3pt](C) A* Search & (D) Depth-limited Search\end{tabular*}\par\end{exambox}
+\begin{multicols}{2}[\readinghead][40mm]
+\topic{Describe a search problem}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/path-cost.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A search problem has an initial state, a set of actions, a cost for each action and a goal test. An action moves the agent from one state to the next. The \term{path cost} of a route is the sum of its action costs. A search algorithm takes a search problem as input. It returns a solution, or an indication of failure.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/state.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{state} is one situation of the problem. In a route problem on a map, each city is a state. The agent starts in the initial state, for example Arad. The goal test tells whether a state is a goal, for example Bucharest.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/search-tree.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{search tree} records the routes that the algorithm has tried. Each node in the search tree corresponds to a state, and the edges correspond to actions. The root of the tree corresponds to the initial state. A node also keeps its parent node and its path cost $g(n)$. Follow the parent links back from a goal node to get the solution.\end{minipage}\par\addvspace{6pt}
+\topic{Choose, test, expand}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/frontier.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}To \method{expand} a node, apply every action of its state and make one child node for each result. The \term{frontier} is the set of nodes that the algorithm has reached but has not expanded yet. It separates the expanded states from the states that the search has not reached.\end{minipage}\par\addvspace{6pt}
+\par\vspace{3pt}{\centering\includegraphics[width=0.66\linewidth,height=42mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/teach-frontier.jpg}\par}\vspace{5pt}
+The frontier is the boundary of the search. Every algorithm in this reading repeats one step on it:
+\begin{enumerate}[label=\textbf{\color{plum}\arabic*.},leftmargin=16pt,itemsep=2pt,topsep=3pt]\item \method{Choose} a node from the frontier and remove it.\item \method{Test} it. If its state is a goal, return it.\item \method{Expand} it and add its children to the frontier.\end{enumerate}
+\par The algorithms differ only in the rule that chooses the node. Best-first search chooses the node with the smallest value of an evaluation function $f(n)$. A different $f$ gives a different algorithm.\par
+\topic{Uninformed and informed search}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/uninformed-search.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}An \term{uninformed search} algorithm is given no clue about how close a state is to the goal. It uses only the problem definition: the states, the actions, the action costs and the goal test. An agent in Arad with no knowledge of the map cannot tell whether Zerind or Sibiu is the better first step.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/heuristic-function.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{heuristic function} $h(n)$ gives an estimate: $h(n)$ is the estimated cost of the cheapest path from the state at node $n$ to a goal state. In route problems, the straight-line distance on the map to the goal is a heuristic. The problem definition does not supply these numbers. They come from extra knowledge about the domain.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/informed-search.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}An \term{informed search} algorithm uses domain-specific hints about the location of goals. The hints come in the form of $h(n)$. Greedy best-first search uses $f(n)=h(n)$. It expands the node that appears to be closest to the goal.\end{minipage}\par\addvspace{6pt}
+\par \method{Test for the group.} Look at the rule that chooses the next node. If the rule uses $h(n)$, or any other estimate of the distance to the goal, the search is informed. If the rule uses only the depth, the order of arrival or the path cost $g(n)$, the search is uninformed.\par
+\topic{Breadth-first search}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/breadth-first-search.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}\term{Breadth-first search} expands the root node first. Then it expands all the successors of the root node, then their successors, and so on. It finishes each depth before it starts the next depth.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/fifo-queue.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}The frontier is a \term{FIFO queue} (first in, first out). It first removes the node that it received first. New nodes go to the back of the queue, so shallow nodes come out before deep nodes.\end{minipage}\par\addvspace{6pt}
+\par Let $b$ be the branching factor, the number of successors of a node. Let $d$ be the depth of the shallowest goal. Breadth-first search is complete: it finds a goal if one exists, when $b$ is finite. It finds a solution with the fewest actions, so it is cost-optimal when all actions have the same cost. It keeps all generated nodes, and time and memory both grow as $O(b^{d})$.\par
+\par Uniform-cost search (Dijkstra's algorithm) is best-first search with $f(n)=g(n)$, the path cost from the root. It uses action costs, but it has no estimate of the cost that remains. So it is also uninformed.\par
+\topic{Depth-first and depth-limited search}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/depth-first-search.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}\term{Depth-first search} always expands the deepest node in the frontier first. It goes down one branch until it reaches a node with no successors. Then it backs up to the deepest node that still has an unexpanded successor.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/stack.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}Its frontier is a \term{stack}, also called a LIFO queue (last in, first out). It first removes the node that it received last.\end{minipage}\par\addvspace{6pt}
+\par Depth-first search is not cost-optimal: it returns the first solution that it finds. In an infinite state space it can go down an infinite path, so it is incomplete. Its advantage is memory. It keeps only one path and the unexpanded siblings on that path, $O(bm)$ nodes, where $m$ is the maximum depth.\par
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/depth-limited-search.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}\term{Depth-limited search} is depth-first search with a depth limit $\ell$. It treats all nodes at depth $\ell$ as if they had no successors. Time grows as $O(b^{\ell})$ and memory as $O(b\ell)$. If $\ell$ is smaller than the depth of every goal, the search cannot reach a goal. Iterative deepening runs depth-limited search with $\ell=0,1,2,\dots$ until it finds a goal.\end{minipage}\par\addvspace{6pt}
+\topic{Worked example: three orders on one tree}
+\par\vspace{3pt}{\centering\includegraphics[width=\linewidth,height=82mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/worked-orders-narrow.pdf}\par}\vspace{5pt}
+The root is $S$. $S$ has the children $A$ and $B$. $A$ has the children $C$ and $D$. $B$ has the children $E$ and $G$. The goal is $G$. Each algorithm makes the children from left to right. The list gives the order in which each algorithm takes nodes from the frontier.
+\par\smallskip\noindent{\fontsize{8.8}{11.2}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}\begin{tabularx}{\linewidth}{@{}l>{\RaggedRight\arraybackslash}Xll@{}}\arrayrulecolor{mustard}\toprule \leavevmode\textcolor{plum}{\sffamily\bfseries Algorithm} & \leavevmode\textcolor{plum}{\sffamily\bfseries Frontier rule} & \leavevmode\textcolor{plum}{\sffamily\bfseries Order of removal} & \leavevmode\textcolor{plum}{\sffamily\bfseries Finds $G$?}\\ \arrayrulecolor{rulegrey}\midrule Breadth-first & FIFO queue & $S, A, B, C, D, E, G$ & yes, at step 7\\ Depth-first & stack & $S, A, C, D, B, E, G$ & yes, at step 7\\ Depth-limited, $\ell=1$ & stack, no children below depth 1 & $S, A, B$ & no\\ Depth-limited, $\ell=2$ & stack, no children below depth 2 & $S, A, C, D, B, E, G$ & yes\\ \arrayrulecolor{mustard}\bottomrule\end{tabularx}}\par\smallskip
+\par Breadth-first search finishes depth 1 ($A$, $B$) before depth 2. Depth-first search finishes the subtree of $A$ before it goes to $B$. With $\ell=1$, the search never makes the children of $A$ and $B$, so it never sees $G$. A larger limit gives the depth-first order. No rule in this table uses an estimate of the distance to $G$. All three searches are uninformed.\par
+\topic{Worked example: put A* in its group}
+\par\vspace{3pt}{\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/teach-informed.jpg}\par}\vspace{5pt}
+\term{A* search} is best-first search with the evaluation function
+\[f(n)=g(n)+h(n),\]
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/a-star-search.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}where $g(n)$ is the path cost from the initial state to $n$ and $h(n)$ is the estimated cost from $n$ to a goal. So $f(n)$ is the estimated cost of the best path that continues from $n$ to a goal.\end{minipage}\par\addvspace{6pt}
+\par \method{Example.} The frontier holds $A$ with $g=2$, $h=6$ and $B$ with $g=4$, $h=1$. $A$ arrived first.\par
+\begin{itemize}[itemsep=2pt]\item Breadth-first search takes $A$, because $A$ arrived first.\item Uniform-cost search takes $A$, because $g(A)=2<4=g(B)$.\item A* takes $B$, because $f(B)=4+1=5<8=2+6=f(A)$.\end{itemize}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}Only A* uses the estimate $h$, and the estimate changes its choice. So A* is informed. Breadth-first, depth-first and depth-limited search are uninformed.\par\smallskip\noindent{\fontsize{8.8}{11.2}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}\begin{tabularx}{\linewidth}{@{}l>{\RaggedRight\arraybackslash}Xll@{}}\arrayrulecolor{mustard}\toprule \leavevmode\textcolor{plum}{\sffamily\bfseries Algorithm} & \leavevmode\textcolor{plum}{\sffamily\bfseries Rule that chooses the node} & \leavevmode\textcolor{plum}{\sffamily\bfseries Uses $h(n)$?} & \leavevmode\textcolor{plum}{\sffamily\bfseries Group}\\ \arrayrulecolor{rulegrey}\midrule Breadth-first & earliest arrival (FIFO) & no & uninformed\\ Depth-first & latest arrival (stack) & no & uninformed\\ Depth-limited & latest arrival, depth at most $\ell$ & no & uninformed\\ Uniform-cost & smallest $g(n)$ & no & uninformed\\ Greedy best-first & smallest $h(n)$ & yes & informed\\ A* & smallest $g(n)+h(n)$ & yes & informed\\ \arrayrulecolor{mustard}\bottomrule\end{tabularx}}\par\smallskip\end{minipage}\par\medskip
+\par \warnmark{Check.} The use of action costs does not make a search informed. Uniform-cost search uses $g(n)$ and is uninformed. Only an estimate of the cost that remains to the goal makes a search informed.\par
+\par\medskip
+\par\medskip\begin{practicepart}[top=7pt,arc=2pt,sharp corners=south]{\sffamily\bfseries\large\color{plum}Practice\par\vspace{-2pt}{\color{mustard}\rule{\linewidth}{0.8pt}}}\par\smallskip\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=1]\item A tree has the root $R$. $R$ has the children $P$ and $Q$. $P$ has the children $T$ and $U$. $Q$ has the children $V$ and $W$. The goal is $W$, and children are made from left to right. Write the order in which breadth-first search removes nodes from its FIFO queue. Write the contents of the queue after each removal.\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=2]\item Use the tree of Problem 1. Write the order in which depth-first search removes nodes from its stack. Then run depth-limited search with $\ell=1$. Which of the two runs finds $W$?\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=3]\item For each algorithm, write the rule that chooses the next node and state whether the algorithm is informed or uninformed: (a) uniform-cost search, (b) greedy best-first search, (c) iterative deepening search, (d) A* search.\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[bottom=7pt,arc=2pt,sharp corners=north]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=4]\item A frontier holds three nodes. They arrived in the order $X$, $Y$, $Z$. Their values are $X$: $g=3$, $h=4$; $Y$: $g=5$, $h=1$; $Z$: $g=2$, $h=7$. Which node does each algorithm remove next: (a) breadth-first search, (b) depth-first search, (c) uniform-cost search, (d) A* search?\end{enumerate}\end{practicepart}\par\medskip
+\end{multicols}
+\par\needspace{0.42\textheight}\bigskip
+\pdfbookmark[1]{Find the relation, then match it}{word-analogies}
+{\sffamily\bfseries\footnotesize\color{coral}\MakeUppercase{General Aptitude}}\par\smallskip\noindent\colorbox{plum}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{2pt}{\sffamily\fontsize{20}{24}\selectfont\bfseries\color{white}Find the relation, then match it}\vspace{4pt}}}\par\medskip
+\begin{exambox}{GATE DA 2025 · Q.1}\par Courage : Bravery :: Yearning : \_\_\_\_\_\_\_\_\_\_\par
+\par Select the most appropriate option to complete the analogy.\par
+\par\noindent\begin{tabular*}{\linewidth}{@{}@{\extracolsep{\fill}}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}l@{}}(A) Longing & (B) Yelling & (C) Yawning & (D) Glaring\end{tabular*}\par\end{exambox}
+\begin{multicols}{2}[\readinghead][40mm]
+\topic{What an analogy compares}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/analogy.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}‘Analogy’ means ‘correspondence’. In an \term{analogy} question, the question gives one relationship. You must find a similar relationship among the options. The notation $A : B :: C : D$ reads “$A$ is to $B$ as $C$ is to $D$”.\end{minipage}\par\addvspace{6pt}
+\par In the type “completing the analogous pair”, the question gives two words that are related in some way. It also gives a third word. Find the relationship between the first two words. Then choose the option that has the same relationship to the third word as the second word has to the first word.\par
+\topic{Kinds of relationship}
+\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}These relationships occur frequently. Each example pair shows the order of the two words.\par\smallskip\noindent{\fontsize{8.8}{11.2}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}Xl>{\RaggedRight\arraybackslash}X@{}}\arrayrulecolor{mustard}\toprule \leavevmode\textcolor{plum}{\sffamily\bfseries Relationship} & \leavevmode\textcolor{plum}{\sffamily\bfseries Example} & \leavevmode\textcolor{plum}{\sffamily\bfseries Sentence that links the pair}\\ \arrayrulecolor{rulegrey}\midrule Instrument and measurement & Barometer : Pressure & A barometer measures pressure.\\ Quantity and unit & Length : Metre & The metre is a unit of length.\\ Individual and group & Sailors : Crew & A group of sailors is a crew.\\ Animal and young one & Cow : Calf & A calf is the young one of a cow.\\ Worker and tool & Blacksmith : Anvil & A blacksmith uses an anvil.\\ Part and whole & Pen : Nib & A nib is a part of a pen.\\ Word and intensity & Anger : Rage & Rage is stronger than anger.\\ Word and synonym & Abode : Dwelling & Dwelling means almost the same as abode.\\ Word and antonym & Attack : Defend & Defend means the opposite of attack.\\ \arrayrulecolor{mustard}\bottomrule\end{tabularx}}\par\smallskip\end{minipage}\par\medskip
+\topic{Synonym, antonym and intensity}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/synonym.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{synonym} of a word is a word that means almost the same thing. Abode means almost the same as dwelling. Thus, dwelling is the synonym of abode. Other synonym pairs are Blend : Mix, Vacant : Empty and Mend : Repair.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/antonym.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}An \term{antonym} of a word is a word that means the opposite. Defend means the opposite of attack. Thus, defend is the antonym of attack. Other antonym pairs are Advance : Retreat, Fresh : Stale and Deep : Shallow.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/word-and-intensity.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}In a \term{word and intensity} pair, the second word has the same kind of meaning at a higher degree. Rage is of higher intensity than anger. Other pairs are Wish : Desire, Error : Blunder, Quarrel : War and Moist : Drench.\end{minipage}\par\addvspace{6pt}
+\par \method{Test.} Put the second word in place of the first word in a short sentence. If the sentence keeps almost the same meaning and the same strength, the pair is a synonym pair. If the meaning stays and the strength increases, it is an intensity pair. If the meaning turns around, it is an antonym pair.\par
+\topic{Say the relation as a sentence}
+\par \method{Method.}\par
+\begin{enumerate}[label=\textbf{\color{plum}\arabic*.},leftmargin=16pt,itemsep=2pt,topsep=3pt]\item Make a short sentence that links the first word to the second word.\item Put the third word into the same sentence.\item Test each option in the empty place.\item If more than one option fits, make the sentence more exact and test again.\end{enumerate}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/distractor.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{distractor} is a wrong option that the question setter puts in to attract a quick answer. Some distractors look or sound like the given word. Some distractors have a related relationship, for example an antonym in place of a synonym.\end{minipage}\par\addvspace{6pt}
+\par The book gives two short examples. In Vigilant : Alert :: Viable : ?, ‘alert’ is the synonym of ‘vigilant’. Similarly, the synonym of ‘viable’ is ‘feasible’. In Cattle : Herd :: Sheep : ?, a herd is a group of cattle. Similarly, a flock is a group of sheep.\par
+\topic{Vocabulary for the question}
+\par\smallskip\noindent{\fontsize{8.8}{11.2}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}\begin{tabularx}{\linewidth}{@{}l>{\RaggedRight\arraybackslash}X@{}}\arrayrulecolor{mustard}\toprule \leavevmode\textcolor{plum}{\sffamily\bfseries Word} & \leavevmode\textcolor{plum}{\sffamily\bfseries Meaning}\\ \arrayrulecolor{rulegrey}\midrule courage & the ability to do something that frightens you\\ bravery & brave behaviour; courage that a person shows\\ cowardice & a lack of courage\\ yearning & a strong wish for something that you do not have, often with sadness\\ longing & a strong wish for something, often something that is far away or difficult to get\\ yelling & shouting loudly\\ yawning & opening the mouth wide and breathing in deeply, because you are tired\\ glaring & looking at someone angrily; also, very bright\\ \arrayrulecolor{mustard}\bottomrule\end{tabularx}}\par\smallskip
+\topic{Worked example: match the synonym, not the sound}
+\par\vspace{3pt}{\centering\includegraphics[width=0.66\linewidth,height=42mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/teach-bridge.jpg}\par}\vspace{5pt}
+Abandon : Desert :: Assist : ?  (a) Assault  (b) Help  (c) Assign  (d) Hinder
+\begin{enumerate}[label=\textbf{\color{plum}\arabic*.},leftmargin=16pt,itemsep=2pt,topsep=3pt]\item Sentence: “To desert someone means almost the same as to abandon someone.” The pair is a synonym pair.\item Put in the third word: “? means almost the same as to assist.”\item Help fits. Assault and Assign start with the same letters as Assist, but their meanings are different. Hinder is an antonym of assist.\end{enumerate}
+\par The answer is (b) Help. Two options are sound-alike distractors and one option is an antonym distractor.\par
+\topic{Worked example: same meaning or higher degree?}
+\par\vspace{3pt}{\centering\includegraphics[width=0.66\linewidth,height=42mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/teach-strength.jpg}\par}\vspace{5pt}
+Wish : Desire :: Error : ?  (a) Blunder  (b) Fault  (c) Correct  (d) Terror
+\begin{enumerate}[label=\textbf{\color{plum}\arabic*.},leftmargin=16pt,itemsep=2pt,topsep=3pt]\item Sentence: “A desire is a stronger wish.” The pair is an intensity pair.\item Put in the third word: “? is a stronger error.”\item A blunder is a serious, careless error, so it fits. A fault is an error of about the same strength, so it gives a synonym pair, not an intensity pair. Correct is an antonym. Terror only sounds like error.\end{enumerate}
+\par The answer is (a) Blunder. A change of the relationship from synonym to intensity changes the answer.\par
+\par\medskip
+\par\medskip\begin{practicepart}[top=7pt,arc=2pt,sharp corners=south]{\sffamily\bfseries\large\color{plum}Practice\par\vspace{-2pt}{\color{mustard}\rule{\linewidth}{0.8pt}}}\par\smallskip\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=1]\item Abode : Dwelling :: Vacant : ?  (a) Empty  (b) Vacation  (c) Full  (d) Valiant. Name the relationship in the first pair and choose the option.\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=2]\item Moist : Drench :: Quarrel : ?  (a) War  (b) Argue  (c) Peace  (d) Quarry. Name the relationship in the first pair and choose the option.\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=3]\item Advance : Retreat :: Fresh : ?  (a) Stale  (b) Flesh  (c) New  (d) Fragrant. Name the relationship in the first pair and choose the option. Which option is a sound-alike distractor?\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[bottom=7pt,arc=2pt,sharp corners=north]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=4]\item For each pair, write S if the two words have the same meaning, O if they have opposite meanings, and D if they are only different: (a) crazy – insane, (b) sweet – sour, (c) big – angry, (d) yearning – longing, (e) courage – cowardice.\end{enumerate}\end{practicepart}\par\medskip
+\end{multicols}
+\par\needspace{0.42\textheight}\bigskip
+\noindent\begin{minipage}{\linewidth}\pdfbookmark[1]{Name each region by the shapes that hold it}{venn-regions}
+{\sffamily\bfseries\footnotesize\color{coral}\MakeUppercase{Probability \& Statistics}}\par\smallskip\noindent\colorbox{plum}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{2pt}{\sffamily\fontsize{20}{24}\selectfont\bfseries\color{white}Name each region by the shapes that hold it}\vspace{4pt}}}\par\medskip
+\begin{exambox}[breakable=false]{GATE DA 2025 · Q.4}\par In the given figure, the numbers associated with the rectangle, triangle, and ellipse are 1, 2, and 3, respectively. Which one among the given options is the most appropriate combination of P, Q, and R ?\par
+\par\begin{center}\includegraphics[width=0.62\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/official-q4.png}\end{center}\par
+\par\noindent\begin{tabular*}{\linewidth}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}(A) P = 6; Q = 5; R = 3 & (B) P = 5; Q = 6; R = 3\\[3pt](C) P = 3; Q = 6; R = 6 & (D) P = 5; Q = 3; R = 6\end{tabular*}\par\end{exambox}\end{minipage}\par
+\begin{multicols}{2}[\readinghead][40mm]
+\topic{Outcomes and events}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/sample-space.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}An experiment is a situation in which the outcome occurs randomly. The \term{sample space} is the set of all possible outcomes of the experiment. We write it as $\Omega$, and we write one outcome as $\omega$.\end{minipage}\par\addvspace{6pt}
+\par \method{Example.} A commuter passes through three traffic lights. At each light she either stops, $s$, or continues, $c$. The sample space is\par
+\[\Omega=\{ccc,\ ccs,\ css,\ csc,\ sss,\ ssc,\ scc,\ scs\}.\]
+\par Here $csc$ means that she continues through the first light, stops at the second light and continues through the third light.\par
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/event.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}An \term{event} is a subset of the sample space. The event that the commuter stops at the first light is $A=\{sss,\ ssc,\ scc,\ scs\}$. The event that she stops at the third light is $B=\{sss,\ scs,\ ccs,\ css\}$.\end{minipage}\par\addvspace{6pt}
+\topic{Union, intersection and complement}
+\par The \term{union} $A\cup B$ is the event that $A$ occurs or $B$ occurs or both occur. It contains the outcomes that are in $A$ or in $B$ or in both:\par
+\[A\cup B=\{sss,\ ssc,\ scc,\ scs,\ ccs,\ css\}.\]
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/union.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/intersection.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}The \term{intersection} $A\cap B$ is the event that both $A$ and $B$ occur. It contains the outcomes that are common to $A$ and $B$: $A\cap B=\{sss,\ scs\}$.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/complement.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}The \term{complement} $A^{c}$ is the event that $A$ does not occur. It contains every outcome of the sample space that is not in $A$. The complement of “she stops at the first light” is “she continues at the first light”: $A^{c}=\{ccc,\ ccs,\ css,\ csc\}$.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/empty-set.jpg}\\[3pt]\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/disjoint.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}The \term{empty set} $\varnothing$ is the set with no elements. Two events $A$ and $C$ are \term{disjoint} if they have no outcomes in common, that is, $A\cap C=\varnothing$. For example, let $C=\{ccc\}$, the event that she continues through all three lights. Then $A\cap C=\varnothing$.\end{minipage}\par\addvspace{6pt}
+\topic{Draw the sets: Venn diagrams}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/venn-diagram.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{Venn diagram} draws each set as a closed shape. A point inside a shape is an element of that set. Overlaps show intersections. A large rectangle often stands for the whole sample space.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/region.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}The edges of the shapes cut the diagram into \term{regions}. A region is a piece of the diagram that no edge crosses. All points in one region are inside the same shapes.\end{minipage}\par\addvspace{6pt}
+\par Two overlapping shapes give four regions:\par
+\[A\cap B^{c},\qquad A\cap B,\qquad A^{c}\cap B,\qquad A^{c}\cap B^{c}.\]
+\par\vspace{3pt}{\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/worked-commuter.pdf}\par}\vspace{5pt}
+The commuter outcomes fall into these regions as follows. $A\cap B^{c}=\{ssc,\ scc\}$, $A\cap B=\{sss,\ scs\}$, $A^{c}\cap B=\{ccs,\ css\}$ and $A^{c}\cap B^{c}=\{ccc,\ csc\}$. Each outcome is in exactly one region.
+\par The regions are disjoint, so probabilities add over them. This gives the addition law:\par
+\[P(A\cup B)=P(A)+P(B)-P(A\cap B).\]
+\par The sum $P(A)+P(B)$ counts the region $A\cap B$ twice, so we subtract it once.\par
+\par\vspace{3pt}{\centering\includegraphics[width=0.66\linewidth,height=42mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/teach-inside.jpg}\par}\vspace{5pt}
+\method{Rule.} To name a region, take one point in it. For each shape, ask “Is the point inside this shape?” The list of yes answers names the region. Three shapes give $2^{3}=8$ possible lists, so they can make at most 8 regions, the outside included.
+\par \warnmark{Check.} In the GATE figure, the rectangle is one of the three sets. No shape stands for the whole sample space. Ask the inside question for the rectangle, the triangle and the ellipse.\par
+\topic{Worked example: a code number for each region}
+\par\vspace{3pt}{\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/worked-codes.pdf}\par}\vspace{5pt}
+Three circles carry the numbers 1, 2 and 4. Give each region the sum of the numbers of the circles that contain it.
+\par\smallskip\noindent{\fontsize{8.8}{11.2}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}\arrayrulecolor{mustard}\toprule \leavevmode\textcolor{plum}{\sffamily\bfseries Inside circles} & \leavevmode\textcolor{plum}{\sffamily\bfseries Sum}\\ \arrayrulecolor{rulegrey}\midrule 1 only & 1\\ 2 only & 2\\ 1 and 2 & 3\\ 4 only & 4\\ 1 and 4 & 5\\ 2 and 4 & 6\\ 1, 2 and 4 & 7\\ none & 0\\ \arrayrulecolor{mustard}\bottomrule\end{tabular*}}\par\smallskip
+\par Every region gets a different sum, from 0 to 7. With the numbers 1, 2 and 4, a sum tells you exactly which circles contain the region.\par
+\par \method{What changes.} Use the numbers 1, 2 and 3 in place of 1, 2 and 4. The region inside circles 1 and 2 only has the sum $1+2=3$. The region inside circle 3 only also has the sum 3. Two different regions now share a number. A label then does not tell you the region, but a region still tells you its label.\par
+\par \warnmark{Check.} A figure that already shows some region labels lets you test the rule. Find a labelled region that lies inside two shapes. If its label equals the sum of the two shape numbers, the sum rule is the rule of the figure.\par
+\par\medskip
+\par\medskip\begin{practicepart}[top=7pt,arc=2pt,sharp corners=south]{\sffamily\bfseries\large\color{plum}Practice\par\vspace{-2pt}{\color{mustard}\rule{\linewidth}{0.8pt}}}\par\smallskip\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=1]\item Let $\Omega=\{1,2,3,4,5,6,7,8,9,10\}$. Let $A$ be the event “the number is even” and $B$ the event “the number is a multiple of 3”. List $A\cup B$, $A\cap B$, $A^{c}$ and $A\cap B^{c}$.\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=2]\item Two events $A$ and $B$ overlap inside a rectangle for $\Omega$. Write a set expression for each of the four regions. Let $C$ be the event that $A$ occurs or $B$ occurs, but not both. Which regions make up $C$? Write $C$ with unions, intersections and complements.\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=3]\item Three overlapping circles carry the numbers 1, 2 and 4, and each region has the sum of the numbers of the circles that contain it. (a) Which number is in the region inside circles 1 and 4 only? (b) Which circles contain the region with the number 6? (c) Change the numbers to 1, 2 and 3. Name two different regions that get the same number.\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[bottom=7pt,arc=2pt,sharp corners=north]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=4]\item In a class of 40 students, 22 study Python, 18 study statistics and 7 study both. Draw a Venn diagram with two overlapping circles. How many students study only Python? How many study only statistics? How many study neither?\end{enumerate}\end{practicepart}\par\medskip
+\end{multicols}
+\par\needspace{0.42\textheight}\bigskip
+\pdfbookmark[1]{Each call of outer makes its own list}{closures}
+{\sffamily\bfseries\footnotesize\color{coral}\MakeUppercase{Programming, Data Structures \& Algorithms}}\par\smallskip\noindent\colorbox{plum}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}\hspace{2pt}{\sffamily\fontsize{20}{24}\selectfont\bfseries\color{white}Each call of outer makes its own list}\vspace{4pt}}}\par\medskip
+\begin{exambox}{GATE DA 2026 · Q.50}\par Consider the given Python program.\par
+\begin{lstlisting}[style=py]
+def outer():
+    x = []
+    def inner(val):
+        x.append(val)
+        return x
+    return inner
+f1 = outer()
+f2 = outer()
+print(f1(10))    # Line P
+print(f1(20))    # Line Q
+print(f2(30))    # Line R
+print(f1(40))    # Line S
+\end{lstlisting}
+\par Which of the following options is/are correct?\par
+\par\noindent\begin{tabular*}{\linewidth}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}(A) \texttt{f1} and \texttt{f2} share the same list \texttt{x} & (B) Output of \texttt{Line Q} is \texttt{[10, 20]}\\[3pt](C) Output of \texttt{Line R} is \texttt{[10, 20, 30]} & (D) Output of \texttt{Line S} is \texttt{[10, 20, 40]}\end{tabular*}\par\end{exambox}
+\begin{multicols}{2}[\readinghead][40mm]
+\topic{Names, objects and aliases}
+\par An assignment such as \texttt{x = []} creates a list object and makes the identifier \texttt{x} refer to it. A name is not the object. A name is a label that points to an object.\par
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/alias.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}You make an \term{alias} when you assign a second identifier to an existing object. After \texttt{y = x}, the names \texttt{x} and \texttt{y} are aliases for the same list. Either name gives access to that object.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/mutable.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{mutable} object can change its state after Python creates it. A list is mutable. The method call \texttt{x.append(5)} adds \texttt{5} to the end of the list. The list stays the same object, so the change shows through every alias. If you assign a new value to one name, for example \texttt{y = [7]}, that name moves to a new object. This breaks the alias and does not change the old list.\end{minipage}\par\addvspace{6pt}
+\topic{Each call gets its own namespace}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/namespace.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{namespace} manages all the identifiers that are currently defined in a given scope. Python keeps it as a dictionary that maps each name to its object.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/local-scope.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}Each time you call a function, Python creates a new record for that call. The record has a namespace for the names with \term{local scope}: the parameters and the names that the function body assigns. An assignment such as \texttt{x = 5} in a function body has no effect on an identifier \texttt{x} outside that call.\end{minipage}\par\addvspace{6pt}
+\par \method{Result.} A statement such as \texttt{x = []} in a function body runs again on each call. Each call makes a new empty list and puts it in the namespace of that call.\par
+\topic{Find a name: name resolution}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/name-resolution.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}\term{Name resolution} is the process that finds the object for an identifier. Python first searches the most locally enclosing scope for the name. If the name is not there, Python searches the next outer scope, and so on. The usual order is local, then enclosing function, then global, then built-in.\end{minipage}\par\addvspace{6pt}
+\par \method{Example.} In the program below, \texttt{inner} does not assign \texttt{x}. So Python does not find \texttt{x} in the local namespace of \texttt{inner}. It finds \texttt{x} in the namespace of the call of \texttt{outer} that contains this \texttt{inner}.\par
+\par\nobreak\noindent\begin{minipage}{\linewidth}\begin{lstlisting}[style=py]
+x = 'global'
+def outer():
+    x = 'enclosing'
+    def inner():
+        return x
+    return inner
+print(outer()())
+\end{lstlisting}\end{minipage}\par
+\par The program prints \texttt{enclosing}. Remove the line \texttt{x = 'enclosing'} and it prints \texttt{global}.\par
+\topic{Functions are objects too}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/first-class-object.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{first-class object} is an object that you can assign to an identifier, pass as a parameter or return from a function. Integers and lists are first-class objects. In Python, functions are also first-class objects. After \texttt{scream = print}, the name \texttt{scream} refers to the same function as \texttt{print}.\end{minipage}\par\addvspace{6pt}
+\par A \texttt{def} statement creates a function object and assigns it to the function name in the current namespace. This is an assignment, like \texttt{x = []}.\par
+\topic{Nested functions and closures}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/nested-function.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{nested function} is a function that a \texttt{def} statement defines inside the body of another function. The inner \texttt{def} runs each time the outer function runs. So each call of the outer function creates a new inner function object.\end{minipage}\par\addvspace{6pt}
+\par\noindent\begin{minipage}[t]{33mm}\vspace{0pt}\includegraphics[width=\linewidth]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/term-cues/closure.jpg}\end{minipage}\hfill\begin{minipage}[t]{\dimexpr\linewidth-33mm-3.5mm\relax}\vspace{1pt}A \term{closure} is a function object that keeps access to the names of its enclosing call after that call has returned. When \texttt{outer} returns \texttt{inner}, the namespace of that call of \texttt{outer} stays alive, because \texttt{inner} still refers to its \texttt{x}.\end{minipage}\par\addvspace{6pt}
+\par In the exam program, \texttt{x.append(val)} changes the list but does not assign \texttt{x}. So \texttt{x} is not local to \texttt{inner}, and name resolution finds the enclosing \texttt{x}.\par
+\par \warnmark{Check.} The line \texttt{x = x + [val]} in \texttt{inner} assigns \texttt{x}. That makes \texttt{x} local to \texttt{inner}, and the right side then reads a local \texttt{x} that has no value yet. Python stops with an \texttt{UnboundLocalError}. The method \texttt{append} changes the list and does not assign the name.\par
+\topic{Worked example: two tallies}
+\par\vspace{3pt}{\centering\includegraphics[width=0.66\linewidth,height=42mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/teach-factory.jpg}\par}\vspace{5pt}
+\par\noindent\begin{minipage}{\linewidth}\begin{lstlisting}[style=py]
+def make_tally():
+    marks = []
+    def add(m):
+        marks.append(m)
+        return marks
+    return add
+a = make_tally()
+b = make_tally()
+print(a('x'))
+print(b('y'))
+print(a('z'))
+\end{lstlisting}\end{minipage}\par
+\par Trace the program in order.\par
+\begin{enumerate}[label=\textbf{\color{plum}\arabic*.},leftmargin=16pt,itemsep=2pt,topsep=3pt]\item \texttt{a = make\_tally()} runs the body once. It makes list 1, \texttt{[]}, and a function \texttt{add} that refers to list 1. The name \texttt{a} refers to that function.\item \texttt{b = make\_tally()} runs the body again. It makes list 2, \texttt{[]}, and a new \texttt{add} that refers to list 2.\item \texttt{a('x')} appends to list 1 and prints \texttt{['x']}.\item \texttt{b('y')} appends to list 2 and prints \texttt{['y']}. List 1 does not change.\item \texttt{a('z')} appends to list 1 again and prints \texttt{['x', 'z']}.\end{enumerate}
+\par\vspace{3pt}{\centering\includegraphics[width=\linewidth,height=82mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/worked-tallies-narrow.pdf}\par}\vspace{5pt}
+\method{What changes.} Move \texttt{marks = []} out of \texttt{make\_tally} to the top level of the program. Then each \texttt{add} finds the one global list. All calls change the same list, and the program prints \texttt{['x']}, \texttt{['x', 'y']} and \texttt{['x', 'y', 'z']}. The place of the assignment decides whether the closures share a list.
+\par\vspace{3pt}{\centering\includegraphics[width=0.66\linewidth,height=42mm,keepaspectratio]{/home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week2/day3/assets/teach-own-basket.jpg}\par}\vspace{5pt}
+Two names can still share one closure. After \texttt{c = a}, the names \texttt{c} and \texttt{a} are aliases for the same function. So \texttt{c('w')} changes list 1.
+\par\medskip
+\par\medskip\begin{practicepart}[top=7pt,arc=2pt,sharp corners=south]{\sffamily\bfseries\large\color{plum}Practice\par\vspace{-2pt}{\color{mustard}\rule{\linewidth}{0.8pt}}}\par\smallskip\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=1]\item Trace this program and write the four printed lines.\par\noindent\begin{minipage}{\linewidth}\begin{lstlisting}[style=py]
+def counter():
+    hits = []
+    def press(k):
+        hits.append(k)
+        return len(hits)
+    return press
+p = counter()
+q = counter()
+print(p('a'))
+print(p('b'))
+print(q('c'))
+print(p('d'))
+\end{lstlisting}\end{minipage}\par\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=2]\item Trace this program and write the two printed lines. Do \texttt{u} and \texttt{w} share a list?\par\noindent\begin{minipage}{\linewidth}\begin{lstlisting}[style=py]
+log = []
+def make():
+    def put(v):
+        log.append(v)
+        return log
+    return put
+u = make()
+w = make()
+print(u(1))
+print(w(2))
+\end{lstlisting}\end{minipage}\par\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=3]\item Use the exam definition of \texttt{outer}: \texttt{x = []} in the body of \texttt{outer}, and \texttt{inner(val)} appends \texttt{val} to \texttt{x} and returns \texttt{x}. Run \texttt{f1 = outer()}, then \texttt{f3 = f1}, then \texttt{print(f3(5))} and \texttt{print(f1(6))}. Write the two printed lines and explain why.\end{enumerate}\end{practicepart}
+\nointerlineskip
+\begin{practicepart}[bottom=7pt,arc=2pt,sharp corners=north]\begin{enumerate}[label={\sffamily\bfseries\color{coral}\arabic*.},leftmargin=15pt,topsep=0pt,start=4]\item Use the exam definition of \texttt{outer} again. Run \texttt{g = outer()} and \texttt{h = outer()}, then \texttt{print(g(1))}, \texttt{print(h(2))}, \texttt{print(h(3))} and \texttt{print(g(4))}. Write the four printed lines. How many list objects does the program make?\end{enumerate}\end{practicepart}\par\medskip
+\end{multicols}
+\end{document}

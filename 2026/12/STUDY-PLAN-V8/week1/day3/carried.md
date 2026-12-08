@@ -1,6 +1,6 @@
-# Carried to Day 3 (not built)
+# Carried to Day 3 (built 2026-12-08)
 
-These are the rest of Module 1 section 2, left over from [Day 2](../day2/index.md). Day 3 takes them first, two headings per course. Do not build Day 3 until asked.
+These are the rest of Module 1 section 2, left over from [Day 2](../day2/index.md). Day 3 is now built from them; see the [Day 3 index](index.md). This file and [carried-readings.md](carried-readings.md) are kept as the record of the plan. The held Electronics heading is now in [Day 4's carried list](../day4/carried.md).
 
 ## Order
 

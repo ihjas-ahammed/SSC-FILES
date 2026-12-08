@@ -1,0 +1,29 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec,unicode-math}\usetikzlibrary{arrows.meta}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{FiraSans}[Extension=.otf,UprightFont=*-Book,BoldFont=*-SemiBold,ItalicFont=*-BookItalic]
+\setmonofont{FiraMono}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Medium,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{plum}{HTML}{5A2453}\definecolor{forest}{HTML}{2E6B46}\definecolor{coral}{HTML}{C9492F}
+\definecolor{mustard}{HTML}{D9A21B}\definecolor{slate}{HTML}{5F7184}\definecolor{ink}{HTML}{2A2230}
+\definecolor{cream}{HTML}{FBF6EC}\definecolor{lav}{HTML}{ECE6F0}
+\begin{document}\begin{tikzpicture}[color=ink,font=\small,
+ box/.style={draw=#1,line width=1pt,rounded corners=2pt,fill=white,inner sep=4pt},
+ arr/.style={-{Stealth[length=2.4mm]},line width=1pt,#1}]
+\node[font=\sffamily\bfseries\scriptsize,text=slate] at (0,2.1) {GLOBAL NAMES};
+\node[font=\sffamily\bfseries\scriptsize,text=slate] at (3.3,2.1) {FUNCTION OBJECTS};
+\node[font=\sffamily\bfseries\scriptsize,text=slate] at (7.0,2.1) {ENCLOSING NAMESPACE AND LIST};
+\node[box=slate,font=\ttfamily] (a) at (0,1.0) {a};
+\node[box=slate,font=\ttfamily] (b) at (0,-1.0) {b};
+\node[box=plum,font=\ttfamily,fill=lav] (f1) at (3.3,1.0) {add \textrm{(1st)}};
+\node[box=forest,font=\ttfamily,fill=forest!10] (f2) at (3.3,-1.0) {add \textrm{(2nd)}};
+\node[box=plum,align=left] (n1) at (6.2,1.0) {\sffamily\scriptsize call 1 of make\_tally\\[-1pt]\ttfamily marks};
+\node[box=forest,align=left] (n2) at (6.2,-1.0) {\sffamily\scriptsize call 2 of make\_tally\\[-1pt]\ttfamily marks};
+\node[box=plum,fill=mustard!25,font=\ttfamily] (l1) at (9.0,1.0) {['x', 'z']};
+\node[box=forest,fill=mustard!25,font=\ttfamily] (l2) at (9.0,-1.0) {['y']};
+\draw[arr=plum] (a) -- (f1); \draw[arr=forest] (b) -- (f2);
+\draw[arr=plum] (f1) -- (n1); \draw[arr=forest] (f2) -- (n2);
+\draw[arr=plum] (n1) -- (l1); \draw[arr=forest] (n2) -- (l2);
+\node[font=\sffamily\scriptsize,text=plum] at (9.0,1.62) {list 1};
+\node[font=\sffamily\scriptsize,text=forest] at (9.0,-1.62) {list 2};
+\end{tikzpicture}\end{document}

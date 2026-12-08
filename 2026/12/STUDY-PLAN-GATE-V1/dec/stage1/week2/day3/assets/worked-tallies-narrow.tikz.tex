@@ -1,0 +1,21 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec,unicode-math}\usetikzlibrary{arrows.meta}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{FiraSans}[Extension=.otf,UprightFont=*-Book,BoldFont=*-SemiBold,ItalicFont=*-BookItalic]
+\setmonofont{FiraMono}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Medium,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{plum}{HTML}{5A2453}\definecolor{forest}{HTML}{2E6B46}\definecolor{coral}{HTML}{C9492F}
+\definecolor{mustard}{HTML}{D9A21B}\definecolor{slate}{HTML}{5F7184}\definecolor{ink}{HTML}{2A2230}
+\definecolor{cream}{HTML}{FBF6EC}\definecolor{lav}{HTML}{ECE6F0}
+\begin{document}\begin{tikzpicture}[color=ink,font=\small,
+ box/.style={draw=#1,line width=1pt,rounded corners=2pt,fill=white,inner sep=4pt},
+ arr/.style={-{Stealth[length=2.4mm]},line width=1pt,#1}]
+\foreach \y/\n/\c/\k/\l/\lab in {0/a/plum/1st/{['x', 'z']}/1, -2.6/b/forest/2nd/{['y']}/2}{
+ \node[box=slate,font=\ttfamily] (g) at (0,\y) {\n};
+ \node[box=\c,font=\ttfamily,fill=\c!10] (f) at (2.2,\y) {add \textrm{(\k)}};
+ \node[box=\c,align=left] (s) at (2.2,\y-1.15) {\sffamily\scriptsize call \lab\ of make\_tally\\[-1pt]\ttfamily marks};
+ \node[box=\c,fill=mustard!25,font=\ttfamily] (L) at (5.0,\y-1.15) {\l};
+ \node[font=\sffamily\scriptsize,text=\c] at (5.0,\y-0.55) {list \lab};
+ \draw[arr=\c] (g) -- (f); \draw[arr=\c] (f) -- (s); \draw[arr=\c] (s) -- (L);
+}
+\end{tikzpicture}\end{document}

@@ -1,6 +1,6 @@
 # Readings carried from Day 2
 
-Written and checked for Day 2. Not built yet; see [carried.md](carried.md).
+Written and checked for Day 2. Built into the [Day 3 readings](readings.md), except the transformer and direct coupling heading, which moved to [Day 4](../day4/carried-readings.md).
 
 ## Gain, frequency response and bandwidth
 
