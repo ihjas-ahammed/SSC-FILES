@@ -12,7 +12,7 @@ The index lists printed pagination. All ranges here are one-based PDF pages.
 
 ## Illustration sources
 
-The [cover](textbook-designs/cover.jpg), [single-column design](textbook-designs/interior-single.png), and [two-column design](textbook-designs/interior-two-column.png) are new GPT Image references. Both editions use the four verified teaching crops from the [earlier GPT Image sheet](textbook-designs/teaching-sheet.png), along with 21 drawn definition cues. The [image prompts](textbook-designs/prompts.md) include the prompts for the new images and the earlier teaching sheet.
+The [cover](textbook-designs/cover.jpg), [single-column design](textbook-designs/interior-single.png), and [two-column design](textbook-designs/interior-two-column.png) are the GPT Image references for this day. Both editions use the four verified crops from the [GPT Image teaching sheet](textbook-designs/teaching-sheet.png), 21 drawn definition cues, and three additional drawn diagrams for worked examples. The [image prompts](textbook-designs/prompts.md) cover the designs and teaching sheet.
 
 | Embedded image | Verification |
 | --- | --- |
@@ -20,9 +20,12 @@ The [cover](textbook-designs/cover.jpg), [single-column design](textbook-designs
 | [Shifted lines](assets/shifted-lines.jpg) | Solid line through $(0,0)$, dashed line through $(3,0)$. Parallel directions and equation labels checked. Schematic axes without a scale. |
 | [Elimination outcomes](assets/elimination.jpg) | Row 2 minus twice row 1 pairs $(3,6)$ with $0=0$ and $(3,7)$ with $0=1$. |
 | [List snapshots](assets/list-snapshots.jpg) | Both omitted calls use the purple default object. The explicit argument uses the orange supplied list. All three call strings and contents checked. |
+| [Squared coefficient](assets/restricted-ray.png) | Drawn coordinate diagram. The ray includes $(2,-1)$ and the origin. The dashed extension shows the excluded vector $(-2,1)$. |
+| [Matrix targets](assets/matrix-targets.png) | Drawn input and output diagram. The shared first two coordinates determine $(2,3)$, which gives a third coordinate of $5$. |
+| [Fresh lists](assets/fresh-lists.png) | Drawn object diagram. The calls `record(4)` and `record(6)` create distinct lists containing `[4]` and `[6]`. |
 | [Official Q.44 graph](assets/official-q44.png) | Direct crop of 2025 p. 24. Seven directed edges, six heuristic labels, and $h(C)=6$. |
 
-The readings apply earlier review feedback by introducing terms before using them, illustrating worked examples, and making each of the 20 practice prompts independent. The two mathematics lessons use original practice based on the checked source exercises.
+The readings introduce terms before using them and pair worked examples with illustrations. Each of the 20 practice prompts provides its own setup or uses data printed before the list. The two mathematics lessons use original practice based on the checked source exercises.
 
 ## Rebuild the editions
 

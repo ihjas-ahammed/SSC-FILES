@@ -2,6 +2,7 @@
 
 import argparse
 from html import escape
+from itertools import accumulate
 import json
 import os
 from pathlib import Path
@@ -64,8 +65,14 @@ def register_fonts():
 def math_markup(node):
     tag = node.tag.removeprefix(MATH_NS)
     children = [math_markup(child) for child in node]
-    if tag == "mrow":
+    if tag == "mrow" and len(node) == 3 and node[1].tag == MATH_NS + "mtable":
+        return children[1]
+    if tag in {"mrow", "mstyle", "mtd"}:
         return "".join(children)
+    if tag == "mtable":
+        return f'<column>{"".join(children)}</column>'
+    if tag == "mtr":
+        return f'<entry>{"".join(children)}</entry>'
     if tag in {"msup", "msub"}:
         script = "sup" if tag == "msup" else "sub"
         return f"{children[0]}<{script}>{children[1]}</{script}>"
@@ -82,6 +89,8 @@ def math_markup(node):
     if tag == "mtext":
         return " " if value.isspace() else value
     if tag in {"mn", "mo"}:
+        if node.get("fence") == "true" and value in {"{", "}"}:
+            return f"<fence>{value}</fence>"
         if value in {"=", "≤", "∈", "+", "→"}:
             return f" {value} "
         return value
@@ -137,6 +146,39 @@ def ink_style(size, leading=None, font="Serif", color=INK, **kwargs):
                           textColor=colors.HexColor(color), **kwargs)
 
 
+def inline_equation(node, size, width):
+    cells, widths = [], []
+    for part in re.split(r"(<column>.*?</column>|<fence>.*?</fence>)", contents(node)):
+        if not part:
+            continue
+        if part.startswith("<column>"):
+            rows = [[None, Paragraph(entry, ink_style(size, size + 1, alignment=1)), None]
+                    for entry in re.findall(r"<entry>(.*?)</entry>", part)]
+            bracket = [(command, start, end, .55, colors.HexColor(INK))
+                       for command, start, end in (
+                           ("LINEBEFORE", (0, 0), (0, -1)), ("LINEAFTER", (2, 0), (2, -1)),
+                           ("LINEABOVE", (0, 0), (0, 0)), ("LINEABOVE", (2, 0), (2, 0)),
+                           ("LINEBELOW", (0, -1), (0, -1)), ("LINEBELOW", (2, -1), (2, -1)),
+                       )]
+            cells.append(box(rows, [2, size + 2, 2], bracket))
+            widths.append(size + 6)
+            continue
+        if part.startswith("<fence>"):
+            cells.append(Paragraph(part[7:-8], ink_style(size * 2.65, size * 3 + 3)))
+            widths.append(size * 1.55)
+            continue
+        paragraph = Paragraph(part, ink_style(size))
+        paragraph.wrap(1000, HEIGHT)
+        line = paragraph.blPara.lines[0]
+        room = line[0] if isinstance(line, tuple) else line.extraSpace
+        cells.append(paragraph)
+        widths.append(1000 - room + 2)
+    slack = width - sum(widths)
+    if slack < 0:
+        raise ValueError(f"Exam equation exceeds the frame by {-slack:.1f} pt")
+    return box([cells + [None]], widths + [slack])
+
+
 def box(rows, widths, commands=()):
     base = [
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
@@ -168,7 +210,10 @@ def table_flow(node, width, size):
 
 
 def code_flow(node, width, size):
-    code = Preformatted(node[0].text.rstrip(), ink_style(size, size * 1.22, "Mono"))
+    text = node[0].text.rstrip()
+    if any(pdfmetrics.stringWidth(line, "Mono", size) > width - 10 for line in text.splitlines()):
+        raise ValueError(f"Code exceeds its {width:.1f} pt frame")
+    code = Preformatted(text, ink_style(size, size * 1.22, "Mono"))
     return box([[code]], [width], [
         ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f3f5ee")),
         ("LINEBEFORE", (0, 0), (0, 0), 1.1, colors.HexColor(RULE)),
@@ -188,23 +233,24 @@ def definition(node, cues, width, size, two):
     text = Paragraph(contents(node), ink_style(size))
     if not cues:
         return text
-    stacked = two and len(cues) > 1
-    cue_width = 67 if stacked else 70 if not two else 67
+    stacked = (two or width < 375) and len(cues) > 1
+    cue_width = 60 if two else 71
     images = [picture(cue, cue_width - 3, 31) for cue in cues]
     image_rows = [[image] for image in images] if stacked else [images]
     cue_columns = len(image_rows[0])
     cue_table = box(image_rows, [cue_width] * cue_columns)
     image_width = cue_width * cue_columns
-    return box([[text, cue_table]], [width - image_width, image_width], [
-        ("LEFTPADDING", (0, 0), (0, 0), 4),
-        ("RIGHTPADDING", (0, 0), (0, 0), 5),
-        ("LINEBEFORE", (0, 0), (0, 0), .8, colors.HexColor(RULE)),
+    return box([[cue_table, text]], [image_width, width - image_width], [
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (1, 0), (1, 0), 7),
+        ("RIGHTPADDING", (1, 0), (1, 0), 2),
     ])
 
 
 def block_groups(nodes, width, size, two, *, exam=False):
     groups = []
     heading = []
+    detail_size = 9 if two else 9.5
     i = 0
     while i < len(nodes):
         node = nodes[i]
@@ -216,28 +262,37 @@ def block_groups(nodes, width, size, two, *, exam=False):
             continue
         if node.tag == "p" and node[0:1] and node[0].tag == "img":
             figure = node[0].get("src")
-            if not two and not exam and following and following[0].tag == "table":
+            if not exam and following and following[0].tag == "table":
                 left = width * .45
-                item = box([[picture(figure, left - 9, 76),
-                             table_flow(following[0], width - left, 8.6)]], [left, width - left])
+                if two:
+                    item = box([[picture(figure, width, 72)],
+                                [table_flow(following[0], width, detail_size)]], [width], [
+                        ("BOTTOMPADDING", (0, 0), (0, 0), 4),
+                    ])
+                else:
+                    item = box([[picture(figure, left - 9, 76),
+                                 table_flow(following[0], width - left, detail_size)]], [left, width - left])
                 i += 1
-            elif figure.endswith(("shifted-lines.jpg", "elimination.jpg")) and following:
+            elif (not exam and following and following[0].tag == "p"
+                  and not diagram_cues(node)):
                 cue_node = nodes[i + 2] if i + 2 < len(nodes) else None
                 cues = diagram_cues(cue_node)
                 if two:
-                    figure_height = 91 if figure.endswith("shifted-lines.jpg") else 61
-                    item = box([[picture(figure, width, figure_height)],
-                                [definition(following[0], cues, width, size, two)]], [width], [
-                        ("BOTTOMPADDING", (0, 0), (-1, 0), 3),
+                    figure_height = 94 if figure.endswith("shifted-lines.jpg") else 73
+                    visual = [picture(figure, width, figure_height)]
+                    words = [definition(following[0], cues, width, size, two)]
+                    rows = [visual, words] if figure.endswith("elimination.jpg") else [words, visual]
+                    item = box(rows, [width], [
+                        ("BOTTOMPADDING", (0, 0), (0, 0), 4),
                     ])
                 else:
-                    left = width * .35
-                    item = box([[picture(figure, left - 8, 69),
+                    left = width * .39
+                    item = box([[picture(figure, left - 10, 88),
                                  definition(following[0], cues, width - left, size, two)]],
                                [left, width - left])
                 i += 2 if cues else 1
             else:
-                height = 83 if exam else 64 if two else 78
+                height = 98 if exam else 75
                 item = picture(figure, width, height)
         elif node.tag == "p":
             cues = diagram_cues(following[0]) if following else []
@@ -245,7 +300,8 @@ def block_groups(nodes, width, size, two, *, exam=False):
             i += bool(cues)
         elif node.tag in {"ul", "ol"}:
             options = node.tag == "ul"
-            rows = [[Paragraph(contents(li), ink_style(size))] if options else
+            rows = [[inline_equation(li, size, width) if li.find("column") is not None else
+                     Paragraph(contents(li), ink_style(size))] if options else
                     [Paragraph(f"{number}.", ink_style(size, font="SansBold", color=RUST)),
                      Paragraph(contents(li), ink_style(size))]
                     for number, li in enumerate(node, 1)]
@@ -254,26 +310,27 @@ def block_groups(nodes, width, size, two, *, exam=False):
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2),
             ])
         elif node.tag == "pre":
-            next_is_snapshot = (following and following[0].tag == "p" and len(following[0]) == 1
-                                and following[0][0].get("src", "").endswith("list-snapshots.jpg"))
-            if not two and next_is_snapshot:
-                left = width * .43
-                item = box([[code_flow(node, left - 8, 8.8),
-                             picture(following[0][0].get("src"), width - left, 68)]],
-                           [left, width - left])
-                i += 1
-            elif not two and following and following[0].tag == "p" and not len(following[0].findall("img")):
-                left = width * .46
-                item = box([[code_flow(node, left - 8, 8.8),
-                             Paragraph(contents(following[0]), ink_style(size))]], [left, width - left])
+            next_is_picture = (following and following[0].tag == "p" and len(following[0]) == 1
+                               and following[0][0].tag == "img")
+            if next_is_picture:
+                filename = following[0][0].get("src")
+                if two:
+                    item = box([[code_flow(node, width, detail_size)],
+                                [picture(filename, width, 83)]], [width], [
+                        ("BOTTOMPADDING", (0, 0), (0, 0), 4),
+                    ])
+                else:
+                    left = width * .45
+                    item = box([[picture(filename, left - 10, 86),
+                                 code_flow(node, width - left, detail_size)]], [left, width - left])
                 i += 1
             else:
-                item = code_flow(node, width, 8.45 if two else 8.8)
+                item = code_flow(node, width, detail_size)
         elif node.tag == "table":
-            item = table_flow(node, width, 8.4 if two else 8.8)
+            item = table_flow(node, width, detail_size)
         else:
             raise ValueError(f"Unsupported Markdown block {node.tag}")
-        groups.append(heading + [item, Spacer(1, 3.5 if not two else 3.1)])
+        groups.append(heading + [item, Spacer(1, 4.4 if not two else 4.0)])
         heading = []
         i += 1
     return groups
@@ -286,16 +343,16 @@ def exam_panel(slug, question, nodes, width, size, narrow):
     if not narrow and slug == "astar":
         left = inside * .53
         text_nodes = [node for node in nodes if not len(node) or node[0].tag != "img"]
-        words = flatten(block_groups(text_nodes[:-1], left - 9, size, False, exam=True))
+        words = flatten(block_groups(text_nodes[:-1], left - 9, size, narrow, exam=True))
         options = [Paragraph(contents(li), ink_style(size - .3)) for li in text_nodes[-1]]
         words.append(box([options[:2], options[2:]], [(left - 9) / 2] * 2))
         figure = next(node[0] for node in nodes if len(node) and node[0].tag == "img")
-        layout = box([[words, picture(figure.get("src"), inside - left, 89)]], [left, inside - left])
+        layout = box([[words, picture(figure.get("src"), inside - left, 98)]], [left, inside - left])
         blocks = [layout]
     elif not narrow and slug == "python-defaults":
         words = flatten(block_groups(nodes[:1], inside, size, False, exam=True))
         left = inside * .51
-        code = code_flow(nodes[1], left - 8, 8.8)
+        code = code_flow(nodes[1], left - 8, 9.3)
         option_groups = flatten(block_groups(nodes[2:], inside - left, size, False, exam=True))
         blocks = words + [box([[code, option_groups]], [left, inside - left])]
     else:
@@ -373,11 +430,19 @@ def cover(pdf):
     pdf.showPage()
 
 
-def make_chapter(pdf, lesson, page, two):
+def fit_groups(groups, width, top, two):
+    heights = [0, *accumulate(block_height(group, width) for group in groups)]
+    room = top - BOTTOM
+    for end in range(len(groups), 0, -1):
+        cuts = range(1, end) if two and end > 1 else (end,)
+        cut = min(cuts, key=lambda cut: max(heights[cut], heights[end] - heights[cut]))
+        if max(heights[cut], heights[end] - heights[cut]) <= room:
+            return cut, end
+    return 0, 0
+
+
+def make_chapter(pdf, lesson, page, top, two):
     slug, discipline, question, title, exam, reading, practice = lesson
-    running_head(pdf, page)
-    pdf.bookmarkPage(slug)
-    pdf.addOutlineEntry(title, slug)
     color = WHITE if two else GREEN
     kicker = Paragraph(discipline.upper(), ink_style(8.6, font="SansBold", color=RUST))
     header = Paragraph(escape(title), ink_style(22 if two else 23, 28, "SerifBold", color))
@@ -388,50 +453,80 @@ def make_chapter(pdf, lesson, page, two):
             ("TOPPADDING", (0, 0), (-1, -1), 3),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
         ])
-    top = draw_blocks(pdf, [kicker, Spacer(1, 4), header, Spacer(1, 9)], MARGIN, HEIGHT - 47, CONTENT)
+    header = [kicker, Spacer(1, 4), header, Spacer(1, 9)]
     width = (CONTENT - GUTTER) / 2 if two else CONTENT
-    size = 9.7 if two else 10.1
-    if not two and slug in {"astar", "python-defaults"}:
-        size = 9.75
-    wide_exam = not two or slug in {"subspaces", "python-defaults"}
+    size = 9.85 if two else 10.65
+    wide_exam = not two or slug == "subspaces"
     first = exam_panel(slug, question, exam, CONTENT if wide_exam else width, size - .2, not wide_exam)
     if wide_exam:
-        top = draw_blocks(pdf, first, MARGIN, top, CONTENT)
+        header.extend(first)
     read_header = [Paragraph("Reading", ink_style(size + 1.1, font="SerifBold", color=GREEN)), Spacer(1, 3)]
+    wide_tail = []
+    if two and slug == "astar":
+        # Give the final heuristic example and the drills enough width for their notation.
+        final_heading = max(i for i, node in enumerate(reading) if node.tag == "h3")
+        wide_tail = flatten(block_groups(reading[final_heading:], CONTENT, size, two))
+        wide_tail.extend(practice_panel(practice, CONTENT, 9.2, two))
+        reading = reading[:final_heading]
     groups = block_groups(reading, width, size, two)
     groups[0] = read_header + groups[0]
-    if two and slug in {"astar", "systems"}:
-        prefix, count = ("Watch a cheaper", 3) if slug == "astar" else ("Change the right side", 2)
-        worked = next(i for i, group in enumerate(groups)
-                      if isinstance(group[0], Paragraph) and group[0].text.startswith(prefix))
-        groups[worked:worked + count] = [flatten(groups[worked:worked + count])]
-    wide_practice = two and slug in {"subspaces", "systems"}
-    if not wide_practice:
-        groups.append(practice_panel(practice, width, size - .25, two))
+    worked_sections = {"Watch a cheaper": 3, "Change the right side": 2,
+                       "Trace three calls": 3, "Give every omitted": 3}
+    for prefix, blocks in worked_sections.items():
+        worked = next((i for i, group in enumerate(groups) if isinstance(group[0], Paragraph)
+                       and group[0].text.startswith(prefix)), None)
+        if worked is not None:
+            groups[worked:worked + blocks] = [flatten(groups[worked:worked + blocks])]
+    if not wide_tail:
+        groups.append(practice_panel(practice, width, 9.2 if two else 9.8, two))
     if not wide_exam:
         groups.insert(0, first)
-    if two:
-        heights = [block_height(group, width) for group in groups]
-        split = min(range(1, len(groups)), key=lambda cut: abs(sum(heights[:cut]) - sum(heights[cut:])))
-        length = max(sum(heights[:split]), sum(heights[split:]))
-        if top - length < BOTTOM:
-            raise ValueError(f"{slug} two-column body exceeds the page by {BOTTOM - top + length:.1f} pt")
-        middle = MARGIN + width + GUTTER / 2
-        pdf.setStrokeColor(colors.HexColor(RULE))
-        pdf.setLineWidth(.45)
-        pdf.line(middle, top, middle, top - length)
-        draw_blocks(pdf, flatten(groups[:split]), MARGIN, top, width)
-        draw_blocks(pdf, flatten(groups[split:]), MARGIN + width + GUTTER, top, width)
-        if wide_practice:
-            panel = practice_panel(practice, CONTENT, size - .25, two)
-            final = draw_blocks(pdf, panel, MARGIN, top - length - 7, CONTENT)
-            if final < BOTTOM:
-                raise ValueError(f"{slug} practice box exceeds the page by {BOTTOM - final:.1f} pt")
-    else:
-        final = draw_blocks(pdf, flatten(groups), MARGIN, top, width)
-        if final < BOTTOM:
-            raise ValueError(f"{slug} single-column body exceeds the page by {BOTTOM - final:.1f} pt")
-    pdf.showPage()
+
+    header_height = block_height(header, CONTENT)
+    cut, end = fit_groups(groups, width, top - header_height, two)
+    if end < (2 if wide_exam else 3):
+        pdf.showPage()
+        page += 1
+        running_head(pdf, page)
+        top = HEIGHT - 47
+        cut, end = fit_groups(groups, width, top - header_height, two)
+    pdf.bookmarkHorizontalAbsolute(slug, top + 10)
+    pdf.addOutlineEntry(title, slug)
+    top = draw_blocks(pdf, header, MARGIN, top, CONTENT)
+    while groups or wide_tail:
+        if groups and not cut:
+            raise ValueError(f"A reading block in {slug} is taller than the available page")
+        if not wide_tail and end == len(groups) - 1 and end > 2:
+            # Keep some reading with Practice on the continuation page.
+            end -= 1
+            cut = min(cut, end - int(two))
+        left = draw_blocks(pdf, flatten(groups[:cut]), MARGIN, top, width)
+        right = top
+        if cut < end:
+            right = draw_blocks(pdf, flatten(groups[cut:end]), MARGIN + width + GUTTER, top, width)
+            middle = MARGIN + width + GUTTER / 2
+            pdf.setStrokeColor(colors.HexColor(RULE))
+            pdf.setLineWidth(.45)
+            pdf.line(middle, top, middle, min(left, right))
+        if min(left, right) < BOTTOM - .1:
+            raise ValueError(f"{slug} overflows page {page}")
+        groups = groups[end:]
+        top = min(left, right)
+        if not groups and wide_tail and top - 5 - block_height(wide_tail, CONTENT) >= BOTTOM:
+            top = draw_blocks(pdf, wide_tail, MARGIN, top - 5, CONTENT)
+            wide_tail = []
+        top -= 18
+        if groups or wide_tail:
+            pdf.showPage()
+            page += 1
+            running_head(pdf, page)
+            pdf.setFont("SerifBold", 11)
+            pdf.drawString(MARGIN, HEIGHT - 54, title)
+            top = HEIGHT - 65
+            if not groups and block_height(wide_tail, CONTENT) + 5 > top - BOTTOM:
+                raise ValueError(f"The final reading blocks in {slug} are taller than a page")
+            cut, end = fit_groups(groups, width, top, two)
+    return page, top
 
 
 def main():
@@ -454,8 +549,11 @@ def main():
         pdf = canvas.Canvas(str(args.output_dir / filename), pagesize=A4, pageCompression=1)
         pdf.setTitle("Tracing structure | GATE DA | Week 2, Day 1")
         cover(pdf)
-        for number, lesson in enumerate(lessons, 2):
-            make_chapter(pdf, lesson, number, two)
+        page = 2
+        running_head(pdf, page)
+        top = HEIGHT - 47
+        for lesson in lessons:
+            page, top = make_chapter(pdf, lesson, page, top, two)
         pdf.save()
 
 

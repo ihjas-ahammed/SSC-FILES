@@ -4,10 +4,30 @@ Start with the [study-index workflow](dayindex.md), the [Module 1 maps](../phy/)
 
 ## Schedule the questions in rounds
 
-- Start with the three available Module 1 maps for Thermodynamics, Electronics II, and Nanoscience and Technology. Bring the other Semester VI courses into later rounds when their question maps are ready.
+- Start with the four available Module 1 maps for Thermodynamics, Electronics II, Nanoscience and Technology, and Nuclear and Particle Physics. Bring the other Semester VI courses into later rounds when their question maps are ready.
 - When the day already has an approved question list, use every indexed question. When selecting a new set, consider the next eligible entries and group them by a genuine link in reasoning, topic, or prerequisite depth.
 - Check earlier day indexes using paper code, exam session, question-paper ID, and question number. Include the admission scheme where needed. Skip duplicates and note any skip that affects the set.
 - Plan only the requested day. In `dayN/index.md`, record the selection rationale, exact PYQ location, concept sections, PDF and printed pages, and exercise numbers. List exact paths and page ranges in `dayN/task.md`.
+
+## Day size: two headings per course
+
+Long days were too much to study.
+
+- A day has exactly **two headings (readings) per course**: Nanoscience and Technology, and the three majors (Electronics II, Thermodynamics, Nuclear and Particle Physics).
+- Split each course's Module 1 teaching hours into five sections along syllabus unit edges, and divide the section into headings. Give the day the first two.
+- Note the remaining headings in the next day's folder (`day<N+1>/carried.md`, with their questions, answer checks and any written text). The next day takes them first. Do not build the next day until asked.
+- Include a question when it needs that section and nothing later. Earlier sections may be prerequisites, but skip questions that need only earlier sections.
+- Merge similar questions: print one in full and list the others under it. Count practice per merged question: 4 for Nanoscience, 1 for each major.
+
+## Circuits and two-column layout
+
+Draw every circuit and block diagram with standard symbols (circuitikz/TikZ, see `day2/schematics.py`), copying the textbook's circuit, so a student can reproduce it in the exam. Never use rendered or 3D circuit pictures.
+
+In the two-column edition, wrap text beside and under small pictures, set it ragged-right, keep inline formulas whole, and leave labels off thumbnails.
+
+## Never follow make-review
+
+This workflow never follows the make-review workflow (`createreviewbooklet.md`, `make_review_default.md`) or its notes. A day's `review.md` holds notes for the review booklet; use it only when the user asks to rebuild that day's textbook from it. Do not copy review guidance, flagged problems, or worked PYQ solutions into the day's readings, index, or this file.
 
 ## Prepare the readings
 
@@ -25,6 +45,26 @@ After drafting the notes, list every bolded term with a definition in the readin
 1. Create a set of 3×3 image sheets in reading order, with one cell per term. Give every cell a pictorial representation that shows the meaning through objects, diagrams, or visual relationships. Use text, numbers, and formulas as labels or annotations. A text-only example, equation, or symbol rendered into an image file does not satisfy this step. Use precise drawn diagrams for notation, counts, or geometry that require exact placement. Leave unused cells blank on the final sheet.
 2. Label each cell with its term and leave clear gutters. Review every populated cell before saving the sheets. If a cell relies entirely on words or notation to explain the term, redraw it as a concrete visual example before cropping. Crop each approved visual into its own image and give it descriptive alternative text. Keep the crop with the definition in the Markdown and display it on the left side of that definition (large enough for clear visibility, e.g., ~20–24 mm wide) in both PDF editions.
 3. Match the bolded term list against the crops. Check each crop against its definition and verify that the picture itself communicates the example or relationship. Render both editions and check that each cue is readable at print size and stays on the same page and in the same column as its definition. Adjust the layout around the cues to prevent short spillover pages.
+
+## Figures are GPT Image sheets with typeset labels (lessons from Day 1)
+
+Hand-coded SVG/matplotlib figures look like code and were rejected. Teaching figures such as graphs, waveforms and physical scenes come from GPT Image 2×2 sheets. Circuits and block diagrams are the exception: draw them as described in "Circuits and two-column layout".
+
+1. Batch the figures into 2×2 sheets, four per sheet, grouped by reading. Run all sheets in parallel (`codex exec` with the built-in image tool, one background job per sheet). Ask for premium 3D clay-render, studio-lit physical-object scenes (chunky rod axes with cone arrowheads, glossy ribbon curves) with no frames, wide gutters, and **no text, letters, numerals or labels**. Flat 2D line charts and thin vector-style lines look like code and are rejected.
+2. Describe each picture's geometry exactly: which curve is steeper, which way each current arrow points (NPN: base and collector currents enter, emitter current leaves), what is open or closed. Look at every panel before use. Regenerate in a fix-up sheet when a panel is wrong (Day 1: a bumpy matching curve and a wrong-direction collector arrow). Do not fix errors by editing the picture.
+3. Never let the image model write labels or equations. Put every label and formula in `figlabels.py` as LaTeX (`$R_C$`, `$V_{CC}$`, `$A_{\rm mid}/\sqrt2$`, `$\psi''$`), positioned by x/y fractions of the inset-cropped panel. The builder overlays them with TikZ so fractions, subscripts and primes are real math. Check coordinates against a 0.1-step grid preview of each panel.
+4. Turn every paragraph that defines a bolded term into a one-line `@ cue name | paragraph` and map the cue to a cell of a 3×3 definition-cue sheet (`fig-cues-N.png`, entries like `"d-name": ("K1", 0)` in `figlabels.PANELS`, no label overlay needed). Generate the 3×3 sheets in parallel with the 2×2 sheets. Do this as you write the readings, so no bolded definition lacks a picture. Map each `@ cue`, `@ example`, and `@ wide` name in the readings to a sheet panel in `figlabels.PANELS`. Reuse a panel for a repeated concept with a different label set (for example the load line with symbols, then with numbers).
+5. Keep exact exam figures from the paper. Keep a vector drawing only where a student must read exact values off it.
+
+## Teach from scratch, in this order
+
+Apply to every cluster, not only the ones a review names.
+
+- Introduce each term on the page where it first appears, before any equation that uses it. Show the labelled diagram and explain what changes, then give the equation, then the practice.
+- Show every derivation itself, not a list of steps: write the set-up, each boundary or loop equation as a displayed equation, the algebra line by line, and the result, then give the shortcut. Name each step in bold. Number the equations that later lines use. Never replace the algebra with a sentence that says it can be done.
+- Define every current, voltage, gain, and symbol with units before use (for transistors: terminals, junctions, bias, regions, I_B, I_C, I_E, α, β, I_CBO).
+- Show why a boundary condition holds, not only that it holds.
+- Put a note when the full derivation may not be examinable and ask the teacher.
 
 ## Review the reading after drafting
 
@@ -46,3 +86,11 @@ Apply general teaching feedback from earlier day reviews to the newly scheduled 
 7. Make sure there is no overflow error between columns.
 8. In the two-column student edition, fill the left column to the available page depth before flowing into the right column. Let readings continue across columns and pages. Allow only the space required to keep a heading with the next block or to keep a question, figure, or example intact. Avoid balancing both columns at the end of each reading. Inspect the reading order in the rendered PDF.
 9. Use labeled, colored emphasis for specific learning points. Use navy for prerequisite concepts, green for methods and formula selection, and rust for checks and common mistakes. Keep the body text dark and make each point identifiable by its label when printed in grayscale.
+
+
+New notes:
+
+1. There must be exactly 4 practice question for 1 nano
+2. There must be exactly 1 practice qyestion for 1 electro, thermo pyq (ie as much as practice as pyq)
+
+Make sure the Reading has everything needed to answer the questions inc. practice

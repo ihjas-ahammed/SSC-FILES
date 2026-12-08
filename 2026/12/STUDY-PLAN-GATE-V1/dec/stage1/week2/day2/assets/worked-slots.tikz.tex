@@ -1,0 +1,22 @@
+% Exact slot diagram for the mean-median-mode worked example. Compiled by make_assets.py.
+\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{tikz}
+\definecolor{navy}{HTML}{1D2A4D}\definecolor{teal}{HTML}{0B6E70}
+\definecolor{saffron}{HTML}{D99300}\definecolor{brick}{HTML}{B23A2B}\definecolor{paper}{HTML}{F4F1E8}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\t/\f/\c in {0/{$x_1$}/paper/black,1/{$x_2$}/paper/black,2/7/saffron/black,3/9/teal/white,4/9/teal/white} {
+  \draw[navy,line width=1pt,fill=\f,rounded corners=2pt] (\i*2,0) rectangle ++(1.5,1.15);
+  \node[\c,font=\Large] at (\i*2+0.75,0.575) {\t};
+  \node[navy,font=\small] at (\i*2+0.75,1.45) {slot \pgfmathparse{int(\i+1)}\pgfmathresult};
+}
+\foreach \i in {0,...,3} \node[navy,font=\large] at (\i*2+1.75,0.575) {$\le$};
+\draw[brick,thick,<->] (0,-0.3) -- (3.5,-0.3) node[midway,below,font=\small] {different values, sum 5};
+\node[navy,font=\small] at (4.75,-0.62) {median};
+\draw[teal,thick,<->] (6,-0.3) -- (9.5,-0.3) node[midway,below,font=\small] {single mode: two copies};
+\end{tikzpicture}
+\end{document}

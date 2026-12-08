@@ -10,7 +10,7 @@ Use this workflow to build `week1/day<D>/index.md` for University of Calicut CU-
 
 ## Step 2 — Choose a coherent set of questions
 
-Aim for up to four readings for the requested day. Prefer Module 1 questions with a clear common idea, comparable depth, or useful prerequisite overlap. Draw from the available courses as the fit allows. Explain the link and record any deferred or skipped candidate that affected the set. Use the maps' borderline notes to identify questions that require later modules.
+A day has two headings per course (see the [day-size rule](task_createday.md)). Prefer Module 1 questions with a clear common idea, comparable depth, or useful prerequisite overlap. Draw from the available courses as the fit allows. Explain the link and record any deferred or skipped candidate that affected the set. Use the maps' borderline notes to identify questions that require later modules.
 
 ## Step 3 — Verify source pages and exercises
 
@@ -21,7 +21,7 @@ Aim for up to four readings for the requested day. Prefer Module 1 questions wit
 
 ## Step 4 — Write the daily index
 
-Use the sections in [Week 1, Day 1](day1/index.md) as a starting point.
+Use the sections in [Week 1, Day 1](old_drafts/day1/index.md) as a starting point.
 
 | Reading | Course and module | PYQ and paper page | Textbook section and PDF / printed pages | Related exercises |
 | --- | --- | --- | --- | --- |

@@ -1,0 +1,13 @@
+Physics Module 1 · Day 1 — notes for the rebuild
+
+1.1 Potential step, tunneling, and STM
+- Show why ψ and ψ′ match. Start with a simple picture: two curves meet at the same height and slope, but can bend differently on either side. Then use Schrödinger’s equation to explain why a finite jump in potential can change ψ″ without making ψ or ψ′ jump, for constant mass.
+- Derive reflection and transmission for an upward step with E > V₀. Label the kinetic energies on both sides, draw the incident, reflected, and transmitted waves, match them at the boundary, and calculate R and T from probability currents. Keep the k₂/k₁ shortcut after the derivation. Check with your teacher whether the full derivation is examinable in Nanoscience.
+- Derive tunneling through a finite barrier. Show all three regions and match at both edges. Explain why E < V₀ gives exponential behavior inside the barrier, then derive the exact transmission and show where the thick-barrier factor exp(−2κd) comes from. Contrast it with an upward step that stays above E forever: a decaying tail there does not mean transmitted current.
+- Add a 3D STM demo. Label the tip, sample, gap, bias, and current. Show how a tiny increase in the gap sharply reduces the current.
+1.2 Transistor action and faithful amplification
+- Replace the prerequisite summary with a real lesson. Start with the NPN structure, base/emitter/collector, the two junctions, and what forward and reverse bias mean. Define I_B, I_C, I_E, α, and β before using them. Use a labeled diagram to compare cutoff, forward-active operation, and saturation.
+- Introduce the common-emitter circuit before explaining gain or phase reversal. Label the input, output, shared emitter reference, supply, and collector resistor R_C. Walk through one signal swing: I_B rises → I_C rises → the voltage drop across the fixed R_C rises → collector voltage falls. Use paired waveforms to show how the output can be larger and inverted without being distorted.
+- Teach bias from scratch. Explain why a DC operating point is needed before a signal arrives, what “zero-signal collector current” means, and how the voltage divider and R_E help stabilize it. Explain what the input coupling capacitor passes and what it blocks.
+- Derive the leakage equation instead of dropping it in. Define I_CBO first, including what “emitter open” means. Start with I_C = αI_E + I_CBO and I_E = I_C + I_B, then derive I_C = βI_B + (β + 1)I_CBO. Show when the simpler I_C ≈ βI_B is enough.
+Rule for the other clusters: Introduce each new term on the page where it first appears. Show the diagram and explain what changes before giving the equation, then put the practice questions after the explanation.
