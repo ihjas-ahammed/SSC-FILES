@@ -14,15 +14,19 @@ Each reading teaches every idea its four problems need.
 
 ## Illustration sources
 
+Day 3 was remade on 10 December 2026 after the Day 2 review: every printed figure is a redraw (no official or textbook crop), worked examples became numbered check questions with a Check answers block before each Practice, every cue has a check question, concepts with more than one form have one cue per form, short derivations sit in Just look boxes, and the exam analogy line is in an expression box.
+
 All generated images come from GPT Image through Codex (`codex exec`, one job per sheet). The prompts are in [textbook-designs/prompts.md](textbook-designs/prompts.md) and the `textbook-designs/p_*.txt` files. No generated image contains text; every label was added afterwards by `make_assets.py` or typeset by XeLaTeX.
 
 | Embedded image | Source | Verification |
 | --- | --- | --- |
-| [Official Q.4 figure](assets/official-q4.png) | 300 dpi crop of `PYQ/DA2025.pdf` p. 3, page watermark removed | Rectangle, triangle and ellipse with the labels 1, 2, 3, 4, P, Q and R in the printed places; compared with the rendered page. |
-| [Three search orders](assets/worked-orders.png) | TikZ redraw, `assets/worked-orders.tikz.tex` (two-column: `worked-orders-narrow.tikz.tex`) | Numbers on the nodes match the table: BFS S, A, B, C, D, E, G; DFS S, A, C, D, B, E, G; depth-limited ℓ = 1 stops at S, A, B. |
-| [Commuter regions](assets/worked-commuter.png) | TikZ redraw, `assets/worked-commuter.tikz.tex` | Each of the eight outcomes is in the region that the text lists. |
-| [Region codes](assets/worked-codes.png) | TikZ redraw, `assets/worked-codes.tikz.tex` | Circles 1, 2, 4; every region shows the sum of its circles, 0 to 7, and matches the table. |
-| [Two tallies](assets/worked-tallies.png) | TikZ redraw, `assets/worked-tallies.tikz.tex` (two-column: `worked-tallies-narrow.tikz.tex`) | `a` → add (1st) → call 1 → `['x', 'z']`; `b` → add (2nd) → call 2 → `['y']`. |
+| [GATE Q.4 figure](assets/exam-q4.png) | TikZ redraw in the Day 3 palette, `assets/exam-q4.tikz.tex`; coordinates measured on a 300 dpi render of `PYQ/DA2025.pdf` p. 3 | Rectangle (plum), triangle (forest) and ellipse (coral) with the same corners, apex, centre and radii as the paper; the rectangle bottom and triangle base on one line; labels 1, 2, 3, 4, P, Q and R in the printed places. Compared with the check crop `textbook-designs/check-official-q4.png`, which is not printed. |
+| [Search tree setup](assets/setup-tree.png) | TikZ, `assets/setup-tree.tikz.tex` | Same tree as the answer figure: S; A, B; C, D, E, G; goal G; no order numbers. |
+| [Region-code setup](assets/setup-codes.png) | TikZ, `assets/setup-codes.tikz.tex` | Same circles 1, 2, 4 as `worked-codes`; letters a–h in the eight regions match the check answers (e = 1 and 4 only, f = 2 and 4 only, c = 1 and 2 only, d = 4 only, h = outside). |
+| [Three search orders](assets/worked-orders.png) (answer to Checks 20–24) | TikZ redraw, `assets/worked-orders.tikz.tex` (two-column: `worked-orders-narrow.tikz.tex`) | Numbers on the nodes match the table: BFS S, A, B, C, D, E, G; DFS S, A, C, D, B, E, G; depth-limited ℓ = 1 stops at S, A, B. |
+| [Commuter regions](assets/worked-commuter.png) (answer to Check 12) | TikZ redraw, `assets/worked-commuter.tikz.tex` | Each of the eight outcomes is in the region that the text lists. |
+| [Region codes](assets/worked-codes.png) (answer to Checks 15–18) | TikZ redraw, `assets/worked-codes.tikz.tex` | Circles 1, 2, 4; every region shows the sum of its circles, 0 to 7, and matches the table. |
+| [Two tallies](assets/worked-tallies.png) (answer to Checks 12–14) | TikZ redraw, `assets/worked-tallies.tikz.tex` (two-column: `worked-tallies-narrow.tikz.tex`) | `a` → add (1st) → call 1 → `['x', 'z']`; `b` → add (2nd) → call 2 → `['y']`. |
 | [Frontier grid](assets/teach-frontier.jpg) | `teach-B.png`, bottom right | Plum centre block, green ring, cream outside. Legend (expanded / frontier / not reached) added. |
 | [Uninformed and informed fork](assets/teach-informed.jpg) | `teach-A.png`, top left and top right, joined at equal height | Left: plain fork and cloud, no signs. Right: signposts of three heights, figure on the shortest-post path to the flag. Headings added. |
 | [Analogy bridge](assets/teach-bridge.jpg) | `teach-A.png`, bottom left | Same arch on both pairs; dashed coral card for the missing word. Labels abandon, desert, assist, ? added. |
@@ -30,7 +34,7 @@ All generated images come from GPT Image through Codex (`codex exec`, one job pe
 | [Point inside all three shapes](assets/teach-inside.jpg) | `teach-B.png`, top left | Token in the part that is inside the rectangle, the triangle and the ellipse. |
 | [Workshop and two robots](assets/teach-factory.jpg) | `teach-B.png`, top right | Two robots, each with its own empty basket. Labels `make_tally()`, `a`, `b` added. |
 | [Robot a fills its own basket](assets/teach-own-basket.jpg) | `teach-B.png`, bottom left | Left basket gets a ball; right basket stays empty. Labels added. |
-| 35 definition cues in `assets/term-cues/` | `cues-1.png` to `cues-5.png` | Each cell checked against its prompt. Term labels added by `make_assets.py`. |
+| 50 definition cues in `assets/term-cues/` | `cues-1.png` to `cues-7.png` | Each cell checked against its prompt. Term labels added by `make_assets.py`. |
 
 Cue cells, in reading order (row by row, left to right):
 
@@ -41,6 +45,8 @@ Cue cells, in reading order (row by row, left to right):
 | `cues-3.png` (3×3) | `p_cues-3.txt` | 1 sample space, 2 event, 3 union, 4 intersection, 5 complement, 6 empty set, 7 disjoint, 8 Venn diagram, 9 region |
 | `cues-4.png` (3×3) | `p_cues-4.txt` | 1 alias, 2 mutable, 3 namespace, 4 local scope, 5 name resolution, 6 first-class object, 7 nested function, 8 closure, 9 blank by design |
 | `cues-5.png` (single) | `p_cues-5.txt` | whole image: path cost |
+| `cues-6.png` (3×3) | `p_cues-6.txt` | 1 best-first search, 2 uniform-cost search, 3 greedy best-first search, 4 limit above the goal, 5 limit reaches the goal, 6 branching factor, 7 sound-alike distractor, 8 relation distractor, 9 subset |
+| `cues-7.png` (3×3) | `p_cues-7.txt` | 1 probability, 2 regions of two shapes, 3 regions of three shapes, 4 list made in each call, 5 one shared list, 6 order of growth, 7 unused (balance scale), 8–9 blank by design |
 
 Notes on the sheets:
 

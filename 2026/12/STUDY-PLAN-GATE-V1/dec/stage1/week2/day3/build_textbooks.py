@@ -6,6 +6,11 @@ The readings are Markdown with three colour marks for emphasis:
   **term**   defined term (forest-green bold); a bold label that ends in '.' or ':' is a plum label
   ==text==   method or result (plum bold)
   !!text!!   check or common mistake (coral bold)
+Boxes (remake after the Day 2 review):
+  > [check N] ...      a numbered check question; under a cue it shares the cue's block
+  > [look] Title ...   a "Just look" box with a short derivation
+  $$...$$ in the exam  the formatted expression box
+  ## Check answers     numbered answers, printed in a box between the Reading and the Practice
 Images: assets/term-cues/* are definition cues and sit at the left of the paragraph before them.
 Other images sit beside (single column) or above (two columns) the paragraph that follows them.
 A TikZ diagram compiled to assets/<name>.pdf replaces assets/<name>.png in print.
@@ -80,9 +85,24 @@ PREAMBLE = r"""
   coltitle=plum,colbacktitle=exambg,attach title to upper,after title={\par\smallskip},#1}
 \newtcolorbox{practicepart}[1][]{enhanced,colback=practice,frame hidden,boxrule=0pt,sharp corners,
   left=9pt,right=9pt,top=3pt,bottom=3pt,before skip=0pt,after skip=0pt,#1}
+\newtcolorbox{checkbox}[1]{enhanced,colback=white,colframe=coral!70,boxrule=0.5pt,leftrule=2.4pt,
+  arc=1.5pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=4pt,after skip=5pt,
+  fontupper=\fontsize{%(small)s}\selectfont,
+  title={\sffamily\bfseries\scriptsize\color{coral}CHECK #1},coltitle=coral,colbacktitle=white,
+  attach title to upper,after title={\ \ }}
+\newtcolorbox{lookbox}[1]{enhanced,colback=mustard!9,colframe=mustard,boxrule=0pt,leftrule=2.4pt,arc=0pt,
+  left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=5pt,after skip=6pt,
+  title={\sffamily\bfseries\scriptsize\color{mustard!55!black}JUST LOOK\ \ \textcolor{plum}{\textbullet}\ \ \normalfont\sffamily\color{plum}#1},
+  coltitle=plum,colbacktitle=mustard!9,attach title to upper,after title={\par\vspace{-2pt}}}
+\newtcolorbox{exprbox}{enhanced,colback=white,colframe=plum!45,boxrule=0.5pt,arc=1.5pt,left=6pt,right=6pt,
+  top=2pt,bottom=2pt,before skip=5pt,after skip=5pt,halign=center}
+\newtcolorbox{answersbox}{enhanced,breakable,colback=forest!6,colframe=forest,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fontupper=\fontsize{%(small)s}\selectfont,
+  title={\sffamily\bfseries\large\color{forest}Check answers},coltitle=forest,colbacktitle=forest!6,
+  attach title to upper,after title={\par\smallskip}}
 \newcommand{\readinghead}{\par\needspace{4\baselineskip}\medskip\leavevmode{\sffamily\Large\bfseries\color{plum}Reading}\par
   \nobreak\vspace{-2pt}\leavevmode{\color{mustard}\rule{18mm}{1.4pt}}\par\nobreak\smallskip}
-\newcommand{\topic}[1]{\par\medskip\leavevmode{\sffamily\large\bfseries\color{plum}#1}\par\nobreak
+\newcommand{\topic}[1]{\par\penalty-50\medskip\leavevmode{\sffamily\large\bfseries\color{plum}#1}\par\nobreak
   \vspace{1pt}}
 \clubpenalty=10000 \widowpenalty=10000
 \begin{document}
@@ -162,6 +182,24 @@ def blocks(markdown):
             out.append(("display", body[2:-2].strip()))
             i = j + 1
             continue
+        if line.startswith(">"):
+            j = i
+            body = []
+            while j < len(lines) and lines[j].startswith(">"):
+                body.append(re.sub(r"^> ?", "", lines[j]))
+                j += 1
+            tag = re.match(r"\[(check (\d+)|look)\]\s*(.*)", body[0])
+            if not tag:
+                raise ValueError("unknown box: " + body[0])
+            rest = ([tag[3]] if tag[3] else []) + body[1:]
+            # an options line starting with (a) is its own paragraph
+            rest = sum(([""] + [l] if re.match(r"\(a\) ", l) else [l] for l in rest), [])
+            if tag[2]:
+                out.append(("check", (int(tag[2]), "\n".join(rest))))
+            else:
+                out.append(("look", (tag[3], "\n".join(body[1:]))))
+            i = j
+            continue
         if line.startswith("### "):
             out.append(("topic", line[4:].strip()))
             i += 1
@@ -176,9 +214,10 @@ def blocks(markdown):
             while j < len(lines) and (re.match(r"\d+\. ", lines[j]) or not lines[j].strip()
                                       or lines[j].startswith("   ")):
                 if re.match(r"\d+\. ", lines[j]):
-                    items.append([re.sub(r"^\d+\. ", "", lines[j])])
+                    width = len(re.match(r"\d+\. ", lines[j])[0])
+                    items.append([lines[j][width:]])
                 else:
-                    items[-1].append(lines[j][3:] if lines[j].startswith("   ") else "")
+                    items[-1].append(lines[j][width:] if lines[j].startswith(" " * width) else lines[j].lstrip())
                 j += 1
             out.append(("olist", ["\n".join(it).strip("\n") for it in items]))
             i = j
@@ -227,24 +266,57 @@ class Edition:
         self.two = two
         self.cue = "33mm" if two else "42mm"
         self.size, self.lead = ("9.8", "13.0") if two else ("10.8", "14.4")
+        self.checks = []
+        self.in_answers = False
 
-    def cue_block(self, text, cues):
+    def check(self, data):
+        number, body = data
+        self.checks.append(number)
+        text = self.render(blocks(body)).strip()
+        # options: bold coral letters, a quad between options
+        text = re.sub(r"(?<![\w$\\{])\(([a-e])\)", r"\\textbf{\\color{coral}(\1)}", text)
+        text = re.sub(r"  +(?=\\textbf\{\\color\{coral\}\()", r"\\quad ", text)
+        return r"\begin{checkbox}{%d}" % number + text + r"\end{checkbox}"
+
+    def look(self, data):
+        title, body = data
+        # reasons (after &&) in slate; in two columns each reason drops to its own line under its step
+        if self.two:
+            body = re.sub(r"&&(.*?)(?=\\\\|\\end\{aligned\})",
+                          lambda m: r"\\[-2pt] &\quad {\color{slate}%s}" % m[1], body)
+        else:
+            body = re.sub(r"&&(.*?)(?=\\\\|\\end\{aligned\})", lambda m: r"&&{\color{slate}%s}" % m[1], body)
+        size = r"\small" if self.two else ""
+        return (r"\begin{lookbox}{%s}" % inline(title) + size + self.render(blocks(body)) + r"\end{lookbox}")
+
+    def cue_block(self, text, cues, check=""):
         width = float(self.cue.removesuffix("mm"))
         tall = sum(width / aspect(graphic(c, self.two)) for c in cues) + 3
         pics = "\\\\[3pt]".join(r"\includegraphics[width=\linewidth]{%s}" % graphic(c, self.two) for c in cues)
         keep = "" if self.two else r"\needspace{%dmm}" % round(tall)
+        inside, after = ("", check) if self.two else (check, "")
+        # in two columns the check follows the cue block; \nobreak keeps it in the same column
+        glue = r"\nobreak" if after else ""
         return (r"\par%s\noindent\begin{minipage}[t]{%s}\vspace{0pt}%s\end{minipage}\hfill"
-                r"\begin{minipage}[t]{\dimexpr\linewidth-%s-3.5mm\relax}\vspace{1pt}%s\end{minipage}\par"
-                r"\addvspace{6pt}" % (keep, self.cue, pics, self.cue, text))
+                r"\begin{minipage}[t]{\dimexpr\linewidth-%s-3.5mm\relax}\vspace{1pt}%s%s\end{minipage}\par"
+                r"%s\addvspace{6pt}%s" % (keep, self.cue, pics, self.cue, text, inside, glue, after))
 
     def figure(self, src, alt, follower=None):
         path = graphic(src, self.two)
+        if Path(src).name.startswith("setup-"):
+            # small setup diagrams for the check questions: never wider than needed
+            width = r"0.82\linewidth" if self.two else r"0.52\linewidth"
+            keep = "" if self.two else r"\needspace{52mm}"
+            pic = (r"\par%s\begin{center}\includegraphics[width=%s,height=48mm,keepaspectratio]{%s}"
+                   r"\end{center}\par" % (keep, width, path))
+            return pic + ("\n" + follower if follower else "")
         ratio = aspect(path)
         wide = ratio > 2.2 or path.suffix == ".pdf"
         if self.two or wide or follower is None:
             if self.two:
                 width = r"\linewidth" if wide else r"0.66\linewidth"
-                limit = "82mm" if path.name.endswith("-narrow.pdf") else "56mm" if wide else "42mm"
+                limit = ("45mm" if self.in_answers else "82mm") if path.name.endswith("-narrow.pdf") \
+                    else "56mm" if wide else "36mm"
             else:
                 width = r"\linewidth" if ratio > 3.5 else r"0.78\linewidth" if wide else r"0.5\linewidth"
                 limit = "70mm"
@@ -284,7 +356,7 @@ class Edition:
         line = 85.0 if self.two else 176.0
         if self.two:
             width = line if wide else 0.66 * line
-            limit = 82 if path.name.endswith("-narrow.pdf") else 56 if wide else 42
+            limit = (45 if self.in_answers else 82) if path.name.endswith("-narrow.pdf") else 56 if wide else 36
         elif wide or not has_follower:
             width = line if ratio > 3.5 else 0.78 * line if wide else 0.5 * line
             limit = 70
@@ -361,14 +433,18 @@ class Edition:
                     if lines + extra < 26:
                         out.append(r"\par\needspace{%d\baselineskip}" % (lines + extra))
                 if cues and not exam:
-                    out.append(self.cue_block(text, cues))
+                    check = ""
+                    if j < len(items) and items[j][0] == "check":
+                        check = self.check(items[j][1])
+                        j += 1
+                    out.append(self.cue_block(text, cues, check))
                     i = j
                     continue
                 out.append(r"\par " + text + r"\par")
             elif kind == "image":
                 alt, src = data
                 if exam:
-                    width = r"0.62\linewidth" if self.two else r"0.74\linewidth"
+                    width = r"0.62\linewidth" if self.two else r"0.46\linewidth"
                     out.append(r"\par\begin{center}\includegraphics[width=%s]{%s}\end{center}\par" % (
                         width, graphic(src, self.two)))
                 elif is_cue(src):
@@ -383,7 +459,14 @@ class Edition:
                 else:
                     out.append(self.figure(src, alt))
             elif kind == "display":
-                out.append(r"\[%s\]" % data)
+                if exam:
+                    out.append(r"\begin{exprbox}$\displaystyle %s$\end{exprbox}" % data)
+                else:
+                    out.append(r"\[%s\]" % data)
+            elif kind == "check":
+                out.append(r"\par" + self.check(data))
+            elif kind == "look":
+                out.append(r"\par" + self.look(data))
             elif kind == "ulist":
                 out.append(self.options(data) if exam else r"\begin{itemize}[itemsep=2pt]" +
                            "".join(r"\item " + inline(x) for x in data) + r"\end{itemize}")
@@ -421,13 +504,14 @@ class Edition:
                     r"{\color{mustard}\rule{\linewidth}{0.8pt}}}\par\smallskip") if k == 1 else ""
             parts.append(r"\begin{practicepart}[%s]" % ",".join(opts) + head +
                          r"\begin{enumerate}[%s]" % (label % k) + self.item(p) + r"\end{enumerate}\end{practicepart}")
-        return r"\par\medskip" + "\n\\nointerlineskip\n".join(parts) + r"\par\medskip"
+        return r"\par\medskip" + "\n\\penalty0\\nointerlineskip\n".join(parts) + r"\par\medskip"
 
     def chapter(self, slug, discipline, question, first):
         source = (DAY / f"{slug}.md").read_text()
         title, body = source.removeprefix("# ").split("\n## Previous-year question\n", 1)
         exam, body = body.split("\n## Reading\n", 1)
         reading, practice = body.split("\n## Practice\n", 1)
+        reading, answers = reading.split("\n## Check answers\n", 1)
         title = title.strip()
         whole = "![" in exam
         lines = [r"\par\needspace{0.42\textheight}\bigskip"]
@@ -448,8 +532,20 @@ class Edition:
             lines.append(r"\begin{multicols}{2}[\readinghead][40mm]")
         else:
             lines.append(r"\readinghead")
+        self.checks = []
         lines.append(self.render(blocks(reading)))
-        lines.append(r"\par\medskip" if self.two else r"\par\needspace{30mm}\medskip")
+        if self.checks != list(range(1, len(self.checks) + 1)):
+            raise ValueError(f"{slug}: checks are not numbered 1..n: {self.checks}")
+        (_, keys), = [b for b in blocks(answers) if b[0] == "olist"]
+        self.in_answers = True
+        if len(keys) != len(self.checks):
+            raise ValueError(f"{slug}: {len(self.checks)} checks but {len(keys)} answers")
+        lines.append(r"\par\medskip\begin{answersbox}\begin{enumerate}[label=\textbf{\sffamily\color{forest}\arabic*.},"
+                     r"leftmargin=17pt,itemsep=1.5pt,topsep=0pt]" + "".join(self.item(k) for k in keys) +
+                     r"\end{enumerate}\end{answersbox}")
+        self.in_answers = False
+        # no \needspace here: after a breakable answers box it misjudges the space left on the page
+        lines.append(r"\par\medskip")
         lines.append(self.practice(blocks(practice)))
         if self.two:
             lines.append(r"\end{multicols}")
@@ -476,7 +572,8 @@ class Edition:
         margin = "15mm" if self.two else "17mm"
         head = PREAMBLE % {"margin": margin, "size": self.size, "lead": self.lead, "running": RUNNING,
                            "code": "9.8}{12.2" if self.two else "10.6}{13.2", "parskip": "4pt" if self.two else "5pt",
-                           "title": TITLE, "examsize": "normalsize"}
+                           "title": TITLE, "examsize": "normalsize",
+                           "small": "9.0}{11.8" if self.two else "10.0}{13.0"}
         parts = [head, self.cover()]
         for k, (slug, discipline, question) in enumerate(LESSONS):
             parts.append(self.chapter(slug, discipline, question, k == 0))

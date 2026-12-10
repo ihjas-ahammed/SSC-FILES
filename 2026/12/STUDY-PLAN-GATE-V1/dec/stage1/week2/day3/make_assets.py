@@ -2,6 +2,7 @@
 
 Run from any folder: python make_assets.py
 Sheets come from textbook-designs/ (made with Codex GPT Image, prompts in p_*.txt).
+Exact figures (the GATE Q.4 redraw, setup and answer diagrams) are assets/*.tikz.tex.
 Outputs go to assets/ and assets/term-cues/.
 """
 from pathlib import Path
@@ -30,6 +31,13 @@ CUE_CELLS = {
     "cues-5": ["path cost"],
     "cues-4": ["alias", "mutable", "namespace", "local scope", "name resolution", "first-class object",
                "nested function", "closure", None],
+    # added in the remake after the Day 2 review: one cue per form, and new terms
+    "cues-6": ["best-first search", "uniform-cost search", "greedy best-first search",
+               ("limit above the goal", "depth-limit-above-goal"), ("limit reaches the goal", "depth-limit-reaches-goal"),
+               "branching factor", "sound-alike distractor", "relation distractor", "subset"],
+    "cues-7": ["probability", ("regions of two shapes", "two-shape-regions"),
+               ("regions of three shapes", "three-shape-regions"), ("list made in each call", "own-list"),
+               ("one shared list", "shared-list"), "order of growth", None, None, None],
 }
 CUE_COPIES = {}
 
@@ -88,6 +96,7 @@ def make_cues():
         for i, term in jobs:
             if term is None:
                 continue
+            term, slug = term if isinstance(term, tuple) else (term, None)
             art = trim(sheet if len(terms) == 1 else cell(sheet, 3, 3, i // 3, i % 3))
             canvas = fit(art, 560, bottom=66)
             draw = ImageDraw.Draw(canvas)
@@ -97,7 +106,8 @@ def make_cues():
                 font = ImageFont.truetype(str(SANS_BOLD), size)
             draw.text((280, canvas.height - 18), term, font=font, fill=FOREST, anchor="ms")
             font = ImageFont.truetype(str(SANS_BOLD), 46)
-            canvas.save(CUES / f"{term.replace('*', '-star').replace(' ', '-').lower()}.jpg", quality=88, optimize=True)
+            slug = slug or term.replace('*', '-star').replace(' ', '-').lower()
+            canvas.save(CUES / f"{slug}.jpg", quality=88, optimize=True)
 
 
 def label(draw, x, y, text, size, color=INK):

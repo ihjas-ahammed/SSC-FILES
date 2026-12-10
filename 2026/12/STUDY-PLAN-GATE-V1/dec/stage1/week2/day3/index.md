@@ -22,7 +22,7 @@ Day 2 took Calculus & Optimization, Linear Algebra, Machine Learning and Databas
 | [Name each region by the shapes that hold it](venn-regions.md) | 2025 Q.4, p. 3 | Rice, *Mathematical Statistics and Data Analysis* 3e, §§1.2–1.3, pp. 19–23 / 2–6 (sample space, events, union, intersection, complement, empty set, disjoint events, Venn diagrams, addition law) | Rice §1.8 Problems 1, 4 and 5, pp. 43–44 / 26–27. Practice 2 is adapted from Problem 5. |
 | [Each call of outer makes its own list](closures.md) | 2026 Q.50, p. 33 | Goodrich, Tamassia & Goldwasser, *Data Structures and Algorithms in Python*, §1.2, pp. 26–33 / 4–11 (identifiers, aliases, mutable objects); §1.5.1, pp. 45–49 / 23–27 (calls, local scope, functions as first-class objects); §1.10, pp. 68–69 / 46–47 (namespaces, name resolution, first-class objects) | Goodrich §1.12 Exercises, pp. 73–76 / 51–54. The book does not define *closure*; the reading gives a plain-language definition. The four practice items are original tracing drills. |
 
-Each reading ends with exactly four practice problems.
+Each reading ends with exactly four practice problems. Before them, a **Check answers** block answers the numbered check questions of the reading (AI 28, General Aptitude 13, Probability & Statistics 19, PDSA 16). The checks replace the solved worked examples; none of them answers the GATE question.
 
 ## GATE answer key
 
@@ -33,7 +33,7 @@ Each reading ends with exactly four practice problems.
 
 ## Definition image sheets
 
-[Sheet 1](textbook-designs/cues-1.png) · [Sheet 2](textbook-designs/cues-2.png) · [Sheet 3](textbook-designs/cues-3.png) · [Sheet 4](textbook-designs/cues-4.png) · [Sheet 5](textbook-designs/cues-5.png)
+[Sheet 1](textbook-designs/cues-1.png) · [Sheet 2](textbook-designs/cues-2.png) · [Sheet 3](textbook-designs/cues-3.png) · [Sheet 4](textbook-designs/cues-4.png) · [Sheet 5](textbook-designs/cues-5.png) · [Sheet 6](textbook-designs/cues-6.png) · [Sheet 7](textbook-designs/cues-7.png)
 
 ## Editions
 

@@ -2,7 +2,7 @@
 
 ## Previous-year question
 
-Courage : Bravery :: Yearning : \_\_\_\_\_\_\_\_\_\_
+$$\text{Courage : Bravery :: Yearning : }\underline{\hspace{3em}}$$
 
 Select the most appropriate option to complete the analogy.
 
@@ -18,6 +18,10 @@ Select the most appropriate option to complete the analogy.
 ‘Analogy’ means ‘correspondence’. In an **analogy** question, the question gives one relationship. You must find a similar relationship among the options. The notation $A : B :: C : D$ reads “$A$ is to $B$ as $C$ is to $D$”.
 
 ![Two pairs of cards, each pair joined by the same arch.](assets/term-cues/analogy.jpg)
+
+> [check 1]
+> How do you read Cow : Calf :: Dog : Puppy?
+> (a) cow is to dog as calf is to puppy  (b) cow is to calf as dog is to puppy  (c) cow and calf are opposites  (d) a calf is a dog
 
 In the type “completing the analogous pair”, the question gives two words that are related in some way. It also gives a third word. Find the relationship between the first two words. Then choose the option that has the same relationship to the third word as the second word has to the first word.
 
@@ -43,13 +47,25 @@ A **synonym** of a word is a word that means almost the same thing. Abode means 
 
 ![Two equal flames side by side, one shape cut twice.](assets/term-cues/synonym.jpg)
 
+> [check 2]
+> Which word is a synonym of *mend*?
+> (a) break  (b) repair  (c) mind  (d) bend
+
 An **antonym** of a word is a word that means the opposite. Defend means the opposite of attack. Thus, defend is the antonym of attack. Other antonym pairs are Advance : Retreat, Fresh : Stale and Deep : Shallow.
 
 ![A sun and a moon on the two ends of a balanced beam.](assets/term-cues/antonym.jpg)
 
+> [check 3]
+> Which word is an antonym of *deep*?
+> (a) shallow  (b) low  (c) wide  (d) sheep
+
 In a **word and intensity** pair, the second word has the same kind of meaning at a higher degree. Rage is of higher intensity than anger. Other pairs are Wish : Desire, Error : Blunder, Quarrel : War and Moist : Drench.
 
 ![A small flame next to a large blaze, with a rising step between them.](assets/term-cues/word-and-intensity.jpg)
+
+> [check 4]
+> Which pair is a word and intensity pair?
+> (a) Mend : Repair  (b) Moist : Drench  (c) Fresh : Stale  (d) Pen : Nib
 
 ==Test.== Put the second word in place of the first word in a short sentence. If the sentence keeps almost the same meaning and the same strength, the pair is a synonym pair. If the meaning stays and the strength increases, it is an intensity pair. If the meaning turns around, it is an antonym pair.
 
@@ -62,9 +78,29 @@ In a **word and intensity** pair, the second word has the same kind of meaning a
 3. Test each option in the empty place.
 4. If more than one option fits, make the sentence more exact and test again.
 
-A **distractor** is a wrong option that the question setter puts in to attract a quick answer. Some distractors look or sound like the given word. Some distractors have a related relationship, for example an antonym in place of a synonym.
+A **distractor** is a wrong option that the question setter puts in to attract a quick answer. Distractors come in two forms.
 
 ![A row of look-alike keys; only one has the cut that fits the lock.](assets/term-cues/distractor.jpg)
+
+> [check 5]
+> Why does a question setter put a distractor among the options?
+> (a) to give a second right answer  (b) to attract a quick, wrong answer  (c) to define the word  (d) to show the relationship
+
+==Form 1: the sound-alike distractor.== The option looks or sounds like a given word, but its meaning is not related. For Assist, the options Assault and Assign start with the same letters.
+
+![A lemon and a yellow ball of the same shape; the ball is crossed out.](assets/term-cues/sound-alike-distractor.jpg)
+
+> [check 6]
+> Error : ?  Which option is only a sound-alike of *error*?
+> (a) blunder  (b) mistake  (c) terror  (d) fault
+
+==Form 2: the relation distractor.== The option is related to the word, but by a different relationship. For a synonym pair, the antonym is a relation distractor: Hinder is related to Assist, but it means the opposite.
+
+![Two keys with the same teeth; the mirror-image key is crossed out.](assets/term-cues/relation-distractor.jpg)
+
+> [check 7]
+> The first pair is a synonym pair. The third word is *attack*. Which option is a relation distractor?
+> (a) defend  (b) attach  (c) assault  (d) table
 
 The book gives two short examples. In Vigilant : Alert :: Viable : ?, ‘alert’ is the synonym of ‘vigilant’. Similarly, the synonym of ‘viable’ is ‘feasible’. In Cattle : Herd :: Sheep : ?, a herd is a group of cattle. Similarly, a flock is a group of sheep.
 
@@ -81,29 +117,62 @@ The book gives two short examples. In Vigilant : Alert :: Viable : ?, ‘alert�
 | yawning | opening the mouth wide and breathing in deeply, because you are tired |
 | glaring | looking at someone angrily; also, very bright |
 
-### Worked example: match the synonym, not the sound
+### Try it: match the synonym, not the sound
 
 ![Two arches of the same shape; the first joins a pair of cards, the second ends at an empty dashed card.](assets/teach-bridge.jpg)
 
-Abandon : Desert :: Assist : ?  (a) Assault  (b) Help  (c) Assign  (d) Hinder
+$$\text{Abandon : Desert :: Assist : ?}$$
 
-1. Sentence: “To desert someone means almost the same as to abandon someone.” The pair is a synonym pair.
-2. Put in the third word: “? means almost the same as to assist.”
-3. Help fits. Assault and Assign start with the same letters as Assist, but their meanings are different. Hinder is an antonym of assist.
+Options: (a) Assault  (b) Help  (c) Assign  (d) Hinder.
 
-The answer is (b) Help. Two options are sound-alike distractors and one option is an antonym distractor.
+> [check 8]
+> Which sentence links the first pair?
+> (a) To desert someone means almost the same as to abandon someone.  (b) Desert is the opposite of abandon.  (c) Desert is stronger than abandon.
 
-### Worked example: same meaning or higher degree?
+> [check 9]
+> Which option fits “? means almost the same as to assist”?
+> (a) Assault  (b) Help  (c) Assign  (d) Hinder
+
+> [check 10]
+> Which options are sound-alike distractors, and which is a relation distractor?
+> (a) Assault and Assign; Hinder  (b) Help; Hinder  (c) Hinder; Assign  (d) none
+
+### Try it: same meaning or higher degree?
 
 ![Two equal flames on the left; a small flame and a large blaze on the right.](assets/teach-strength.jpg)
 
-Wish : Desire :: Error : ?  (a) Blunder  (b) Fault  (c) Correct  (d) Terror
+$$\text{Wish : Desire :: Error : ?}$$
 
-1. Sentence: “A desire is a stronger wish.” The pair is an intensity pair.
-2. Put in the third word: “? is a stronger error.”
-3. A blunder is a serious, careless error, so it fits. A fault is an error of about the same strength, so it gives a synonym pair, not an intensity pair. Correct is an antonym. Terror only sounds like error.
+Options: (a) Blunder  (b) Fault  (c) Correct  (d) Terror.
 
-The answer is (a) Blunder. A change of the relationship from synonym to intensity changes the answer.
+> [check 11]
+> What is the relationship in Wish : Desire?
+> (a) synonym  (b) antonym  (c) word and intensity  (d) part and whole
+
+> [check 12]
+> Which option is a stronger error?
+> (a) Blunder  (b) Fault  (c) Correct  (d) Terror
+
+> [check 13]
+> Fault is an error of about the same strength. Error : Fault is then which kind of pair?
+> (a) synonym  (b) intensity  (c) antonym
+
+
+## Check answers
+
+1. **(b)** $A : B :: C : D$ reads “$A$ is to $B$ as $C$ is to $D$”.
+2. **(b)** Mend and repair mean almost the same.
+3. **(a)** Shallow is the opposite of deep. Sheep only rhymes with it.
+4. **(b)** Drench is a stronger wetting than moist. (a) is a synonym pair, (c) an antonym pair, (d) a part and whole pair.
+5. **(b)** A distractor attracts a quick answer, but it is wrong.
+6. **(c)** Terror sounds like error, but it means great fear.
+7. **(a)** Defend is the antonym of attack, so it has a related but different relationship. Attach is a sound-alike distractor, and assault is the synonym.
+8. **(a)** Abandon : Desert is a synonym pair.
+9. **(b)** To help means almost the same as to assist.
+10. **(a)** Assault and Assign only look like Assist. Hinder is the antonym of Assist.
+11. **(c)** A desire is a stronger wish.
+12. **(a)** A blunder is a serious, careless error.
+13. **(a)** The same strength gives a synonym pair, not an intensity pair. So Fault is wrong for an intensity question. A change of the relationship from synonym to intensity changes the answer.
 
 ## Practice
 

@@ -21,6 +21,8 @@ Layered paper-cut craft illustration: shapes cut from thick matte coloured card,
 | `cues-3.png` | `p_cues-3.txt` | 3×3 | sample space, event, union, intersection, complement, empty set, disjoint, Venn diagram, region |
 | `cues-4.png` | `p_cues-4.txt` | 3×3 | alias, mutable, namespace, local scope, name resolution, first-class object, nested function, closure; cell 9 blank |
 | `cues-5.png` | `p_cues-5.txt` | single | path cost, a clearer redo of `cues-1.png` cell 1 |
+| `cues-6.png` | `p_cues-6.txt` | 3×3 | remake: best-first, uniform-cost, greedy best-first, limit above / reaches the goal, branching factor, sound-alike and relation distractors, subset |
+| `cues-7.png` | `p_cues-7.txt` | 3×3 | remake: probability, regions of two / three shapes, list made in each call, one shared list, order of growth; cell 7 unused, 8–9 blank |
 | `teach-A.png` | `p_teach-A.txt` | 2×2 | uninformed fork, informed signposts, analogy arches, same strength or higher degree |
 | `teach-B.png` | `p_teach-B.txt` | 2×2 | token inside three shapes, workshop with two robots, robot fills its own basket, frontier grid |
 | `cover.png` | `p_cover.txt` | portrait | overlapping rectangle, triangle and ellipse, branching tree, sorted token boxes; top 42 percent blank |
