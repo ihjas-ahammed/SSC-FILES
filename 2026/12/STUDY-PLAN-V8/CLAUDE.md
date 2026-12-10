@@ -205,3 +205,36 @@
 - New GPT Image assets via `codex exec`: cover, 2 layout references, 1 2×2 sheet (`fig-sheet-U`), 1 3×3 cue sheet (`fig-cues-N3`); all panels checked. Other figures reuse Day 2 sheets in place. New design: pine green, amber and slate blue, Libertinus Serif and Inter. Builder gained Markdown tables and a "—" map rank.
 - `day3_textbook.pdf` 26 pages, `day3_textbook_adapt.pdf` 13 pages. Builder checks pass: each paper question printed once, practice counts, 9 bookmarks, no missing characters, no overfull boxes. Thumbnails of every page checked in both editions; pages 6, 8 and 11 checked at print size and two label collisions fixed.
 - Gaps: not every page read line by line at print size. The single-column edition ends with a short last page (the end of the final reading). Python deps were in a scratch venv outside the repo. Not committed.
+
+### 2026-12-10: Week 1, Day 3 special (Rietveld and Williamson–Hall) built
+- User request: a special Day 3 textbook with only two topics, Rietveld refinement and Williamson–Hall analysis for XRD. Built in `week1/day_3-special/` (10 files plus `textbook-designs/` with 16 files). The regular Day 3 and the Day 4 plan are unchanged.
+- No PYQ covers either topic (searched all `pyq/phy` HTML and `phy/*/module1.md`), and the local textbooks do not cover them. Each reading has 2 original model questions (essay and problem) and 8 practice items (4 per question, the Nanoscience rule): 4 model questions and 16 practice items in all. Background follows Kulkarni §§7.5.1–7.5.7; method sources are listed in `task.md` but were not opened. Syllabus link: Nanoscience Module IV units 20–21.
+- Readings include full derivations: Gaussian $C_0=4\ln2$, least-squares scale factor and normal equations, $\chi^2=(R_{wp}/R_{\rm exp})^2$, weight fractions $W_p=s_p(ZMV)_p/\sum s_i(ZMV)_i$, Scherrer from the $m\pm1$ planes argument, $\beta_\varepsilon=4\varepsilon\tan\theta$, the W–H equation and the least-squares line. All worked examples, model answers and practice answers were checked in Python and recorded in `index.md` only.
+- GPT Image via parallel `codex exec`: cover, 2 layout references, 2 2×2 sheets, 2 3×3 cue sheets (18 cue pictures); all panels checked. Ten exact figures drawn in pgfplots/TikZ (`plots.py`), including the Rietveld plot and the W–H plot. Design: burgundy, sand and teal with XCharter and Archivo.
+- `day_3-special_textbook.pdf` 19 pages (828,019 bytes), `day_3-special_textbook_adapt.pdf` 11 pages (795,238 bytes), each with 3 bookmarks and each model question printed once; no overfull boxes or missing characters. All pages were checked on contact sheets, with the W–H page at print size; label overlaps, a split worked example and a one-item spillover page were fixed.
+- Gaps: pages were not read line by line at print size. The method papers were not opened. Not committed.
+
+### 2026-12-10: Read-only review
+- Read this file (215 lines) and the root `CLAUDE.md` (18 lines). `week1/` has no `CLAUDE.md` of its own. No files besides this log were changed and no builds or tests ran.
+
+### 2026-12-10: Week 1 study game (Days 2–3) hosted at /phy/week1
+- Built a gamify-duo study game from `week1/day2/readings.md` and `week1/day3/readings.md` (the regular Day 3, not `day_3-special`) in `week1/game/`: `make_content.py` (source of truth) → `content.json` → `index.html` (159,286 bytes). 8 units, 149 concepts, and a 33-question exam bank (24 short, 7 paragraph, 2 essay), one entry per merged PYQ group in the Day 2 and Day 3 indexes. The bank texts were extracted from the local PYQ HTML. Saved-progress key `fyugPhyWeek1Quest.v1`: never change it or any concept id.
+- Numerical answers were recomputed in Python against the readings. `validate.js` PASS with 0 warnings, and `smoke_test.py` PASS (Playwright in a scratch venv outside the repo). Light and dark screenshots of the path, lesson result and exam map were checked.
+- `../deploy-december.sh` now stages `STUDY-PLAN-V8/week1/game/index.html` as `/phy/week1/`. Deployed to `flow-research-26`. https://flow-research-26.web.app/phy/week1/ returns 200 and is byte-identical to the build, and the other four site paths still return 200. The script's earlier uncommitted Miles changes were kept.
+- Gaps: the game's questions have not been reviewed by the user. Day 4 and the Day 3 special are not in the game. Not committed.
+
+### 2026-12-10: Week 1 game: theory reader, derivations and matching
+- User request: put the adapt-edition theory, with its images, in the game, opened by tapping a unit title; add duofy-style match the following and step-by-step derivation modes; update the skill.
+- New `week1/game/make_theory.py` cuts the 16 readings of `day2_textbook_adapt.pdf` and `day3_textbook_adapt.pdf` column by column, from each bookmark to the next. It writes 61 WebP slices (6,181 KB) to `game/theory/` and a manifest, `game/theory.json`. Contact sheets of the reading boundaries were checked.
+- `make_content.py` maps the readings to the 8 units. It adds 20 step-by-step derivations, 19 of which are also offered as "Put in order", and 15 match sets, all written from the readings. Concept ids and the key are unchanged. `validate.js` passed with 0 warnings, and `smoke_test.py` passed in light and dark: theory opens and its images load, a derivation with one wrong pick, put in order, and match. The screenshots were checked.
+- `../deploy-december.sh` now also copies `game/theory/`. The site was deployed to flow-research-26. `/phy/week1/` and two of the images are byte-identical to the build. All 12 Unit 8 images load on the live site, and the other four paths return 200.
+- Skill (special-ai-skills `5a6abeb`): engine, build, validator, smoke test, content guide, research row R18 and the starter example. The full self-check passed, and the installed copy is synced.
+- Gaps: the derivation and match content has not been reviewed by the user. Nothing is committed in SSC-FILES.
+
+### 2026-12-10: Week 1 game images moved to GitHub raw and committed
+- User request: save to GitHub, load the images from raw GitHub, commit and publish, keep the site small, and optimise the images.
+- `game/make_theory.py` now renders at 2.4x and WebP quality 55: still 61 slices, 3,843 KB (was 6,181 KB). Palette quantisation was tried and rejected because it greyed out the coloured figures. `make_content.py` sets `config.imgBase` to the raw.githubusercontent.com folder of `game/`, so the page loads every image from GitHub.
+- `../deploy-december.sh` no longer copies `game/theory/`, and the live `/phy/week1/theory/` paths now return 404. Committed `game/` (67 files) and the deploy script as `e710cdbb` and pushed to `origin/main`. Raw GitHub serves the images as `image/webp`, and a sample matched the local file byte for byte.
+- `validate.js` passed and `smoke_test.py` passed. Deployed to flow-research-26: the live page is byte-identical to the build. All 61 images load in all 8 units' theory pages with no page errors, and the other four paths return 200.
+- Skill (special-ai-skills `7339d03`): `config.imgBase` in build.py, the image settings in the content guide, and a smoke test that waits for remote images before the screenshot. The self-check passed, and the installed copy is synced.
+- Not committed: the GATE-V1 week 2 edits and `week1/day_3-special/`, which this run did not touch.
