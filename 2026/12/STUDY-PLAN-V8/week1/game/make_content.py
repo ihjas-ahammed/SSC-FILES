@@ -555,15 +555,14 @@ c("n22", "n", "⁷Li", "⁷Li = 7.016004 u, ⁶Li = 6.015125 u, n = 1.008665 u. 
   ["7.25", "7.253"], ["5.61", "0.0078", "39.2"], "6.015125 + 1.008665 − 7.016004, then × 931.5.",
   "Δm = 6.015125 + 1.008665 − 7.016004 = 0.007786 u = 7.253 MeV = 7.253 × 1.602×10⁻¹³ = 1.162×10⁻¹² J.", "P7", n=[7.2, 7.3], k="Li-7 S_n")
 
-# ── Theory: the adapt-edition readings, cut into column images by make_theory.py
+# ── Theory: the Day 2 and Day 3 readings as HTML (make_theory_html.py, from readings.md, the
+#    textbooks' source); MathJax typesets the math in the game. Figures are in fig/.
 THEORY = {"w": ["d2r1"], "b": ["d2r2"], "x": ["d3r1", "d3r2"], "m": ["d2r3", "d2r4"],
           "f": ["d3r3", "d3r4"], "s": ["d2r5", "d2r6"], "e": ["d3r5", "d3r6"],
           "n": ["d2r7", "d2r8", "d3r7", "d3r8"]}
-RD = {r["id"]: r for r in json.load(open(os.path.join(HERE, "theory.json"), encoding="utf-8"))}
+RD = {r["id"]: r for r in json.load(open(os.path.join(HERE, "theory_html.json"), encoding="utf-8"))}
 for u in units:
-    u["theory"] = [{"t": RD[i]["t"], "sub": RD[i]["day"],
-                    "img": [{"src": m["src"], "w": m["w"], "h": m["h"]} for m in RD[i]["img"]]}
-                   for i in THEORY[u["k"]]]
+    u["theory"] = [{"t": RD[i]["t"], "sub": RD[i]["day"], "html": RD[i]["html"]} for i in THEORY[u["k"]]]
 
 # ── Step-by-step derivations (also used by "Put in order"). Lines follow the readings.
 D = []
