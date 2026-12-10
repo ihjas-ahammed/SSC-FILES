@@ -238,3 +238,12 @@
 - `validate.js` passed and `smoke_test.py` passed. Deployed to flow-research-26: the live page is byte-identical to the build. All 61 images load in all 8 units' theory pages with no page errors, and the other four paths return 200.
 - Skill (special-ai-skills `7339d03`): `config.imgBase` in build.py, the image settings in the content guide, and a smoke test that waits for remote images before the screenshot. The self-check passed, and the installed copy is synced.
 - Not committed: the GATE-V1 week 2 edits and `week1/day_3-special/`, which this run did not touch.
+
+### 2026-12-10: Week 1 game theory rebuilt as HTML with MathJax
+- User request: build the theory from the TeX source instead of PDF images, as HTML with MathJax that works in light and dark themes.
+- The `.tex` files are temporary build files. The source is each day's `readings.md` (Markdown with TeX). New `game/make_theory_html.py` imports each day's `build_textbooks.py`, so it reads the questions, figure panels, labels and circuitikz drawings exactly as the PDF builder does. Output: `theory_html.json` (16 readings, 127 KB of HTML) and `game/fig/` (95 WebP panels, 11 SVG circuits, 679 KB). The PDF slices were 3.8 MB.
+- Game engine (skill): readings appear on themed cards, and MathJax 4 is loaded when the reader first opens. Long equations wrap at full size. Labels sit over the pictures as HTML. Circuits invert in dark mode. The reader's `.eq` class clashed with the exam map's `.eq` class and shrank equations to 0–47%; every reading class now uses an `r-` prefix. Two more fixes: label math is wrapped in braces so it does not wrap, and side circuits were full width until a CSS rule was fixed.
+- Checks: `validate.js` PASS (0 warnings) and `smoke_test.py` PASS, now including a MathJax check. 75 display equations rendered with 0 MathJax errors and no text overflow at 390 px. Light and dark screenshots were checked.
+- Committed as `df56e90f` and pushed; deployed to flow-research-26. The live page is byte-identical to the build. All figures in all 8 units load from GitHub raw (SVG as `image/svg+xml`, WebP as `image/webp`) and no label wraps. The other four paths return 200.
+- Skill: special-ai-skills `c6b6212`. Self-check PASS, installed copy synced.
+- Left in place: the old PDF-slice files (`game/theory/`, `theory.json`, `make_theory.py`), now unused. They were not deleted because removing them needs approval on the computer, and the user was on the phone.
