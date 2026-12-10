@@ -100,6 +100,7 @@ cat > "$TMP/firebase.json" <<'JSON'
   "ignore": ["firebase.json", "**/.*"],
   "headers": [
     { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "**/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/miles/**/*.@(js|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
   ] } }
 JSON
