@@ -10,6 +10,12 @@
 # The V2 page reaches the PDFs with ../STUDY-PLAN-GATE-V1/..., so the layout is kept.
 #   /study-plan-gate-v3/                      STUDY-PLAN-GATE-V3/index.html + pyq/ (question images)
 #   /week2-day1/                              week2/DAY1/prototype/day1.html (build it with make_day1.py)
+#   /phy/week1/                               STUDY-PLAN-V8/week1/game/index.html (Week 1 Days 2-3 study game;
+#                                             build with game/make_theory.py, game/make_content.py and
+#                                             gamify-duo build.py). Its theory images load from GitHub raw
+#                                             (main), so push game/theory/ before deploying.
+#   /miles/                                   the Miles web app: build/web of the miles repo
+#                                             (build it there with tool/build_web.sh, base href /miles/)
 # V3 loads its PDFs from GitHub raw (main), so push STUDY-PLAN-GATE-V3 before deploying.
 #
 # Usage:  ./deploy-december.sh            stage and deploy
@@ -37,6 +43,8 @@ V3="$HERE/STUDY-PLAN-GATE-V3"
 DAY1="$HERE/week2/DAY1/prototype/day1.html"
 [ -f "$DAY1" ] || DAY1="$PREV/week2/DAY1/prototype/day1.html"
 
+PHY_W1="$HERE/STUDY-PLAN-V8/week1/game/index.html"
+
 PREPARE_DIR=""
 if [ "${1:-}" = "--prepare" ]; then
   PREPARE_DIR="${2:?--prepare needs a directory}"
@@ -62,6 +70,18 @@ rm -f "$PUB/study-plan-gate-v3/pyq/index.json"
 mkdir -p "$PUB/week2-day1"
 cp "$DAY1" "$PUB/week2-day1/index.html"
 
+# CU-FYUGP Physics Week 1 study game (one HTML file; its theory images come from GitHub raw).
+[ -f "$PHY_W1" ] || { echo "missing $PHY_W1 (build it in STUDY-PLAN-V8/week1/game)" >&2; exit 1; }
+mkdir -p "$PUB/phy/week1"
+cp "$PHY_W1" "$PUB/phy/week1/index.html"
+
+# Miles web app (Flutter). Built in the miles repo with base href /miles/;
+# sign-in is required, so hosting it here exposes no data.
+MILES_WEB="${MILES_WEB:-$HOME/Documents/GitHub/miles/build/web}"
+[ -f "$MILES_WEB/index.html" ] || { echo "missing $MILES_WEB (run tool/build_web.sh in the miles repo)" >&2; exit 1; }
+grep -q '<base href="/miles/"' "$MILES_WEB/index.html" || { echo "$MILES_WEB was not built with --base-href /miles/" >&2; exit 1; }
+cp -r "$MILES_WEB" "$PUB/miles"
+
 # Copy every V1 file the page links to, keeping its folder layout.
 # The links are percent-encoded (e.g. "calculus%20and%20optimization"), so decode them.
 COUNT=0
@@ -79,7 +99,8 @@ cat > "$TMP/firebase.json" <<'JSON'
 { "hosting": { "public": "public",
   "ignore": ["firebase.json", "**/.*"],
   "headers": [
-    { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/miles/**/*.@(js|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
   ] } }
 JSON
 echo '{ "projects": { "default": "flow-research-26" } }' > "$TMP/.firebaserc"
@@ -107,3 +128,5 @@ echo ""
 echo "Study plan GATE V2: https://$PROJECT.web.app/study-plan-gate-v2/"
 echo "Study plan GATE V3: https://$PROJECT.web.app/study-plan-gate-v3/"
 echo "Week 2 Day 1:       https://$PROJECT.web.app/week2-day1/"
+echo "Physics Week 1:     https://$PROJECT.web.app/phy/week1/"
+echo "Miles (web app):    https://$PROJECT.web.app/miles/"
