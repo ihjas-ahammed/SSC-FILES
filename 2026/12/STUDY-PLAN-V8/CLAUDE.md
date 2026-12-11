@@ -247,3 +247,93 @@
 - Committed as `df56e90f` and pushed; deployed to flow-research-26. The live page is byte-identical to the build. All figures in all 8 units load from GitHub raw (SVG as `image/svg+xml`, WebP as `image/webp`) and no label wraps. The other four paths return 200.
 - Skill: special-ai-skills `c6b6212`. Self-check PASS, installed copy synced.
 - Left in place: the old PDF-slice files (`game/theory/`, `theory.json`, `make_theory.py`), now unused. They were not deleted because removing them needs approval on the computer, and the user was on the phone.
+
+### 2026-12-10: Read-only review
+- Read this file (249 lines) and the root `CLAUDE.md` (18 lines). `week1/` has no `CLAUDE.md` of its own. Only this log entry was added. No builds or tests ran.
+
+### 2026-12-10: Week 1 Nuclear Module 1 special book built
+- User request: build `nuclear_module1.pdf` in `week1/` by the day-textbook rules, "special". Taken to mean the whole of Nuclear and Particle Physics Module 1 (syllabus Units 1–7) in one book, so the two-headings-per-day limit is not applied. Outputs: `week1/nuclear_module1.pdf` (single column, 62 pages, 1,655,852 bytes) and `week1/nuclear_module1_adapt.pdf` (two columns, 29 pages, 1,602,730 bytes). Sources are in `week1/nuclear_module1/` (36 files, including `textbook-designs/`).
+- All **88** mapped PYQs from 23 papers, merged into **39** groups across 17 readings, and **39** practice items (one per group). Readings 4–7 reuse the Day 2/Day 3 Nuclear text. Every derivation is written out (closest approach, $e^2/4\pi\varepsilon_0$, density, parity $P=\pm1$, exchange symmetry and Pauli, $\mu=(q/2m)\ell$, quadrupole expansion, saturation, Yukawa range, charged-sphere $\tfrac35$ and $Z(Z-1)$, asymmetry form, SEMF, mirror-nucleus mass difference, $Z_0$, oscillator capacity, $\vec\ell\cdot\vec s$ splitting).
+- Every PYQ, practice and worked-example number was recomputed in Python. Answer checks are only in `nuclear_module1/index.md`. Textbook and QP problems found and noted there: the book's Ca-40 example has a pairing-sign slip (343.59 against the correct 347.9 MeV); the packing-fraction zero at 16 uses the old O scale; Eq. 2.11 needs $M_H$; $a_p$ is given as both 33.5 and 34; the D 11689 Q.13 ¹⁵N mass is a misprint; D 52341 Q.18 prints ²³¹Au. One practice item was moved from ⁵⁶Fe to ⁶²Ni because ⁵⁶Fe is part of D 51329 Q.14.
+- GPT Image through parallel `codex exec`: cover, 2 layout references, 5 2×2 sheets and 5 3×3 cue sheets, all checked cell by cell. Panel E3 (a proton–neutron pair) and D3 are unused. Two Day 2 sheets (N1, Q) are reused. 20 exact TikZ/pgfplots figures are in `plots.py`, including the spin–orbit level scheme, whose closures are asserted against the magic numbers. The A = 64 mass parabolas use measured masses, because the book constants put ⁶⁴Cu below ⁶⁴Zn. Design: violet, copper and sea green, IBM Plex Serif/Sans. `definition-cues.pdf` has 7 pages.
+- Builder checks pass in both editions: 39 merged / 88 paper questions, each paper marker printed once, practice counts, 18 bookmarks, 0 overfull boxes, no missing characters, no blank pages. Contact sheets of every page were checked in both editions, with about a dozen pages checked at print size. Label overlaps, a duplicated figure and a one-item last page were fixed.
+- Gaps: not every page was read line by line at print size. Odd–odd spin rules (Nordheim) are left to the teacher because the textbook lacks them. The Larmor-frequency borderline questions are not included. Python deps were in a scratch venv outside the repo. Not committed.
+
+### 2026-12-10: GATE week 2 create-day rules merged; Nuclear Module 1 book rebuilt with them
+- User request: take the rules from the GATE create-day file (`../STUDY-PLAN-GATE-V1/dec/stage1/week2/task_createday.md`, updated 2026-12-10) into the FYUG rules and the book. Rewrote `week1/task_createday.md`: GATE-derived rules are marked *(from GATE week 2)*. Kept the FYUG practice counts, full derivations and the two-headings day size. Added: exam figures redrawn rather than cropped; expression boxes for stem data; worked examples as check questions with a Check answers block before Practice; example-first for abstract rules; first-use definitions; Just look boxes (≤ 6 lines); coloured bold by role; cue size 40–45 / 32–36 mm; one cue per form; a check question under every cue; the Codex image steps.
+- Applied to `week1/nuclear_module1/`:
+  - 135 check questions: one under each of 58 cues, plus 77 from the 26 examples. All 26 examples are now set-ups without solutions.
+  - 17 Check answers blocks.
+  - Six Just look boxes.
+  - Nine data stems in expression boxes (new `stems.py`, wording as printed). None of the 88 questions has a figure.
+  - New cue sheet `fig-cues-K6` (GPT Image via codex, all nine cells checked): even–even, odd-A and odd–odd nuclei, prolate, oblate, j = ℓ ± ½, even and odd parity.
+  - The pion example moved from 1.4 to 1.2 fm: 1.4 fm gave the N23 PYQ answer. Reading 14 practice 2 moved from A = 64 to A = 100, because a new check covers A = 64.
+- Builder:
+  - New checks: answers equal checks, every cue and example has a check, and no "Worked example" is printed.
+  - Bold is coloured by role.
+  - Two-column fixes for problems that were already there:
+    - Runs of wrapped cues had no break point and left half-empty pages.
+    - Display formulas opened with an empty line.
+    - Items 4–5 of the Reading 1 facts list were merged into item 3.
+- Rebuilt: `nuclear_module1.pdf` 68 pages (1,769,919 bytes) and `nuclear_module1_adapt.pdf` 36 pages (1,719,913 bytes).
+  - Builder checks pass in both editions: 39/88 questions, each paper marker once, 18 bookmarks.
+  - No overfull boxes and no near-empty pages.
+  - `definition-cues.pdf` regenerated.
+- Checks:
+  - Every numerical check answer was recomputed in Python; two answer lines were fixed so their arithmetic is exact.
+  - A PDF scan found no PYQ answer values.
+  - Contact sheets of all pages were checked in both editions, with about eight pages at print size.
+- Gaps: not read line by line at print size. The single-column edition leaves part-pages where runs of cues end a reading. Not committed.
+
+### 2026-12-11: Nuclear Module 1 book shows every question in full, dated by month and year
+- User request: replace question paper codes with year and month in small type, and drop "Also asked" in this book because it is full module notes. Added both rules to `week1/task_createday.md` (the month-and-year label for all books; print-in-full for special books only; day books still merge).
+- `week1/nuclear_module1/build_textbooks.py`: all 88 paper questions are printed as 83 numbered entries (identical wording once, with each date). The date comes from each paper's HTML title; code, question number and page stay in `index.md`. The cover and contents text no longer speak of merging; the reading subtitle no longer repeats the unit. Practice stays at 39.
+- Rebuilt `nuclear_module1.pdf` (68 pages) and `nuclear_module1_adapt.pdf` (35 pages). Builder checks pass (88 date labels, no "Also asked", 18 bookmarks) with no overfull boxes. Pages 3-6 and 3-4 were checked visually, not the whole book. Day 2 and Day 3 books were not rebuilt. Not committed.
+
+
+### 2026-12-11: Read-only review
+- Read this file (291 lines) and the root `CLAUDE.md` (18 lines). Only this log entry was added. No builds or tests ran.
+
+### 2026-12-11: Semester IV Physics syllabi & textbook cutouts (`./sem4-physics/`)
+- Created `./sem4-physics/` with 4 B.Sc. Physics Honours Semester IV course folders copied from `../../../SYLLABUS/SEM4/PHY/`:
+  - `electrodynamics i` (`ELECTRODYNAMICS_I.pdf`), `mechanics ii` (`PHY3CJ201_MECHANICS_-II.pdf`), `modern physics` (`MODERN_PHYSICS.pdf`), and `science communication` (`SCIENCE_COMMUNICATION.pdf`, Double Major VAC).
+  - Note: `01_ED2_Syllabus.pdf` (Sem V Electrodynamics II) and the 3 B.Sc. Applied Physics Honours duplicates (`ELECTRODYNAMICS I.pdf`, `MECHANICS -II.pdf`, `MODERN PHYSICS.pdf`) in `SYLLABUS/SEM4/PHY/` were excluded.
+- Copied available textbooks from `../../../TEXTBOOKS/` into each course's `books/` folder (`2` for Electrodynamics I, `6` for Mechanics II, `2` for Modern Physics, `0` for Science Communication).
+- Built and verified **12 textbook module PDFs** (4 modules × 3 courses with available textbooks):
+  - `electrodynamics i`: Griffiths Ch 1 (`42p`), Ch 2 (`48p`), Ch 5 (`42p`), and Murugeshan 10th Ed. Ch 6 (`6.6–6.8, 6.12–6.17`) + Ch 10 (`10.10–10.11`) (`26p`).
+  - `mechanics ii`: Hamill Ch 10 (`10.1–10.9`, `30p`), Ch 11 (`11.1–11.4`, `26p`), Ch 13 (`13.1–13.6`, `16p`), Ch 15 (`15.1–15.6`, `18p`) — scanned PDF, boundaries verified visually via rendered PNGs.
+  - `modern physics`: Krane 4th Ed. Ch 2 (`46p`), Ch 3 (`34p`), Ch 4 (`34p`), and Ch 6 (`30p`, corresponding to Indian Adaptation Ch 5 Rutherford–Bohr Model).
+- Verification passed **12/12**: positive page counts, in-range TOC bookmarks, `Textbook Cutout (Verified)` metadata, and first/last page rendering.
+- **Missing textbooks**: All 4 books for `science communication` (`LaTeX` Wikibooks, `LaTeX in 24 Hours` by Dilip Datta, `Effective Science Communication` by Illingworth & Allen, `Science Communication: A Practical Guide` MIT OCW) are missing from `TEXTBOOKS/`, so no module cutouts were built for it. Optional/practicals-only references also missing: *Electrodynamics Tutorials with Python Simulations* (Kouh & Kouh), Purcell, D C Pandey, H C Verma, Feynman Vol. 2, Morrison, Serway, and Harris.
+
+### 2026-12-11: Repo-wide textbook check for `sem4-physics`
+- Searched `../../../2024/`, `../../../2025/`, `../../../2026/`, and `../../../TEXTBOOKS/` for any missing `science communication` books (`LaTeX` Wikibooks, `LaTeX in 24 Hours` by Dilip Datta, `Effective Science Communication` by Illingworth & Allen, MIT OCW `Science Communication`) and optional Physics references (`Kouh`, `Purcell`, `Pandey`, `Verma`, `Feynman Vol. 2`, `Morrison`, `Serway`, `Harris`). None of these are in the repository.
+- Confirmed `../../../2025/03/fy4-textbook-cutouts/` also only contains cutouts for the 3 Core in Major courses (`PHY4CJ203_Electrodynamics-I`, `PHY4CJ204_Mechanics-II`, `PHY4CJ205_Modern-Physics`).
+
+### 2026-12-11: Removed `science communication` from `sem4-physics/`
+- User confirmed only `electrodynamics i`, `mechanics ii`, and `modern physics` are needed. Removed `./sem4-physics/science communication/`; `./sem4-physics/` now holds the 3 Core in Major courses and all 12 verified textbook module cutouts.
+
+### 2026-12-11: Semester IV Physics PYQs copied & converted (`./pyq-4/`)
+- Copied **18** verified PYQ PDFs from `../../../PYQ/Physics/` into `./pyq-4/` across the 3 courses (`6` each in `electrodynamics i`, `mechanics ii`, `modern physics`) along with `conversion.md`.
+- Converted all **18** papers to printable A4 HTML following `./pyq-4/conversion.md` (exact `.paper-page` pagination, MathJax v3 `tex-svg.js`, offline-safe HTML/Unicode math, verbatim transcription of the 2 scanned `PHY4B04` papers via rendered PNGs, and inline `<svg>` for `PHY2B02 Mechanics II Nov 2022.html` Q.16).
+- Verified **18/18** exact page-count parity via headless Chromium (`--print-to-pdf` with `--virtual-time-budget=3000`), then deleted all **18** source PDFs:
+  - Storage reduced from **5,280,517 bytes (5.04 MB)** to **185,153 bytes (180.8 KB)** (**96.5% saved**).
+
+### 2026-12-11: Semester IV Module-1-to-PYQ Curriculum Mapping (`./phy-4/`)
+- Created `module1.md` for all 3 Semester IV Physics courses in `./phy-4/` following the `./phy/` methodology (zero future-module leakage from Modules 2–4, explicit borderline scoping, connected unexamined Module 1 topics, and 1-to-1 summary-to-detail parity):
+  - `./phy-4/electrodynamics i/module1.md`: **15** Module 1 (`Griffiths Ch. 1 §§1.1–1.4`) entries across 6 `./pyq-4/electrodynamics i/*.html` papers (`15 == 15` parity verified; `1` `file://` link verified).
+  - `./phy-4/mechanics ii/module1.md`: **25** Module 1 (`Hamill Ch. 10 §§10.1–10.9`) entries across 6 `./pyq-4/mechanics ii/*.html` papers (`25 == 25` parity verified; `1` `file://` link verified).
+  - `./phy-4/modern physics/module1.md`: **20** Module 1 (`Krane Ch. 2 §§2.1–2.9`) entries across 6 `./pyq-4/modern physics/*.html` papers (`20 == 20` parity verified; `1` `file://` link verified).
+- Remaining modules (`module2.md`–`module4.md` for Semester IV) not requested/generated.
+
+### 2026-12-11: Read-only review
+- Read this file (327 lines) and the root `CLAUDE.md` (18 lines). Only this log entry was added. No builds or tests ran.
+
+### 2026-12-11: Semester IV Week 1, Day 1 textbooks (`phy-study-4/week1/day1/`)
+- User request: Day 1 textbooks for the three Semester IV courses, "just like ./week1", with only the first section of each module, and a copy of the Sem VI `task_createday.md`. Taken to mean section 1 of 5 of Module 1 per course: Electrodynamics I Unit 1 (Griffiths §§1.1.1–1.1.4), Mechanics II Units 1–2 (Hamill §§10.1–10.3, equal areas from §10.9), Modern Physics Units 1–2 (Krane §§2.1–2.2).
+- Added `phy-study-4/week1/task_createday.md` (adapted Sem VI rules: courses, map and paper paths, 1 practice per merged question, original "Model question" for a heading with no PYQ, prerequisite courses) and `phy-study-4/week1/dayindex.md`.
+- Day folder: `index.md`, `readings.md`, `models.py`, `figlabels.py`, `plots.py`, `build_textbooks.py`, `task.md`, both PDFs and `textbook-designs/` (21 files). Six readings, two per course: **13 merged questions** from **20 paper questions** in 9 local HTML papers plus **2 model questions** (Electrodynamics Unit 1 has one PYQ). Inertial-frame and Galilean questions from old PHY2B02 Mechanics papers are placed under Modern Physics. 13 practice items, 79 check questions with answers, full derivations (component dot/cross, BAC–CAB by components, central-force PE, $d\mathbf l/dt=0$, plane motion, polar acceleration, $l^2=-mr_0^3f(r_0)$, equal areas, $T^2\propto r^3$, Galilean transformation, both river times, M–M fringe shift).
+- GPT Image via parallel `codex exec`: 3 2×2 sheets, 4 3×3 cue sheets, cover, 2 layout references; every cell checked. 17 exact TikZ figures in `plots.py`. Design: cobalt, coral, ochre, graphite and ivory; Cochineal and Montserrat.
+- `day1_textbook.pdf` 32 pages (1,113,197 bytes), `day1_textbook_adapt.pdf` 19 pages (1,088,811 bytes). Builder checks pass in both: 13 merged / 20 paper questions, 20 month-year labels, 2 model labels, no paper codes, 7 bookmarks, no overfull boxes, no missing characters. Every practice and check number recomputed in Python; 52 local Markdown links resolve.
+- Checked: contact sheets of every single-column page; about eight pages of both editions at print size (fixed a missing label set, nested math in a Just look box, duplicated "Watch out" headings, the question-date order, crowded parallelepiped and ellipse labels, an unreadable wind triangle).
+- Gaps: two-column pages beyond those eight not checked at print size; the single-column edition has part-empty pages where readings end. C 43200 Q.16 keeps the paper's garbled wording (noted in the index). Python deps in a scratch venv outside the repo. Not committed.

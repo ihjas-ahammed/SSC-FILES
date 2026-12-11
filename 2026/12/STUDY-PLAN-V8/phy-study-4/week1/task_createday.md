@@ -1,0 +1,118 @@
+# Create a daily FYUG Physics textbook (Semester IV)
+
+Copied from the Semester VI rules (`../../week1/task_createday.md`, 2026-12-11) and adapted for the three Semester IV Core in Major courses. Start with the [study-index workflow](dayindex.md), the [Module 1 maps](../../phy-4/), and earlier day indexes. Keep the readings and source map together in the day folder.
+
+The rules marked *(from GATE week 2)* were taken from `../../../STUDY-PLAN-GATE-V1/dec/stage1/week2/task_createday.md` on 2026-12-10 and adapted for physics. Where the two files disagree, this file wins: practice counts, full derivations and the two-headings day size stay as written here.
+
+## Schedule the questions in rounds
+
+- Start with the three Module 1 maps: [Electrodynamics I](../../phy-4/electrodynamics%20i/module1.md), [Mechanics II](../../phy-4/mechanics%20ii/module1.md) and [Modern Physics](../../phy-4/modern%20physics/module1.md). Bring in later modules when their maps are ready.
+- The local papers are the printable HTML files in [`pyq-4/`](../../pyq-4/). Older CBCSS papers filed under one course sometimes ask a question that belongs to another FYUGP course (for example, inertial frames and the Galilean transformation in the PHY2B02 Mechanics II papers belong to Modern Physics Unit 1). Search all three folders, not only the course's own, and list such a question under the course that teaches it.
+- When the day already has an approved question list, use every indexed question. When selecting a new set, consider the next eligible entries and group them by a genuine link in reasoning, topic, or prerequisite depth.
+- Check earlier day indexes using paper code, exam session, question-paper ID, and question number. Include the admission scheme where needed. Skip duplicates and note any skip that affects the set.
+- Plan only the requested day. In `dayN/index.md`, record the selection rationale, exact PYQ location, concept sections, PDF and printed pages, and exercise numbers. List exact paths and page ranges in `dayN/task.md`.
+
+## Day size: two headings per course
+
+Long days were too much to study.
+
+- A day has exactly **two headings (readings) per course**: Electrodynamics I, Mechanics II and Modern Physics.
+- Split each course's Module 1 teaching hours into five sections along syllabus unit edges, and divide the section into headings. Give the day the first two.
+- Note the remaining headings in the next day's folder (`day<N+1>/carried.md`, with their questions, answer checks and any written text). The next day takes them first. Do not build the next day until asked.
+- Include a question when it needs that section and nothing later. Earlier sections may be prerequisites, but skip questions that need only earlier sections.
+- Merge similar questions: print one in full and list the others under it. Count practice per merged question: 1 for each course (all three are majors).
+- When a heading has no past-paper question (for example, Electrodynamics I Unit 1 has only one), write a short original **model question** in exam style for it, print it with the label "Model question" in place of the month and year, and count it as a merged question for practice. Keep its answer check in the index. Never pass a textbook problem off as a past-paper question.
+- A "special" book may cover a whole module when the user asks. It is full module notes, not a question-based book: print **every** question in full, with no "Also asked" list. Where two papers use identical wording, print it once with both month-and-year labels. Practice counts still follow the merged groups. Every other rule applies.
+
+## Exact figures and two-column layout
+
+Draw every circuit, block diagram, vector diagram, orbit, frame diagram and apparatus beam diagram with standard symbols (TikZ, see `day1/plots.py`), copying the textbook's figure, so a student can reproduce it in the exam. Never use rendered or 3D pictures for a figure the student may have to draw.
+
+In the two-column edition, wrap text beside and under pictures, set it ragged-right, and keep inline formulas whole.
+
+## Never follow make-review
+
+This workflow never follows a make-review workflow or its notes. A day's `review.md` holds notes for the review booklet; use it only when the user asks to rebuild that day's textbook from it. Do not copy review guidance, flagged problems, or worked PYQ solutions into the day's readings, index, or this file.
+
+## Prepare the readings
+
+1. Open the local university paper under `pyq-4/` and transcribe the entire question, including all subparts, options, equations, units, and figures. *(From GATE week 2.)* Redraw every figure inside the question in the day's design (TikZ or another exact vector redraw, in the day's palette and fonts, with typeset labels). Never print a crop of an exam paper or a textbook page in either student PDF. Compare the redraw with the rendered original (every shape, label position, value, axis, tick and count) before using it, keep the original crop only as a check file, and verify the answer privately for the index.
+2. *(From GATE week 2.)* Put the displayed data of an exam stem (given masses, constants, formulas to be shown, lists of values) in a formatted **expression box** inside the question panel, one item per line and aligned. Keep the sentence wording as printed; do not run the data into the sentence.
+3. Read the relevant textbook and supporting pages individually. Extract text by page, read scanned pages (the Hamill cutout) from rendered images, and compare ambiguous symbols, wording, or formatting against the rendered source. Check a related exercise set for each topic. Where the supplied text lacks suitable exercises, use a short original practice set and identify that choice in the index.
+4. Write self-contained Markdown notes in the day folder. Use topic headings, keep the relevant textbook wording in selected excerpts, and integrate supporting explanations in reading order, use ASD-STE100 style without calling it out in the reading, and convert scanned text paragraph by paragraph without losing relevant information. Repair the line breaks and equations, use LaTeX delimiters for math, and preserve code as code. Keep book names, source page numbers, and exercise identifiers in the index or source map, outside the reading notes. Use figures that teach a specific concept.
+5. Label each past-paper question with the **month and year** of its exam (for example "April 2022"), never the paper code, question number or page. Set the label in small muted type at the end of the question, so the question itself stands out. Keep paper codes, question numbers and pages in the index.
+6. Present each reading as **Previous-year question**, **Reading**, **Check answers** and **Practice**. Keep the PYQ worked solution and answer key outside both student PDFs.
+7. *(From GATE week 2.)* **Turn worked examples into check questions.** Do not print a solved worked example. Keep its setup (data and figure) and split the solution into small objective **check questions**, one step per question: four options or a one-word / one-number answer. Collect the answers, each with one or two lines of reason, in the **Check answers** block at the end of the Reading, just before Practice. A figure that shows the solution goes with the answers; the setup figure stays with the questions. Use different values from the PYQs so no check answers a past paper.
+8. *(From GATE week 2.)* **Lead with an example when a rule is abstract.** If a rule reads as a slogan ("a central force exerts no torque", "the ether was not detected"), show one small concrete case first, then state the rule in one sentence that names what the case showed.
+9. *(From GATE week 2.)* **Define every term the moment it is first used**, including everyday-sounding terms a method depends on (projection, determinant, torque, focus, period, frame, fringe). Give a one-line definition and a one-line numeric example.
+10. *(From GATE week 2.)* **Put short derivations in "Just look" boxes.** When a formula comes from a short expansion (a squared bracket, a determinant, a binomial approximation, the area of a thin triangle), show the steps in a small **Just look** box next to the formula: aligned displayed lines, one step per line, a three-to-five-word reason at the right of each line, six lines or fewer. Longer derivations stay in the text as full displayed algebra (see "Teach from scratch").
+11. Number the practice problems consecutively within each reading, starting at 1. Use a numbered list in the Markdown and preserve the numbering in both PDFs. Give each practice problem its own setup and all the information it needs. Put any shared reference table before the problems that use it. Check that the reading teaches every idea each problem needs.
+12. Check each course's prerequisites before drafting and teach the ones that day's questions use, where they are first used, citing the local source in the source map: +2 vectors, trigonometry and calculus for Electrodynamics I; Mechanics I (Newton's laws, angular momentum and torque, polar coordinates, potential energy) for Mechanics II; Newtonian mechanics, waves and interference for Modern Physics.
+13. *(From GATE week 2.)* Use colour and weight to guide the eye. Bold each defined term and the key words of a rule, test or step, and colour the bold words: one colour for defined terms, one for methods and results, one for checks and common mistakes. Keep the body text dark, and make sure each emphasis still reads in grayscale.
+
+## Illustrate the bolded definitions
+
+After drafting the notes, list every bolded term with a definition in the readings. Include bolded synonyms. Use bolded exam instructions and step names as ordinary text emphasis.
+
+1. Create a set of 3×3 image sheets in reading order, with one cell per term. Give every cell a pictorial representation that shows the meaning through objects, diagrams, or visual relationships. A text-only example, equation, or symbol rendered into an image file does not satisfy this step. Use precise drawn diagrams for notation, counts, or geometry that require exact placement. Leave unused cells blank on the final sheet.
+2. Leave clear gutters. Review every populated cell before saving the sheets; count balls, arrows and parts. If a cell relies on words or notation to explain the term, redraw it as a concrete visual example before cropping. Keep the crop with the definition in the Markdown and display it on the left side of that definition in both PDF editions.
+3. *(From GATE week 2.)* Show each cue at the size of a teaching figure, never as a thumbnail: about 40–45 mm wide in the single-column edition and 32–36 mm wide in the two-column edition. Use bold, saturated objects with few details so the picture reads at that size.
+4. *(From GATE week 2.)* **One cue per form.** When a concept has more than one form or case, give each form its own cue and its own short definition line. Examples: scalar and vector triple product; inertial and non-inertial frame; source point and field point.
+5. *(From GATE week 2.)* **Give every cue a check question.** Put one small objective check question directly under each definition, in the same block as its cue, so the student uses the term at once. Number the checks through the reading; their answers go in the **Check answers** block before Practice.
+6. Match the bolded term list against the crops. Render both editions and check that each cue is readable at print size and stays on the same page and in the same column as its definition. Adjust the layout around the cues to prevent short spillover pages.
+
+## Figures are GPT Image sheets with typeset labels
+
+Hand-coded SVG/matplotlib figures look like code and were rejected. Teaching figures such as physical scenes come from GPT Image 2×2 sheets. Circuits, vector diagrams, orbits, frames, apparatus beam diagrams and any graph or diagram a student must draw in the exam are the exception: draw them exactly in TikZ/pgfplots.
+
+1. Batch the figures into 2×2 sheets, four per sheet, grouped by reading. Ask for premium 3D clay-render, studio-lit physical-object scenes with no frames, wide gutters, and **no text, letters, numerals or labels**.
+2. Describe each picture's geometry exactly: which curve is steeper, which way each arrow points, what is open or closed, how many balls of each colour. Look at every panel before use. Regenerate in a fix-up sheet when a panel is wrong. Do not fix errors by editing the picture.
+3. Never let the image model write labels or equations. Put every label and formula in `figlabels.py` as LaTeX, positioned by x/y fractions of the inset-cropped panel. The builder overlays them with TikZ. Check coordinates against a 0.1-step grid preview of each panel.
+4. Turn every paragraph that defines a bolded term into a one-line `@ cue name | paragraph`, followed by its `@ check | question` line, and map the cue to a cell of a 3×3 definition-cue sheet in `figlabels.PANELS`. Map each `@ cue`, `@ example`, and `@ wide` name to a sheet panel or an exact drawing. Reuse a panel for a repeated concept with a different label set.
+5. *(From GATE week 2.)* Use the content of a relevant book figure, never its cut: redraw it in the day's design (exact vector redraw for anything with values, or a GPT Image panel for a picture). Record whether each asset is a verified redraw or an original teaching illustration.
+
+## Generate the images with Codex (when you are Claude)
+
+*(From GATE week 2.)* Claude has no built-in image model. It makes every GPT Image asset (2×2 sheets, 3×3 cue sheets, cover, layout references) through the Codex CLI's built-in image tool.
+
+1. Write one prompt file per sheet in `textbook-designs/` (for example `p_A.txt`, `p_K1.txt`). Begin each prompt with "Use your built-in image generation tool to create ONE … sheet and save it exactly as `<absolute path>`. Reply with only the saved path." Then give the style, the grid, the gutters, and the content of each cell in reading order.
+2. Run one background job per sheet, all in parallel: `codex exec --skip-git-repo-check -s workspace-write -C <output folder> - < textbook-designs/p_A.txt`. If a job does not save to the requested path, copy the newest PNG for that session from `~/.codex/generated_images/`.
+3. Look at every sheet before cropping. Crop with an inset so no gutter line or neighbouring panel shows. Record the prompt file, the sheet, and the cell of every crop in the source map.
+
+## Teach from scratch, in this order
+
+Apply to every cluster, not only the ones a review names.
+
+- Introduce each term on the page where it first appears, before any equation that uses it. Show the labelled diagram and explain what changes, then give the equation, then the check questions, then the practice.
+- Show every derivation itself, not a list of steps: write the set-up, each component or vector equation as a displayed equation, the algebra line by line, and the result, then give the shortcut. Name each step in bold. Number the equations that later lines use. Never replace the algebra with a sentence that says it can be done. Short expansions of six lines or fewer may go in a Just look box instead.
+- Define every vector, force, velocity, angle and symbol with units before use.
+- Show why a result holds, not only that it holds.
+- Put a note when the full derivation may not be examinable and ask the teacher.
+
+## Review the reading after drafting
+
+Apply general teaching feedback from earlier day reviews to the newly scheduled questions. Leave topic-specific follow-ups, flagged problem numbers, and solution reviews for the separate review textbook. Place a labelled figure beside each complex concept that depends on a graph, geometry, or changing state, and tie its labels to a check-question example.
+
+1. Read the completed day straight through from each PYQ stem to the last practice item. Mark any term, symbol, figure label, step, or piece of notation that the reading uses before teaching it. Check the additions themselves for further unexplained terms.
+2. Reopen the supplied textbooks, including earlier sections and other listed supporting books. Bring in the shortest relevant definition or example, preserving textbook wording where it reads clearly. Introduce it in the main reading before its first explanatory use. Keep the exam wording, subparts, options, units, and equations as printed. Put source page references and figure provenance in the day index or source map.
+3. Define each symbol and its units before using a formula. State the sign convention and any approximations. For a diagram or apparatus, identify the parts and explain what the labels represent.
+4. Work through each previous-year question, each check question and each practice problem using only its stated data and the reading. Check the required definitions, conventions, assumptions, formula rearrangements, unit conversions, interpretation of results, and each subpart. Add missing information to the reading before the learner needs it. Keep PYQ answer checks outside the student PDFs.
+
+## Design and build
+
+1. Use **GPT Image for a fresh cover and original interior design every new day**. The visual identity should change in palette, typography, or composition. Generate one single-column and one two-column layout reference for the same day. Use that day's cover for both editions. Save final references in `textbook-designs/`.
+2. Read the draft and identify places where the learner needs to see a spatial arrangement, a process, or a physical constraint. Generate those views in a **2×2 GPT Image teaching sheet** with generous centre gutters. Crop the checked panels and place each beside the passage it explains. Use exact diagrams where scale, symbols, or geometry matter. Record the prompt, panel placement, and figure provenance.
+3. Reproduce the reference designs in typeset pages using the verified Markdown as content. Use comfortable, readable typography across both editions (`~10.5–11 pt` body and `~9–10 pt` tables in single-column; `~9.5–10 pt` body and `~8.5–9.2 pt` tables in two-column) rather than shrinking text to cram pages. Create `dayN_textbook.pdf` and `dayN_textbook_adapt.pdf` with XeLaTeX and keep the editable source.
+4. Render both PDFs page by page. Check the cover, the expression boxes, the Just look boxes, the check questions beside their cues, the Check answers block before each Practice, gutters, text size, reading order, figure legibility, and breaks around headings, tables, and exercises. Fix large gaps and short spillover pages. Compare the question stems, subparts, and figures with the exam pages. Confirm that both PDFs contain all selected readings, no solved worked example, no exam or textbook crop, and no PYQ worked solution.
+5. Inspect the PDF streams for size. Recompress the cover and color illustrations at their native dimensions where possible. Keep the text and formula streams lossless. Reopen the final copies, check page counts and bookmarks, and report the sizes.
+6. Ensure every check-question example has a cropped 2×2 teaching panel or precise diagram beside it (at left in single-column, beside or above it in two-column), and place explanatory diagrams between check questions when visual intuition clarifies a derivation. Reuse a matching 3×3 cue if it teaches the same point. Keep any figure the textbook passage explicitly refers to.
+7. Make sure there is no overflow error between columns.
+8. In the two-column student edition, fill the left column to the available page depth before flowing into the right column. Let readings continue across columns and pages. Allow only the space required to keep a heading with the next block or to keep a question, figure, or example intact. Avoid balancing both columns at the end of each reading. Inspect the reading order in the rendered PDF.
+9. Use labeled, colored emphasis for specific learning points. Use navy for prerequisite concepts, green for methods and formula selection, and rust for checks and common mistakes. Keep the body text dark and make each point identifiable by its label when printed in grayscale.
+
+## Counts
+
+1. Exactly 1 practice question for each merged question (past-paper group or model question) in Electrodynamics I, Mechanics II and Modern Physics.
+2. One check question for every cue, and at least one for every example. The number of answers in each **Check answers** block equals the number of check questions in that reading.
+
+Make sure the Reading has everything needed to answer the questions, including the checks and the practice.
