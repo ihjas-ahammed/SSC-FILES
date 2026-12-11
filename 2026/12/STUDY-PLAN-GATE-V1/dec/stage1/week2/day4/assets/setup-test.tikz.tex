@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Erewhon}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{CooperHewitt}[Extension=.otf,UprightFont=*-Book,BoldFont=*-Semibold,ItalicFont=*-BookItalic]
+\setmathfont{Erewhon-Math.otf}
+\definecolor{cobalt}{HTML}{1F3F9A}\definecolor{magenta}{HTML}{B0185E}\definecolor{vermil}{HTML}{D9481F}
+\definecolor{ochre}{HTML}{E2A21E}\definecolor{slate}{HTML}{5E6B7D}\definecolor{ink}{HTML}{24262C}
+\definecolor{paper}{HTML}{FBF7EE}\definecolor{paleblue}{HTML}{E8EEFA}\definecolor{jade}{HTML}{2F8A4C}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.2mm]},lab/.style={font=\sffamily\small}]
+
+\tikzset{nd/.style={draw=cobalt,fill=paleblue,rounded corners=2pt,line width=0.9pt,font=\sffamily\small,inner sep=3pt,align=center},
+ posn/.style={nd,draw=vermil,fill=vermil!10},neg/.style={nd,draw=slate,fill=paper}}
+\node[nd] (r) at (0,0) {1000\\people};
+\node[nd] (s) at (2.9,1.2) {disease}; \node[nd] (h) at (2.9,-1.2) {no disease};
+\node[posn] (sp) at (5.9,1.75) {test $+$}; \node[neg] (sn) at (5.9,0.65) {test $-$};
+\node[posn] (hp) at (5.9,-0.65) {test $+$}; \node[neg] (hn) at (5.9,-1.75) {test $-$};
+\draw[slate,line width=0.9pt] (r) -- node[above left,text=ink,font=\small] {1\%} (s);
+\draw[slate,line width=0.9pt] (r) -- node[below left,text=ink,font=\small] {99\%} (h);
+\draw[slate,line width=0.9pt] (s.east) -- node[above,font=\small,text=ink] {90\%} (sp.west);
+\draw[slate,line width=0.9pt] (s.east) -- node[below,font=\small,text=ink] {10\%} (sn.west);
+\draw[slate,line width=0.9pt] (h.east) -- node[above,font=\small,text=ink] {5\%} (hp.west);
+\draw[slate,line width=0.9pt] (h.east) -- node[below,font=\small,text=ink] {95\%} (hn.west);
+
+\end{tikzpicture}\end{document}
