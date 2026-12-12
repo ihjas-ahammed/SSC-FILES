@@ -337,3 +337,10 @@
 - `day1_textbook.pdf` 32 pages (1,113,197 bytes), `day1_textbook_adapt.pdf` 19 pages (1,088,811 bytes). Builder checks pass in both: 13 merged / 20 paper questions, 20 month-year labels, 2 model labels, no paper codes, 7 bookmarks, no overfull boxes, no missing characters. Every practice and check number recomputed in Python; 52 local Markdown links resolve.
 - Checked: contact sheets of every single-column page; about eight pages of both editions at print size (fixed a missing label set, nested math in a Just look box, duplicated "Watch out" headings, the question-date order, crowded parallelepiped and ellipse labels, an unreadable wind triangle).
 - Gaps: two-column pages beyond those eight not checked at print size; the single-column edition has part-empty pages where readings end. C 43200 Q.16 keeps the paper's garbled wording (noted in the index). Python deps in a scratch venv outside the repo. Not committed.
+
+### 2026-12-12: Create-day files moved up a level and synced with GATE
+- User request: apply the GATE change (one create-day file per plan, Codex on Terra 6.1) here, keep the files in step, and share improvements both ways.
+- Moved `week1/task_createday.md` to `task_createday.md`, and `phy-study-4/week1/task_createday.md` to `phy-study-4/task_createday.md`. Fixed the links in both `dayindex.md` files, `week1/nuclear_module1/index.md` and `phy-study-4/week1/day1/index.md`.
+- Both now run `codex exec -m gpt-6.1-terra -c model_reasoning_effort="low"`. Added from GATE: per-section checks that never mention the exam question, at most three checks per setup, derive formula results, restate reused symbols, crop with alt text, solution format. Added a "Keep the create-day files in step" section.
+- Added to the GATE file from here: never follow make-review, no text in GPT images (LaTeX labels), teach from scratch, solve-from-the-reading check, two-column rules.
+- No day textbook was rebuilt and Codex was not run. Not committed.

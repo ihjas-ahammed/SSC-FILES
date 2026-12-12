@@ -10,7 +10,7 @@ Use this workflow to build `phy-study-4/week1/day<D>/index.md` for University of
 
 ## Step 2 — Choose a coherent set of questions
 
-A day has two headings per course (see the [day-size rule](task_createday.md)). Prefer Module 1 questions with a clear common idea, comparable depth, or useful prerequisite overlap. Explain the link and record any deferred or skipped candidate that affected the set. Use the maps' borderline notes to identify questions that require later modules.
+A day has two headings per course (see the [day-size rule](../task_createday.md)). Prefer Module 1 questions with a clear common idea, comparable depth, or useful prerequisite overlap. Explain the link and record any deferred or skipped candidate that affected the set. Use the maps' borderline notes to identify questions that require later modules.
 
 ## Step 3 — Verify source pages and exercises
 

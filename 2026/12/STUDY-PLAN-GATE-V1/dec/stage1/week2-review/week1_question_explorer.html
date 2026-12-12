@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE DA · Week 1 Test · Question Explorer</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--rule:#e3e1dc;--hover:#efede8;
+  --right:#257de0;--wrong:#f47230;--skip:#d4d2cc;--skip-ink:#4a4a4a;--focus:#191919;--img-filter:none}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121212;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--rule:#2e2e2e;--hover:#232323;
+  --right:#338ced;--wrong:#e76624;--skip:#3a3a3a;--skip-ink:#d0d0d0;--focus:#efefef;--img-filter:invert(.92) hue-rotate(180deg)}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:12px 18px}
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.sum{color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chip{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .n{font-variant-numeric:tabular-nums;opacity:.75}
+select,input[type=number]{border:1px solid var(--rule);background:var(--surface);border-radius:8px;padding:4px 8px;font-size:13px}
+input[type=number]{width:74px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px}
+.sw.r{background:var(--right)}.sw.w{background:var(--wrong)}.sw.s{background:var(--skip);outline:1px solid var(--rule)}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:0;min-height:calc(100% - 100px)}
+.layout>*{min-width:0}
+nav{border-right:1px solid var(--rule);overflow-y:auto;overflow-x:hidden;max-height:calc(100vh - 100px);position:sticky;top:100px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:4px 4px 10px;position:sticky;top:-8px;background:var(--bg);z-index:1}
+.cell{padding:0;min-width:0;aspect-ratio:1;border-radius:4px;border:0;font-size:10.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;color:#fff;position:relative}
+.cell.r{background:var(--right)}.cell.w{background:var(--wrong)}.cell.s{background:var(--skip);color:var(--skip-ink);font-weight:500}
+.cell.dim{opacity:.18}
+.cell.cur{outline:2px solid var(--focus);outline-offset:1px}
+.cell.done::after{content:"";position:absolute;right:2px;top:2px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.list{display:flex;flex-direction:column;gap:2px}
+.item{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.item:hover{background:var(--hover)}
+.item.cur{background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.item b{font-variant-numeric:tabular-nums}
+.item .t{font-size:13px;line-height:1.3}
+.item .t i{display:block;font-style:normal;color:var(--ink2);font-size:11.5px}
+.tag{font-size:11px;padding:1px 7px;border-radius:999px;white-space:nowrap;font-weight:600}
+.tag.r{background:var(--right);color:#fff}.tag.w{background:var(--wrong);color:#fff}.tag.s{background:var(--skip);color:var(--skip-ink)}
+.empty{color:var(--ink2);padding:16px;font-size:14px}
+main{padding:22px 28px 60px;max-width:900px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qhead h2{margin:0;font-size:24px;font-variant-numeric:tabular-nums}
+.meta{color:var(--ink2);font-size:13px;margin-top:4px}
+.meta a{color:inherit}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin-top:14px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{border:1px solid var(--rule);background:none;border-radius:8px;padding:3px 10px;font-size:13px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qimg{width:100%;max-width:720px;display:block;border-radius:6px;filter:var(--img-filter);background:#fff}
+.opts{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
+.opt{width:52px;height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--surface);font-weight:650;font-size:16px;cursor:pointer;position:relative}
+.opt.key{background:var(--right);color:#fff;border-color:var(--right)}
+.opt.mine-wrong{background:var(--wrong);color:#fff;border-color:var(--wrong)}
+.opt small{position:absolute;left:-24px;right:-24px;bottom:-18px;white-space:nowrap;font-size:10.5px;font-weight:500;color:var(--ink2)}
+.verdict{margin-top:26px;font-size:14px}
+.sol{font-size:15.5px;line-height:1.6}
+.sol h3,.card h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.hidden{display:none}
+.bar{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.btn{border:1px solid var(--rule);background:var(--surface);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kbd{font-size:12px;color:var(--ink2)}
+kbd{font:12px ui-monospace,Consolas,monospace;border:1px solid var(--rule);border-radius:4px;padding:0 4px;background:var(--surface)}
+label.tog{display:inline-flex;gap:6px;align-items:center;font-size:13px;cursor:pointer}
+.mode{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--ink2)}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule)}
+  .list{display:none}
+  main{padding:16px;overflow-wrap:anywhere}
+  .grid{position:static}
+  header{position:static}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Week 1 test · question explorer</h1>
+    <span class="sum" id="sum"></span>
+    <a class="sum" href="week1_test_report.html">← back to the report</a>
+  </div>
+  <div class="filters" role="toolbar" aria-label="Filters">
+    <button class="chip" data-st="all" aria-pressed="true">All <span class="n" id="n-all"></span></button>
+    <button class="chip" data-st="wrong" aria-pressed="false"><i class="sw w"></i>Wrong <span class="n" id="n-wrong"></span></button>
+    <button class="chip" data-st="skip" aria-pressed="false"><i class="sw s"></i>Skipped <span class="n" id="n-skip"></span></button>
+    <button class="chip" data-st="right" aria-pressed="false"><i class="sw r"></i>Right <span class="n" id="n-right"></span></button>
+    <select id="f-day" aria-label="Day"><option value="">All days</option></select>
+    <select id="f-disc" aria-label="Discipline"><option value="">All disciplines</option></select>
+    <select id="f-read" aria-label="Reading"><option value="">All readings</option></select>
+    <label class="tog"><input type="checkbox" id="f-todo"> Not yet reviewed</label>
+    <input type="number" id="jump" min="1" max="100" placeholder="Go to #" aria-label="Go to question">
+  </div>
+</header>
+<div class="layout">
+  <nav>
+    <div class="grid" id="grid"></div>
+    <div class="list" id="list"></div>
+  </nav>
+  <main id="detail"></main>
+</div>
+<script>
+const DATA = [{"code": "1.1", "title": "Increasing & decreasing functions", "disc": "Calculus & Optimization", "day": 1, "qs": [{"q": 1, "mark": "C", "key": "C", "st": "right"}, {"q": 2, "mark": "B", "key": "B", "st": "right"}, {"q": 3, "mark": "A", "key": "D", "st": "wrong"}, {"q": 4, "mark": "C", "key": "A", "st": "wrong"}]}, {"code": "1.2", "title": "Dot products & vector length", "disc": "Linear Algebra", "day": 1, "qs": [{"q": 5, "mark": "A", "key": "A", "st": "right"}, {"q": 6, "mark": "C", "key": "C", "st": "right"}, {"q": 7, "mark": "A", "key": "B", "st": "wrong"}, {"q": 8, "mark": "D", "key": "D", "st": "right"}, {"q": 9, "mark": "A", "key": "C", "st": "wrong"}]}, {"code": "1.3", "title": "Sample mean & online updates", "disc": "DBMS & Warehousing", "day": 1, "qs": [{"q": 10, "mark": "B", "key": "B", "st": "right"}, {"q": 11, "mark": "-", "key": "D", "st": "skip"}, {"q": 12, "mark": "A", "key": "A", "st": "right"}, {"q": 13, "mark": "A", "key": "C", "st": "wrong"}, {"q": 14, "mark": "-", "key": "B", "st": "skip"}]}, {"code": "1.4", "title": "Bayes' theorem", "disc": "Machine Learning", "day": 1, "qs": [{"q": 15, "mark": "-", "key": "D", "st": "skip"}, {"q": 16, "mark": "A", "key": "A", "st": "right"}, {"q": 17, "mark": "-", "key": "C", "st": "skip"}, {"q": 18, "mark": "-", "key": "D", "st": "skip"}, {"q": 19, "mark": "A", "key": "A", "st": "right"}, {"q": 20, "mark": "B", "key": "B", "st": "right"}]}, {"code": "2.1", "title": "Admissible heuristics (A*)", "disc": "Artificial Intelligence", "day": 2, "qs": [{"q": 21, "mark": "B", "key": "B", "st": "right"}, {"q": 22, "mark": "D", "key": "C", "st": "wrong"}, {"q": 23, "mark": "D", "key": "D", "st": "right"}, {"q": 24, "mark": "-", "key": "A", "st": "skip"}, {"q": 25, "mark": "-", "key": "C", "st": "skip"}, {"q": 26, "mark": "-", "key": "D", "st": "skip"}, {"q": 27, "mark": "-", "key": "B", "st": "skip"}]}, {"code": "2.2", "title": "Word intensity & analogy", "disc": "General Aptitude", "day": 2, "qs": [{"q": 28, "mark": "A", "key": "A", "st": "right"}, {"q": 29, "mark": "C", "key": "C", "st": "right"}, {"q": 30, "mark": "B", "key": "D", "st": "wrong"}, {"q": 31, "mark": "-", "key": "B", "st": "skip"}]}, {"code": "2.3", "title": "Counting without repetition", "disc": "Probability & Statistics", "day": 2, "qs": [{"q": 32, "mark": "C", "key": "C", "st": "right"}, {"q": 33, "mark": "-", "key": "A", "st": "skip"}, {"q": 34, "mark": "D", "key": "D", "st": "right"}, {"q": 35, "mark": "-", "key": "B", "st": "skip"}]}, {"code": "2.4", "title": "How Python lists grow", "disc": "PDSA", "day": 2, "qs": [{"q": 36, "mark": "C", "key": "A", "st": "wrong"}, {"q": 37, "mark": "A", "key": "C", "st": "wrong"}, {"q": 38, "mark": "D", "key": "B", "st": "wrong"}, {"q": 39, "mark": "B", "key": "D", "st": "wrong"}, {"q": 40, "mark": "-", "key": "D", "st": "skip"}]}, {"code": "3.1", "title": "Binomial / equally likely outcomes", "disc": "Probability & Statistics", "day": 3, "qs": [{"q": 41, "mark": "B", "key": "C", "st": "wrong"}, {"q": 42, "mark": "-", "key": "A", "st": "skip"}, {"q": 43, "mark": "D", "key": "B", "st": "wrong"}, {"q": 44, "mark": "A", "key": "D", "st": "wrong"}]}, {"code": "3.2", "title": "Squared distance to class means", "disc": "Linear Algebra", "day": 3, "qs": [{"q": 45, "mark": "B", "key": "B", "st": "right"}, {"q": 46, "mark": "A", "key": "A", "st": "right"}, {"q": 47, "mark": "C", "key": "C", "st": "right"}, {"q": 48, "mark": "D", "key": "D", "st": "right"}, {"q": 49, "mark": "B", "key": "B", "st": "right"}]}, {"code": "3.3", "title": "k-NN & majority votes", "disc": "DBMS & Warehousing", "day": 3, "qs": [{"q": 50, "mark": "B", "key": "C", "st": "wrong"}, {"q": 51, "mark": "B", "key": "D", "st": "wrong"}, {"q": 52, "mark": "-", "key": "B", "st": "skip"}, {"q": 53, "mark": "-", "key": "A", "st": "skip"}]}, {"code": "3.4", "title": "Entropy & information gain", "disc": "Machine Learning", "day": 3, "qs": [{"q": 54, "mark": "D", "key": "D", "st": "right"}, {"q": 55, "mark": "-", "key": "C", "st": "skip"}, {"q": 56, "mark": "-", "key": "B", "st": "skip"}, {"q": 57, "mark": "-", "key": "A", "st": "skip"}, {"q": 58, "mark": "-", "key": "D", "st": "skip"}, {"q": 59, "mark": "-", "key": "C", "st": "skip"}, {"q": 60, "mark": "B", "key": "B", "st": "right"}]}, {"code": "4.1", "title": "Geometric series", "disc": "Calculus & Optimization", "day": 4, "qs": [{"q": 61, "mark": "C", "key": "C", "st": "right"}, {"q": 62, "mark": "D", "key": "A", "st": "wrong"}, {"q": 63, "mark": "B", "key": "D", "st": "wrong"}]}, {"code": "4.2", "title": "Implication & tautologies", "disc": "General Aptitude", "day": 4, "qs": [{"q": 64, "mark": "A", "key": "B", "st": "wrong"}, {"q": 65, "mark": "D", "key": "C", "st": "wrong"}, {"q": 66, "mark": "A", "key": "A", "st": "right"}, {"q": 67, "mark": "C", "key": "D", "st": "wrong"}, {"q": 68, "mark": "-", "key": "B", "st": "skip"}, {"q": 69, "mark": "A", "key": "D", "st": "wrong"}, {"q": 70, "mark": "A", "key": "A", "st": "right"}]}, {"code": "4.3", "title": "Python sets & loops", "disc": "PDSA", "day": 4, "qs": [{"q": 71, "mark": "D", "key": "C", "st": "wrong"}, {"q": 72, "mark": "A", "key": "B", "st": "wrong"}, {"q": 73, "mark": "-", "key": "D", "st": "skip"}]}, {"code": "4.4", "title": "BFS & DFS", "disc": "Artificial Intelligence", "day": 4, "qs": [{"q": 74, "mark": "A", "key": "A", "st": "right"}, {"q": 75, "mark": "-", "key": "C", "st": "skip"}, {"q": 76, "mark": "A", "key": "B", "st": "wrong"}, {"q": 77, "mark": "A", "key": "A", "st": "right"}, {"q": 78, "mark": "B", "key": "D", "st": "wrong"}, {"q": 79, "mark": "-", "key": "C", "st": "skip"}, {"q": 80, "mark": "-", "key": "B", "st": "skip"}]}, {"code": "5.1", "title": "Events that occur together", "disc": "Probability & Statistics", "day": 5, "qs": [{"q": 81, "mark": "A", "key": "A", "st": "right"}, {"q": 82, "mark": "-", "key": "D", "st": "skip"}, {"q": 83, "mark": "-", "key": "C", "st": "skip"}, {"q": 84, "mark": "-", "key": "B", "st": "skip"}, {"q": 85, "mark": "C", "key": "D", "st": "wrong"}]}, {"code": "5.2", "title": "Indicators & covariance", "disc": "Machine Learning", "day": 5, "qs": [{"q": 86, "mark": "A", "key": "A", "st": "right"}, {"q": 87, "mark": "C", "key": "C", "st": "right"}, {"q": 88, "mark": "B", "key": "B", "st": "right"}, {"q": 89, "mark": "A", "key": "D", "st": "wrong"}, {"q": 90, "mark": "A", "key": "A", "st": "right"}]}, {"code": "5.3", "title": "Frequencies to an average", "disc": "DBMS & Warehousing", "day": 5, "qs": [{"q": 91, "mark": "C", "key": "C", "st": "right"}, {"q": 92, "mark": "-", "key": "B", "st": "skip"}, {"q": 93, "mark": "-", "key": "D", "st": "skip"}]}, {"code": "5.4", "title": "Quantifiers & exceptions", "disc": "General Aptitude", "day": 5, "qs": [{"q": 94, "mark": "-", "key": "A", "st": "skip"}, {"q": 95, "mark": "-", "key": "C", "st": "skip"}, {"q": 96, "mark": "-", "key": "B", "st": "skip"}, {"q": 97, "mark": "-", "key": "D", "st": "skip"}, {"q": 98, "mark": "-", "key": "A", "st": "skip"}, {"q": 99, "mark": "-", "key": "C", "st": "skip"}, {"q": 100, "mark": "-", "key": "B", "st": "skip"}]}];
+const SOL = {"1": "f peaks at x = 3, so f(x+1) peaks at x = 2, and g = −2f(x+1)+5 has its minimum there. g falls and then rises, so equal values sit on opposite sides of 2: x₁ < 2 < x₂. The two sides need not be symmetric, so x₁ + x₂ = 4 is not forced.", "2": "√(x²−9) needs |x| ≥ 3. The denominator 4 − √(x²−9) is 0 when x² = 25. Domain: |x| ≥ 3, |x| ≠ 5.", "3": "−1/x² is even, but on (0,∞) it climbs toward 0, so it increases. 1 − x^(2/3) is even, and x^(2/3) grows on (0,∞), so it strictly decreases. Answer D.", "4": "f − 2 is not odd (it is −2 at 0). An odd f has f(0) = 0, so f·g is even and B fails. f(g(x)) is odd, so D fails. For A: f < 0 and rises on (−∞,0], so |f| = −f falls there, and |f| is even. Answer A.", "5": "f_new(xₙ) = f_old + η·yₙ(‖xₙ‖² + 1) = 4 − η(9 + 1). Setting this ≤ 0 gives η ≥ 0.4.", "6": "2a − 2b + 2c = (2, −1, 2)·(a, 2b, c). By Cauchy–Schwarz this is ≤ ‖(2,−1,2)‖·‖(a,2b,c)‖ = 3·3 = 9.", "7": "D = 0 exactly when v ∥ w. w = (−6, k) = −2·(3, −4) needs k = 8, and then w points opposite to v, so cos θ = −1.", "8": "v = (3, 1) and w = (1, 3). v·w = 6 and ‖v‖‖w‖ = 10, so cos θ = 0.6.", "9": "(x+y+z)² = 0 gives xy + yz + zx = −½‖v‖². w is a permutation of v, so ‖w‖ = ‖v‖, and v·w = xz + yx + zy. cos θ = −½, so θ = 120°.", "10": "Total sum = 15·24 + 36n + 84 = 30(16 + n). That gives 444 + 36n = 480 + 30n, so n = 6.", "11": "With s the share of men: w̄_A = 60 + 20s_A and w̄_B = 58 + 20s_B. w̄_A < w̄_B when s_B − s_A > 0.1, which is possible when Town B has more men. Answer D.", "12": "0.2·80 + 0.3·64 + 0.5x = 72, so 35.2 + 0.5x = 72 and x = 73.6.", "13": "Sum of squared deviations after 7 points = 7·10 = 70. Add (18 − 12)² = 36 to get 106, so q₈ = 106/8 = 13.25.", "14": "σ²_ML uses the sample mean, so it is biased: E = (N−1)/N·σ². σ̂₀² uses the true μ, so it is unbiased: E = σ². Answer B.", "15": "Priors are ¼ each. P(HH) = ¼·1 + 2·¼·¼ + 0 = 3/8. The posterior for the two-headed coin is (¼)/(3/8) = 2/3.", "16": "Three silver drawers are equally likely: two in B (S,S) and one in C (G,S). The other drawer is silver in 2 of the 3 cases, so the answer is 2/3.", "17": "P(flag) = 0.04·0.8 + 0.96·0.05 = 0.032 + 0.048 = 0.08. P(sound | flag) = 0.048/0.08 = 0.60.", "18": "Red moved (3/5): B has 2R, 3B, so P(red) = 2/5. Blue moved (2/5): B has 1R, 4B, so P(red) = 1/5. P(red moved | red drawn) = (6/25)/(6/25 + 2/25) = 3/4.", "19": "P(A) = 0.25 + 0.45p and P(B) = 0.40 + 0.10p. P(A) > P(B) gives 0.35p > 0.15, so p > 3/7.", "20": "P(U₂) = 0.2·0.5 + 0.5·0.1 + 0 = 0.15, and P(U₁ | U₂) = 0.10/0.15 = 2/3.", "21": "True costs: h*(S) = 7 (via S–B–G), h*(A) = 6, h*(B) = 2, so every h ≤ h* and h is admissible. Consistency fails on S→A: h(S) = 6 > 2 + h(A) = 5. Answer B.", "22": "|h₁−h₂| + max(h₁,h₂) can reach 2h*. Both √(h₁h₂) (≤ max) and (h₁+2h₃)/3 (a weighted mean) are ≤ h*, so their max is admissible. Answer C.", "23": "With negatives allowed, |h₁ − h₂|, |h₁| and h₁h₂ can all exceed h* (take h₁ = h₂ = −10). A convex combination 0.3h₁ + 0.7h₂ stays ≤ h*. Answer D.", "24": "h₂ ≥ h₁, both consistent: A*(h₂) surely expands the nodes with g + h₂ < C*. Each of those also has g + h₁ < C*, so A*(h₁) expands it too. Answer A.", "25": "Misplaced tiles: 8, 6, 4, 1, so h₁ = 4. Manhattan distances: 8→3, 6→2, 4→2, 1→4, so h₂ = 11. Answer C.", "26": "One move can fix two tiles, so m can overestimate. A move lowers the total Manhattan distance by at most 2, so ⌈M/2⌉ ≤ the true cost. Answer D.", "27": "Triangle inequality: |C*(n,L) − C*(g,L)| ≤ C*(n,g) for every landmark L. The max of admissible bounds is still admissible (the ALT heuristic). Answer B.", "28": "Breeze → Cyclone goes from the mildest to the most extreme wind. Drizzle → Downpour does the same for rain.", "29": "uneasy → apprehensive → terrified rises in fear. surprised → astonished → dumbfounded rises in surprise.", "30": "uneasy → frightened → furious switches from fear to anger, so it is not one scale. The others each stay in one quality.", "31": "Nurture : Neglect are opposites, and Venerate : Worship mean the same. Lenient : Severe (opposites) and Clandestine : Secret (same) match. Answer B.", "32": "The digits sum to 12, so drop one digit d with 3 | d: d = 0, 3 or 6. {1,2,3,6} gives 24. {0,1,2,6} and {0,1,2,3} each give 24 − 6 = 18 (no leading 0). Total 60.", "33": "Need an even number with digit sum divisible by 3. {0,1,2}: 120, 210, 102 (3). {0,2,4}: 240, 420, 402, 204 (4). {1,2,3}: 132, 312 (2). {2,3,4}: 342, 432, 234, 324 (4). Total 13.", "34": "PROPOSE has P×2, O×2, R, S, E. Glue PP into one block: 6 units with O repeated, so 6!/2! = 360.", "35": "88 = 8·11. Divisible by 8: 23y ⇒ 232, so y = 2. Divisible by 11: (5+4+3) − (x+2+2) = 8 − x ≡ 0 ⇒ x = 8. x + y = 10.", "36": "a += [3] mutates the shared list, so b sees it. a = a + [4,5] rebinds only a (5 items). b.append([6,7]) adds one item, giving b 4 items. c is a copy with 2 items. Answer: 5, 4, 2.", "37": "y.reverse() reverses x in place and returns None. z is a separate reversed copy, [3,2,1]; inserting 9 gives [3,9,2,1]. Output: None 3 9.", "38": "f rebinds the loop variable v, and ints don't change, so nums stays put. g doubles d[j] in place, giving [4, 8]. d = [] only rebinds the local name. Answer: [4, 8].", "39": "a = 10, and the iterator then points at index 1. d becomes [10, 99, 30, 40], so b = 99 and 30, 40 remain. Output: 10 99 2.", "40": "pop(0) shifts every remaining element, so it is O(n), not O(1). The other statements are true. Answer D.", "41": "Decoding fails with ≥ 2 flips: 3·(1/3)²(2/3) + (1/3)³ = 6/27 + 1/27 = 7/27.", "42": "P(2)/P(1) = [C(6,2)/C(6,1)]·(p/q) = (15/6)·(1/3) = 5/6.", "43": "C(5,2) = 10 ways to pick the women. Men: C(6,3) − C(4,1) = 20 − 4 = 16, removing the trios that contain both refusers. Total 160.", "44": "A stage fails only if both units fail (p²), so it works with probability 1 − p². n stages in series: (1 − p²)ⁿ.", "45": "f = 2(μ₂ − μ₁)·x + ‖μ₁‖² − ‖μ₂‖², so w = (8, −4) and b = 5 − 9 = −4. f(2,3) = 16 − 12 − 4 = 0, which is not < 0, so the class is C₂.", "46": "f is affine, with f(0) = ‖μ₁‖² − ‖μ₂‖². It is strictly linear exactly when f(0) = 0, i.e. ‖μ₁‖ = ‖μ₂‖.", "47": "The bisector passes through 0 iff ‖μ₁‖ = ‖μ₂‖: a² + 25 = 26, so a = ±1. w = 2(μ₂ − μ₁) is unchanged when both means shift by the same t.", "48": "The ‖x‖² coefficient is 2 − 1 = 1, so it does not cancel. g is quadratic with leading term ‖x‖². Answer D.", "49": "Finite sets are strictly linearly separable exactly when their convex hulls don't intersect (the separating hyperplane theorem).", "50": "Sorted distances from (1,1): ● (1,2) 1, ● (0,1) 1, ■ (2,2) √2, ■ (1,3) 2, ■ (3,2) √5, … At k = 3 circles lead 2–1. At k = 5 squares win 3–2. Answer 5.", "51": "Two tied nearest points of the same class are not ambiguous, and an odd k can still tie at the distance boundary. With 3 classes, the 3 nearest can split 1–1–1, so D is true.", "52": "Distances from (0,0): A 1, then A, B, B all at 2, then B at 3. k = 1 → A. k = 5 → B 3–2. At k = 3 you must pick 2 of the 3 tied points, so the result depends on tie-breaking. Only k = 3.", "53": "x − y = (1, −2, 2, 4). L₁ = 9, L₂ = √25 = 5, L∞ = 4.", "54": "H = ½·1 + ¼·2 + ⅛·3 + ⅛·3 = 1.75 bits.", "55": "G₁ is pure: 0. G₂ (3,9) and G₃ (9,3) mirror each other, so both are H(¼) ≈ 0.81. G₄ (5,7) is nearest 50/50, about 0.98. So H(G₁) < H(G₂) = H(G₃) < H(G₄).", "56": "X = 0 (prob ½): Y is 50/50, so 1 bit. X = 1 (prob ½): Y = 1 for sure, so 0. H(Y|X) = 0.5.", "57": "P(Y=1) = ¼, so H(Y) = 2 − ¾log₂3. H(Y|X) = ½·0 + ½·1 = ½. I = 3/2 − ¾log₂3.", "58": "Gain(A) = 1 − ¾·H(⅓) ≈ 1 − 0.689 = 0.311. Gain(B) = 1 − H(¼) ≈ 0.189. A is higher by about 0.12.", "59": "H(Y) = 1. Children a and c are pure; b (3,3) has 1 bit with weight ½. Gain = 1 − ½ = ½.", "60": "A pure parent has only pure children, so the gain is always 0. B is false.", "61": "Split it into two series: ½ + ¼ + ⅛ + … = 1, and −⅓ + 1/9 − 1/27 + … = (−⅓)/(1 + ⅓) = −¼. Total: 3 + 1 − ¼ = 15/4.", "62": "Ratio r = (x−1)/2 needs |r| < 1, so −1 < x < 3. Sum = 3/(1 − r) = 6/(3 − x).", "63": "12 down, then each rebound is travelled up and down: 12 + 2·(8 + 16/3 + …) = 12 + 2·24 = 60 m.", "64": "B: the row p = T, q = F makes p ⇒ q false, so it is T ⇒ F and fails. A is vacuously true, because ¬p is false whenever p ∧ ¬q holds.", "65": "If p = T, both reduce to q ⇒ r. If p = F, the first is r and the second is T, so they differ when r = F (q free). That makes 2 rows.", "66": "(p ⇒ q) ⇒ (q ⇒ p) is false only when p ⇒ q is T and q ⇒ p is F, i.e. q = T and p = F. Only (F, T).", "67": "C: both sides are ¬p ∨ q ∨ r, so they are equivalent. D differs at p = F, q = F, r = T, s = F: the left side is F and the right side is T.", "68": "I is modus tollens (a tautology). II holds, because p ∧ q forces q ∨ r. III fails at p = T, r = F. I and II only.", "69": "A is satisfied by p = q = F. D: the four implications force q (from p and from ¬p) and also ¬q, which is a contradiction.", "70": "¬(p → q) ≡ p ∧ ¬q, which implies ¬q. Always true.", "71": "3 ∈ B: A = {1,2}, B = {2,3,4} ^ {1,2,3} = {1,4}. 4 ∈ B: A = {1,2} & {1,4} = {1}, B = {1,2} | {1,4} = {1,2,4}. Now 2 ∉ A, so the loop stops: {1}, {1,2,4}.", "72": "Iteration 1: 2 ∈ S, so S = {1} and T = {1,2,3}. Iteration 2: 2 ∉ S, 1 ∈ T, so S = set(). Iteration 3 doesn't run. 2 iterations, set().", "73": "Counterexample to D: A = {1}, B = ∅, C = {1}. (A−B)−C = ∅ but A−(B−C) = {1}. A, B and C are standard identities.", "74": "BFS expands S, A, B, C, D, E and then selects F (6). Left-first DFS expands S, A, C, G, H, D, B, E and then selects F (8).", "75": "Generation-time: expand S, A, B; G appears while expanding B, so 3. Selection-time: expand S, A, B, C, D, E, F and then select G, so 7.", "76": "Expand S: [A, B]. Expand A: [B, C, D]. Expand B: C is already reached, so only E is added: [C, D, E].", "77": "Goal 8 is at depth 3. BFS expands 1–7 (7 nodes) before selecting 8. Lower-first DFS expands 1, 2, 4 and then selects 8 (3 nodes).", "78": "BFS expands 1, 2, 4, 3, 5 and then selects 7 (5 states). DFS pops n+1 first: it expands 1, 2, 3, 6 and then selects 7 (4 states).", "79": "Early test: expand S (A 4, B 5), then A (C 8), then B, which generates G at 13 and returns it. Late test: C at 8 gives G at 11, and G 11 is selected before G 13. Early 13, late 11.", "80": "IDS does O(b^d) work in O(bd) space, and it is complete and optimal for uniform step costs. A is false (DFS needs O(bm) space and isn't complete on infinite spaces). C is false (BFS keeps O(b^d)). D is false (it can't reach depth d).", "81": "At least 3 heads and at least 2 tails means exactly 3 heads: C(5,3)/32 = 10/32 = 5/16.", "82": "P(H first) = ⅔, and then the other 3 tosses need ≥ 2 tails: 3·(⅓)²(⅔) + (⅓)³ = 7/27. Product: 14/81.", "83": "P(A) = 8/81 + 1/81 = 9/81 and P(B) = 32/81 + 16/81 = 48/81. They are disjoint (4 tosses can't have 3 H and 3 T), so P(A ∪ B) = 57/81 = 19/27.", "84": "Max = min(0.7, 0.6) = 0.6. Min = 0.7 + 0.6 − 1 = 0.3. Range [0.3, 0.6].", "85": "A ∩ B ∩ C = both heads, probability ¼ (not ⅛). Each pair is independent, but the three are not mutually independent.", "86": "E[XY] = P(HHH) = 1/8 and E[X]E[Y] = (1/8)(1/2) = 1/16. Cov = 1/16 = 0.0625.", "87": "I_A + I_Ac = 1 always, so its variance is 0, not 2p(1−p). C is false.", "88": "P(X=1) = ½, P(Y=1) = ½, and only 5 is both prime and ≥ 4, so E[XY] = 1/6. Cov = 1/6 − ¼ = −1/12.", "89": "P(A ∩ B) = ½ + ½ − 5/8 = 3/8, so Cov = 3/8 − ¼ = 1/8. Var = ¼ + ¼ + 2·(1/8) = ¾.", "90": "A ⊆ B: P(AB) = 0.3, so c₁ = 0.3 − 0.18 = 0.12. Disjoint: c₂ = 0 − 0.18 = −0.18.", "91": "E[X] = (3·20 + 4·30 + 5·40 + 6·10)/100 = 4.4. Earnings = 500·(4.4 − 0.3) = ₹2,050.", "92": "x̄ = 4, so C(x̄) = 13. The average cost is (3·5 + 4·13 + 3·29)/10 = 15.4. 15.4 > 13, as convexity predicts.", "93": "Sum = 250, so the missing two sum to 102. Squared deviations total 48, and 47, 49, 52 give 14, leaving 34. Deviations a + b = 2 with a² + b² = 34 give (5, −3): the values are 55 and 47.", "94": "\"Non-interns have badges\" is s₁ (≡ s₂ by contrapositive). \"Interns don't\" is s₃ (≡ s₄). Both s₁ ∧ s₄ and s₂ ∧ s₃ say the same thing.", "95": "\"Some library book is digital\" is ∃x(B ∧ D). Its negation is ∀x ¬(B ∧ D) ≡ ∀x(B → ¬D).", "96": "¬∀x(P → Q) ≡ ∃x(P ∧ ¬Q). x = 6 works: 6 | 6 but 4 ∤ 6.", "97": "B → ¬L and ¬L → D give B → D. M → ¬D is the same as D → ¬M. Chaining them: B → ¬M.", "98": "R is submit → registered. A says registered → submit, which is the converse, so it is not equivalent. B, C and D all restate R.", "99": "∃x(P ∧ Q) can be false while ∃xP and ∃xQ are each true (different witnesses). The others are valid over a nonempty domain.", "100": "α: for every x pick y = −x, so α is True. β: no single y works for all x, so β is False. In general ∃∀ ⇒ ∀∃, i.e. β ⇒ α."};
+const READ = {"1.1": {"pyq": "2025 Q.7", "review": "../week1/review_sources/day1.md", "pdf": "../week1/day1/day1_textbook.pdf"}, "1.2": {"pyq": "2025 Q.22", "review": "../week1/review_sources/day1.md", "pdf": "../week1/day1/day1_textbook.pdf"}, "1.3": {"pyq": "2024 Q.34", "review": "../week1/review_sources/day1.md", "pdf": "../week1/day1/day1_textbook.pdf"}, "1.4": {"pyq": "2024 Q.58", "review": "../week1/review_sources/day1.md", "pdf": "../week1/day1/day1_textbook.pdf"}, "2.1": {"pyq": "2024 Q.23", "review": "../week1/review_sources/day2.md", "pdf": "../week1/day2/day2_textbook.pdf"}, "2.2": {"pyq": "2024 Q.1", "review": "../week1/review_sources/day2.md", "pdf": "../week1/day2/day2_textbook.pdf"}, "2.3": {"pyq": "2024 Q.3", "review": "../week1/review_sources/day2.md", "pdf": "../week1/day2/day2_textbook.pdf"}, "2.4": {"pyq": "2025 Q.23", "review": "../week1/review_sources/day2.md", "pdf": "../week1/day2/day2_textbook.pdf"}, "3.1": {"pyq": "2024 Q.7", "review": "../week1/review_sources/day3.md", "pdf": "../week1/day3/day3_textbook.pdf"}, "3.2": {"pyq": "2025 Q.55", "review": "../week1/review_sources/day3.md", "pdf": "../week1/day3/day3_textbook.pdf"}, "3.3": {"pyq": "2024 Q.63", "review": "../week1/review_sources/day3.md", "pdf": "../week1/day3/day3_textbook.pdf"}, "3.4": {"pyq": "2024 Q.62", "review": "../week1/review_sources/day3.md", "pdf": "../week1/day3/day3_textbook.pdf"}, "4.1": {"pyq": "2024 Q.4", "review": "../week1/review_sources/day4.md", "pdf": "../week1/day4/day4_textbook.pdf"}, "4.2": {"pyq": "2024 Q.29", "review": "../week1/review_sources/day4.md", "pdf": "../week1/day4/day4_textbook.pdf"}, "4.3": {"pyq": "2025 Q.47", "review": "../week1/review_sources/day4.md", "pdf": "../week1/day4/day4_textbook.pdf"}, "4.4": {"pyq": "2024 Q.44", "review": "../week1/review_sources/day4.md", "pdf": "../week1/day4/day4_textbook.pdf"}, "5.1": {"pyq": "2024 Q.12", "review": "../week1/review_sources/day5.md", "pdf": "../week1/day5/day5_textbook.pdf"}, "5.2": {"pyq": "2024 Q.65", "review": "../week1/review_sources/day5.md", "pdf": "../week1/day5/day5_textbook.pdf"}, "5.3": {"pyq": "2025 Q.10", "review": "../week1/review_sources/day5.md", "pdf": "../week1/day5/day5_textbook.pdf"}, "5.4": {"pyq": "2024 Q.54", "review": "../week1/review_sources/day5.md", "pdf": "../week1/day5/day5_textbook.pdf"}};
+const st0 = {right:"Right", wrong:"Wrong", skip:"Skipped"};
+const Q = DATA.flatMap(r => r.qs.map(q => ({...q, code:r.code, title:r.title, disc:r.disc, day:r.day}))).sort((a,b)=>a.q-b.q);
+const byQ = Object.fromEntries(Q.map(q=>[q.q,q]));
+const CHANGED = {2:"C crossed out → B", 28:"D (Storm) crossed out → A", 30:"A crossed out → B", 63:"A (36 m) crossed out → B"};
+const LS = "gate-w1-explorer-v1";
+const store = JSON.parse(localStorage.getItem(LS) || '{"done":{},"tries":{}}');
+const save = () => localStorage.setItem(LS, JSON.stringify(store));
+let F = {st:"all", day:"", disc:"", read:"", todo:false};
+let cur = +(location.hash.match(/q(\d+)/)||[])[1] || (Q.find(q=>q.st==="wrong")||Q[0]).q;
+let view = "print", practice = false, revealed = false, pick = null;
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const cls = s => s[0];
+// counts + filter options
+for (const s of ["right","wrong","skip"]) document.getElementById("n-"+s).textContent = Q.filter(q=>q.st===s).length;
+document.getElementById("n-all").textContent = Q.length;
+const R = Q.filter(q=>q.st==="right").length, W = Q.filter(q=>q.st==="wrong").length;
+document.getElementById("sum").textContent = `${R} right · ${W} wrong · ${100-R-W} skipped · net ${(R-W/3).toFixed(1)} with −⅓`;
+const addOpts = (id, vals) => document.getElementById(id).insertAdjacentHTML("beforeend", vals.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(""));
+addOpts("f-day", [1,2,3,4,5].map(d=>[d,"Day "+d]));
+addOpts("f-disc", [...new Set(DATA.map(r=>r.disc))].sort().map(d=>[d,d]));
+addOpts("f-read", DATA.map(r=>[r.code, r.code+" "+r.title]));
+
+const pass = q => (F.st==="all"||q.st===F.st) && (!F.day||q.day==F.day) && (!F.disc||q.disc===F.disc) && (!F.read||q.code===F.read) && (!F.todo||!store.done[q.q]);
+const visible = () => Q.filter(pass);
+
+function renderNav(){
+  const vis = new Set(visible().map(q=>q.q));
+  document.getElementById("grid").innerHTML = Q.map(q =>
+    `<button class="cell ${cls(q.st)}${vis.has(q.q)?"":" dim"}${q.q===cur?" cur":""}${store.done[q.q]?" done":""}" data-q="${q.q}" title="Q${q.q} · ${st0[q.st]} · ${esc(q.code+" "+q.title)}" aria-label="Question ${q.q}, ${st0[q.st]}">${q.q}</button>`).join("");
+  const items = visible();
+  document.getElementById("list").innerHTML = items.length ? items.map(q =>
+    `<button class="item${q.q===cur?" cur":""}" data-q="${q.q}"><b>${q.q}</b><span class="t">${esc(q.title)}<i>${q.code} · ${esc(q.disc)}${store.done[q.q]?" · reviewed ✓":""}</i></span><span class="tag ${cls(q.st)}">${st0[q.st]}</span></button>`).join("")
+    : `<div class="empty">No questions match these filters.</div>`;
+}
+
+function optButtons(q){
+  return ["A","B","C","D"].map(o => {
+    if (practice && !revealed){
+      return `<button class="opt" data-pick="${o}" aria-label="Answer ${o}">${o}</button>`;
+    }
+    const mine = practice ? pick : (q.mark==="-"?null:q.mark);
+    let c = "opt", lab = "";
+    if (o===q.key){ c+=" key"; lab = "key"; }
+    if (o===mine && o!==q.key){ c+=" mine-wrong"; lab = practice?"your try":"your mark"; }
+    else if (o===mine){ lab = practice?"key = your try":"key = your mark"; }
+    return `<button class="${c}" tabindex="-1" aria-disabled="true">${o}${lab?`<small>${lab}</small>`:""}</button>`;
+  }).join("");
+}
+
+function verdict(q){
+  if (practice && !revealed) return `<span class="kbd">Pick A–D (or press <kbd>1</kbd>–<kbd>4</kbd>) to check your answer. Nothing is shown until you choose.</span>`;
+  if (practice){
+    const ok = pick===q.key;
+    return `<b>${ok?"Right this time.":"Not yet."}</b> You picked ${pick}, and the key is ${q.key}. On the test you ${q.mark==="-"?"left it blank":"marked "+q.mark}.`;
+  }
+  const t = q.st==="right" ? `You marked <b>${q.mark}</b>, which is right.` : q.st==="wrong" ? `You marked <b>${q.mark}</b>; the key is <b>${q.key}</b>.` : `You left it blank; the key is <b>${q.key}</b>.`;
+  return t + (CHANGED[q.q] ? ` <span class="kbd">Changed on the sheet: ${CHANGED[q.q]}.</span>` : "");
+}
+
+function renderDetail(){
+  const q = byQ[cur], r = READ[q.code];
+  const showSol = !practice || revealed;
+  const vis = visible().map(x=>x.q), i = vis.indexOf(cur);
+  document.getElementById("detail").innerHTML = `
+    <div class="qhead"><h2>Q${q.q}</h2><span class="tag ${cls(q.st)}">${st0[q.st]} on the test</span>${practice?'<span class="mode">Practice mode</span>':""}</div>
+    <div class="meta">Reading <b>${q.code} ${esc(q.title)}</b> · ${esc(q.disc)} · Week 1 Day ${q.day} · built on GATE DA ${esc(r.pyq)}</div>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-view="print" aria-selected="${view==="print"}">Printed question</button>
+        <button role="tab" data-view="scan" aria-selected="${view==="scan"}"${practice&&!revealed?" disabled title=\"Shows your marks, so it unlocks after you answer\"":""}>Your sheet</button>
+      </div>
+      <img class="qimg" alt="Question ${q.q} ${view==="scan"?"as marked on your scanned sheet":"as printed"}" src="explorer/${view==="scan"&&(!practice||revealed)?"s/s":"q/q"}${q.q}.webp">
+    </div>
+    <div class="card">
+      <div class="opts">${optButtons(q)}</div>
+      <div class="verdict">${verdict(q)}</div>
+    </div>
+    <div class="card sol${showSol?"":" hidden"}">
+      <h3>Solution</h3>
+      <div>${esc(SOL[q.q]||"")}</div>
+    </div>
+    <div class="card${showSol?"":" hidden"}">
+      <h3>Revise</h3>
+      <div style="font-size:14px">Week 1 Day ${q.day} review, section <b>${q.code}</b>: <a href="${r.review}">${r.review.split("/").slice(-2).join("/")}</a> · day textbook <a href="${r.pdf}">${r.pdf.split("/").pop()}</a></div>
+    </div>
+    <div class="bar">
+      <button class="btn" data-nav="-1" ${i<=0?"disabled":""}>← Previous</button>
+      <button class="btn" data-nav="1" ${i<0||i>=vis.length-1?"disabled":""}>Next →</button>
+      <label class="tog"><input type="checkbox" id="done" ${store.done[q.q]?"checked":""}> Reviewed</label>
+      <label class="tog"><input type="checkbox" id="practice" ${practice?"checked":""}> Practice mode (hide answers)</label>
+      <span class="kbd"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>R</kbd> reviewed · <kbd>P</kbd> practice · <kbd>S</kbd> switch image</span>
+    </div>
+    <p class="kbd" style="margin-top:14px">${i>=0?`${i+1} of ${vis.length} in this filter.`:"Outside the current filter."} ${Object.keys(store.done).length} of 100 reviewed.</p>`;
+}
+
+function go(q){
+  cur = q; revealed = false; pick = store.tries[q] && practice ? null : null;
+  if (practice) view = "print";
+  history.replaceState(null,"","#q"+q);
+  renderNav(); renderDetail();
+  document.querySelector(".cell.cur")?.scrollIntoView({block:"nearest"});
+  document.querySelector(".item.cur")?.scrollIntoView({block:"nearest"});
+}
+function step(d){
+  const vis = visible().map(x=>x.q); let i = vis.indexOf(cur);
+  if (i<0){ const nxt = vis.find(x=>d>0?x>cur:false) ?? [...vis].reverse().find(x=>x<cur); if (nxt) go(nxt); return; }
+  if (vis[i+d]) go(vis[i+d]);
+}
+function answer(o){
+  if (!practice || revealed) return;
+  pick = o; revealed = true; store.tries[cur] = o; save(); renderDetail();
+}
+
+document.querySelector(".filters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  F.st = b.dataset.st;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", c===b));
+  refilter();
+});
+for (const [id,k] of [["f-day","day"],["f-disc","disc"],["f-read","read"]])
+  document.getElementById(id).addEventListener("change", e => { F[k] = e.target.value; refilter(); });
+document.getElementById("f-todo").addEventListener("change", e => { F.todo = e.target.checked; refilter(); });
+document.getElementById("jump").addEventListener("change", e => { const n=+e.target.value; if (byQ[n]) go(n); e.target.value=""; });
+function refilter(){ const vis = visible(); if (vis.length && !vis.some(q=>q.q===cur)) go(vis[0].q); else { renderNav(); renderDetail(); } }
+
+document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) go(+b.dataset.q); });
+document.getElementById("detail").addEventListener("click", e => {
+  const t = e.target.closest("[data-view],[data-nav],[data-pick]"); if (!t) return;
+  if (t.dataset.view && !t.disabled){ view = t.dataset.view; renderDetail(); }
+  if (t.dataset.nav) step(+t.dataset.nav);
+  if (t.dataset.pick) answer(t.dataset.pick);
+});
+document.getElementById("detail").addEventListener("change", e => {
+  if (e.target.id==="done"){ if (e.target.checked) store.done[cur]=1; else delete store.done[cur]; save(); renderNav(); renderDetail(); }
+  if (e.target.id==="practice"){ practice = e.target.checked; revealed=false; pick=null; view="print"; renderDetail(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input[type=number],select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k==="arrowright"||k==="j"){ step(1); e.preventDefault(); }
+  else if (k==="arrowleft"||k==="k"){ step(-1); e.preventDefault(); }
+  else if (k==="r"){ if (store.done[cur]) delete store.done[cur]; else store.done[cur]=1; save(); renderNav(); renderDetail(); }
+  else if (k==="p"){ practice=!practice; revealed=false; pick=null; view="print"; renderDetail(); }
+  else if (k==="s"){ if (!(practice&&!revealed)){ view = view==="print"?"scan":"print"; renderDetail(); } }
+  else if (practice && !revealed && "1234abcd".includes(k) && k.length===1){ answer("ABCD"["1234".includes(k)?+k-1:"abcd".indexOf(k)]); }
+});
+window.addEventListener("hashchange", () => { const n = +(location.hash.match(/q(\d+)/)||[])[1]; if (byQ[n] && n!==cur) go(n); });
+go(cur);
+</script>
+</body>
+</html>

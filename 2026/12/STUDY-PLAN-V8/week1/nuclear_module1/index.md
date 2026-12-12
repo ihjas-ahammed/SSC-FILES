@@ -8,7 +8,7 @@ All **88** paper questions from 23 papers (83 printed entries, because identical
 
 The day books take two headings per course. This book is the special case: the whole of Nuclear Module 1 at once, so the two-heading limit does not apply. The other day-book rules all apply: past-paper questions first, a reading that teaches everything they need, full derivations, a picture for every defined term, exact line drawings for anything a student may have to draw, original practice questions, both editions and a definition-cue sheet.
 
-**GATE week 2 rules, added 2026-12-10.** The rules taken from the GATE create-day file (see [`../task_createday.md`](../task_createday.md)) are applied here:
+**GATE week 2 rules, added 2026-12-10.** The rules taken from the GATE create-day file (see [`../../task_createday.md`](../../task_createday.md)) are applied here:
 
 - Worked examples are not printed solved. Each keeps its set-up and becomes 1–6 small check questions. There are 135 check questions in all: one under every one of the 58 definition cues and 77 for the 26 examples. Their answers are printed in a **Check answers** block before each Practice. They teach the method with values that no past paper uses, so they are not PYQ answers.
 - One cue per form: even–even, odd-$A$ and odd–odd nuclei; even and odd parity; prolate and oblate; $j=\ell+\tfrac12$ and $j=\ell-\tfrac12$ (new cue sheet `fig-cues-K6`).

@@ -6,7 +6,7 @@ CU-FYUGP Semester IV B.Sc. Physics (Honours) · Module 1 · section 1 of each co
 
 ## How the headings were chosen
 
-Each course's Module 1 teaching hours are split into five sections, snapped to syllabus unit edges (rule in [task_createday.md](../task_createday.md)). Day 1 takes section 1 of each course.
+Each course's Module 1 teaching hours are split into five sections, snapped to syllabus unit edges (rule in [task_createday.md](../../task_createday.md)). Day 1 takes section 1 of each course.
 
 | Course | Module 1 hours | Section 1 | Day 1 headings |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ A fifth of Module 1 is 2.4, 2.8 and 3.2 hours. The nearest unit edges are after 
 
 Judgement calls:
 
-- **Electrodynamics I has one past-paper question in section 1** (D 131488 Q.1, the BAC–CAB rule). The first heading has none, so it gets an original model question (EM1), and the second heading gets a second one for the separation vector (EM3). Both are labelled "Model question" in the books. Rule added to [task_createday.md](../task_createday.md).
+- **Electrodynamics I has one past-paper question in section 1** (D 131488 Q.1, the BAC–CAB rule). The first heading has none, so it gets an original model question (EM1), and the second heading gets a second one for the separation vector (EM3). Both are labelled "Model question" in the books. Rule added to [task_createday.md](../../task_createday.md).
 - **Inertial frames and the Galilean transformation are asked in the old PHY2B02 Mechanics II papers** (C 43200 Q.3, C 23888 Q.3, D 103780 Q.4). In CU-FYUGP they are Modern Physics Unit 1 (Krane §2.1), so they are under Modern Physics here. They are not in any Module 1 map, so their map rank is "—".
 - **Kepler's second law** (D 143639 Q.3, C 43200 Q.4): Hamill proves $dA/dt=l/2m$ in §10.9 (Unit 8), but the proof uses only the constant angular momentum of §10.3 and the area of a thin triangle. Kepler's laws are stated in §10.2 (Unit 1), so the questions are included here. "State and prove Kepler's laws" (D 143639 Q.19, D 103780 Q.21, C 23888 Q.21) and "prove the third law" (C 22101 Q.13) need the elliptical orbit (Units 6–8) and wait for a later day.
 - **Kepler's third law as a ratio** (D 103780 Q.17, Titan and Hyperion) uses only the statement of the law, so it is in section 1. The reading also proves the third law for a circular orbit with the method of Hamill Worked Example 10.1.

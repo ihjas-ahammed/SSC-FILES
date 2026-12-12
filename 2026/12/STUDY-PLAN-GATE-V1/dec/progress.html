@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GATE DA PYQ course completion</title>
+<meta name="claude:search" content="A week by week tracker of how many 2024 to 2026 GATE Data Science and AI previous year questions are covered in each course. Shows finished weeks, planned weeks, per course progress bars and a course by week table, with a week slider and a weekly pace setting.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--page:#f9f9f7;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#898781;--grid:#e1e0d9;--ring:rgba(11,11,11,.10);--done:#2a78d6;--plan:#9ec5f4;--onfill:#fff}
+@media (prefers-color-scheme:dark){:root{--page:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--mute:#898781;--grid:#2c2c2a;--ring:rgba(255,255,255,.10);--done:#3987e5;--plan:#1c4a80}}
+:root[data-theme="light"]{--page:#f9f9f7;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--grid:#e1e0d9;--ring:rgba(11,11,11,.10);--done:#2a78d6;--plan:#9ec5f4}
+:root[data-theme="dark"]{--page:#0d0d0d;--card:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--grid:#2c2c2a;--ring:rgba(255,255,255,.10);--done:#3987e5;--plan:#1c4a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1rem;margin:0 0 10px}
+p{margin:0;color:var(--ink2)}
+section{background:var(--card);border:1px solid var(--ring);border-radius:10px;padding:16px;margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--ring);border-radius:10px;padding:14px 16px}
+.tile b{display:block;font-size:1.9rem;line-height:1.2}
+.tile span{color:var(--ink2);font-size:.85rem}
+.controls{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:16px}
+.controls label{display:flex;gap:10px;align-items:center}
+input[type=range]{width:220px;max-width:50vw;accent-color:var(--done)}
+.hint{font-size:.85rem;margin:-6px 0 8px}
+#fc svg{display:block;width:100%;touch-action:pan-y}
+#fc text{font-size:12px;fill:var(--mute)}
+#fc text.v{fill:var(--ink);font-weight:700}
+#fcTip{margin:6px 0 4px;min-height:1.4em}
+summary{cursor:pointer;font-size:.85rem;color:var(--ink2)}
+#fcT{width:auto}
+#fcT td{background:none}
+.xl b{display:block;font-weight:500;color:var(--ink2)}
+.xl b.custom{color:var(--ink);font-weight:700;text-decoration:underline}
+.editor{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--grid)}
+.editor p,.editor ul{flex-basis:100%;margin:0}
+button:not(.col){font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--ring);border-radius:6px;padding:3px 10px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+input[type=number]{width:70px}
+input[type=number],input[type=date],select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--ring);border-radius:6px;padding:3px 8px}
+.legend{display:flex;gap:18px;font-size:.85rem;color:var(--ink2);margin-bottom:10px}
+.key{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:190px;border-bottom:1px solid var(--grid)}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit}
+.col i{display:block;width:100%;max-width:46px;border-radius:4px 4px 0 0;background:var(--done)}
+.col.plan i{background:var(--plan)}
+.col em{font-style:normal;font-size:.78rem;color:var(--ink2);margin-bottom:3px}
+.col.sel em{color:var(--ink);font-weight:700}
+.col.sel i{outline:2px solid var(--ink);outline-offset:1px}
+.xl{display:flex;gap:6px;margin-top:4px}
+.xl span{flex:1;text-align:center;font-size:.75rem;color:var(--mute)}
+.row{display:grid;grid-template-columns:210px 1fr 118px;gap:12px;align-items:center;padding:7px 0}
+.track{height:14px;display:flex;gap:2px;background:var(--grid);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--done)}
+.track i.p{background:var(--plan)}
+.num{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink2);font-size:.85rem}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:2px;width:100%;font-variant-numeric:tabular-nums;font-size:.85rem}
+th,td{padding:5px 7px;text-align:center;white-space:nowrap}
+th:first-child{text-align:left;font-weight:500}
+thead th{color:var(--mute);font-weight:500}
+td{border-radius:4px;background:color-mix(in srgb,var(--done) calc(var(--v) * .5%),var(--card))}
+td.full{font-weight:700}
+ul{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:.88rem}
+@media (max-width:600px){.row{grid-template-columns:1fr 100px;gap:4px 10px}.row .name{grid-column:1/-1}.col em{font-size:.68rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>GATE DA: course completion from the 2024–2026 papers</h1>
+<p>195 previous-year questions. A question counts under the course it tests, once it is built into a day textbook.</p>
+
+<div class="tiles">
+<div class="tile"><b id="tDone"></b><span id="tDoneL"></span></div>
+<div class="tile"><b id="tPct"></b><span id="tPctL"></span></div>
+<div class="tile"><b>60 / 300</b><span>marks covered up to 11 Dec</span></div>
+<div class="tile"><b id="tEnd"></b><span id="tEndL"></span></div>
+</div>
+
+<div class="controls">
+<label>Show up to <input type="range" id="wk" min="1" step="1"> <strong id="wkL"></strong></label>
+<label>Week 3 starts <input type="date" id="start" value="2026-12-14"></label>
+
+</div>
+
+<section>
+<h2>All courses, total covered by week</h2>
+<p class="hint">Select a bar, then set the pace for that week.</p>
+<div class="legend"><span><span class="key" style="background:var(--done)"></span>Built</span><span><span class="key" style="background:var(--plan)"></span>Planned</span></div>
+<div class="cols" id="cols"></div>
+<div class="xl" id="xl"></div>
+<div class="editor">
+<strong id="edH"></strong>
+<label><input type="number" id="pv" min="0" max="60" step="1" value="20"> questions a week</label>
+<button type="button" id="bFrom">From this week on</button>
+<button type="button" id="bOnly">Only this week</button>
+<button type="button" id="bReset">Reset all</button>
+<p id="edMsg" role="status"></p>
+<ul id="rules"></ul>
+</div>
+</section>
+
+<section>
+<h2>One-year forecast, as if the questions never ran out</h2>
+<p class="hint" id="fcSum"></p>
+<div id="fc"></div>
+<p class="hint" id="fcTip" role="status"></p>
+<details><summary>Show as a table</summary><div class="scroll"><table id="fcT"></table></div></details>
+</section>
+
+<section>
+<h2 id="barsH"></h2>
+<div class="legend"><span><span class="key" style="background:var(--done)"></span>Built (up to 11 Dec)</span><span><span class="key" style="background:var(--plan)"></span>Planned</span></div>
+<div id="bars"></div>
+</section>
+
+<section>
+<h2>Completion of each course, by week-ending date (%)</h2>
+<div class="scroll"><table id="tbl"></table></div>
+</section>
+
+<section>
+<h2>How the plan is worked out</h2>
+<ul>
+<li>Each date is the last day of that week. Week 1 is dated 4 December and week 2 11 December, from the repo history. Later weeks are seven days each, from the start date above.</li>
+<li>GATE 2027 is scheduled for 6–21 February 2027. The date of the DA paper was not confirmed when this page was made.</li>
+<li>Weeks 1–2 are actual: 20 questions in week 1 and 20 in week 2.</li>
+<li>Week 3 uses the quota in the create-day file: DBMS 8, Calculus 6, Linear Algebra 3, Programming 2, Probability 1.</li>
+<li>Every week runs at 20 questions unless you set another pace. Your settings are kept in this browser only.</li>
+<li>Outside week 3 at 20 a week, each new question goes to the course with the fewest covered that still has questions left. This is a projection, not a fixed schedule.</li>
+<li>Counts as of 12 December 2026. The page does not update by itself.</li>
+</ul>
+</section>
+</main>
+<script>
+const C=[ // name, total, week 1, week 2, week 3 quota
+["General Aptitude",30,6,3,0],
+["Artificial Intelligence",17,4,4,0],
+["Probability & Statistics",34,4,2,1],
+["Machine Learning",28,4,3,0],
+["Linear Algebra",19,0,4,3],
+["Programming, DS & Algorithms",31,2,3,2],
+["Calculus & Optimization",13,0,1,6],
+["DBMS & Warehousing",23,0,0,8]];
+const TOTAL=195, BUILT=2;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const BASE=20, KEY="gatePace";
+let rules={from:{},only:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.from&&s.only)rules=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rules))}catch(e){}};
+function paceFor(w){
+  if(w in rules.only)return rules.only[w];
+  const k=Object.keys(rules.from).map(Number).filter(k=>k<=w).sort((a,b)=>b-a)[0];
+  return k?rules.from[k]:BASE;
+}
+function plan(){
+  const weeks=[2,3].map(k=>C.map(c=>c[k]));             // added per week, built
+  const cum=C.map(c=>c[2]+c[3]);
+  for(let w=3;sum(cum)<TOTAL&&w<=104;w++){
+    const pace=paceFor(w), add=C.map(()=>0);
+    if(w===3&&pace===BASE){C.forEach((c,i)=>{add[i]=c[4];cum[i]+=c[4]})}
+    else for(let s=0;s<pace;s++){
+      let best=-1;
+      C.forEach((c,i)=>{ if(cum[i]>=c[1])return;
+        if(best<0||cum[i]<cum[best]||(cum[i]===cum[best]&&c[1]-cum[i]>C[best][1]-cum[best]))best=i; });
+      if(best<0)break;
+      cum[best]++;add[best]++;
+    }
+    weeks.push(add);
+  }
+  return weeks;
+}
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const DAY=864e5, EXAM=Date.UTC(2027,1,6);
+const endOf=w=>w===1?Date.UTC(2026,11,4):w===2?Date.UTC(2026,11,11):Date.parse($("start").value||"2026-12-14")+((w-3)*7+6)*DAY;
+const day=(ms,y)=>new Date(ms).toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",...(y&&{year:"numeric"})});
+let weeks, sel=3;
+const upto=(n,i)=>sum(weeks.slice(0,n).map(w=>w[i]));
+const all=n=>sum(C.map((c,i)=>upto(n,i)));
+function draw(){
+  const N=weeks.length; sel=Math.min(sel,N);
+  $("wk").max=N;$("wk").value=sel;$("wkL").textContent=day(endOf(sel),true);
+  const done=all(sel);
+  $("tDone").textContent=done+" / "+TOTAL;
+  $("tDoneL").textContent="questions "+(sel>BUILT?"planned by":"built by")+" "+day(endOf(sel),true);
+  $("tPct").textContent=Math.round(done/TOTAL*100)+"%";
+  $("tPctL").textContent="of all questions by "+day(endOf(sel));
+  const gap=Math.round((EXAM-endOf(N))/DAY);
+  $("tEnd").textContent=day(endOf(N),true);
+  $("tEndL").textContent="all 195 covered at this pace: "+(gap>=0?gap+" days before":-gap+(gap===-1?" day":" days")+" after")+" exams start on 6 Feb";
+  $("cols").replaceChildren();$("xl").replaceChildren();
+  for(let w=1;w<=N;w++){
+    const v=all(w), b=el("button","col"+(w>BUILT?" plan":"")+(w===sel?" sel":""));
+    b.title="By "+day(endOf(w),true)+": "+v+" of "+TOTAL+" ("+Math.round(v/TOTAL*100)+"%), +"+sum(weeks[w-1])+" that week";
+    b.setAttribute("aria-label",b.title);
+    const bar=el("i");bar.style.height=(v/TOTAL*88)+"%";
+    b.append(el("em","",v),bar);b.onclick=()=>{sel=w;draw()};
+    $("cols").append(b);
+    const x=el("span","",day(endOf(w)));
+    x.append(el("b",w>BUILT&&(w in rules.only||w in rules.from)?"custom":"","+"+sum(weeks[w-1])));
+    $("xl").append(x);
+  }
+  editor();
+  forecast();
+  $("barsH").textContent="Each course by "+day(endOf(sel),true);
+  $("bars").replaceChildren();
+  C.forEach((c,i)=>{
+    const t=upto(sel,i), built=upto(Math.min(sel,BUILT),i);
+    const row=el("div","row"), track=el("div","track");
+    row.title=c[0]+": "+built+" built, "+(t-built)+" planned, "+(c[1]-t)+" left";
+    [[built,""],[t-built,"p"]].forEach(([n,k])=>{if(n){const s=el("i",k);s.style.width=(n/c[1]*100)+"%";track.append(s)}});
+    row.append(el("span","name",c[0]),track,el("span","num",t+" / "+c[1]+" · "+Math.round(t/c[1]*100)+"%"));
+    $("bars").append(row);
+  });
+  const tb=$("tbl");tb.replaceChildren();
+  const head=tb.createTHead().insertRow();
+  head.append(el("th","","Course"));
+  for(let w=1;w<=N;w++)head.append(el("th","",day(endOf(w))+(w>BUILT?"*":"")));
+  const body=tb.createTBody();
+  C.forEach((c,i)=>{
+    const r=body.insertRow();r.append(el("th","",c[0]));
+    for(let w=1;w<=N;w++){
+      const t=upto(w,i), p=Math.round(t/c[1]*100), d=r.insertCell();
+      d.textContent=p;d.style.setProperty("--v",p);d.title=t+" of "+c[1];
+      if(t===c[1])d.className="full";
+    }
+  });
+}
+const YEAR=52, POOL=1107; // DA_DERIVED questions, 2010-2026
+function forecast(){
+  const pts=[]; let c=0;
+  for(let w=1;w<=YEAR;w++){
+    const add=w<=BUILT?sum(weeks[w-1]):paceFor(w); c+=add;
+    pts.push({w,ms:endOf(w),v:c,add});
+  }
+  const last=pts[YEAR-1], full=pts.find(p=>p.v>=TOTAL);
+  $("fcSum").textContent="By "+day(last.ms,true)+" you could cover "+last.v.toLocaleString("en-GB")+" questions, "+
+    (last.v/TOTAL).toFixed(1)+" times the "+TOTAL+" official ones."+
+    (full?" The official ones run out by "+day(full.ms,true)+"; DA_DERIVED holds "+POOL.toLocaleString("en-GB")+" more.":"");
+  const W=Math.max(300,$("fc").clientWidth), H=260, L=44, R=16, T=14, B=26;
+  const step=[100,200,500,1000].find(s=>Math.max(last.v,TOTAL)/s<=6)||1000;
+  const top=Math.ceil(Math.max(last.v,TOTAL)*1.08/step)*step;
+  const t0=pts[0].ms, x=ms=>L+(ms-t0)/(last.ms-t0)*(W-L-R), y=v=>T+(1-v/top)*(H-T-B);
+  const NS="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",$("fcSum").textContent);
+  const add=(tag,a,text)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(text!==undefined)e.textContent=text;svg.append(e);return e};
+  const line=(x1,y1,x2,y2,stroke,extra)=>add("line",{x1,y1,x2,y2,stroke,"stroke-width":1,...extra});
+  for(let v=0;v<=top;v+=step){line(L,y(v),W-R,y(v),"var(--grid)");add("text",{x:L-8,y:y(v)+4,"text-anchor":"end"},v.toLocaleString("en-GB"))}
+  const first=new Date(t0), every=W<560?3:2;
+  for(let m=1;;m+=every){
+    const ms=Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+m,1); if(ms>last.ms)break;
+    add("text",{x:x(ms),y:H-6,"text-anchor":"middle"},new Date(ms).toLocaleDateString("en-GB",{timeZone:"UTC",month:"short"}));
+  }
+  line(L,y(TOTAL),W-R,y(TOTAL),"var(--ink2)",{"stroke-dasharray":"5 4"});
+  add("text",{x:W-R,y:y(TOTAL)-6,"text-anchor":"end"},TOTAL+" official questions");
+  line(x(EXAM),T,x(EXAM),H-B,"var(--ink2)",{"stroke-dasharray":"2 3"});
+  add("text",{x:x(EXAM)+5,y:T+10},"GATE, 6 Feb");
+  const path=a=>a.map((p,i)=>(i?"L":"M")+x(p.ms).toFixed(1)+" "+y(p.v).toFixed(1)).join("");
+  const stroke=(a,color)=>add("path",{d:path(a),fill:"none",stroke:color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"});
+  stroke(pts,"var(--done)");
+  add("circle",{cx:x(last.ms),cy:y(last.v),r:4,fill:"var(--done)"});
+  add("text",{x:x(last.ms),y:y(last.v)-9,"text-anchor":"end",class:"v"},last.v.toLocaleString("en-GB"));
+  const cross=line(0,T,0,H-B,"var(--mute)",{visibility:"hidden"});
+  const dot=add("circle",{r:5,fill:"var(--done)",stroke:"var(--card)","stroke-width":2,visibility:"hidden"});
+  const tip=p=>"Week ending "+day(p.ms,true)+": "+p.v.toLocaleString("en-GB")+" covered, +"+p.add+" that week";
+  svg.onpointermove=svg.onpointerdown=e=>{
+    const px=(e.clientX-svg.getBoundingClientRect().left)/svg.getBoundingClientRect().width*W;
+    const p=pts.reduce((a,b)=>Math.abs(x(b.ms)-px)<Math.abs(x(a.ms)-px)?b:a);
+    cross.setAttribute("x1",x(p.ms));cross.setAttribute("x2",x(p.ms));cross.setAttribute("visibility","visible");
+    dot.setAttribute("cx",x(p.ms));dot.setAttribute("cy",y(p.v));dot.setAttribute("visibility","visible");
+    $("fcTip").textContent=tip(p);
+  };
+  $("fc").replaceChildren(svg);$("fcTip").textContent="Point at the line to read any week.";
+  const tb=$("fcT");tb.replaceChildren();
+  const hr=tb.createTHead().insertRow();hr.append(el("th","","Week ending"),el("th","","Covered"));
+  const body=tb.createTBody();
+  pts.forEach((p,i)=>{
+    const next=pts[i+1];
+    if(next&&new Date(next.ms).getUTCMonth()===new Date(p.ms).getUTCMonth())return;
+    const r=body.insertRow();r.append(el("th","",day(p.ms,true)));r.insertCell().textContent=p.v.toLocaleString("en-GB");
+  });
+}
+addEventListener("resize",forecast);
+function editor(){
+  const built=sel<=BUILT;
+  $("edH").textContent="Week ending "+day(endOf(sel),true);
+  $("pv").value=built?sum(weeks[sel-1]):paceFor(sel);
+  $("pv").disabled=$("bFrom").disabled=$("bOnly").disabled=built;
+  $("edMsg").textContent=built?"This week is already built, so its pace is fixed.":"";
+  const list=[];
+  for(const kind of ["from","only"])for(const w in rules[kind])list.push([+w,kind,rules[kind][w]]);
+  list.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));
+  $("rules").replaceChildren(...list.map(([w,kind,n])=>{
+    const li=el("li","",(kind==="from"?"From the week ending ":"Only the week ending ")+day(endOf(w),true)+": "+n+" a week ");
+    const x=el("button","","Remove");
+    x.onclick=()=>{delete rules[kind][w];update()};
+    li.append(x);return li;
+  }));
+}
+function update(){save();weeks=plan();draw()}
+function setPace(kind){
+  const n=Number($("pv").value), min=kind==="from"?1:0;
+  if($("pv").value===""||!Number.isInteger(n)||n<min||n>60){$("edMsg").textContent="Enter a whole number from "+min+" to 60.";return}
+  delete rules.only[sel];                                // the newest choice for a week wins
+  rules[kind][sel]=n;update();
+}
+$("bFrom").onclick=()=>setPace("from");
+$("bOnly").onclick=()=>setPace("only");
+$("bReset").onclick=()=>{rules={from:{},only:{}};update()};
+$("wk").oninput=e=>{sel=+e.target.value;draw()};
+$("start").onchange=draw;
+weeks=plan();draw();
+</script>
+</body>
+</html>
