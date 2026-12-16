@@ -91,7 +91,9 @@ Hand-coded SVG/matplotlib figures look like code and were rejected. Teaching fig
 
 1. Write one prompt file per sheet in `textbook-designs/` (for example `p_A.txt`, `p_K1.txt`). Begin each prompt with "Use your built-in image generation tool to create ONE … sheet and save it exactly as `<absolute path>`. Reply with only the saved path." Then give the style, the grid, the gutters, and the content of each cell in reading order.
 2. Run one background job per sheet, all in parallel: `codex exec -m gpt-6.1-terra -c model_reasoning_effort="low" --skip-git-repo-check -s workspace-write -C <output folder> - < textbook-designs/p_A.txt`. Always pass `-m` and `-c` on the command itself: they change only that run. Never edit `~/.codex/config.toml` to switch the model, because other Codex sessions read it. If a job does not save to the requested path, copy the newest PNG for that session from `~/.codex/generated_images/`.
-3. Look at every sheet before cropping. Crop with an inset so no gutter line or neighbouring panel shows. Record the prompt file, the sheet, and the cell of every crop in the source map.
+3. Look at every sheet before cropping. Regenerate a wrong panel in a fix-up sheet instead of editing pixels. Crop with an inset so no gutter line or neighbouring panel shows. Record the prompt file, the sheet, and the cell of every crop in the source map.
+4. If Codex is unavailable, write every prompt, sheet by sheet, to `image-prompts.txt` in the output folder so another session can make the sheets, and build both editions now with placeholder boxes (the alt text and the prompt id) wherever an image is missing. Drop the returned sheets into `textbook-designs/`, crop and rebuild.
+5. A Codex run can leave empty `.agents`, `.aws`, `.codex` and `.git` folders in its `-C` folder. Remove them with `rmdir`, which refuses to delete anything that is not empty.
 
 ## Teach from scratch, in this order
 

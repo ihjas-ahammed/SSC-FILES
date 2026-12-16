@@ -16,6 +16,8 @@
 #                                             (main), so push game/theory/ before deploying.
 #   /miles/                                   the Miles web app: build/web of the miles repo
 #                                             (build it there with tool/build_web.sh, base href /miles/)
+#   /review/gate/                             STUDY-PLAN-GATE-V1/dec/stage1/week2-review/review_material.html
+#                                             (with PWA manifest, service worker and icons)
 # V3 loads its PDFs from GitHub raw (main), so push STUDY-PLAN-GATE-V3 before deploying.
 #
 # Usage:  ./deploy-december.sh            stage and deploy
@@ -82,6 +84,19 @@ MILES_WEB="${MILES_WEB:-$HOME/Documents/GitHub/miles/build/web}"
 grep -q '<base href="/miles/"' "$MILES_WEB/index.html" || { echo "$MILES_WEB was not built with --base-href /miles/" >&2; exit 1; }
 cp -r "$MILES_WEB" "$PUB/miles"
 
+# Week 2 Review interactive book (installable PWA / Chrome app) — published at /week/review/ and /review/gate/.
+REVIEW_DIR="$HERE/STUDY-PLAN-GATE-V1/dec/stage1/week2-review"
+[ -f "$REVIEW_DIR/review_material.html" ] || { echo "missing $REVIEW_DIR/review_material.html (run build_review_html.py)" >&2; exit 1; }
+for dest in "$PUB/review/gate" "$PUB/week/review"; do
+  mkdir -p "$dest"
+  cp "$REVIEW_DIR/review_material.html" "$dest/index.html"
+  for f in manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
+    [ -f "$REVIEW_DIR/$f" ] || { echo "missing $REVIEW_DIR/$f" >&2; exit 1; }
+    cp "$REVIEW_DIR/$f" "$dest/$f"
+  done
+done
+sed -i 's|/review/gate|/week/review|g' "$PUB/week/review/manifest.webmanifest"
+
 # Copy every V1 file the page links to, keeping its folder layout.
 # The links are percent-encoded (e.g. "calculus%20and%20optimization"), so decode them.
 COUNT=0
@@ -101,7 +116,11 @@ cat > "$TMP/firebase.json" <<'JSON'
   "headers": [
     { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "**/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/miles/**/*.@(js|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    { "source": "/miles/**/*.@(js|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/review/gate/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/review/gate/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },
+    { "source": "/week/review/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/week/review/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] }
   ] } }
 JSON
 echo '{ "projects": { "default": "flow-research-26" } }' > "$TMP/.firebaserc"
@@ -130,4 +149,5 @@ echo "Study plan GATE V2: https://$PROJECT.web.app/study-plan-gate-v2/"
 echo "Study plan GATE V3: https://$PROJECT.web.app/study-plan-gate-v3/"
 echo "Week 2 Day 1:       https://$PROJECT.web.app/week2-day1/"
 echo "Physics Week 1:     https://$PROJECT.web.app/phy/week1/"
-echo "Miles (web app):    https://$PROJECT.web.app/miles/"
+echo "Miles (web app):     https://$PROJECT.web.app/miles/"
+echo "Week 2 Review (app): https://$PROJECT.web.app/week/review/ (and /review/gate/)"

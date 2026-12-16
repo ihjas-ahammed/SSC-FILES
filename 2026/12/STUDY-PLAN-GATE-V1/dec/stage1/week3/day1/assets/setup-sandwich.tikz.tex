@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{XCharter}[Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{Montserrat}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic]
+\setmathfont{XCharter-Math.otf}
+\definecolor{indigo}{HTML}{3B2F7A}\definecolor{coral}{HTML}{D9472F}\definecolor{saffron}{HTML}{E5A82E}
+\definecolor{teal}{HTML}{23806F}\definecolor{slate}{HTML}{5E6170}\definecolor{ink}{HTML}{22212B}
+\definecolor{lav}{HTML}{E6E1F4}\definecolor{paleteal}{HTML}{DCEFEA}\definecolor{cream}{HTML}{FBF3DE}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,shapes.misc,patterns,decorations.markings}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.2mm]},lab/.style={font=\sffamily\small},
+  ent/.style={draw=indigo,line width=1.1pt,fill=lav,minimum width=17mm,minimum height=7mm,font=\sffamily\bfseries\small,text=indigo},
+  att/.style={ellipse,draw=teal,line width=0.8pt,fill=white,inner sep=1.5pt,minimum height=5.5mm,font=\small},
+  mv/.style={att,double,double distance=1.3pt},
+  rel/.style={diamond,aspect=1.9,draw=coral,line width=1.1pt,fill=coral!10,inner sep=1.5pt,font=\sffamily\small,text=coral!80!black}]
+
+\draw[->,slate,line width=0.7pt] (-2.6,0) -- (2.7,0) node[right,text=ink] {$x$};
+\draw[->,slate,line width=0.7pt] (0,0) -- (0,4.4) node[above,text=ink] {$y$};
+\foreach \y in {1,2,3,4} {\draw[slate] (0,\y) -- (-0.07,\y) node[left,font=\footnotesize,text=slate] {\y};}
+\foreach \x in {-1,1} {\draw[slate] (1.8*\x,0) -- (1.8*\x,-0.07) node[below,font=\footnotesize,text=slate] {\x};}
+\draw[indigo,line width=1.4pt,domain=-1.3:1.3,samples=80,smooth] plot ({1.8*\x},{2+\x*\x}) node[right,font=\small,text=indigo] {$y=2+x^{2}$};
+\draw[teal,line width=1.4pt,domain=-1.3:1.3,samples=80,smooth] plot ({1.8*\x},{2-\x*\x}) node[right,font=\small,text=teal] {$y=2-x^{2}$};
+\draw[coral,line width=1.2pt,domain=-1.3:1.3,samples=200,smooth] plot ({1.8*\x},{2+0.7*\x*\x*sin(330*\x)});
+\node[font=\small,text=coral] at (-2.1,2.35) {$u(x)$};
+\fill[ink] (0,2) circle (1.8pt);
+
+\end{tikzpicture}\end{document}
