@@ -52,8 +52,8 @@ FIGS["setup-marks-line"] = r"""
 \foreach \v/\x in {20/0,30/1.3,40/2.6,50/3.9,60/5.2,70/6.5,80/7.8} {\draw[slate] (\x,0.08) -- (\x,-0.08) node[below,font=\small] {\v};}
 \draw[plum,line width=1.6pt] (3.9,0.45) -- (3.9,-0.05);
 \node[lab,text=plum,above] at (3.9,0.45) {mean 50};
-\draw[sky,line width=1.1pt,|-|] (3.9,0.95) -- (5.2,0.95) node[midway,above,font=\sffamily\footnotesize,text=sky] {$\sigma=10$};
-\draw[sky,line width=1.1pt,|-|] (2.6,0.95) -- (3.9,0.95) node[midway,above,font=\sffamily\footnotesize,text=sky] {$\sigma=10$};
+\draw[sky,line width=1.1pt,|-|] (3.9,1.35) -- (5.2,1.35) node[midway,above,font=\sffamily\footnotesize,text=sky] {$\sigma=10$};
+\draw[sky,line width=1.1pt,|-|] (2.6,1.35) -- (3.9,1.35) node[midway,above,font=\sffamily\footnotesize,text=sky] {$\sigma=10$};
 \node[font=\sffamily\footnotesize,text=slate,below] at (2.6,-0.5) {$-1\sigma$};
 \node[font=\sffamily\footnotesize,text=slate,below] at (5.2,-0.5) {$+1\sigma$};
 """
@@ -110,7 +110,7 @@ FIGS["setup-step-g"] = AX % dict(x0=-1.8, x1=3.4, y0=-0.4, y1=3.7) + r"""
 \draw[plum,line width=1.5pt] (1,3) -- (3.2,3);
 \node[hollow=sky] at (1,2) {};\node[filled=plum] at (1,3) {};
 \draw[slate,dotted] (1,0) -- (1,3);
-\node[font=\small,text=sky,anchor=east] at (-0.15,0.75) {$x+1$};
+\node[font=\small,text=sky,anchor=west] at (0.4,0.95) {$x+1$};
 \node[font=\small,text=plum,above] at (2.4,3) {$3$};
 \node[font=\sffamily\scriptsize,text=slate,anchor=west] at (1.15,2) {left out};
 \node[font=\sffamily\scriptsize,text=slate,anchor=north west] at (1.1,2.95) {included};
@@ -126,17 +126,17 @@ FIGS["setup-smooth-v"] = AX % dict(x0=-1.6, x1=2.8, y0=-0.4, y1=3.9) + r"""
 \node[font=\sffamily\scriptsize,text=slate,anchor=north west] at (1.08,0.92) {both slopes 2 at $x=1$};
 """
 FIGS["setup-seam-z"] = AX % dict(x0=-2.2, x1=2.8, y0=-0.4, y1=4.6) + r"""
-\foreach \y in {1,2,3} {\draw[slate] (0.06,\y)--(-0.06,\y) node[left,font=\footnotesize] {\y};}
+\foreach \y in {1,2} {\draw[slate] (0.06,\y)--(-0.06,\y) node[left,font=\footnotesize] {\y};}
 \draw[sky,line width=1.5pt] (-2,3) -- (0,3);
 \draw[plum,line width=1.5pt,dashed,domain=0:2.2,samples=40,smooth] plot (\x,{3+0.25*\x*\x});
 \node[filled=plum] at (0,3) {};
 \node[font=\small,text=sky,above] at (-1.1,3) {$3$};
-\node[font=\small,text=plum,anchor=west] at (1.25,4.3) {$mx^{2}+nx+3$\ ?};
+\node[font=\small,text=plum,anchor=west] at (1.2,3.35) {$mx^{2}+nx+3$\ ?};
 \node[font=\sffamily\scriptsize,text=slate,below right] at (0,2.95) {seam $x=0$};
 """
 FIGS["setup-two-seams"] = AX % dict(x0=-1.8, x1=6.0, y0=-0.4, y1=3.6) + r"""
 \foreach \x in {2,4} {\draw[slate] (\x,0.06)--(\x,-0.06) node[below,font=\footnotesize] {\x};}
-\foreach \y in {1,2} {\draw[slate] (0.06,\y)--(-0.06,\y) node[left,font=\footnotesize] {\y};}
+\foreach \y in {1} {\draw[slate] (0.06,\y)--(-0.06,\y) node[left,font=\footnotesize] {\y};}
 \draw[sky,line width=1.5pt] (-1.6,2) -- (0,2);
 \draw[sky,line width=1.5pt] (4,2) -- (5.6,2);
 \draw[plum,line width=1.5pt,dashed] (0,2) .. controls (1.2,2.9) and (2.8,1.2) .. (4,2);

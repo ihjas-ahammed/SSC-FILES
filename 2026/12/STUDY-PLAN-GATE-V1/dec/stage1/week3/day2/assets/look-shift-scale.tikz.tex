@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmonofont{Inconsolatazi4}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{plum}{HTML}{5B1F5E}\definecolor{sky}{HTML}{1F5FB0}\definecolor{tang}{HTML}{E8701A}
+\definecolor{olive}{HTML}{6E8B2A}\definecolor{slate}{HTML}{5C6170}\definecolor{ink}{HTML}{1F1D26}
+\definecolor{palesky}{HTML}{E7EEF9}\definecolor{paleplum}{HTML}{F4EAF4}\definecolor{paleolive}{HTML}{EEF3E2}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.2mm]},lab/.style={font=\sffamily\small},
+  filled/.style={circle,fill=#1,draw=#1,inner sep=0pt,minimum size=2.2mm},
+  hollow/.style={circle,fill=white,draw=#1,line width=1pt,inner sep=0pt,minimum size=2.2mm}]
+
+\begin{scope}
+\draw[slate,line width=0.8pt] (0,0) -- (5.6,0);
+\foreach \x/\l in {1.0/{\bar A-\sigma},2.8/{\bar A},4.6/{\bar A+\sigma}} {\draw (\x,0.08)--(\x,-0.08) node[below,font=\footnotesize] {$\l$};}
+\node[filled=tang] at (4.15,0) {};\node[above,font=\footnotesize,text=tang] at (4.15,0.05) {$v$};
+\node[lab,anchor=east,text=plum] at (-0.15,0) {value};
+\end{scope}
+\draw[->,olive,line width=1pt] (2.8,-0.55) -- (2.8,-1.05) node[midway,right,font=\sffamily\scriptsize,text=olive] {shift: $-\bar A$};
+\begin{scope}[yshift=-1.75cm]
+\draw[slate,line width=0.8pt] (0,0) -- (5.6,0);
+\foreach \x/\l in {1.0/{-\sigma},2.8/{0},4.6/{\sigma}} {\draw (\x,0.08)--(\x,-0.08) node[below,font=\footnotesize] {$\l$};}
+\node[filled=tang] at (4.15,0) {};
+\node[lab,anchor=east,text=plum] at (-0.15,0) {deviation};
+\end{scope}
+\draw[->,olive,line width=1pt] (2.8,-2.3) -- (2.8,-2.8) node[midway,right,font=\sffamily\scriptsize,text=olive] {scale: $\div\sigma$};
+\begin{scope}[yshift=-3.5cm]
+\draw[slate,line width=0.8pt] (0,0) -- (5.6,0);
+\foreach \x/\l in {1.0/{-1},2.8/{0},4.6/{1}} {\draw (\x,0.08)--(\x,-0.08) node[below,font=\footnotesize] {$\l$};}
+\node[filled=tang] at (4.15,0) {};\node[above,font=\footnotesize,text=tang] at (4.15,0.05) {$z$};
+\node[lab,anchor=east,text=plum] at (-0.15,0) {z-score};
+\end{scope}
+
+\end{tikzpicture}\end{document}

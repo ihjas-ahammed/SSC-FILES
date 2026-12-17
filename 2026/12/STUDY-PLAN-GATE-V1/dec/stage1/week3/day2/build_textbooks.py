@@ -348,7 +348,7 @@ class Edition:
 
     def see(self, data):
         title, body = data
-        cols = [c.strip("\n") for c in re.split(r"\n<->\n", body)]
+        rows = [r.strip("\n") for r in re.split(r"\n<==>\n", body)]   # <==> stacks parts in every edition
         saved = self.in_answers
         self.in_answers = True          # pictures inside the box stay small
 
@@ -367,15 +367,17 @@ class Edition:
                     out.append(self.render([(k, d)]))
             return "\n".join(out)
 
-        if len(cols) == 1 or self.two:
-            inner = r"\par\medskip ".join(part(c) for c in cols)
-        else:
+        def row(src):
+            cols = [c.strip("\n") for c in re.split(r"\n<->\n", src)]
+            if len(cols) == 1 or self.two:
+                return r"\par\medskip ".join(part(c) for c in cols)
             gap = 0.035
             w = (1 - gap * (len(cols) - 1)) / len(cols)
-            inner = (r"\hspace{%.3f\linewidth}" % gap).join(
+            return r"\noindent" + (r"\hspace{%.3f\linewidth}" % gap).join(
                 r"\begin{minipage}[t]{%.3f\linewidth}\vspace{0pt}\RaggedRight %s\end{minipage}" % (w, part(c))
                 for c in cols)
-            inner = r"\noindent" + inner
+
+        inner = r"\par\medskip ".join(row(r) for r in rows)
         self.in_answers = saved
         return r"\begin{seebox}{%s}\RaggedRight " % inline(title) + inner + r"\end{seebox}"
 
@@ -400,8 +402,11 @@ class Edition:
                     r"\hangafter=-%d\noindent\makebox[0pt][r]{\raisebox{\dimexpr\ht\strutbox-\ht0}[0pt][0pt]"
                     r"{\usebox0}\hspace{3mm}}%s\par\end{minipage}}" % (self.cue, rows, text) +
                     r"\par\noindent\usebox2\par\ifdim\dimexpr\ht2+\dp2\relax<\dimexpr\ht0+\dp0\relax"
-                    r"\vspace{\dimexpr\ht0+\dp0-\ht2-\dp2+2pt\relax}\fi")
+                    r"\nointerlineskip\noindent\rule{0pt}{\dimexpr\ht0+\dp0-\ht2-\dp2+2pt\relax}\par\fi")
             # keep the check in the same column as its cue
+            # measure the real picture column: the hanging pictures have no height of their own on the page
+            body = body.replace(r"\par\noindent\usebox2", r"\par\needspace{\dimexpr\ht0+\dp0+%dmm\relax}\noindent\usebox2"
+                                % (16 if check else 4), 1)
             return r"\par\needspace{%dmm}" % round(tall + 22) + body + (r"\par\nobreak" + check if check else "") + \
                 r"\par\addvspace{6pt}"
         keep = r"\needspace{%dmm}" % round(tall)
@@ -487,7 +492,7 @@ class Edition:
         if longest < (26 if self.two else 38):
             rows = [cells[k:k + 2] for k in range(0, len(cells), 2)]
             body = r"\\[3pt]".join(" & ".join(r) for r in rows)
-            return r"\par\noindent\begin{tabular*}{\linewidth}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}%s\end{tabular*}\par" % body
+            return r"\par\noindent\begin{tabular*}{\linewidth}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}%s\end{tabular*}\par" % body
         return (r"\begin{itemize}[leftmargin=0pt,label={},itemsep=3pt,topsep=2pt]" +
                 "".join(r"\item " + c for c in cells) + r"\end{itemize}")
 
@@ -516,8 +521,9 @@ class Edition:
         body = "".join(r"\item[\textbf{\sffamily\color{magenta}%d.}]" % n + self.item(k).removeprefix(r"\item ")
                        for n, k in zip(numbers, keys))
         self.in_answers = False
-        return (r"\par\begin{answersbox}{%s}\RaggedRight\begin{itemize}[leftmargin=19pt,labelsep=4pt,itemsep=1.5pt,"
-                r"topsep=0pt]" % inline(topic) + body + r"\end{itemize}\end{answersbox}")
+        keep = min(len(numbers), 8) * 1.4 + 3     # a short key never leaves one line alone on the next page
+        return (r"\par\needspace{%.1f\baselineskip}\begin{answersbox}{%s}\RaggedRight\begin{itemize}[leftmargin=19pt,labelsep=4pt,itemsep=1.5pt,"
+                r"topsep=0pt]" % (keep, inline(topic)) + body + r"\end{itemize}\end{answersbox}")
 
     def table(self, rows):
         cols = len(rows[0])
@@ -600,7 +606,8 @@ class Edition:
                     out.append(self.figure(src, alt))
             elif kind == "display":
                 if exam:
-                    out.append(r"\begin{exprbox}\mbox{$\displaystyle %s$}\end{exprbox}" % data)
+                    out.append(r"\begin{exprbox}\sbox0{$\displaystyle %s$}\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}"
+                               r"\else\usebox0\fi\end{exprbox}" % data)
                 else:
                     out.append(r"\[%s\]" % data)
             elif kind == "check":
@@ -705,7 +712,7 @@ class Edition:
     def document(self):
         margin = "15mm" if self.two else "17mm"
         head = PREAMBLE % {"margin": margin, "size": self.size, "lead": self.lead, "running": RUNNING,
-                           "code": "9.4}{11.8" if self.two else "10.2}{12.8", "parskip": "4pt" if self.two else "5pt",
+                           "code": "8.8}{11.0" if self.two else "10.2}{12.8", "parskip": "4pt" if self.two else "5pt",
                            "title": TITLE, "examsize": "normalsize",
                            "aftercheck": r"\par\smallskip" if self.two else r"\quad",
                            "small": "9.0}{11.8" if self.two else "10.0}{13.0"}

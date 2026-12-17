@@ -21,21 +21,27 @@ A **function** $f$ gives exactly one value $f(x)$ for each number $x$ of its dom
 
 An **interval** is a stretch of the number line. A square bracket means the end point is included; a round bracket means it is left out:
 
-| notation | meaning | example |
-| --- | --- | --- |
-| $[a,b]$ | $a\le x\le b$, both ends included (*closed*) | $[0,3]$ holds 0 and 3 |
-| $(a,b)$ | $a<x<b$, both ends left out (*open*) | $(0,3)$ holds 2.9 but not 3 |
-| $x\in[a,b]$ | "$x$ is a member of $[a,b]$" | $1\in[0,3]$ |
-
 ![A ruler segment with a filled bead fixed on each end, next to a ruler segment with a hollow ring at each end.](assets/term-cues/interval.jpg)
 
 > [check 1]
 > Which number is in $[1,4)$ but not in $(1,4)$?
 > (a) 1  (b) 2.5  (c) 4  (d) 0
 
+The notation in one table:
+
+| notation | meaning | example |
+| --- | --- | --- |
+| $[a,b]$ | $a\le x\le b$, both ends included (*closed*) | $[0,3]$ holds 0 and 3 |
+| $(a,b)$ | $a<x<b$, both ends left out (*open*) | $(0,3)$ holds 2.9 but not 3 |
+| $x\in[a,b]$ | "$x$ is a member of $[a,b]$" | $1\in[0,3]$ |
+
 A **piecewise-defined function** uses different formulas on different parts of its domain. It is still one function: each $x$ gets one value, from the formula of the part that holds $x$. The points where one formula stops and the next starts are the **seams** (the *break points*).
 
 ![Three short paper strips of different shapes, a straight one, a curved one and a flat one, laid end to end along one line.](assets/term-cues/piecewise-function.jpg)
+
+> [check 2]
+> A function uses one formula for $x<0$, another for $0\le x\le5$ and a third for $x>5$. How many seams has it?
+> (a) 1  (b) 2  (c) 3  (d) 5
 
 **How to read the graph.** A graph of a piecewise function uses two dot marks at a seam. ==A filled dot ● means the point belongs to that piece. A hollow dot ○ means the point is left out of that piece.== At each seam exactly one piece owns the point, so exactly one dot there is filled (unless the two pieces meet at the same point).
 
@@ -46,11 +52,11 @@ A **piecewise-defined function** uses different formulas on different parts of i
 > <->
 > The seam is $x=1$. The sign $\ge$ puts $x=1$ in the second piece, so $g(1)=3$ (filled dot). The first piece only comes near $(1,2)$; it never reaches it (hollow dot).
 
-> [check 2]
+> [check 3]
 > $h(x)=x^{2}$ for $x\le2$ and $h(x)=5-x$ for $x>2$. What is $h(2)$?
 > (a) 3  (b) 4  (c) 7  (d) $h(2)$ is not defined
 
-> [check 3]
+> [check 4]
 > $k(x)=2x$ for $x<0$, $k(x)=x^{2}$ for $x\in[0,3]$, $k(x)=9$ for $x>3$. Which formula gives $k(3)$, and what is $k(3)$?
 > (a) $2x$, 6  (b) $x^{2}$, 9  (c) $9$, 9  (d) no formula
 
@@ -62,19 +68,27 @@ The **left-hand limit** $\lim_{x\to c^-}f(x)=M$ says: when $x$ comes close to $c
 
 ![A toy car drives along a track from the left towards a flag in the middle and stops just before the flag.](assets/term-cues/left-hand-limit.jpg)
 
+> [check 5]
+> For $\lim_{x\to3^-}f(x)$, which values of $x$ do we use?
+> (a) 2.9, 2.99, 2.999  (b) 3.1, 3.01, 3.001  (c) only 3  (d) any values
+
 The **right-hand limit** $\lim_{x\to c^+}f(x)=L$ says the same for $x$ close to $c$ ==from the right only== ($x>c$).
 
 ![A toy car drives along a track from the right towards a flag in the middle and stops just before the flag.](assets/term-cues/right-hand-limit.jpg)
+
+> [check 6]
+> For $\lim_{x\to3^+}f(x)$, which values of $x$ do we use?
+> (a) 2.9, 2.99, 2.999  (b) 3.1, 3.01, 3.001  (c) only 3  (d) any values
 
 !!Say which side you read.!! For a left-hand limit, use the formula that holds just to the left of $c$, not the one that owns the point $c$. For $g$ in the box above: $\lim_{x\to1^-}g(x)=1+1=2$ (first piece) and $\lim_{x\to1^+}g(x)=3$ (second piece), although $g(1)=3$.
 
 The two-sided **limit** $\lim_{x\to c}f(x)=L$ exists exactly when both one-sided limits exist and are equal to $L$.
 
-> [check 4]
+> [check 7]
 > $p(x)=4-x$ for $x<2$ and $p(x)=x^{2}$ for $x\ge2$. What is $\lim_{x\to2^-}p(x)$?
 > (a) 2  (b) 4  (c) 6  (d) it does not exist
 
-> [check 5]
+> [check 8]
 > For the same $p$, what is $\lim_{x\to2^+}p(x)$?
 > (a) 2  (b) 4  (c) 6  (d) it does not exist
 
@@ -88,15 +102,19 @@ At a seam, the three conditions become one short rule: ==left limit = right limi
 
 ![A paper strip and a second strip laid end to end so that their edges meet with no gap and no step between them.](assets/term-cues/continuous.jpg)
 
+> [check 9]
+> At a seam $c$, which condition makes $f$ continuous at $c$?
+> (a) left limit = right limit = $f(c)$  (b) left limit = right limit, whatever $f(c)$ is  (c) $f(c)$ exists
+
 A **jump discontinuity** is a seam where both one-sided limits exist but are different. The graph steps up or down there. The function $g$ above has a jump at $x=1$ (from 2 to 3).
 
 ![Two flat paper strips at different heights; the right strip starts higher than the end of the left strip, leaving a step.](assets/term-cues/jump.jpg)
 
-> [check 6]
+> [check 10]
 > $q(x)=x+2$ for $x<1$ and $q(x)=4x-1$ for $x\ge1$. Is $q$ continuous at $x=1$?
 > (a) yes: $3=3=3$  (b) no: the left limit is 3 and the right limit is 4  (c) no: $q(1)$ is not defined
 
-> [check 7]
+> [check 11]
 > $s(x)=x^{2}$ for $x<3$ and $s(x)=2x$ for $x\ge3$. What happens at $x=3$?
 > (a) $s$ is continuous  (b) a jump from 9 to 6  (c) a jump from 6 to 9  (d) $s(3)$ is not defined
 
@@ -107,15 +125,16 @@ A **jump discontinuity** is a seam where both one-sided limits exist but are dif
 >
 > Left limit at 2: $k\cdot2=2k$. Right limit and value: $2^{2}+1=5$. Continuity needs $2k=5$, so $k=\tfrac52$.
 
-> [check 8]
+> [check 12]
 > For which $m$ is $w(x)=mx-1$ for $x<3$, $w(x)=8$ for $x\ge3$ continuous at $x=3$?
 > (a) $m=2$  (b) $m=3$  (c) $m=\tfrac83$  (d) no value
 
 #### Check answers · Functions in pieces
 
 1. **(a)** $[1,4)$ includes 1; $(1,4)$ leaves it out. Neither includes 4.
-2. **(b)** $x\le2$ puts 2 in the first piece: $2^{2}=4$.
-3. **(b)** $[0,3]$ includes 3, so $k(3)=3^{2}=9$.
+2. **(b)** The formula changes at $x=0$ and at $x=5$.
+3. **(b)** $x\le2$ puts 2 in the first piece: $2^{2}=4$.
+4. **(b)** $[0,3]$ includes 3, so $k(3)=3^{2}=9$.
 
 ### Derivatives from the left and from the right
 
@@ -127,28 +146,39 @@ If this limit exists, $f$ is **differentiable** at $c$. The graph is smooth ther
 
 ![A smooth paper curve with a straight thin stick touching it at one point, lying along the curve's direction at that point.](assets/term-cues/derivative.jpg)
 
+> [check 13]
+> What does $f'(c)$ measure?
+> (a) the value of $f$ at $c$  (b) the slope of the tangent line at $c$  (c) the area under the graph  (d) the height of the graph
+
 We need the derivatives of polynomials. The rules are $\frac{d}{dx}(x^{n})=nx^{n-1}$, the derivative of a constant is 0, and we differentiate a sum term by term with the constants kept as factors.
 
 > [look] The derivative of x² from equation (1)
 > $$\begin{aligned}\frac{(c+h)^{2}-c^{2}}{h}&=\frac{c^{2}+2ch+h^{2}-c^{2}}{h} &&\text{expand the square}\\ &=\frac{2ch+h^{2}}{h}=2c+h &&\text{cancel, divide by }h\\ \lim_{h\to0}(2c+h)&=2c &&\text{let }h\to0\end{aligned}$$
 > So $\frac{d}{dx}x^{2}=2x$. In the same way $\frac{d}{dx}(ax^{2}+bx+c)=2ax+b$.
 
-> [check 9]
+> [check 14]
 > What is the derivative of $3x^{2}-5x+7$?
 > (a) $6x-5$  (b) $3x-5$  (c) $6x+7$  (d) $6x^{2}-5$
 
-At a seam the chord can lean to the left or to the right, so we look at each side alone. The **right-hand derivative** at $c$ uses only $h>0$, and the **left-hand derivative** uses only $h<0$:
-
-$$f'_{+}(c)=\lim_{h\to0^+}\frac{f(c+h)-f(c)}{h},\qquad f'_{-}(c)=\lim_{h\to0^-}\frac{f(c+h)-f(c)}{h}. \tag{2}$$
+At a seam the chord can lean to the left or to the right, so we look at each side alone. The **right-hand derivative** at $c$ uses only $h>0$, and the **left-hand derivative** uses only $h<0$.
 
 ![A paper curve with a short thin stick touching it on its right side only, pointing along the right part of the curve.](assets/term-cues/right-hand-derivative.jpg)
 ![A paper curve with a short thin stick touching it on its left side only, pointing along the left part of the curve.](assets/term-cues/left-hand-derivative.jpg)
+
+> [check 15]
+> $v(x)=3x$ for $x\ge0$ and $v(x)=x$ for $x<0$. What are the right-hand and the left-hand derivatives of $v$ at 0?
+> (a) 3 and 1  (b) 1 and 3  (c) 3 and 3  (d) 0 and 0
+
+As formulas:
+
+$$\begin{aligned}f'_{+}(c)&=\lim_{h\to0^+}\frac{f(c+h)-f(c)}{h},\\ f'_{-}(c)&=\lim_{h\to0^-}\frac{f(c+h)-f(c)}{h}.\end{aligned} \tag{2}$$
+
 
 ==$f$ is differentiable at an inner point $c$ exactly when both one-sided derivatives exist and are equal.== If they differ, the graph has a **corner** at $c$: two straight edges that meet at an angle, as $|x|$ does at 0 (slope $-1$ on the left, $+1$ on the right).
 
 ![Two straight paper strips meet at one point at a sharp angle, like a roof ridge seen from the side.](assets/term-cues/corner.jpg)
 
-> [check 10]
+> [check 16]
 > $|x|$ has the left-hand derivative $-1$ and the right-hand derivative $+1$ at 0. Is $|x|$ differentiable at 0?
 > (a) yes, with derivative 0  (b) no, the graph has a corner  (c) no, $|x|$ is not continuous at 0
 
@@ -171,31 +201,34 @@ So "continuous and differentiable" at a seam needs the values to meet first and 
 
 The picture shows $v(x)=x^{2}$ for $x<1$ and $v(x)=2x-1$ for $x\ge1$.
 
-> [check 11]
+> [check 17]
 > For $v$ in this picture, what are the left-hand and right-hand derivatives at $x=1$?
 > (a) 1 and 2  (b) 2 and 2  (c) 2 and 1  (d) 1 and 1
 
-> [check 12]
+> [check 18]
 > For $v$ in this picture, is $v$ differentiable at $x=1$?
 > (a) yes  (b) no: corner  (c) no: jump
 
-> [check 13]
+> [check 19]
 > $r(x)=2x+1$ for $x<0$ and $r(x)=x^{2}+2x$ for $x\ge0$. Both pieces have slope 2 at $x=0$. Is $r$ differentiable at 0?
 > (a) yes, the slopes agree  (b) no: the values $1$ and $0$ differ, so $r$ jumps  (c) no: corner
 
 #### Check answers · One-sided limits and continuity
 
-4. **(a)** Left of 2 the formula is $4-x$: $4-2=2$.
-5. **(b)** Right of 2 the formula is $x^{2}$: $4$.
-6. **(a)** Left limit $1+2=3$; right limit and value $4-1=3$.
-7. **(b)** Left limit $3^{2}=9$, right limit and value $2\cdot3=6$: a step down.
-8. **(b)** Left limit $3m-1$ must equal 8, so $m=3$.
+5. **(a)** The minus sign means "from below 3".
+6. **(b)** The plus sign means "from above 3".
+7. **(a)** Left of 2 the formula is $4-x$: $4-2=2$.
+8. **(b)** Right of 2 the formula is $x^{2}$: $4$.
+9. **(a)** All three conditions of the test must hold.
+10. **(a)** Left limit $1+2=3$; right limit and value $4-1=3$.
+11. **(b)** Left limit $3^{2}=9$, right limit and value $2\cdot3=6$: a step down.
+12. **(b)** Left limit $3m-1$ must equal 8, so $m=3$.
 
 ### Fit the pieces: two conditions at every seam
 
-Now we can choose unknown constants
+Now we can choose unknown constants so that a piecewise function is continuous and differentiable everywhere. Inside each piece a polynomial is already smooth. Only the seams can go wrong, and each seam gives two equations.
 
-![Three ways to join two paper strips: with a gap between them, with a sharp bend at the join, and so smoothly that the edge runs straight through the join.](assets/teach-joins.jpg) so that a piecewise function is continuous and differentiable everywhere. Inside each piece a polynomial is already smooth. Only the seams can go wrong, and each seam gives two equations.
+![Three ways to join two paper strips: with a gap between them, with a sharp bend at the join, and so smoothly that the edge runs straight through the join.](assets/teach-joins.jpg)
 
 > [card] Make a piecewise function smooth
 > 1. **List the seams.** Write down every point where the formula changes.
@@ -220,39 +253,41 @@ To solve several linear equations, use **elimination**: subtract one equation fr
 
 The picture shows $z(x)=3$ for $x<0$ and $z(x)=mx^{2}+nx+3$ for $x\ge0$. It must be smooth at the seam $x=0$.
 
-> [check 14]
+> [check 20]
 > For $z$ in this picture, what does the value rule at $x=0$ give?
 > (a) $3=3$, true for every $m,n$  (b) $m+n=0$  (c) $n=3$  (d) $m=3$
 
-> [check 15]
+> [check 21]
 > For $z$ in this picture, what does the slope rule at $x=0$ give?
 > (a) $m=0$  (b) $n=0$  (c) $2m+n=3$  (d) $n=3$
 
-> [check 16]
+> [check 22]
 > $t(x)=1-x$ for $x<1$ and $t(x)=a(x-1)^{2}+b(x-1)$ for $x\ge1$. Which value of $b$ makes $t$ continuous and differentiable at 1, whatever $a$ is?
 > (a) $b=-1$  (b) $b=1$  (c) $b=0$  (d) no value of $b$
 
 **Two seams.** A middle piece $ax^{2}+bx+c$ between two outer pieces meets two seams. That gives four equations for three unknowns. Usually the four equations agree; if they do not, no choice of constants works.
 
-![Graph of the middle piece of e: e(x) = 2 for x < 0, a quadratic on [0, 4], and e(x) = 2 for x > 4, with seams marked at x = 0 and x = 4.](assets/setup-two-seams.png)
+![Graph of the middle piece of e: e(x) = 2 for x < 0, a quadratic from 0 to 4, and e(x) = 2 for x > 4, with seams marked at x = 0 and x = 4.](assets/setup-two-seams.png)
 
 The picture shows $e(x)=2$ for $x<0$, $e(x)=ax^{2}+bx+c$ for $x\in[0,4]$ and $e(x)=2$ for $x>4$.
 
-> [check 17]
+> [check 23]
 > For $e$ in this picture, what do the value and slope rules at $x=0$ give?
 > (a) $c=2$ and $b=0$  (b) $c=0$ and $b=2$  (c) $a=2$ and $c=0$  (d) $b=2$ and $a=0$
 
-> [check 18]
+> [check 24]
 > For $e$ in this picture, with $b=0$ and $c=2$, what does the slope rule at $x=4$ give?
 > (a) $8a=0$, so $a=0$  (b) $8a=2$  (c) $16a=0$  (d) $a=2$
 
 #### Check answers · Derivatives from the left and from the right
 
-9. **(a)** $3\cdot2x-5+0=6x-5$.
-10. **(b)** The one-sided derivatives differ.
-11. **(b)** Left: $2x$ at 1 is 2. Right: the slope of $2x-1$ is 2.
-12. **(a)** The values meet ($1=1$) and the slopes agree ($2=2$).
-13. **(b)** Equal slopes are not enough: $2(0)+1=1$ but $0^{2}+0=0$, so $r$ is not continuous at 0, and then it cannot be differentiable.
+13. **(b)** It is the limit of the chord slopes at $c$.
+14. **(a)** $3\cdot2x-5+0=6x-5$.
+15. **(a)** Right of 0 the slope of $3x$ is 3; left of 0 the slope of $x$ is 1. Both pieces give 0 at 0, so equation (2) gives these slopes.
+16. **(b)** The one-sided derivatives differ.
+17. **(b)** Left: $2x$ at 1 is 2. Right: the slope of $2x-1$ is 2.
+18. **(a)** The values meet ($1=1$) and the slopes agree ($2=2$).
+19. **(b)** Equal slopes are not enough: $2(0)+1=1$ but $0^{2}+0=0$, so $r$ is not continuous at 0, and then it cannot be differentiable.
 
 ## Practice
 
@@ -275,8 +310,8 @@ The picture shows $e(x)=2$ for $x<0$, $e(x)=ax^{2}+bx+c$ for $x\in[0,4]$ and $e(
 
 #### Check answers · Fit the pieces: two conditions at every seam
 
-14. **(a)** Both sides give 3 at $x=0$, so the value rule holds for every $m,n$.
-15. **(b)** Left slope 0; right slope $2m(0)+n=n$. So $n=0$.
-16. **(a)** Value: $1-1=0$ and $0+0=0$, true for every $a,b$. Slope: left $-1$, right $2a(0)+b=b$, so $b=-1$.
-17. **(a)** Value: $c=2$. Slope: $0=2a(0)+b$, so $b=0$.
-18. **(a)** Slope of $ax^{2}+2$ at 4 is $8a$; the right piece has slope 0. So $a=0$ and $e$ is the flat line 2.
+20. **(a)** Both sides give 3 at $x=0$, so the value rule holds for every $m,n$.
+21. **(b)** Left slope 0; right slope $2m(0)+n=n$. So $n=0$.
+22. **(a)** Value: $1-1=0$ and $0+0=0$, true for every $a,b$. Slope: left $-1$, right $2a(0)+b=b$, so $b=-1$.
+23. **(a)** Value: $c=2$. Slope: $0=2a(0)+b$, so $b=0$.
+24. **(a)** Slope of $ax^{2}+2$ at 4 is $8a$; the right piece has slope 0. So $a=0$ and $e$ is the flat line 2.

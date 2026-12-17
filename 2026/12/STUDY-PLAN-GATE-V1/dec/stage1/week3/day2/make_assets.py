@@ -1,4 +1,4 @@
-"""Crop the GPT Image sheets and draw the exact diagrams for Week 3, Day 1.
+"""Crop the GPT Image sheets and draw the exact diagrams for Week 3, Day 2.
 
 Run from any folder: python make_assets.py
 Sheets come from textbook-designs/ (made with Codex GPT Image, prompts in p_*.txt; cell order in cue_plan.json).
@@ -16,27 +16,32 @@ DESIGNS = DAY / "textbook-designs"
 ASSETS = DAY / "assets"
 CUES = ASSETS / "term-cues"
 PUB = Path("/usr/share/texmf-dist/fonts/opentype/public")
-SANS = PUB / "montserrat" / "Montserrat-SemiBold.otf"
-INDIGO, CORAL, TEAL, SAFFRON, INK = "#3B2F7A", "#D9472F", "#23806F", "#B7831A", "#22212B"
+SANS = PUB / "inter" / "Inter-SemiBold.otf"
+INDIGO, CORAL, TEAL, SAFFRON, INK = "#5B1F5E", "#D2601A", "#1F5FB0", "#6E8B2A", "#1F1D26"
 
 # printed label of each cue (slug -> term); a slug that is missing here is printed with spaces for hyphens
 LABELS = {
-    "e-r-diagram": "E-R diagram", "table-relation": "table (relation)", "atomic-value": "atomic value",
-    "first-normal-form": "first normal form", "third-normal-form": "third normal form (3NF)",
-    "one-to-one": "one to one", "one-to-many": "one to many", "many-to-many": "many to many",
-    "union-compatible": "union compatible", "limit-at-infinity": "limit as n → ∞",
-    "linearly-independent": "linearly independent", "linearly-dependent": "linearly dependent",
+    "numeric-attribute": "numeric attribute", "standard-deviation": "standard deviation",
+    "min-max-normalization": "min-max normalization", "decimal-scaling": "decimal scaling",
+    "relational-algebra": "relational algebra", "cartesian-product": "Cartesian product",
+    "natural-join": "natural join", "piecewise-function": "piecewise function",
+    "left-hand-limit": "left-hand limit", "right-hand-limit": "right-hand limit",
+    "jump": "jump discontinuity", "right-hand-derivative": "right-hand derivative",
+    "left-hand-derivative": "left-hand derivative", "sequential-search": "sequential search",
+    "worst-case": "worst case", "binary-search": "binary search", "divide-and-conquer": "divide and conquer",
+    "logarithm": "logarithm (lg)", "z-score": "z-score", "continuous": "continuous at a point",
 }
 
 # teaching panels: sheet, quadrant (row, col) and the caption printed under the crop
 TEACH = {
-    "teach-left-over": ("teach-A", (0, 0), "nothing left over: A ⊆ B", CORAL),
-    "teach-two-hooks": ("teach-A", (0, 1), "every coat on a hook: A ⊆ B ∪ C", TEAL),
-    "teach-staircase": ("teach-A", (1, 0), "many small steps, tiny total rise", INDIGO),
-    "teach-squeeze": ("teach-A", (1, 1), "trapped between two walls", CORAL),
-    "teach-split-table": ("teach-B", (0, 0), "one value per cell: a new table", INDIGO),
-    "teach-spotlight": ("teach-B", (0, 1), "the dot product lights one direction", TEAL),
-    "teach-box-corner": ("teach-B", (1, 0), "no fourth right angle in 3-D", CORAL),
+    "teach-outweigh": ("teach-A", (0, 0), "big numbers outweigh small ones", CORAL),
+    "teach-common-ruler": ("teach-A", (0, 1), "same count of spreads on both tapes", TEAL),
+    "teach-pipeline": ("teach-A", (1, 0), "filter, join, keep columns", INDIGO),
+    "teach-inside-out": ("teach-A", (1, 1), "read from the inside out", SAFFRON),
+    "teach-joins": ("teach-B", (0, 0), "gap, corner, smooth join", INDIGO),
+    "teach-car-corner": ("teach-B", (0, 1), "a corner has two directions", CORAL),
+    "teach-halves": ("teach-B", (1, 0), "halve what is left", TEAL),
+    "teach-dictionary": ("teach-B", (1, 1), "open at the middle", SAFFRON),
 }
 
 
@@ -69,7 +74,7 @@ def labelled(art, text, color, width=600, bottom=74):
     canvas.paste(art, ((width - art.width) // 2, 8))
     draw = ImageDraw.Draw(canvas)
     size = 46
-    face = str(SANS) if not any(ch in text for ch in "→∞⊆∪") else "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"
+    face = str(SANS) if not any(ch in text for ch in "→∞⊆∪⌊⌋") else "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"
     font = ImageFont.truetype(face, size)
     while draw.textlength(text, font=font) > width - 30:
         size -= 2
