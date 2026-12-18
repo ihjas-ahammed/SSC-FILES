@@ -18,6 +18,13 @@
 #                                             (build it there with tool/build_web.sh, base href /miles/)
 #   /review/gate/                             STUDY-PLAN-GATE-V1/dec/stage1/week2-review/review_material.html
 #                                             (with PWA manifest, service worker and icons)
+#   /gate/today/                              the current GATE day's interactive reader: <day>/reader/ (build it with
+#                                             build_reader.py in that day's folder) + any PDFs it links.
+#                                             GATE_TODAY names the day folder (now week3/day3); change it for a new day.
+#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2). Each copy
+#                                             gets its own manifest scope and service-worker cache name, so it does
+#                                             not clash with /gate/today/; saved answers stay (each day has its own key).
+#                                             From Week 3, Day 3 the reader is the book: textbook PDFs only on request.
 # V3 loads its PDFs from GitHub raw (main), so push STUDY-PLAN-GATE-V3 before deploying.
 #
 # Usage:  ./deploy-december.sh            stage and deploy
@@ -97,6 +104,48 @@ for dest in "$PUB/review/gate" "$PUB/week/review"; do
 done
 sed -i 's|/review/gate|/week/review|g' "$PUB/week/review/manifest.webmanifest"
 
+# GATE today: the current day's interactive reader (same app as /review/gate/) and any PDFs it links.
+GATE_DAYS="$HERE/STUDY-PLAN-GATE-V1/dec/stage1"
+GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week3/day3}"
+GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2}"
+[ -f "$GATE_TODAY/reader/index.html" ] || { echo "missing $GATE_TODAY/reader/index.html (run build_reader.py there)" >&2; exit 1; }
+mkdir -p "$PUB/gate/today"
+for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
+  [ -f "$GATE_TODAY/reader/$f" ] || { echo "missing $GATE_TODAY/reader/$f" >&2; exit 1; }
+  cp "$GATE_TODAY/reader/$f" "$PUB/gate/today/$f"
+done
+# the reader links to the day's PDFs by file name (e.g. day2_textbook.pdf)
+# (inside the page's JSON data, so the quotes are escaped: href=\"day2_textbook.pdf\")
+stage_pdfs() {  # stage_pdfs DAYDIR DEST: copy the PDFs the reader links (none on a web-only day)
+  for REL in $(grep -o 'href=\\\?"[^"/:\\]*\.pdf' "$1/reader/index.html" | sed 's/^href=\\\?"//' | sort -u || true); do
+    [ -f "$1/$REL" ] || { echo "ERROR: reader links a missing PDF: $1/$REL" >&2; exit 1; }
+    cp "$1/$REL" "$2/$REL"
+  done
+}
+stage_pdfs "$GATE_TODAY" "$PUB/gate/today"
+
+# Earlier days at /gate/week<W>/day<N>/: same files, with the manifest scope and the cache names moved off /gate/today/.
+GATE_HEADERS=""
+for DAYREL in $GATE_ARCHIVE; do
+  SRC="$GATE_DAYS/$DAYREL"
+  DEST="$PUB/gate/$DAYREL"
+  W="${DAYREL%%/*}"; N="${DAYREL##*/}"; TAG="gate-w${W#week}d${N#day}-"
+  [ "$SRC" != "$GATE_TODAY" ] || { echo "GATE_ARCHIVE lists today's day $DAYREL" >&2; exit 1; }
+  mkdir -p "$DEST"
+  for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
+    [ -f "$SRC/reader/$f" ] || { echo "missing $SRC/reader/$f" >&2; exit 1; }
+    cp "$SRC/reader/$f" "$DEST/$f"
+  done
+  stage_pdfs "$SRC" "$DEST"
+  sed -i "s|/gate/today/|/gate/$DAYREL/|g; s|\"name\": \"GATE Today · |\"name\": \"GATE · |; s|\"short_name\": \"GATE Today\"|\"short_name\": \"GATE ${W#week}.${N#day}\"|" "$DEST/manifest.webmanifest"
+  sed -i "s|'gate-today-|'$TAG|g; s|scoped to /gate/today/|scoped to /gate/$DAYREL/|" "$DEST/sw.js"
+  grep -q "/gate/today/" "$DEST/manifest.webmanifest" "$DEST/sw.js" && { echo "archive $DAYREL still names /gate/today/" >&2; exit 1; }
+  GATE_HEADERS="$GATE_HEADERS
+    { \"source\": \"/gate/$DAYREL/sw.js\", \"headers\": [{ \"key\": \"Cache-Control\", \"value\": \"no-cache\" }] },
+    { \"source\": \"/gate/$DAYREL/manifest.webmanifest\", \"headers\": [{ \"key\": \"Cache-Control\", \"value\": \"no-cache\" }, { \"key\": \"Content-Type\", \"value\": \"application/manifest+json; charset=utf-8\" }] },"
+  echo "Staged GATE $DAYREL at /gate/$DAYREL/"
+done
+
 # Copy every V1 file the page links to, keeping its folder layout.
 # The links are percent-encoded (e.g. "calculus%20and%20optimization"), so decode them.
 COUNT=0
@@ -120,9 +169,18 @@ cat > "$TMP/firebase.json" <<'JSON'
     { "source": "/review/gate/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/review/gate/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },
     { "source": "/week/review/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/gate/today/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/gate/today/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },@GATE_HEADERS@
     { "source": "/week/review/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] }
   ] } }
 JSON
+python3 -I - "$TMP/firebase.json" "$GATE_HEADERS" <<'PY'
+import json, sys
+path, extra = sys.argv[1], sys.argv[2]
+text = open(path).read().replace("@GATE_HEADERS@", extra)
+json.loads(text)   # stop here if the headers broke the JSON
+open(path, "w").write(text)
+PY
 echo '{ "projects": { "default": "flow-research-26" } }' > "$TMP/.firebaserc"
 
 if [ -n "$PREPARE_DIR" ]; then
@@ -151,3 +209,5 @@ echo "Week 2 Day 1:       https://$PROJECT.web.app/week2-day1/"
 echo "Physics Week 1:     https://$PROJECT.web.app/phy/week1/"
 echo "Miles (web app):     https://$PROJECT.web.app/miles/"
 echo "Week 2 Review (app): https://$PROJECT.web.app/week/review/ (and /review/gate/)"
+echo "GATE today (app):    https://$PROJECT.web.app/gate/today/"
+for DAYREL in $GATE_ARCHIVE; do echo "GATE $DAYREL:      https://$PROJECT.web.app/gate/$DAYREL/"; done

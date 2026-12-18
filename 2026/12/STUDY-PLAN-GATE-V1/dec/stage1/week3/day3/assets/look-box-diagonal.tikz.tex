@@ -1,0 +1,28 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmonofont{Inconsolatazi4}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{forest}{HTML}{1F4D2E}\definecolor{terra}{HTML}{C2522D}\definecolor{ochre}{HTML}{C98F1E}
+\definecolor{slate}{HTML}{4F6F94}\definecolor{ink}{HTML}{2A2620}\definecolor{grey}{HTML}{8A8278}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.4mm]},lab/.style={font=\sffamily\small},
+  filled/.style={circle,fill=#1,draw=#1,inner sep=0pt,minimum size=2.2mm}]
+
+\coordinate (O) at (0,0); \coordinate (X) at (3.2,0); \coordinate (Y) at (1.5,1.0);
+\coordinate (F) at ($(X)+(Y)$); \coordinate (U) at (0,2.2);
+\coordinate (P) at ($(F)+(U)$);
+\draw[grey!70,dashed] (O) -- (Y) -- (F); \draw[grey!70] (O) -- (X) -- (F);
+\draw[grey!60] (X) -- ($(X)+(U)$) -- (P) -- ($(Y)+(U)$) -- (U) -- cycle;
+\draw[grey!60] (U) -- ($(X)+(U)$); \draw[grey!60,dashed] (Y) -- ($(Y)+(U)$);
+\draw[slate,line width=1.5pt] (O) -- (F) node[midway,below right=-1pt,font=\small,text=slate] {$d_1$};
+\draw[ochre,line width=1.5pt] (F) -- (P) node[midway,right,font=\small,text=ochre!80!black] {$x_3$};
+\draw[terra,line width=1.8pt,->] (O) -- (P) node[midway,above left=-1pt,font=\small,text=terra] {$\|x\|$};
+\draw[ink] ($(F)+(0,0.22)$) -- ($(F)+(-0.2,0.15)$) -- ($(F)+(-0.2,-0.07)$);
+\node[filled=ink] at (O) {}; \node[below left,font=\footnotesize] at (O) {$0$};
+\node[filled=terra] at (P) {}; \node[above right,font=\footnotesize] at (P) {$(x_1,x_2,x_3)$};
+\node[below,font=\footnotesize,text=grey] at ($(O)!0.5!(X)$) {$x_1$};
+\node[right,font=\footnotesize,text=grey] at ($(X)!0.5!(F)$) {$x_2$};
+
+\end{tikzpicture}\end{document}
