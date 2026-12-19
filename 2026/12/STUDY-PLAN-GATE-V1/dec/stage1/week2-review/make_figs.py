@@ -318,6 +318,61 @@ F["bfs-reached"] = r"""
 \end{tikzpicture}
 """
 
+F["gen-astar"] = r"""
+\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+\node[st] (S) at (0,0.6) {S};
+\node[st] (A) at (2.1,1.35) {A};
+\node[st] (B) at (2.1,-0.15) {B};
+\node[st] (C) at (4.4,0.0) {C};
+\node[st] (D) at (4.4,1.35) {D};
+\node[st] (E) at (6.7,0.0) {E};
+\node[st] (G) at (8.7,0.7) {G};
+\draw[ed] (S) -- node[cost,above left=-1pt] {4} (A);
+\draw[ed] (S) -- node[cost,below left=-1pt] {1} (B);
+\draw[ed] (A) -- node[cost,above right=-2pt] {2} (C);
+\draw[ed] (A) -- node[cost,above] {3} (D);
+\draw[ed] (B) -- node[cost,below] {6} (C);
+\draw[ed] (C) -- node[cost,below] {2} (E);
+\draw[ed] (D) -- node[cost,above right=-2pt] {3} (E);
+\draw[ed] (D) -- node[cost,above] {6} (G);
+\draw[ed] (E) -- node[cost,below right=-1pt] {3} (G);
+\node[hb,above=3mm of S] {$h=7$};
+\node[hb,above=3mm of A] {$h=2$};
+\node[hb,below=3mm of B] {$h=4$};
+\node[hb,below=3mm of C] {$h=3$};
+\node[hb,above=3mm of D] {$h=3$};
+\node[hb,below=3mm of E] {$h=3$};
+\node[hb,above=3mm of G] {$h=0$};
+\end{tikzpicture}
+"""
+
+F["gen-sep-sets"] = (r"\begin{tikzpicture}[x=0.78cm,y=0.78cm]" +
+    q53panel(0, 5, "(i)", [("c", 1, 2), ("c", 2, 1), ("c", 1, 1), ("s", 2, 3), ("s", 3, 2), ("s", 3, 1)]) +
+    q53panel(5.2, 5, "(ii)", [("c", 2, 2), ("s", 1, 1), ("s", 3, 1), ("s", 2, 3)]) +
+    q53panel(0, 0, "(iii)", [("c", 1, 2), ("c", 3, 2), ("s", 2, 1), ("s", 2, 3)]) +
+    q53panel(5.2, 0, "(iv)", [("c", 0.8, 2.2), ("c", 1.0, 1.6), ("c", 1.8, 2.8), ("s", 1.8, 0.7), ("s", 2.8, 2.2), ("s", 2.5, 1.1)]) +
+    r"""\node[circ,minimum size=3mm] at (2.6,-1.3) {}; \node[right,font=\sffamily\footnotesize] at (2.8,-1.3) {circle};
+\node[sq,minimum size=3mm] at (5.2,-1.3) {}; \node[right,font=\sffamily\footnotesize] at (5.4,-1.3) {square};
+\end{tikzpicture}""")
+
+F["gen-venn-labels"] = r"""
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[navy,line width=1.15pt,fill=navy!5,fill opacity=0.45] (-0.95,0.55) circle (1.6);
+\draw[brick,line width=1.15pt,fill=brick!5,fill opacity=0.45] (0.95,0.55) circle (1.6);
+\draw[sage!80!black,line width=1.15pt,fill=sage!12,fill opacity=0.45] (0,-1.05) circle (1.6);
+\node[font=\sffamily\footnotesize\bfseries,text=navy] at (-2.05,2.22) {A (2)};
+\node[font=\sffamily\footnotesize\bfseries,text=brick] at (2.05,2.22) {B (3)};
+\node[font=\sffamily\footnotesize\bfseries,text=sage!65!black] at (0,-2.95) {C (5)};
+\node[font=\sffamily\small\bfseries,text=ink] at (-1.45,0.90) {2};
+\node[font=\sffamily\small\bfseries,text=ink] at (1.45,0.90) {3};
+\node[font=\sffamily\small\bfseries,text=ink] at (0,-1.80) {5};
+\node[font=\sffamily\small\bfseries,text=ink] at (-0.92,-0.55) {10};
+\node[font=\sffamily\small\bfseries,text=ink] at (0,1.15) {P};
+\node[font=\sffamily\small\bfseries,text=ink] at (0.92,-0.55) {Q};
+\node[font=\sffamily\small\bfseries,text=ink] at (0,0.02) {R};
+\end{tikzpicture}
+"""
+
 
 def main():
     OUT.mkdir(exist_ok=True)

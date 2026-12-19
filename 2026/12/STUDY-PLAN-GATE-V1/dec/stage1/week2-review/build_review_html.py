@@ -43,16 +43,16 @@ PAPER_HEAVY_READ = {
     "w2d1-1-0", "w2d1-1-1", "w2d1-1-3", "w2d1-1-4", "w2d1-2-9", "w2d1-3-6",
     "w2d2-1-4", "w2d2-1-5", "w2d2-1-7", "w2d2-1-8", "w2d2-1-9", "w2d2-1-10",
     "w2d2-2-5", "w2d2-4-0", "w2d2-4-3", "w2d2-4-5", "w2d2-4-6", "w2d2-4-7", "w2d2-4-9",
-    "w2d3-1-5", "w2d3-1-6", "w2d3-1-7", "w2d3-1-8", "w2d3-3-7", "w2d3-3-10", "w2d3-4-1",
+    "w2d3-1-5", "w2d3-1-6", "w2d3-1-7", "w2d3-1-8", "w2d3-3-7", "w2d3-3-10",
     "w2d4-1-5", "w2d4-3-3", "w2d4-4-0", "w2d4-4-4",
     "w1-repair-2-6", "w1-repair-2-7", "w1-repair-5-1", "w1-repair-6-3", "w1-repair-7-4",
     "spaced-2-1",
 }
 CALC_READ = {
-    "w2d1-1-2", "w2d1-1-5", "w2d1-1-6", "w2d1-2-1", "w2d1-4-1",
+    "w2d1-1-2", "w2d1-1-5", "w2d1-1-6",
     "w2d2-1-1", "w2d2-3-4", "w2d2-4-1", "w2d2-4-2", "w2d2-4-4", "w2d2-4-8", "w2d2-4-10",
     "w2d3-1-1", "w2d3-1-2", "w2d3-1-3", "w2d3-1-4", "w2d3-3-8", "w2d3-3-9", "w2d3-3-11",
-    "w2d4-1-0", "w2d4-1-1", "w2d4-1-3", "w2d4-1-4", "w2d4-2-1", "w2d4-2-2", "w2d4-2-3",
+    "w2d4-1-0", "w2d4-1-1", "w2d4-1-3", "w2d4-1-4", "w2d4-2-2", "w2d4-2-3",
     "w2d4-2-4", "w2d4-4-1", "w2d4-4-2", "w2d4-4-3", "w2d4-4-5",
     "w1-repair-4-0", "w1-repair-4-1", "w1-repair-4-2", "w1-repair-4-3", "w1-repair-4-4",
     "w1-repair-4-5", "w1-repair-5-2", "w1-repair-6-5",
@@ -2626,5 +2626,539 @@ def main():
     print("wrote", OUT.name, "%.2f MB" % (len(out.encode()) / 1e6))
 
 
+# ------------------------------------------------------------------ /review/gate/ updates
+# Applied ONLY when this script runs directly (`__main__`), so importing build_review_html
+# from week3/day2/build_reader.py or week3/day3/build_reader.py leaves their patches intact.
+def _stacked_aligned(tex):
+    """Turn '\\begin{aligned}step && reason \\\\ ...\\end{aligned}' into stacked rows for phones."""
+    st = tex.strip()
+    m = re.fullmatch(r"\\begin\{aligned\}(.*)\\end\{aligned\}", st, re.S)
+    if not m:
+        return st
+    rows = []
+    for row in re.split(r"\\\\", m[1]):
+        step, _, why = row.partition("&&")
+        step = step.strip()
+        if not step and not why.strip():
+            continue
+        rows.append(step)
+        if why.strip():
+            rows.append(r"&\qquad\class{rsn}{\scriptstyle %s}" % why.strip())
+    return r"\begin{aligned}%s\end{aligned}" % r"\\ ".join(rows)
+
+
+class ReviewBook(Book):
+    def block(self, kind, data, ctx, plain, ans=None):
+        if kind == "math":
+            st = re.sub(r"\s*\\tag\{(\w+)\}", r"\\qquad(\1)", data.strip())
+            if st.startswith(r"\begin{aligned}") and st.endswith(r"\end{aligned}") and "&&" in st:
+                return ('<div class="wdm"><div class="dm">%s</div></div>'
+                        '<div class="ndm"><div class="dm">%s</div></div>'
+                        % (self.m(st, True), self.m(_stacked_aligned(st), True)))
+            return '<div class="dm">%s</div>' % self.m(st, True)
+        return super().block(kind, data, ctx, plain, ans)
+
+    def quiz(self, kind, label, items, ans_items, key, tag, cls):
+        """Convert 4-row '| Option | ... |' tables inside quizzes into tappable MCQ buttons."""
+        new_items = []
+        extra_opts = None
+        for it in items:
+            if (it[0] == "table" and len(it[1]) >= 2
+                    and it[1][0][0].strip().lower() == "option"
+                    and all(re.fullmatch(r"[A-D]", r[0].strip()) for r in it[1][1:])):
+                hdr = [h.strip() for h in it[1][0]]
+                parts = []
+                for row in it[1][1:]:
+                    letter = row[0].strip()
+                    vals = " · ".join("<b>%s:</b> %s" % (html.escape(h), self.inline(c.strip(), True))
+                                      for h, c in zip(hdr[1:], row[1:]))
+                    parts.append('<button type="button" class="opt" data-o="%s"><span class="bub">%s</span><span class="ot">%s</span></button>'
+                                 % (letter, letter, vals))
+                extra_opts = '<div class="opts">%s</div>' % "".join(parts)
+            else:
+                new_items.append(it)
+        out = super().quiz(kind, label, new_items, ans_items, key, tag, cls)
+        if extra_opts:
+            out = out.replace('<div class="qmsg" aria-live="polite"></div>',
+                              extra_opts + '<div class="qmsg" aria-live="polite"></div>', 1)
+            if key is None and ans_items:
+                key = self.key_from(self.flat(ans_items))
+            if key and key[0] == "mcq":
+                kk = "".join(x.lower() if kind == "check" else x.upper() for x in key[1])
+                if 'data-key="' not in out.split(">", 1)[0]:
+                    out = out.replace('<div class="wg q %s"' % cls, '<div class="wg q %s" data-key="%s"' % (cls, kk), 1)
+        return out
+
+
+REVIEW_EXTRA_CSS = r"""
+/* ===== /review/gate/ web-edition updates (from task_createday.md) ===== */
+.wg.q [data-multigo],.wg.q [data-natgo]{display:none!important}
+/* derivations: wide form with reasons column, stacked form on phones */
+.ndm{display:none}
+@media (max-width:640px){.wdm{display:none}.ndm{display:block}}
+.ndm .rsn,.ndm [class~="rsn"]{fill:var(--dim);color:var(--dim)}
+.dm>svg,.mj-w>svg{max-width:100%;height:auto}
+/* sizes: one reading column; cue, figure and table caps for desktop */
+@media (min-width:761px){
+  body[data-view="read"].reading-wide main#app{max-width:min(50rem,calc(100vw - 6.5rem))}
+}
+.fig{max-width:min(100%,32.5rem)}
+.fig.diagram img,.fig.photo img{width:auto;max-width:100%;max-height:22rem;margin:0 auto}
+.tblwrap{display:block;width:fit-content;max-width:100%}
+table.ref{width:auto;min-width:12rem}
+@media (max-width:620px){.tblwrap:has(table.ref.cards){width:100%}}
+.cue{grid-template-columns:min(38%,7.6rem) minmax(0,1fr)}
+@media (min-width:900px){.cue{grid-template-columns:9.5rem minmax(0,1fr)}.fig{max-width:32.5rem}}
+@media (max-width:640px){
+  .cue{display:block}
+  .cue>.cimg,.cue>.cimgs{float:left;width:6.6rem;margin:.1rem .75rem .35rem 0}
+  .cue .ctext .dm,.cue .ctext .wdm,.cue .ctext .ndm,.cue .ctext .tblwrap{clear:left}
+  .cue::after{content:'';display:block;clear:both}
+}
+img,svg{-webkit-touch-callout:none}
+/* rules card example line (if used) */
+.note.card .ex1{display:block;margin-top:.15rem;font-size:.92em;color:var(--dim)}
+.note.card .ex1 b{font-family:var(--f-m);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-right:.3rem}
+/* evaluation, per topic */
+.evalbar{margin:1.2rem 0 .4rem;border:1.5px solid var(--blue);border-top:4px solid var(--amber);border-radius:.75rem;
+  background:var(--bench);padding:.75rem .9rem .9rem;box-shadow:var(--shadow)}
+.evalbar .evh{font-family:var(--f-m);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.evalbar p{margin:.35rem 0 .7rem}
+.evalbar .evscore b{font-family:var(--f-d);font-size:1.5rem;color:var(--blue)}
+.evalbar .evwarn{color:var(--red);font-weight:600}
+.evalbar .btn{margin-right:.4rem}
+.evalbar .btn.primary{background:var(--blue);color:var(--on-accent)}
+.wronglist{margin-top:.85rem;display:flex;flex-direction:column;gap:.55rem}
+.wronglist .wl-h{font-family:var(--f-m);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+.wrong{border:1px solid rgba(var(--red-rgb),.5);border-left:4px solid var(--red);border-radius:.6rem;padding:.55rem .75rem;background:var(--paper)}
+.wrong .wq{margin:.2rem 0 .4rem}.wrong .wq p{margin:.22rem 0}
+.wrong .wa{display:flex;flex-direction:column;gap:.18rem;font-size:.93em}
+.wrong .wa span b{font-family:var(--f-m);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;margin-right:.35rem}
+.wrong .wa .you b{color:var(--red)} .wrong .wa .key b{color:var(--green)}
+.wrong .wgo{margin-top:.4rem;font-size:.82rem;padding:.26rem .65rem}
+.wrong .wl-lab{font-family:var(--f-m);font-size:.68rem;color:var(--dim)}
+.wrong .ex .exh button{display:none}
+.tunit:not(.evald) .wg.q details.reveal,.tunit:not(.evald) details[data-sol],.unit:not(.exev) .wg.exam [data-tosol]{display:none!important}
+.tunit:not(.evald):has(details[data-sol])>.tbody>.in::before{content:'The worked solution opens after you evaluate your GATE answer above.';
+  display:block;color:var(--dim);font-style:italic;margin:.4rem 0}
+.wg.q .opt.sel{border-color:var(--blue);background:rgba(var(--blue-rgb),.10)}
+.wg.q .opt.sel .bub{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
+.qmsg.saved{color:var(--dim);font-style:italic}
+/* long-press pins */
+#pins{position:fixed;right:.5rem;top:calc(var(--toph) + .5rem);z-index:95;display:flex;flex-direction:column;gap:.45rem;align-items:flex-end;pointer-events:none}
+.pin{pointer-events:auto;width:min(46vw,17rem);max-height:34vh;overflow:auto;background:var(--bench);border:2px solid var(--blue);
+  border-radius:.65rem;box-shadow:0 6px 22px rgba(0,0,0,.22);font-size:.82rem}
+.pin.big{width:min(94vw,40rem);max-height:70vh;font-size:.95rem}
+.pin .pinh{position:sticky;top:0;display:flex;align-items:center;gap:.3rem;background:var(--blue);color:var(--on-accent);padding:.22rem .35rem .22rem .55rem;z-index:1}
+.pin .pinh span{flex:1;font-family:var(--f-m);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+.pin .pinh button{border:0;background:rgba(255,255,255,.18);color:var(--on-accent);border-radius:.35rem;width:1.7rem;height:1.5rem;font-size:.85rem;line-height:1;cursor:pointer}
+:root[data-theme="dark"] .pin .pinh button{background:rgba(0,0,0,.18)}
+.pin .pinb{padding:.35rem;cursor:zoom-in}
+.pin .pinb img{display:block;max-width:100%;height:auto;margin:0 auto}
+.pin .pinb .tblwrap,.pin .pinb .fig{margin:0;max-width:none;width:auto}
+.pin .pinb .dm{margin:0}
+.pin .pinb .cimg{max-width:9rem;margin:0 auto}
+.pressing{outline:3px solid rgba(var(--amber-rgb),.75);outline-offset:2px;transition:outline-color .2s}
+@media (min-width:1100px){#pins{right:1rem}.pin{width:15rem}}
+/* calculator: Casio fx-100 style */
+#fx{position:fixed;z-index:125;left:50%;transform:translateX(-50%);bottom:calc(var(--navh) + .45rem);width:min(23rem,calc(100vw - .8rem));
+  display:none;background:#2E3236;border-radius:1.1rem 1.1rem .9rem .9rem;padding:.55rem .55rem .6rem;box-shadow:0 14px 40px rgba(0,0,0,.42);
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;font-family:var(--f-m)}
+#fx.show{display:block}
+@media (min-width:900px){#fx{left:auto;right:1.25rem;transform:none;bottom:1.25rem}}
+#fx .fx-top{display:flex;align-items:center;gap:.4rem;color:#C9CDD2;font-size:.62rem;letter-spacing:.12em;padding:0 .2rem .35rem}
+#fx .fx-top b{flex:1;font-weight:600}
+#fx .fx-top button{border:0;background:#454A50;color:#fff;border-radius:.4rem;padding:.2rem .5rem;font-size:.75rem;cursor:pointer}
+#fx .fx-lcd{background:#C7D2B8;color:#1B2016;border-radius:.45rem;padding:.3rem .55rem .35rem;min-height:4.1rem;box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+#fx .fx-ind{display:flex;gap:.6rem;font-size:.6rem;min-height:.8rem;font-weight:600}
+#fx .fx-ind span{opacity:.18}#fx .fx-ind span.on{opacity:1}
+#fx .fx-expr{font-size:.95rem;white-space:nowrap;overflow-x:auto;overflow-y:hidden;min-height:1.3rem;scrollbar-width:none}
+#fx .fx-expr::-webkit-scrollbar{display:none}
+#fx .fx-expr i{display:inline-block;width:2px;height:1rem;background:#1B2016;vertical-align:-2px;animation:fxb 1s steps(1) infinite}
+@keyframes fxb{50%{opacity:0}}
+#fx .fx-res{font-size:1.45rem;text-align:right;font-weight:600;min-height:1.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fx .fx-res.err{font-size:1rem}
+#fx .fx-fn{display:grid;grid-template-columns:repeat(6,1fr);gap:.32rem .3rem;margin:.55rem 0 .45rem}
+#fx .fx-num{display:grid;grid-template-columns:repeat(5,1fr);gap:.36rem}
+#fx button.k{position:relative;border:0;border-radius:.45rem;color:#fff;background:#4A4F55;font:inherit;font-size:.78rem;
+  padding:.95rem 0 .3rem;line-height:1;box-shadow:0 2px 0 #1F2225;cursor:pointer}
+#fx button.k sup{position:absolute;top:.17rem;left:0;right:0;text-align:center;font-size:.55rem;color:#F0B43C;font-weight:600}
+#fx .fx-num button.k{background:#E6E3DA;color:#222;font-size:1.05rem;padding:.75rem 0 .5rem;font-weight:600;box-shadow:0 2px 0 #9C978B}
+#fx .fx-num button.k.op{background:#D9D5CA}
+#fx .fx-num button.k.del,#fx .fx-num button.k.ac{background:#B5452F;color:#fff;box-shadow:0 2px 0 #762819}
+#fx .fx-num button.k.eq{background:#2B3E6E;color:#fff;box-shadow:0 2px 0 #15213F}
+#fx button.k.shift{background:#E0A526;color:#1B1405}
+#fx.sh button.k.shift{box-shadow:0 0 0 2px #fff inset}
+#fx button.k:active{transform:translateY(1px);box-shadow:none}
+#fx .fx-use{display:none}#fx.target .fx-use{display:inline-block}
+"""
+
+REVIEW_EXTRA_JS = r"""
+/* ================= /review/gate/: evaluate each topic ================= */
+function solTopic(unit){
+  var ts=$$('.tunit',unit);
+  for(var i=0;i<ts.length;i++){if($('details[data-sol]',ts[i]))return ts[i];}
+  return ts.length?ts[ts.length-1]:null;
+}
+function scopeOf(w){var tu=w.closest('.tunit');if(tu)return tu;var u=w.closest('.unit');return u?solTopic(u):null;}
+function topicKey(tu){var u=tu.closest('.unit');return 'ev-'+u.dataset.s+'-t'+tu.dataset.t;}
+function evaluatedT(tu){var r=tu&&S.q[topicKey(tu)];return !!(r&&r.c==='ev');}
+function hasKey(w){return !!(w.dataset.key||w.dataset.nat);}
+function qVisible(w){return !(S.paperless&&w.closest('[data-paper="1"]'));}
+function topicQs(tu){
+  var qs=$$('.wg.q',tu).filter(function(w){return hasKey(w)&&qVisible(w);});
+  var u=tu.closest('.unit');
+  if(u&&tu===solTopic(u))qs=$$('.lead .wg.q',u).filter(function(w){return hasKey(w)&&qVisible(w);}).concat(qs);
+  return qs;
+}
+function answerOf(w){var r=S.q[w.id];return r&&r.c?String(r.c):'';}
+function isRight(w,c){
+  if(!c)return false;
+  if(w.dataset.nat){var key=num(w.dataset.nat),got=num(c);return isFinite(got)&&Math.abs(got-key)<=Math.max(1e-9,Math.abs(key)*0.005+0.0051);}
+  return c.split('').sort().join('')===keyOf(w).split('').sort().join('');
+}
+function pick(opt){
+  var w=opt.closest('.wg');if(!w)return;
+  var tu=scopeOf(w);if(tu&&evaluatedT(tu))return;
+  var box=opt.closest('.opts');
+  if(box.classList.contains('multi'))opt.classList.toggle('sel');
+  else $$('.opt',box).forEach(function(o){o.classList.toggle('sel',o===opt);});
+  var c=$$('.opt.sel',box).map(function(o){return o.dataset.o;}).join('');
+  S.q[w.id]={c:c};save();
+  msg(w,c?'Answer saved. It is checked when you evaluate'+(w.classList.contains('exam')?' your GATE answer.':' this topic.'):'','saved');
+  if(tu)evalBar(tu);
+}
+function gradeMulti(w){}
+function gradeNat(w){var inp=$('.nat input',w);if(inp)natSave(w,inp.value);}
+function natSave(w,v){
+  var tu=scopeOf(w);if(tu&&evaluatedT(tu))return;
+  S.q[w.id]={c:String(v||'').trim()};save();
+  msg(w,String(v||'').trim()?'Answer saved. It is checked when you evaluate.':'','saved');
+  if(tu)evalBar(tu);
+}
+document.addEventListener('input',function(e){if(e.target.matches('.wg.q .nat input')){natSave(e.target.closest('.wg'),e.target.value);}});
+function showNat(w,c){
+  var inp=$('.nat input',w),ok=isRight(w,c);
+  if(inp){inp.value=c;inp.disabled=true;inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok);}
+  w.classList.add('marked');
+  msg(w,ok?'✓ Correct':(c?'✗ Not quite. The answer is '+w.dataset.nat+'.':'✗ Not answered. The answer is '+w.dataset.nat+'.'),ok?'good':'badc');
+  score(w,ok);openReveal(w);
+}
+function restoreIn(root){
+  $$('.wg.q',root).forEach(function(w){
+    var c=answerOf(w),tu=scopeOf(w),ev=tu&&evaluatedT(tu)&&hasKey(w);
+    w.classList.remove('marked');
+    $$('.opt',w).forEach(function(o){o.classList.remove('sel','right','wrong','miss');});
+    var inp=$('.nat input',w);if(inp){inp.disabled=false;inp.classList.remove('ok','no');inp.value=c;}
+    var qm=$('.qmsg',w);if(qm){qm.textContent='';qm.className='qmsg';}
+    var sc=$('.wh .sc',w);if(sc){sc.textContent='';sc.className='sc';}
+    if(ev){
+      if(w.dataset.nat){showNat(w,c);return;}
+      grade(w,c?c.split(''):[],true);
+      if(!c)msg(w,'✗ Not answered. The answer is '+keyOf(w).split('').map(function(x){return '('+x+')';}).join(' and ')+'.','badc');
+      return;
+    }
+    if(c){$$('.opt',w).forEach(function(o){o.classList.toggle('sel',c.indexOf(o.dataset.o)>=0);});
+      msg(w,'Answer saved. It is checked when you evaluate'+(w.classList.contains('exam')?' your GATE answer.':' this topic.'),'saved');}
+  });
+  $$('.trynew',root).forEach(paintSelf);
+  var mon={Dec:11,Jan:0,Feb:1,Nov:10},now=new Date();now.setHours(0,0,0,0);
+  $$('table.ref tbody tr',root).forEach(function(tr){var c=tr.cells[0];if(!c)return;var m=c.textContent.match(/(\d{1,2})\s+(Dec|Jan|Feb|Nov)\b/);if(!m)return;
+    var y=m[2]==='Dec'||m[2]==='Nov'?2026:2027,d=new Date(y,mon[m[2]],+m[1]);
+    if(d.getTime()===now.getTime())tr.classList.add('today');else if(d<now)tr.classList.add('past');});
+  var tus=root.classList&&root.classList.contains('tunit')?[root]:$$('.tunit',root);
+  tus.forEach(evalBar);
+  var u=(root.classList&&root.classList.contains('unit'))?root:(root.closest&&root.closest('.unit'));
+  if(u)syncExam(u);
+}
+function syncExam(u){var t=solTopic(u);u.classList.toggle('exev',!!(t&&evaluatedT(t)));}
+function optText(w,letter){var o=$('.opt[data-o="'+letter+'"] .ot',w);return o?o.innerHTML:'';}
+function choiceHtml(w,c){
+  if(!c)return '<i>not answered</i>';
+  if(w.dataset.nat)return esc(c);
+  return c.split('').map(function(x){return '('+x+') '+optText(w,x);}).join('; ');
+}
+function wrongCard(w){
+  var c=answerOf(w),key=w.dataset.nat||keyOf(w);
+  var nodes=$$('.wb>p,.wb>.dm,.wb>.wdm,.wb>.ndm,.wb>.tblwrap,.wb>.fig,.wb>.ex',w).map(function(n){
+    var cl=n.cloneNode(true);cl.removeAttribute('id');
+    $$('[id]',cl).forEach(function(x){x.removeAttribute('id');});
+    $$('img[data-i]',cl).forEach(function(im){var d=BOOK.imgs[im.dataset.i];if(d)im.src=d;});
+    $$('script.src',cl).forEach(function(sc){sc.remove();});
+    return cl.outerHTML;
+  }).join('');
+  return '<div class="wrong"><div class="wl-lab">'+esc(label(w))+'</div><div class="wq">'+nodes+'</div>'+
+    '<div class="wa"><span class="you"><b>Yours</b>'+choiceHtml(w,c)+'</span><span class="key"><b>Answer</b>'+choiceHtml(w,key)+'</span></div>'+
+    '<button type="button" class="btn wgo" data-gotoq="'+w.id+'">Go to the question ▴</button></div>';
+}
+function evalBar(tu){
+  if(!tu)return;var inn=$('.tbody>.in',tu);if(!inn)return;
+  var qs=topicQs(tu),ev=evaluatedT(tu);
+  var oldBar=$('.evalbar',inn);
+  tu.classList.toggle('evald',ev||!qs.length);
+  if(!qs.length){if(oldBar)oldBar.remove();return;}
+  var isGate=!!$('details[data-sol]',tu);
+  var bar=oldBar;
+  if(!bar){bar=document.createElement('div');bar.className='evalbar';
+    var nx=$('.nexttopic',inn);
+    if(isGate)inn.insertBefore(bar,inn.firstChild);else if(nx)inn.insertBefore(bar,nx);else inn.appendChild(bar);}
+  var ans=qs.filter(function(w){return !!answerOf(w);}).length;
+  var what=isGate?'your answer to the GATE question at the top of this section':ans+' of '+qs.length+(qs.length===1?' question':' questions')+' answered in this topic';
+  if(!ev){
+    bar.innerHTML='<div class="evh">'+(isGate?'Evaluate the GATE question':'Evaluate this topic')+'</div><p>'+
+      (isGate?(ans?'Your answer is saved: ':'Not answered yet: ')+what+'.':what+'. The answers open after you evaluate.')+'</p>'+
+      '<button type="button" class="btn primary" data-evalt="'+topicKey(tu)+'">'+(isGate?'Evaluate my GATE answer':'Evaluate topic')+'</button>';
+  }else{
+    var ok=qs.filter(function(w){return isRight(w,answerOf(w));}).length;
+    var bad=qs.filter(function(w){return !isRight(w,answerOf(w));});
+    bar.innerHTML='<div class="evh">'+(isGate?'GATE question':'Topic score')+'</div><p class="evscore"><b>'+ok+' / '+qs.length+'</b> correct'+
+      (ans<qs.length?' · '+(qs.length-ans)+' not answered':'')+'</p>'+
+      '<button type="button" class="btn" data-reevalt="'+topicKey(tu)+'">Clear my answers and try again</button>'+
+      (bad.length?'<div class="wronglist"><div class="wl-h">'+(bad.length===1?'1 question to look at again':bad.length+' questions to look at again')+'</div>'+
+        bad.map(wrongCard).join('')+'</div>':'');
+    schedule(bar);
+  }
+}
+function topicByKey(k){var m=k.match(/^ev-(.+)-t(\d+)$/);if(!m)return null;var u=document.getElementById(m[1]);return u?$('.tunit[data-t="'+m[2]+'"]',u):null;}
+function evaluateTopic(k,btn){
+  var tu=topicByKey(k);if(!tu)return;var qs=topicQs(tu);
+  var left=qs.filter(function(w){return !answerOf(w);}).length;
+  if(left&&!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Evaluate anyway';
+    var p=document.createElement('p');p.className='evwarn';p.textContent=left+(left===1?' question is':' questions are')+' not answered yet.';
+    btn.parentNode.insertBefore(p,btn);return;}
+  qs.forEach(function(w){var c=answerOf(w);S.q[w.id]={c:c,ok:isRight(w,c)?1:0};S.lab[w.id]=label(w);});
+  S.q[k]={c:'ev',t:Date.now()};
+  save(true);var u=tu.closest('.unit');restoreIn($('.ubody>.in',u));paint();
+  var d=$('details[data-sol]',tu);if(d){d.open=true;d.dataset.user='1';}
+  setTimeout(function(){var b=$('.evalbar',tu);if(b)scrollTo_(b);},40);
+}
+function retryTopic(k,btn){
+  if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Tap again to clear this topic';return;}
+  var tu=topicByKey(k);if(!tu)return;
+  topicQs(tu).forEach(function(w){S.q[w.id]={c:''};delete S.lab[w.id];});
+  S.q[k]={c:''};
+  save(true);var u=tu.closest('.unit');restoreIn($('.ubody>.in',u));paint();
+}
+var _origApplyPaperless=applyPaperless;
+applyPaperless=function(){_origApplyPaperless();$$('.unit.open').forEach(function(u){$$('.tunit',u).forEach(evalBar);syncExam(u);});};
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-evalt]');if(b){evaluateTopic(b.dataset.evalt,b);return;}
+  var r=e.target.closest('[data-reevalt]');if(r){retryTopic(r.dataset.reevalt,r);return;}
+  var g=e.target.closest('[data-gotoq]');if(g){var q=document.getElementById(g.dataset.gotoq);if(q){var tu=q.closest('.tunit');
+    if(tu&&!tu.classList.contains('open')){$$('.tunit.open',tu.parentNode).forEach(function(o){if(o!==tu&&!S.tp)o.classList.remove('open');});tu.classList.add('open');syncOpenUI(tu);}
+    scrollTo_(q);q.classList.add('pressing');setTimeout(function(){q.classList.remove('pressing');},1400);}return;}
+});
+
+/* ================= one topic and one section open at a time ================= */
+document.addEventListener('click',function(e){
+  var th=e.target.closest('.th');
+  if(th){var tu=th.parentNode;if(tu.classList.contains('open')){
+      if(!S.tp)$$('.tunit.open',tu.parentNode).forEach(function(o){if(o!==tu)o.classList.remove('open');});
+      syncOpenUI(tu);setTimeout(function(){scrollTo_(tu,true);},30);}return;}
+  var uh=e.target.closest('.uh');
+  if(uh&&!e.target.closest('.star,.tick')){var u=uh.parentNode;if(u.classList.contains('open')){
+      $$('.unit.open').forEach(function(o){if(o!==u)toggle(o,false);});
+      setTimeout(function(){scrollTo_(u,true);},30);}}
+});
+var _origOpenSection=openSection;
+openSection=function(id,scroll,target){
+  $$('.unit.open').forEach(function(o){if(o.id!==id)toggle(o,false);});
+  _origOpenSection(id,scroll,target);
+  if(target){var el=document.getElementById(target),tu=el&&el.closest('.tunit');
+    if(tu&&!S.tp)$$('.tunit.open',tu.parentNode).forEach(function(o){if(o!==tu)o.classList.remove('open');});}
+};
+
+/* ================= long-press to pin a figure, table or equation ================= */
+var PIN_SEL='.fig:not(.pending),.cue .cimg,.tblwrap,.dm,.pin-me';
+var pressT=null,pressEl=null,pressX=0,pressY=0,pressFired=false;
+function pinnable(t){if(!t||t.closest('#pins,#fx,#lb,.card3d'))return null;return t.closest(PIN_SEL);}
+function pinIt(el){
+  var box=$('#pins');if(!box){box=document.createElement('div');box.id='pins';document.body.appendChild(box);}
+  var c=el.cloneNode(true);c.removeAttribute('id');
+  $$('img[data-i]',c).forEach(function(im){var d=BOOK.imgs[im.dataset.i];if(d)im.src=d;});
+  $$('[id]',c).forEach(function(n){n.removeAttribute('id');});
+  var kind=el.matches('.tblwrap')?'table':el.matches('.dm')?'equation':'figure';
+  var p=document.createElement('div');p.className='pin';
+  p.innerHTML='<div class="pinh"><span>pinned '+kind+'</span><button type="button" data-pinbig aria-label="Enlarge">⤢</button>'+
+    '<button type="button" data-pinx aria-label="Remove pin">✕</button></div><div class="pinb"></div>';
+  $('.pinb',p).appendChild(c);
+  box.insertBefore(p,box.firstChild);
+  while(box.children.length>3)box.removeChild(box.lastChild);
+  toast('Pinned. Tap ✕ on the pin to remove it.');
+}
+function pressEnd(){clearTimeout(pressT);pressT=null;if(pressEl)pressEl.classList.remove('pressing');pressEl=null;}
+document.addEventListener('pointerdown',function(e){
+  if(e.button&&e.button!==0)return;var el=pinnable(e.target);if(!el)return;
+  pressEl=el;pressX=e.clientX;pressY=e.clientY;pressFired=false;
+  setTimeout(function(){if(pressEl===el&&pressT)el.classList.add('pressing');},170);
+  pressT=setTimeout(function(){pressFired=true;var x=pressEl;pressEnd();if(x)pinIt(x);if(navigator.vibrate)navigator.vibrate(18);},520);
+},{passive:true});
+document.addEventListener('pointermove',function(e){if(pressT&&(Math.abs(e.clientX-pressX)>9||Math.abs(e.clientY-pressY)>9))pressEnd();},{passive:true});
+['pointerup','pointercancel','scroll'].forEach(function(ev){document.addEventListener(ev,function(){if(pressT)pressEnd();},{passive:true,capture:true});});
+document.addEventListener('contextmenu',function(e){var el=pinnable(e.target);if(!el)return;e.preventDefault();
+  if(!pressFired){pressEnd();pinIt(el);}pressFired=false;});
+document.addEventListener('click',function(e){
+  if(pressFired&&pinnable(e.target)){e.preventDefault();e.stopPropagation();pressFired=false;return;}
+  var x=e.target.closest('[data-pinx]');if(x){x.closest('.pin').remove();return;}
+  var bg=e.target.closest('[data-pinbig]');if(bg){bg.closest('.pin').classList.toggle('big');return;}
+  var pb=e.target.closest('.pin .pinb');if(pb){pb.parentNode.classList.toggle('big');e.stopPropagation();return;}
+},true);
+
+/* ================= Casio fx-100 style calculator ================= */
+var FX={tok:[],shift:false,deg:true,ans:0,res:null,frac:false,target:null,err:'',done:false};
+var FXK={
+  'shift':{a:'shift'},'inv':{t:'⁻¹',s:{t:'!'}},'ncr':{t:'C',s:{t:'P'}},'sqrt':{t:'√(',s:{t:'∛('}},
+  'sq':{t:'²',s:{t:'³'}},'pow':{t:'^(',s:{t:'ˣ√('}},'log':{t:'log(',s:{t:'10^('}},'ln':{t:'ln(',s:{t:'e^('}},
+  'neg':{t:'−'},'sin':{t:'sin(',s:{t:'sin⁻¹('}},'cos':{t:'cos(',s:{t:'cos⁻¹('}},'tan':{t:'tan(',s:{t:'tan⁻¹('}},
+  'lp':{t:'('},'rp':{t:')'},'pi':{t:'π',s:{t:'e'}},'fact':{t:'!',s:{t:'%'}},'sd':{a:'sd'},'drg':{a:'drg'},
+  'del':{a:'del'},'ac':{a:'ac'},'mul':{t:'×'},'div':{t:'÷'},'add':{t:'+'},'sub':{t:'−'},
+  'dot':{t:'.'},'exp':{t:'×10^('},'ansk':{t:'Ans'},'eq':{a:'eq'}
+};
+function fxPaint(){
+  var f=$('#fx');if(!f)return;
+  f.classList.toggle('sh',FX.shift);f.classList.toggle('target',!!(FX.target&&document.body.contains(FX.target)&&FX.res!=null));
+  $('#fx-ind-s').classList.toggle('on',FX.shift);$('#fx-ind-d').classList.toggle('on',FX.deg);$('#fx-ind-r').classList.toggle('on',!FX.deg);
+  $('#fx-ind-f').classList.toggle('on',FX.frac);
+  var ex=$('#fx-expr');ex.innerHTML=esc(FX.tok.join(''))+'<i></i>';ex.scrollLeft=ex.scrollWidth;
+  var r=$('#fx-res');
+  if(FX.res==null){r.textContent=FX.err||'';r.classList.toggle('err',!!FX.err);}
+  else{r.classList.remove('err');r.textContent=FX.frac?fxFrac(FX.res):fxFmt(FX.res);}
+}
+function fxFmt(v){if(!isFinite(v))return 'Math ERROR';if(v===0)return '0';var a=Math.abs(v);
+  if(a>=1e10||a<1e-9){return v.toExponential(9).replace(/\.?0+e/,'e').replace('e','×10^');}
+  return String(+v.toPrecision(10));}
+function fxFrac(v){if(!isFinite(v))return 'Math ERROR';if(Number.isInteger(v))return String(v);
+  var s=v<0?-1:1,x=Math.abs(v),h1=1,h0=0,k1=0,k0=1,b=x;
+  for(var i=0;i<30;i++){var a=Math.floor(b),h2=a*h1+h0,k2=a*k1+k0;h0=h1;h1=h2;k0=k1;k1=k2;
+    if(Math.abs(x-h1/k1)<1e-10*Math.max(1,x)||k1>1e6)break;b=1/(b-a);}
+  if(k1>1e6||Math.abs(x-h1/k1)>1e-9*Math.max(1,x))return fxFmt(v);
+  return (s<0?'−':'')+(k1===1?h1:h1+'⁄'+k1);}
+function fxEval(src){
+  var s=src.replace(/×10\^\(/g,'E(').replace(/sin⁻¹\(/g,'A(').replace(/cos⁻¹\(/g,'B(').replace(/tan⁻¹\(/g,'T(')
+    .replace(/ˣ√\(/g,'R(').replace(/10\^\(/g,'X(').replace(/e\^\(/g,'Y(').replace(/∛\(/g,'Q(').replace(/√\(/g,'S(')
+    .replace(/log\(/g,'L(').replace(/ln\(/g,'N(').replace(/sin\(/g,'s(').replace(/cos\(/g,'c(').replace(/tan\(/g,'t(')
+    .replace(/Ans/g,'@').replace(/⁻¹/g,'~').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+  var i=0,ang=FX.deg?Math.PI/180:1;
+  function peek(){return s[i];}
+  function fact(n){if(n<0||!Number.isInteger(n)||n>170)throw 0;var r=1;for(var k=2;k<=n;k++)r*=k;return r;}
+  function prim(){
+    var ch=peek();
+    if(ch==='('){i++;var v=expr();if(peek()===')')i++;return v;}
+    if(ch==='-'){i++;return -power();}
+    if(ch==='+'){i++;return power();}
+    if(/[0-9.]/.test(ch||'')){var j=i;while(/[0-9.]/.test(s[i]||''))i++;var t=s.slice(j,i);if((t.match(/\./g)||[]).length>1)throw 0;return parseFloat(t);}
+    if(ch==='π'){i++;return Math.PI;} if(ch==='e'){i++;return Math.E;} if(ch==='@'){i++;return FX.ans;}
+    var fns={s:function(x){return Math.sin(x*ang);},c:function(x){return Math.cos(x*ang);},t:function(x){return Math.tan(x*ang);},
+      A:function(x){return Math.asin(x)/ang;},B:function(x){return Math.acos(x)/ang;},T:function(x){return Math.atan(x)/ang;},
+      S:Math.sqrt,Q:Math.cbrt,L:Math.log10,N:Math.log,X:function(x){return Math.pow(10,x);},Y:Math.exp};
+    if(fns[ch]){i++;if(peek()==='(')i++;var a=expr();if(peek()===')')i++;return fns[ch](a);}
+    throw 0;
+  }
+  function post(){var v=prim();
+    for(;;){var ch=peek();
+      if(ch==='²'){i++;v=v*v;}else if(ch==='³'){i++;v=v*v*v;}else if(ch==='~'){i++;v=1/v;}
+      else if(ch==='!'){i++;v=fact(v);}else if(ch==='%'){i++;v=v/100;}
+      else if(ch==='E'){i++;if(peek()==='(')i++;var e=expr();if(peek()===')')i++;v=v*Math.pow(10,e);}
+      else break;}
+    return v;}
+  function power(){var b=post();
+    if(peek()==='^'){i++;if(peek()==='(')i++;var e=expr();if(peek()===')')i++;return Math.pow(b,e);}
+    if(peek()==='R'){i++;if(peek()==='(')i++;var x=expr();if(peek()===')')i++;return Math.pow(x,1/b);}
+    return b;}
+  function implicit(){var v=power();
+    while(i<s.length&&/[0-9.(πe@sctABTSQLNXY]/.test(peek())){v*=power();}
+    return v;}
+  function perm(){var v=implicit();
+    while(peek()==='C'||peek()==='P'){var op=s[i++],k=implicit();
+      if(!Number.isInteger(v)||!Number.isInteger(k)||k<0||k>v)throw 0;
+      v=op==='C'?fact(v)/(fact(k)*fact(v-k)):fact(v)/fact(v-k);}
+    return v;}
+  function term(){var v=perm();
+    while(peek()==='*'||peek()==='/'){var op=s[i++],r=perm();v=op==='*'?v*r:v/r;}
+    return v;}
+  function expr(){var v=term();
+    while(peek()==='+'||peek()==='-'){var op=s[i++],r=term();v=op==='+'?v+r:v-r;}
+    return v;}
+  var v=expr();if(i<s.length)throw 0;if(!isFinite(v))throw 0;return v;
+}
+function fxPress(id){
+  var k=FXK[id];if(!k)return;
+  if(k.a==='shift'){FX.shift=!FX.shift;fxPaint();return;}
+  var useShift=FX.shift&&k.s;FX.shift=false;
+  if(k.a==='ac'){FX.tok=[];FX.res=null;FX.err='';FX.frac=false;FX.done=false;fxPaint();return;}
+  if(k.a==='del'){FX.tok.pop();FX.done=false;fxPaint();return;}
+  if(k.a==='drg'){FX.deg=!FX.deg;fxPaint();return;}
+  if(k.a==='sd'){if(FX.res!=null){FX.frac=!FX.frac;}fxPaint();return;}
+  if(k.a==='eq'){
+    if(!FX.tok.length){fxPaint();return;}
+    try{var v=fxEval(FX.tok.join(''));FX.res=v;FX.ans=v;FX.err='';FX.frac=false;FX.done=true;}
+    catch(e){FX.res=null;FX.err='Syntax ERROR';}
+    fxPaint();return;}
+  var t=(useShift?k.s.t:k.t);
+  if(FX.done){FX.done=false;if(/^[+×÷^²³⁻¹!%−]|^C$|^P$|^×10/.test(t))FX.tok=['Ans'];else FX.tok=[];}
+  FX.tok.push(t);fxPaint();
+}
+function fxBuild(){
+  if($('#fx'))return;
+  var fn=[['shift','SHIFT',''],['inv','x⁻¹','x!'],['ncr','nCr','nPr'],['sqrt','√','∛'],['sq','x²','x³'],['pow','xʸ','ˣ√'],
+          ['log','log','10ˣ'],['ln','ln','eˣ'],['neg','(−)',''],['sin','sin','sin⁻¹'],['cos','cos','cos⁻¹'],['tan','tan','tan⁻¹'],
+          ['lp','(',''],['rp',')',''],['pi','π','e'],['fact','n!','%'],['sd','S⇔D',''],['drg','DRG','']];
+  var nm=[['7','7'],['8','8'],['9','9'],['del','DEL'],['ac','AC'],['4','4'],['5','5'],['6','6'],['mul','×'],['div','÷'],
+          ['1','1'],['2','2'],['3','3'],['add','+'],['sub','−'],['0','0'],['dot','.'],['exp','×10ˣ'],['ansk','Ans'],['eq','=']];
+  for(var d=0;d<10;d++)FXK[String(d)]={t:String(d)};
+  var h='<div class="fx-top"><b>fx-100 · scientific</b><button type="button" class="fx-use" id="fx-use">Use in answer</button>'+
+    '<button type="button" id="fx-x" aria-label="Close calculator">✕</button></div>'+
+    '<div class="fx-lcd" aria-live="polite"><div class="fx-ind"><span id="fx-ind-s">S</span><span id="fx-ind-d">D</span><span id="fx-ind-r">R</span><span id="fx-ind-f">a/b</span></div>'+
+    '<div class="fx-expr" id="fx-expr"></div><div class="fx-res" id="fx-res"></div></div><div class="fx-fn">'+
+    fn.map(function(k){return '<button type="button" class="k'+(k[0]==='shift'?' shift':'')+'" data-fx="'+k[0]+'">'+(k[2]?'<sup>'+k[2]+'</sup>':'')+k[1]+'</button>';}).join('')+
+    '</div><div class="fx-num">'+
+    nm.map(function(k){var c=/^[0-9]$|^dot$/.test(k[0])?'':k[0]==='del'?' del':k[0]==='ac'?' ac':k[0]==='eq'?' eq':' op';
+      return '<button type="button" class="k'+c+'" data-fx="'+k[0]+'">'+k[1]+'</button>';}).join('')+'</div>';
+  var f=document.createElement('div');f.id='fx';f.setAttribute('role','dialog');f.setAttribute('aria-label','Scientific calculator');f.innerHTML=h;
+  document.body.appendChild(f);
+  f.addEventListener('pointerdown',function(e){var b=e.target.closest('button');if(b)e.preventDefault();});
+  f.addEventListener('click',function(e){
+    var b=e.target.closest('[data-fx]');if(b){fxPress(b.dataset.fx);return;}
+    if(e.target.closest('#fx-x')){closeCalc();return;}
+    if(e.target.closest('#fx-use')){if(FX.target&&FX.res!=null){FX.target.value=fxFmt(FX.res).replace('×10^','e');
+      FX.target.dispatchEvent(new Event('input',{bubbles:true}));toast('Put into your answer');}return;}
+  });
+}
+function openCalc(target){
+  fxBuild();FX.target=target||null;
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  $('#fx').classList.add('show');if($('#calcbtn'))$('#calcbtn').classList.add('on');fxPaint();
+}
+function closeCalc(){var f=$('#fx');if(f)f.classList.remove('show');if($('#calcbtn'))$('#calcbtn').classList.remove('on');}
+if($('#calcbtn'))$('#calcbtn').onclick=function(){
+  var f=$('#fx');if(f&&f.classList.contains('show'))closeCalc();else openCalc(null);
+};
+document.addEventListener('keydown',function(e){
+  var f=$('#fx');if(!f||!f.classList.contains('show'))return;
+  if(e.target.matches&&e.target.matches('input,textarea'))return;
+  var m={'Enter':'eq','=':'eq','Backspace':'del','Delete':'ac','+':'add','-':'sub','*':'mul','/':'div','.':'dot','(':'lp',')':'rp','^':'pow','!':'fact','p':'pi'};
+  var id=/^[0-9]$/.test(e.key)?e.key:m[e.key];
+  if(id){e.preventDefault();fxPress(id);}
+});
+"""
+
+
+def patch_review_updates():
+    """Upgrade /review/gate/ with per-topic eval, wrong-answer list, single-open accordions,
+    long-press pins, Casio fx-100 calculator, desktop sizing and stacked derivations."""
+    global TEMPLATE, JS, CSS, Book
+    old_calc = re.search(r'<div id="calc-dock".*?\n</div>\n(?=<div id="lb")', TEMPLATE, re.S)
+    if not old_calc:
+        sys.exit("patch_review_updates: could not find #calc-dock in TEMPLATE")
+    TEMPLATE = TEMPLATE.replace(old_calc[0], "", 1)
+    anchor = "/* ---------------- cue cards (Leitner"
+    if JS.count(anchor) != 1:
+        sys.exit("patch_review_updates: expected one cue cards anchor in JS")
+    JS = JS.replace(anchor, REVIEW_EXTRA_JS + anchor, 1)
+    CSS = CSS + REVIEW_EXTRA_CSS
+    Book = ReviewBook
+
+
 if __name__ == "__main__":
+    patch_review_updates()
     main()

@@ -1,5 +1,5 @@
 /* Week 2 Review app shell service worker (scoped to /review/gate/) */
-var VERSION = 'w2rev-gate-v3';
+var VERSION = 'w2rev-gate-v4';
 var SHELL = [
   './',
   './index.html',

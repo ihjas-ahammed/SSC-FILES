@@ -1,0 +1,24 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{navy}{HTML}{1B2A5E}\definecolor{teal}{HTML}{0E8C80}\definecolor{coral}{HTML}{E04A3A}
+\definecolor{mustard}{HTML}{D29A12}\definecolor{ink}{HTML}{1E2230}\definecolor{grey}{HTML}{858A96}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.4mm]},lab/.style={font=\sffamily\small},
+  dot/.style={circle,fill=#1,draw=#1,inner sep=0pt,minimum size=2.2mm}]
+
+\draw[->,grey] (-3.6,0) -- (3.8,0) node[right,lab] {$x$};
+\draw[teal,line width=1.8pt,domain=-3.3:3.3,samples=60] plot (\x,{0.2*\x*\x+0.5});
+\foreach \t/\c in {-2.6/coral,-1.4/coral,1.4/navy,2.6/navy} {
+  \pgfmathsetmacro{\yy}{0.2*\t*\t+0.5}\pgfmathsetmacro{\m}{0.4*\t}
+  \draw[\c,line width=1.4pt] ({\t-0.6},{\yy-0.6*\m+0.12}) -- ({\t+0.6},{\yy+0.6*\m+0.12});
+  \node[dot=\c,minimum size=1.6mm] at (\t,{\yy+0.12}) {}; }
+\draw[mustard,line width=1.8pt] (-0.75,0.62) -- (0.75,0.62);
+\node[dot=ink] at (0,0.5) {}; \draw[grey,dashed] (0,0) -- (0,0.5); \node[below,font=\small] at (0,0) {$c$};
+\node[font=\sffamily\small,text=coral] at (-2.1,3.3) {$f'<0$: falling};
+\node[font=\sffamily\small,text=navy] at (2.1,3.3) {$f'>0$: rising};
+\node[font=\sffamily\scriptsize,text=mustard!80!black,anchor=north] at (0,-0.38) {$f'(c)=0$};
+
+\end{tikzpicture}\end{document}

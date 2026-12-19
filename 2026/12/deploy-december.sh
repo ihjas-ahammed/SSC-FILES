@@ -20,8 +20,8 @@
 #                                             (with PWA manifest, service worker and icons)
 #   /gate/today/                              the current GATE day's interactive reader: <day>/reader/ (build it with
 #                                             build_reader.py in that day's folder) + any PDFs it links.
-#                                             GATE_TODAY names the day folder (now week3/day3); change it for a new day.
-#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2). Each copy
+#                                             GATE_TODAY names the day folder (now week3/day4); change it for a new day.
+#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2, week3/day3). Each copy
 #                                             gets its own manifest scope and service-worker cache name, so it does
 #                                             not clash with /gate/today/; saved answers stay (each day has its own key).
 #                                             From Week 3, Day 3 the reader is the book: textbook PDFs only on request.
@@ -106,8 +106,8 @@ sed -i 's|/review/gate|/week/review|g' "$PUB/week/review/manifest.webmanifest"
 
 # GATE today: the current day's interactive reader (same app as /review/gate/) and any PDFs it links.
 GATE_DAYS="$HERE/STUDY-PLAN-GATE-V1/dec/stage1"
-GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week3/day3}"
-GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2}"
+GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week3/day4}"
+GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2 week3/day3}"
 [ -f "$GATE_TODAY/reader/index.html" ] || { echo "missing $GATE_TODAY/reader/index.html (run build_reader.py there)" >&2; exit 1; }
 mkdir -p "$PUB/gate/today"
 for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do

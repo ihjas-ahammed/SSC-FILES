@@ -1,0 +1,26 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{navy}{HTML}{1B2A5E}\definecolor{teal}{HTML}{0E8C80}\definecolor{coral}{HTML}{E04A3A}
+\definecolor{mustard}{HTML}{D29A12}\definecolor{ink}{HTML}{1E2230}\definecolor{grey}{HTML}{858A96}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.4mm]},lab/.style={font=\sffamily\small},
+  dot/.style={circle,fill=#1,draw=#1,inner sep=0pt,minimum size=2.2mm}]
+
+\tikzset{op/.style={draw=navy,line width=1pt,fill=navy!6,minimum width=3.6cm,minimum height=8mm,font=\small},
+         leaf/.style={draw=teal,line width=1pt,fill=teal!8,minimum width=2.2cm,minimum height=8mm,font=\sffamily\small}}
+\node[op] (p) at (0,3.6) {$\Pi_{name}$};
+\node[op] (s) at (0,2.2) {$\sigma_{city=\text{Pune}}$};
+\node[op] (j) at (0,0.8) {$\bowtie$ \ (shared: $cid$)};
+\node[leaf] (c) at (-1.6,-0.7) {Cust};
+\node[leaf] (o) at (1.6,-0.7) {Order};
+\draw[->,line width=0.9pt,grey] (c) -- (j); \draw[->,line width=0.9pt,grey] (o) -- (j);
+\draw[->,line width=0.9pt,grey] (j) -- (s); \draw[->,line width=0.9pt,grey] (s) -- (p);
+\node[font=\sffamily\footnotesize,text=coral,anchor=west] at (2.05,0.8) {1st};
+\node[font=\sffamily\footnotesize,text=coral,anchor=west] at (2.05,2.2) {2nd};
+\node[font=\sffamily\footnotesize,text=coral,anchor=west] at (2.05,3.6) {3rd (last)};
+\draw[->,coral,line width=1pt] (-2.7,-0.6) -- (-2.7,3.6) node[midway,left,font=\sffamily\footnotesize,text=coral,align=center] {work\\upward};
+
+\end{tikzpicture}\end{document}

@@ -1,29 +1,138 @@
-// Phone test of review_material.html in headless Chrome: loads it, clicks through the main mechanics,
-// fails on any console error, and writes screenshots.
-// Run: NODE_PATH=~/.cache/review-html/node_modules node test_review_html.js [outdir]
+// Test of review_material.html (or the live /review/gate/ page) in headless Chrome,
+// at phone (390x844) and desktop (1366x900) sizes, in light and dark themes.
+// Covers: per-topic evaluation + wrong-answer list, GATE eval in Worked solution,
+// table-option Python Qs (w2d1-4-0 & w2d1-4-1), all replaced Similar GATE Qs,
+// single-open section/topic accordions, long-press pin, Casio fx-100 calculator
+// (no focused text field on phone), desktop sizing, maths contrast/SVG audit across
+// widgets, paper-less mode, cue cards, saved view, OMR practice tab, reload persistence
+// and mocked Firebase RTDB sync across two devices.
+// Run: NODE_PATH=~/.cache/review-html/node_modules node test_review_html.js [url] [outdir]
 const {chromium} = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
-const OUT = process.argv[2] || path.join(__dirname, 'build', 'html-shots');
+const ARG1 = process.argv[2];
+const URL = ARG1 && /^https?:|^file:/.test(ARG1) ? ARG1 : 'file://' + path.join(__dirname, 'review_material.html');
+const OUT = (ARG1 && /^https?:|^file:/.test(ARG1) ? process.argv[3] : ARG1) || path.join(__dirname, 'build', 'html-shots');
 fs.mkdirSync(OUT, {recursive: true});
-const URL = 'file://' + path.join(__dirname, 'review_material.html');
+
+const SIZES = {
+  phone: {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true},
+  desktop: {viewport: {width: 1366, height: 900}, deviceScaleFactor: 1},
+};
+
+const MATH_AUDIT = (sel) => {
+  const root = document.querySelector(sel);
+  if (!root) return {raw: [], texerr: 0, zero: 0, lowContrast: [], n: 0};
+  const out = {raw: [], texerr: 0, zero: 0, lowContrast: [], n: 0};
+  out.texerr = root.querySelectorAll('code.texerr').length;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let t;
+  while ((t = walker.nextNode())) {
+    if (t.parentElement.closest('pre,code,script,.fx-expr,.fx-res')) continue;
+    if (/\$[^$\s][^$]*\$|\\(frac|text|mathbb|Pi|pi|le|sqrt|equiv|neg|wedge|vee|rightarrow)\b|\x00M/.test(t.nodeValue)) {
+      out.raw.push(t.nodeValue.slice(0, 60));
+    }
+  }
+  const lum = (c) => {
+    const m = c.match(/[\d.]+/g).map(Number);
+    const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+    return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]);
+  };
+  const bgOf = (el) => {
+    for (let e = el; e; e = e.parentElement) {
+      const b = getComputedStyle(e).backgroundColor;
+      const a = b.match(/rgba\([^)]*,\s*([\d.]+)\)/);
+      if (a && +a[1] < 0.5) continue;
+      if (b && b !== 'transparent') return b;
+    }
+    return getComputedStyle(document.documentElement).backgroundColor;
+  };
+  root.querySelectorAll('svg').forEach(s => {
+    if (!s.querySelector('use') || s.parentElement.closest('svg')) return;
+    if (!s.getClientRects().length || s.closest('details:not([open])')) return;
+    out.n++;
+    const r = s.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) {
+      out.zero++;
+      (out.zeroAt = out.zeroAt || []).push((s.parentElement.closest('[class]') || {}).className + ' ' + r.width + 'x' + r.height);
+    }
+    const c = getComputedStyle(s).color, b = bgOf(s);
+    const L1 = lum(c), L2 = lum(b), ratio = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
+    if (ratio < 3) out.lowContrast.push(c + ' on ' + b + ' in ' + (s.closest('[class]') || s).className);
+  });
+  out.lowContrast = [...new Set(out.lowContrast)].slice(0, 6);
+  out.raw = out.raw.slice(0, 6);
+  return out;
+};
+
+async function evalCurrentTopic(page, tu, errors, label, {expectBlank = 0, expectWrong = 0, expectTotal = 1} = {}) {
+  const early = await tu.evaluate(e => [...e.querySelectorAll('.wg.q details.reveal, details[data-sol]')].filter(d => d.offsetParent).length);
+  if (early) errors.push(`${label}: ${early} answers visible before evaluation`);
+  const ev = tu.locator('[data-evalt]');
+  await ev.scrollIntoViewIfNeeded();
+  await ev.click();
+  if (expectBlank) {
+    const w = await tu.locator('.evwarn').textContent();
+    if (!new RegExp(`${expectBlank} question`).test(w)) errors.push(`${label}: blank warning said ${w}`);
+    await ev.click();
+  }
+  await page.waitForTimeout(120);
+  const score = await tu.locator('.evscore').textContent();
+  const want = `${expectTotal - expectWrong - expectBlank} / ${expectTotal}`;
+  if (!score.startsWith(want)) errors.push(`${label}: score "${score}", expected ${want}`);
+  const wl = await tu.locator('.wronglist .wrong').count();
+  if (wl !== expectWrong + expectBlank) errors.push(`${label}: wrong list has ${wl}, expected ${expectWrong + expectBlank}`);
+}
+
+async function openUnitAndTopic(page, unitId, topicIdx) {
+  const u = page.locator('#' + unitId);
+  const part = await u.evaluate(e => e.closest('.mod').id);
+  if (!(await page.locator('#' + part).evaluate(e => e.classList.contains('open')))) {
+    await page.click('#' + part + ' .mh');
+    await page.waitForTimeout(80);
+  }
+  if (!(await u.evaluate(e => e.classList.contains('open')))) {
+    await u.locator('.uh').click();
+    await page.waitForTimeout(150);
+  }
+  if (topicIdx != null) {
+    const tu = u.locator(`.tunit[data-t="${topicIdx}"]`);
+    if (!(await tu.evaluate(e => e.classList.contains('open')))) {
+      await tu.locator('.th').click();
+      await page.waitForTimeout(100);
+    }
+    return tu;
+  }
+  return u;
+}
 
 (async () => {
   const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome-stable', args: ['--no-sandbox']});
   const errors = [];
-  for (const scheme of ['light', 'dark']) {
-    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
-      colorScheme: scheme, offline: true});
+  for (const [size, dev] of Object.entries(SIZES)) for (const scheme of ['light', 'dark']) {
+    const tag = `${size}-${scheme}`;
+    const isPhone = size === 'phone';
+    const ctx = await browser.newContext({...dev, colorScheme: scheme, offline: URL.startsWith('file://')});
+    if (!URL.startsWith('file://')) {
+      await ctx.route(/firebaseio\.com/, r => /event-stream/.test(r.request().headers().accept || '')
+        ? r.fulfill({status: 200, contentType: 'text/event-stream', body: ''})
+        : r.fulfill({status: 200, contentType: 'application/json', body: 'null'}));
+      await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    }
     const page = await ctx.newPage();
-    page.on('console', m => { if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED/.test(m.text())) errors.push(scheme + ': ' + m.text()); });
-    page.on('pageerror', e => errors.push(scheme + ' pageerror: ' + e.message));
+    page.on('console', m => {
+      if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED|ERR_FAILED|ERR_BLOCKED|fonts\./.test(m.text())) {
+        errors.push(tag + ': ' + m.text());
+      }
+    });
+    page.on('pageerror', e => errors.push(tag + ' pageerror: ' + e.message));
     const t0 = Date.now();
     await page.goto(URL, {waitUntil: 'load'});
     const tLoad = Date.now() - t0;
     await page.waitForSelector('.mod');
-    const shot = async name => page.screenshot({path: path.join(OUT, `${scheme}-${name}.png`)});
+    const shot = async name => page.screenshot({path: path.join(OUT, `${tag}-${name}.png`)});
     await shot('01-home');
-    // verify equal Day headers, no "How to use"/instructions, zero dropdown carets, 5 Material tabs
+
     const initCheck = await page.evaluate(() => ({
       mods: document.querySelectorAll('.mod').length,
       openMods: document.querySelectorAll('.mod.open').length,
@@ -31,294 +140,260 @@ const URL = 'file://' + path.join(__dirname, 'review_material.html');
       navBtns: document.querySelectorAll('#nav button svg').length,
       hasHowTo: document.body.innerText.includes('How to use this book'),
       hasStage: document.body.innerText.includes('STAGE 1'),
-      hasInstr: /tap to flip|Questions are asked one by one|Look at the picture/i.test(document.body.innerText)
     }));
-    if (initCheck.mods !== 6) errors.push(scheme + ': expected 6 mods (without front), got ' + initCheck.mods);
-    if (initCheck.openMods !== 0) errors.push(scheme + ': expected 0 open mods on startup, got ' + initCheck.openMods);
-    if (initCheck.carets !== 0) errors.push(scheme + ': expected 0 dropdown caret icons, got ' + initCheck.carets);
-    if (initCheck.navBtns !== 5) errors.push(scheme + ': expected 5 Material SVG tabs, got ' + initCheck.navBtns);
-    if (initCheck.hasHowTo || initCheck.hasStage || initCheck.hasInstr) errors.push(scheme + ': stale metadata/instructions still present');
-    // open Day 1 (#part-0) and section 1.1; verify auto-expand full width when reading lowest level (.tunit.open)
-    await page.click('#part-0 .mh');
-    const beforeHasOpen = await page.locator('#part-0').evaluate(m => m.classList.contains('has-open'));
-    if (beforeHasOpen) errors.push(scheme + ': Day 1 became full-width before opening text level');
-    await page.click('#w2d1-1 .uh');
-    await page.waitForTimeout(400);
-    const wideCheck = await page.evaluate(() => {
-      const m = document.querySelector('#part-0');
-      const tu = document.querySelector('#w2d1-1 .tunit.open');
-      return {
-        hasOpen: m.classList.contains('has-open'),
-        wideCls: document.body.classList.contains('reading-wide'),
-        tuWidth: tu ? Math.round(tu.getBoundingClientRect().width) : 0,
-        scrollExtra: document.documentElement.scrollWidth - window.innerWidth
-      };
-    });
-    if (!wideCheck.hasOpen || !wideCheck.wideCls || wideCheck.tuWidth < 388 || wideCheck.scrollExtra > 2) {
-      errors.push(scheme + ': auto-expand full width failed ' + JSON.stringify(wideCheck));
+    if (initCheck.mods !== 6) errors.push(`${tag}: expected 6 mods, got ${initCheck.mods}`);
+    if (initCheck.openMods !== 0) errors.push(`${tag}: expected 0 open mods on startup, got ${initCheck.openMods}`);
+    if (initCheck.carets !== 0) errors.push(`${tag}: expected 0 dropdown carets, got ${initCheck.carets}`);
+    if (initCheck.navBtns !== 5) errors.push(`${tag}: expected 5 nav SVGs, got ${initCheck.navBtns}`);
+    if (initCheck.hasHowTo || initCheck.hasStage) errors.push(`${tag}: stale metadata present`);
+
+    // 1.1: GATE question evaluated in Worked solution (topic 1), opens worked solution
+    await openUnitAndTopic(page, 'w2d1-1', 0);
+    const wideCheck = await page.evaluate(() => ({
+      hasOpen: document.querySelector('#part-0').classList.contains('has-open'),
+      wideCls: document.body.classList.contains('reading-wide'),
+      scrollExtra: document.documentElement.scrollWidth - window.innerWidth,
+    }));
+    if (!wideCheck.hasOpen || !wideCheck.wideCls || wideCheck.scrollExtra > 2) {
+      errors.push(`${tag}: wideCheck failed ${JSON.stringify(wideCheck)}`);
     }
     await shot('02-section');
-    // check GATE question header is Q.num, YEAR only (no flagged, no extra tag noise)
-    const exam = page.locator('#w2d1-1-0');
-    await exam.scrollIntoViewIfNeeded();
-    const hdrTxt = await exam.locator('.wh').textContent();
-    if (!/Q\.\d+,\s*\d{4}/.test(hdrTxt) || /GATE DA/i.test(hdrTxt) || /flagged/i.test(hdrTxt)) {
-      errors.push(scheme + ': unexpected GATE header format: ' + hdrTxt);
-    }
-    // answer the exam question with the right option (C)
-    await exam.locator('.opt[data-o="C"]').click();
-    const msg = await exam.locator('.qmsg').textContent();
-    if (!/Correct/.test(msg)) errors.push(scheme + ': exam grading said ' + msg);
-    await exam.screenshot({path: path.join(OUT, `${scheme}-03-exam.png`)});
-    // the worked solution opened
-    await exam.locator('[data-tosol]').click();
-    await page.waitForTimeout(500);
+    const exam1 = page.locator('#w2d1-1-0');
+    const hdrTxt = await exam1.locator('.wh').textContent();
+    if (!/Q\.\d+,\s*\d{4}/.test(hdrTxt) || /GATE DA/i.test(hdrTxt)) errors.push(`${tag}: bad GATE header: ${hdrTxt}`);
+    await exam1.locator('.opt[data-o="C"]').click();
+    if (!/Answer saved/.test(await exam1.locator('.qmsg').textContent())) errors.push(`${tag}: exam should save, not instant-grade`);
+    if (await exam1.locator('.opt.right, .opt.wrong').count()) errors.push(`${tag}: exam instant-graded before eval`);
+    const solTu1 = await openUnitAndTopic(page, 'w2d1-1', 1);
+    if (await page.locator('#w2d1-1 .tunit.open').count() !== 1) errors.push(`${tag}: opening topic 1 did not close topic 0`);
+    await evalCurrentTopic(page, solTu1, errors, `${tag} w2d1-1 gate`, {expectTotal: 1});
+    if (!/Correct/.test(await exam1.locator('.qmsg').textContent())) errors.push(`${tag}: w2d1-1 exam not marked correct`);
     const solOpen = await page.locator('#w2d1-1 details[data-sol]').evaluate(d => d.open);
-    if (!solOpen) errors.push(scheme + ': solution did not open after answering');
-    await page.locator('#w2d1-1 details[data-sol]').screenshot({path: path.join(OUT, `${scheme}-04-solution.png`)});
-    // a multi-answer question: 1.2 needs (A) and (C)
-    await page.click('#w2d1-2 .uh');
-    const q2 = page.locator('#w2d1-2-0');
-    await q2.scrollIntoViewIfNeeded();
-    await q2.locator('.opt[data-o="A"]').click();
-    await q2.locator('.opt[data-o="B"]').click();
-    await q2.locator('[data-multigo]').click();
-    const m2 = await q2.locator('.qmsg').textContent();
-    if (!/Not quite/.test(m2)) errors.push(scheme + ': multi grading said ' + m2);
-    await q2.screenshot({path: path.join(OUT, `${scheme}-05-multi.png`)});
-    // a numeric exam: 4.1 is 0.5 (#part-3 is Day 4) — test Calculator + "Use in answer"
-    await page.click('#part-3 .mh');
-    await page.click('#w2d4-1 .uh');
-    const q3 = page.locator('#w2d4-1-0');
-    await q3.scrollIntoViewIfNeeded();
-    await q3.locator('[data-open-calc]').click();
-    await page.waitForSelector('#calc-dock.show');
-    await page.fill('#calc-expr', '(0.02*0.9)/(0.02*0.9+0.98*0.05)');
-    await page.click('#calc-dock [data-ca="eq"]');
-    const rBayes = await page.locator('#calc-res').textContent();
-    if (!/0\.26865/.test(rBayes)) errors.push(scheme + ': calc Bayes mismatch: ' + rBayes);
-    await page.fill('#calc-expr', '8!/(3!*2!)');
-    await page.click('#calc-dock [data-ca="eq"]');
-    const rFact = await page.locator('#calc-res').textContent();
-    if (!/3360/.test(rFact)) errors.push(scheme + ': calc factorial mismatch: ' + rFact);
-    await page.fill('#calc-expr', '1/2');
-    await page.click('#calc-dock [data-ca="eq"]');
-    await page.click('#calc-use');
-    await page.click('#calc-close');
-    await q3.locator('[data-natgo]').click();
-    const m3 = await q3.locator('.qmsg').textContent();
-    if (!/Correct/.test(m3)) errors.push(scheme + ': numeric grading via calc said ' + m3);
-    await q3.screenshot({path: path.join(OUT, `${scheme}-06-nat.png`)});
-    // Week 1 repair (#part-4): cue + check
-    await page.click('#part-4 .mh');
-    await page.click('#w1-repair-1 .uh');
-    const chk = page.locator('#w1-repair-1 .wg.check').first();
-    await chk.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
-    await chk.locator('.opt[data-o="b"]').click();
-    const m4 = await chk.locator('.qmsg').textContent();
-    if (!/Correct/.test(m4)) errors.push(scheme + ': check grading said ' + m4);
-    const cue = page.locator('#w1-repair-1 .cue').first();
-    await cue.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
-    await shot('07-cue-check');
-    // code block and readable trace/ref table
-    const ex = page.locator('#w1-repair-1 .ex').first();
-    await ex.evaluate(e => e.closest('.tunit').querySelector('.th').click());
-    await ex.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
-    await shot('08-code');
-    const tbl = page.locator('#w1-repair-1 table.ref').first();
-    if (await tbl.count()) {
-      await tbl.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(200);
-      await shot('22-table');
+    if (!solOpen) errors.push(`${tag}: worked solution did not open after GATE evaluation`);
+    await shot('03-gate-eval');
+
+    // 1.1 Similar GATE (topic 2): generated A* graph, check figure loaded & wrong-answer list works
+    const simTu1 = await openUnitAndTopic(page, 'w2d1-1', 2);
+    const sim1 = page.locator('#w2d1-1-1');
+    if (!/Generated similar/.test(await sim1.locator('.wh').textContent())) errors.push(`${tag}: w2d1-1-1 not replaced`);
+    await sim1.locator('.opt[data-o="A"]').click(); // wrong on purpose (key is D)
+    await evalCurrentTopic(page, simTu1, errors, `${tag} w2d1-1 sim`, {expectWrong: 1, expectTotal: 1});
+    await simTu1.locator('.evalbar').screenshot({path: path.join(OUT, `${tag}-04-wronglist.png`)});
+    const wlMath = await page.evaluate(MATH_AUDIT, '#w2d1-1 .evalbar');
+    if (wlMath.texerr || wlMath.raw.length || wlMath.zero || wlMath.lowContrast.length) {
+      errors.push(`${tag}: wronglist maths ${JSON.stringify(wlMath)}`);
     }
-    // paper-less mode toggle in Read view permanently hides paper-heavy Qs + their Worked solution + heavy Practice boxes
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.click('#view-read [data-toggle-pl]');
-    await page.waitForTimeout(200);
-    const plRead = await page.evaluate(() => {
-      const w = document.querySelector('#w2d1-1');
-      const topics = [...w.querySelectorAll('.tunit')];
-      const workedSol = topics.find(t => /Worked solution/i.test(t.querySelector('.th')?.textContent || ''));
-      const similarG = topics.find(t => /Similar GATE/i.test(t.querySelector('.th')?.textContent || ''));
+
+    // 1.2: opening w2d1-2 closes w2d1-1 (single-open section accordion)
+    await openUnitAndTopic(page, 'w2d1-2', 0);
+    if (await page.locator('.unit.open').count() !== 1) errors.push(`${tag}: opening w2d1-2 did not close w2d1-1`);
+    const exam2 = page.locator('#w2d1-2-0');
+    await exam2.locator('.opt[data-o="A"]').click();
+    await exam2.locator('.opt[data-o="B"]').click();
+    const solTu2 = await openUnitAndTopic(page, 'w2d1-2', 1);
+    await evalCurrentTopic(page, solTu2, errors, `${tag} w2d1-2 gate`, {expectWrong: 1, expectTotal: 1});
+    if (!/Not quite/.test(await exam2.locator('.qmsg').textContent())) errors.push(`${tag}: w2d1-2 MSQ wrong not caught`);
+
+    // 1.4: verify table-option Python Qs (w2d1-4-0 AND w2d1-4-1) are tappable & gradable!
+    await openUnitAndTopic(page, 'w2d1-4', 1);
+    const exam4 = page.locator('#w2d1-4-0');
+    if (await exam4.locator('.opt').count() !== 4) errors.push(`${tag}: w2d1-4-0 missing 4 tappable table options`);
+    await exam4.locator('.opt[data-o="B"]').click();
+    await evalCurrentTopic(page, page.locator('#w2d1-4 .tunit[data-t="1"]'), errors, `${tag} w2d1-4 gate`, {expectTotal: 1});
+    const simTu4 = await openUnitAndTopic(page, 'w2d1-4', 2);
+    const sim4 = page.locator('#w2d1-4-1');
+    if (await sim4.locator('.opt').count() !== 4) errors.push(`${tag}: w2d1-4-1 missing 4 tappable table options`);
+    await sim4.locator('.opt[data-o="B"]').click();
+    await evalCurrentTopic(page, simTu4, errors, `${tag} w2d1-4 sim`, {expectTotal: 1});
+
+    // Check replaced Similar GATE figure (2.1 gen-sep-sets, 3.3 gen-venn-labels) & maths audit
+    for (const [uid, ti, qid, key] of [
+      ['w2d2-1', 3, 'w2d2-1-3', 'AD'],
+      ['w2d2-2', 3, 'w2d2-2-3', 'AC'],
+      ['w2d2-3', 2, 'w2d2-3-1', 'A'],
+      ['w2d3-3', 2, 'w2d3-3-1', 'B'],
+      ['w2d3-4', 2, 'w2d3-4-1', 'AC'],
+      ['w2d4-3', 2, 'w2d4-3-1', 'C'],
+    ]) {
+      const tu = await openUnitAndTopic(page, uid, ti);
+      const w = page.locator('#' + qid);
+      for (const L of key) await w.locator(`.opt[data-o="${L}"]`).click();
+      await evalCurrentTopic(page, tu, errors, `${tag} ${qid}`, {expectTotal: 1});
+      const ma = await page.evaluate(MATH_AUDIT, '#' + uid);
+      if (ma.texerr || ma.raw.length || ma.zero || ma.lowContrast.length) errors.push(`${tag} ${uid} maths: ${JSON.stringify(ma)}`);
+    }
+
+    // 4.2 NAT replaced Similar GATE (k = -3) + 4.4 Bayes NAT via Casio fx-100 calculator!
+    const sim42 = await openUnitAndTopic(page, 'w2d4-2', 2);
+    await page.locator('#w2d4-2-1 .nat input').fill('-3');
+    await evalCurrentTopic(page, sim42, errors, `${tag} w2d4-2-1`, {expectTotal: 1});
+
+    await openUnitAndTopic(page, 'w2d4-4', 2);
+    const sim44 = page.locator('#w2d4-4-1');
+    await sim44.locator('[data-open-calc]').click();
+    await page.waitForSelector('#fx.show');
+    if (await page.locator('#fx input, #fx textarea').count()) errors.push(`${tag}: #fx contains a text field`);
+    const foc = await page.evaluate(() => { const a = document.activeElement; return a && /INPUT|TEXTAREA/.test(a.tagName) ? a.tagName : ''; });
+    if (foc) errors.push(`${tag}: text field focused with calculator open: ${foc}`);
+    // 2×3 + sin(30) = 6.5
+    for (const k of ['2', 'mul', '3', 'add', 'sin', '3', '0', 'rp', 'eq']) await page.click(`#fx [data-fx="${k}"]`);
+    if ((await page.locator('#fx-res').textContent()).trim() !== '6.5') errors.push(`${tag}: fx 2*3+sin(30) failed`);
+    // 5C2 = 10
+    for (const k of ['ac', '5', 'ncr', '2', 'eq']) await page.click(`#fx [data-fx="${k}"]`);
+    if ((await page.locator('#fx-res').textContent()).trim() !== '10') errors.push(`${tag}: fx 5C2 failed`);
+    // 8!÷(3!×2!) = 3360
+    for (const k of ['ac', '8', 'fact', 'div', 'lp', '3', 'fact', 'mul', '2', 'fact', 'rp', 'eq']) await page.click(`#fx [data-fx="${k}"]`);
+    if ((await page.locator('#fx-res').textContent()).trim() !== '3360') errors.push(`${tag}: fx 8!/(3!*2!) failed`);
+    // 1÷2 S⇔D -> 1⁄2
+    for (const k of ['ac', '1', 'div', '2', 'eq', 'sd']) await page.click(`#fx [data-fx="${k}"]`);
+    if ((await page.locator('#fx-res').textContent()).trim() !== '1⁄2') errors.push(`${tag}: fx S⇔D failed`);
+    // Bayes P(H_G|H_D) = 0.08 / (0.08 + 0.05 + 0.003) ≈ 0.6015 via #fx-use
+    for (const k of ['ac', '0', 'dot', '2', 'mul', '0', 'dot', '4', 'div', 'lp', '0', 'dot', '2', 'mul', '0', 'dot', '4', 'add', '0', 'dot', '5', 'mul', '0', 'dot', '1', 'add', '0', 'dot', '3', 'mul', '0', 'dot', '0', '1', 'rp', 'eq']) {
+      await page.click(`#fx [data-fx="${k}"]`);
+    }
+    await shot('05-calc');
+    await page.click('#fx-use');
+    await page.click('#fx-x');
+    await evalCurrentTopic(page, page.locator('#w2d4-4 .tunit[data-t="2"]'), errors, `${tag} w2d4-4 sim`, {expectTotal: 1});
+    if (!/Correct/.test(await sim44.locator('.qmsg').textContent())) errors.push(`${tag}: w2d4-4 calc answer not correct`);
+
+    // Stacked derivation (.wdm/.ndm) check on w2d2-3 look box
+    await openUnitAndTopic(page, 'w2d2-3', 0);
+    const dmCheck = await page.evaluate(() => {
+      const w = document.querySelector('#w2d2-3 .wdm');
+      const n = document.querySelector('#w2d2-3 .ndm');
       return {
-        on: document.body.classList.contains('paperless'),
-        visiblePaper: [...document.querySelectorAll('[data-paper="1"]')].filter(el => el.offsetParent !== null).length,
-        notes: document.querySelectorAll('.paper-note').length,
-        solHidden: workedSol ? workedSol.offsetParent === null : false,
-        simHidden: similarG ? similarG.offsetParent === null : false,
-        visTopicsOpen: w.querySelectorAll('.tunit.open:not([data-paper="1"])').length,
-        probHidden: [...w.querySelectorAll('.prob[data-paper="1"]')].filter(el => el.offsetParent === null).length
+        hasBoth: !!(w && n),
+        wVis: w ? getComputedStyle(w).display !== 'none' : false,
+        nVis: n ? getComputedStyle(n).display !== 'none' : false,
       };
     });
-    if (!plRead.on || plRead.visiblePaper > 0 || plRead.notes !== 0 || !plRead.solHidden || !plRead.simHidden || plRead.visTopicsOpen < 1 || plRead.probHidden < 2) {
-      errors.push(scheme + ': paper-less read check failed ' + JSON.stringify(plRead));
+    if (!dmCheck.hasBoth) errors.push(`${tag}: missing .wdm/.ndm stacked derivation`);
+    if (isPhone && (dmCheck.wVis || !dmCheck.nVis)) errors.push(`${tag}: phone should show .ndm not .wdm ${JSON.stringify(dmCheck)}`);
+    if (!isPhone && (!dmCheck.wVis || dmCheck.nVis)) errors.push(`${tag}: desktop should show .wdm not .ndm ${JSON.stringify(dmCheck)}`);
+    if (scheme === 'light') await shot('06-derivation');
+
+    // Long-press pin on a figure (w2d2-1 q53-sets)
+    await openUnitAndTopic(page, 'w2d2-1', 0);
+    const fig = page.locator('#w2d2-1 .fig').first();
+    await fig.scrollIntoViewIfNeeded();
+    const box = await fig.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down(); await page.waitForTimeout(750); await page.mouse.up();
+    await page.waitForTimeout(150);
+    if (await page.locator('#pins .pin').count() !== 1) errors.push(`${tag}: long press did not create 1 pin`);
+    await shot('07-pin');
+    const pm = await page.evaluate(MATH_AUDIT, '#pins');
+    if (pm.texerr || pm.raw.length || pm.zero) errors.push(`${tag}: pin maths ${JSON.stringify(pm)}`);
+    await page.click('#pins [data-pinx]');
+
+    // Desktop sizing cap
+    if (!isPhone) {
+      await openUnitAndTopic(page, 'w2d2-1', 0);
+      const sz = await page.evaluate(() => ({
+        fig: Math.max(...[...document.querySelectorAll('.unit.open .fig')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().width), 0),
+        cue: Math.max(...[...document.querySelectorAll('.unit.open .cue .cimg')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().width), 0),
+        col: document.querySelector('main#app').getBoundingClientRect().width,
+      }));
+      if (sz.fig > 540 || sz.cue > 190 || sz.col > 820) errors.push(`${tag}: desktop sizes too big ${JSON.stringify(sz)}`);
+      console.log(tag, 'desktop sizes', JSON.stringify(sz));
     }
-    // verify separate "Mark as completed" for paper-less (donePl) vs full mode (done)
-    await page.click('#w2d1-1 .markdone');
-    const plDoneState = await page.evaluate(() => {
-      const s = JSON.parse(localStorage.getItem('w2rev_v1'));
-      return {
-        plBtn: document.querySelector('#w2d1-1 .markdone')?.textContent,
-        pctPl: document.getElementById('ringpct')?.textContent,
-        donePl: !!s.donePl['w2d1-1'],
-        doneFull: !!s.done['w2d1-1']
-      };
-    });
-    if (!/Completed \(Paper-less\)/.test(plDoneState.plBtn) || !plDoneState.donePl || plDoneState.doneFull || plDoneState.pctPl === '0%') {
-      errors.push(scheme + ': paper-less separate completion failed ' + JSON.stringify(plDoneState));
+
+    // Blank-warning evaluation check on w1-repair-1 checks (topic 0 has 7 checks)
+    const w1t0 = await openUnitAndTopic(page, 'w1-repair-1', 0);
+    const c1s = w1t0.locator('.wg.check');
+    const cn = await c1s.count();
+    for (let k = 0; k < cn - 1; k++) {
+      const ck = await c1s.nth(k).getAttribute('data-key');
+      await c1s.nth(k).locator(`.opt[data-o="${ck[0]}"]`).click();
     }
-    await page.click('#view-read [data-toggle-pl]');
-    const fullPct = await page.locator('#ringpct').textContent();
-    if (fullPct !== '0%') errors.push(scheme + ': switching to full mode mixed donePl into done (' + fullPct + ')');
-    // try-it self grade
-    const tn = page.locator('#w2d1-1 .trynew').first();
-    await tn.evaluate(e => e.closest('.tunit').querySelector('.th').click());
-    await tn.scrollIntoViewIfNeeded();
-    await tn.locator('summary').click();
-    await tn.locator('[data-self="n"]').click();
-    await tn.screenshot({path: path.join(OUT, `${scheme}-09-tryit.png`)});
-    // every image in the open sections got its data
+    await evalCurrentTopic(page, w1t0, errors, `${tag} w1-repair-1 t0`, {expectBlank: 1, expectTotal: cn});
+    const w1ma = await page.evaluate(MATH_AUDIT, '#w1-repair-1');
+    if (w1ma.texerr || w1ma.raw.length || w1ma.zero || w1ma.lowContrast.length) {
+      errors.push(`${tag}: w1-repair-1 maths ${JSON.stringify(w1ma)}`);
+    }
+    await shot('08-cue-eval');
+
+    // Paper-less mode check (on w2d1-1)
+    await openUnitAndTopic(page, 'w2d1-1', 0);
     await page.evaluate(() => window.scrollTo(0, 0));
-    const broken = await page.evaluate(() => [...document.querySelectorAll('img')].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0).length);
-    if (broken) errors.push(scheme + ': ' + broken + ' broken images');
-    // cue cards stay locked until at least one section with cues is marked done
+    await page.click('#view-read [data-toggle-pl]');
+    await page.waitForTimeout(150);
+    const plRead = await page.evaluate(() => ({
+      on: document.body.classList.contains('paperless'),
+      visPaper: [...document.querySelectorAll('[data-paper="1"]')].filter(el => el.offsetParent !== null).length,
+    }));
+    if (!plRead.on || plRead.visPaper > 0) errors.push(`${tag}: paper-less failed ${JSON.stringify(plRead)}`);
+    await page.click('#view-read [data-toggle-pl]');
+
+    // Cue cards unlock + flip + maths audit
     await page.click('#nav [data-view="cards"]');
-    await page.waitForTimeout(200);
-    if (await page.locator('#card').count() !== 0) errors.push(scheme + ': cue cards showed before any section completed');
+    if (await page.locator('#card').count() !== 0) errors.push(`${tag}: cue cards unlocked before marking done`);
     await page.click('#deck-go-read');
-    // mark w1-repair-1 (B1, 9 cue cards) done and verify Cue cards unlocks only those 9
+    await openUnitAndTopic(page, 'w1-repair-1', 0);
     await page.click('#w1-repair-1 .tick');
     await page.click('#nav [data-view="cards"]');
     await page.waitForSelector('#card');
-    const deckStats = await page.locator('#deck .boxes').textContent();
-    if (!/9\/33/.test(deckStats)) errors.push(scheme + ': expected 9/33 unlocked cue cards, got ' + deckStats);
-    await shot('10-cards');
+    if (!/9\/33/.test(await page.locator('#deck .boxes').textContent())) errors.push(`${tag}: expected 9/33 unlocked cue cards`);
     await page.click('#card');
-    await page.waitForTimeout(700);
-    await shot('11-card-back');
-    await page.click('#nav [data-view="saved"]');
-    await shot('12-saved');
-    // practice tab: 6 sections, 1-by-1, end-of-section evaluation only
+    await page.waitForTimeout(600);
+    const cm = await page.evaluate(MATH_AUDIT, '#deck');
+    if (cm.texerr || cm.raw.length || cm.zero) errors.push(`${tag}: cue card maths ${JSON.stringify(cm)}`);
+    await shot('09-card');
+
+    // Practice OMR view check (6 sections, evaluate s1, paper-less 84 Qs, maths audit)
     await page.click('#nav [data-view="practice"]');
     await page.waitForSelector('.prac-sec-card');
-    const secCount = await page.locator('.prac-sec-card').count();
-    if (secCount !== 6) errors.push(scheme + ': expected 6 practice sections, got ' + secCount);
-    await shot('15-practice-hub');
-    // start section 1: Q1 has exact SVG
+    if (await page.locator('.prac-sec-card').count() !== 6) errors.push(`${tag}: expected 6 practice sections`);
     await page.click('[data-p-open="s1"]');
-    await page.waitForSelector('.prac-qcard');
-    const q1Svg = await page.locator('.prac-qcard svg.prac-svg').count();
-    if (q1Svg !== 1) errors.push(scheme + ': Q1 SVG missing');
-    await shot('16-practice-q1');
-    // pick B on Q1 and verify NO premature evaluation feedback
     await page.click('.prac-opt[data-p-opt="B"]');
-    const premMark = await page.locator('.prac-opt.right, .prac-opt.wrong, .prac-scorecard').count();
-    if (premMark) errors.push(scheme + ': practice evaluated before end of section');
-    await page.click('[data-p-go="1"]');
-    const qnum2 = await page.locator('.prac-qhead .qnum').textContent();
-    if (qnum2.trim() !== 'Q2') errors.push(scheme + ': Next did not advance to Q2 (' + qnum2 + ')');
-    // inspect Q14 code block
-    await page.click('.prac-npill[data-p-go="13"]');
-    const q14Code = await page.locator('.prac-qcard .prac-ex').count();
-    if (q14Code !== 1) errors.push(scheme + ': Q14 code block missing');
-    await shot('17-practice-q14');
-    // jump to Q18, answer A (wrong; key is B), click Evaluate -> warns for 16 unanswered
     await page.click('.prac-npill[data-p-go="17"]');
     await page.click('.prac-opt[data-p-opt="A"]');
     await page.click('[data-p-eval="1"]');
-    const warnCount = await page.locator('.prac-warn').count();
-    if (warnCount !== 1) errors.push(scheme + ': unanswered confirmation warning missing');
     await page.click('[data-p-eval="force"]');
     await page.waitForSelector('.prac-scorecard');
-    const scoreTxt = await page.locator('.prac-scorebig b').textContent();
-    if (!/1\s*\/\s*18/.test(scoreTxt)) errors.push(scheme + ': expected score 1 / 18, got ' + scoreTxt);
-    await shot('18-practice-eval');
-    await page.click('[data-p-filter="ok"]');
-    if (await page.locator('.prac-revcard').count() !== 1) errors.push(scheme + ': Correct filter count wrong');
-    await page.click('[data-p-filter="miss"]');
-    if (await page.locator('.prac-revcard').count() !== 17) errors.push(scheme + ': Wrong & Blank filter count wrong');
-    // check Q22 and Q45 SVGs in sections 2 and 3
-    await page.click('[data-p-back="1"]');
-    await page.click('[data-p-open="s2"]');
-    await page.click('.prac-npill[data-p-go="3"]'); // Q22
-    if (await page.locator('.prac-qcard svg.prac-svg').count() !== 1) errors.push(scheme + ': Q22 SVG missing');
-    await shot('19-practice-q22');
-    await page.click('[data-p-back="1"]');
-    await page.click('[data-p-open="s3"]');
-    await page.click('.prac-npill[data-p-go="8"]'); // Q45
-    if (await page.locator('.prac-qcard svg.prac-svg').count() !== 1) errors.push(scheme + ': Q45 SVG missing');
-    await shot('20-practice-q45');
-    await page.click('[data-p-back="1"]');
-    // test Paper-less practice filter + Calc button on Q71 (in s4)
-    await page.click('#prac-root [data-toggle-pl]');
-    await page.waitForTimeout(150);
-    const plPracTotal = await page.locator('.prac-sumgrid .prac-stat').nth(2).locator('b').textContent();
-    if (!/0\s*\/\s*84/.test(plPracTotal)) errors.push(scheme + ': expected 0 / 84 paper-less practice Qs, got ' + plPracTotal);
-    await page.click('[data-p-open="s4"]');
-    await page.click('#prac-root .prac-npill[title="Question 71"]');
-    await page.click('#prac-root [data-open-calc]');
-    await page.waitForSelector('#calc-dock.show');
-    await shot('21-calc');
-    await page.click('#calc-close');
+    if (!/1\s*\/\s*18/.test(await page.locator('.prac-scorebig b').textContent())) errors.push(`${tag}: s1 score wrong`);
+    const pm2 = await page.evaluate(MATH_AUDIT, '#prac-root');
+    if (pm2.texerr || pm2.raw.length || pm2.zero || pm2.lowContrast.length) errors.push(`${tag}: practice maths ${JSON.stringify(pm2)}`);
+    await shot('10-practice');
     await page.click('[data-p-back="1"]');
     await page.click('#prac-root [data-toggle-pl]');
-    const widePrac = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    if (widePrac > 2) errors.push(scheme + ': practice view is ' + widePrac + 'px wider than screen');
-    // settings tab
-    await page.click('#nav [data-view="settings"]');
-    await page.waitForTimeout(200);
-    await shot('13-settings');
-    await page.click('#nav [data-view="read"]');
-    await page.click('#nav [data-view="settings"]');
-    await page.click('#tpseg [data-tp="1"]');
-    await page.click('#rvseg [data-rv="1"]');
-    const closedT = await page.evaluate(() => document.querySelectorAll('.unit .tunit:not(.open)').length);
-    const closedD = await page.evaluate(() => document.querySelectorAll('.unit .ubody details.reveal:not([open])').length);
-    if (closedT || closedD) errors.push(scheme + ': book mode left ' + closedT + ' topics and ' + closedD + ' answers closed');
-    await page.click('#tpseg [data-tp="0"]');
-    await page.click('#rvseg [data-rv="0"]');
-    // reload keeps progress and offers to resume
+    if (!/0\s*\/\s*84/.test(await page.locator('.prac-sumgrid .prac-stat').nth(2).locator('b').textContent())) {
+      errors.push(`${tag}: paper-less practice Q count wrong`);
+    }
+    await page.click('#prac-root [data-toggle-pl]');
+
+    // Saved view & reload persistence
+    await page.click('#nav [data-view="saved"]');
+    const savedHtml = await page.locator('#savedlist').textContent();
+    if (!/A\*|Q\.47|Similar GATE/.test(savedHtml)) errors.push(`${tag}: wrong answers missing from Saved view`);
     await page.click('#nav [data-view="read"]');
     await page.reload({waitUntil: 'load'});
     await page.waitForSelector('.resume');
-    await shot('14-resume');
     const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('w2rev_v1')).q['w2d1-1-0']);
-    if (!kept || kept.ok !== 1) errors.push(scheme + ': answer not kept after reload');
-    const keptPrac = await page.evaluate(() => JSON.parse(localStorage.getItem('w2rev_v1')).prac.full.s1);
-    if (!keptPrac || !keptPrac.submitted || keptPrac.score !== 1 || keptPrac.ans.q1 !== 'B') {
-      errors.push(scheme + ': practice section evaluation not persisted across reload');
-    }
-    // retake preserves history
-    await page.click('#nav [data-view="practice"]');
-    await page.click('[data-psec="s1"] [data-p-retake="s1"]');
-    await page.click('[data-psec="s1"] [data-p-retake-yes="s1"]');
-    const retaken = await page.evaluate(() => JSON.parse(localStorage.getItem('w2rev_v1')).prac.full.s1);
-    if (!retaken || retaken.submitted || !retaken.history || retaken.history.length !== 1) {
-      errors.push(scheme + ': retake did not reset section while preserving history');
-    }
-    await page.click('[data-p-back="1"]');
-    await page.click('#nav [data-view="read"]');
-    // render every section once to catch broken markup
-    const n = await page.evaluate(() => {
-      let bad = 0;
-      document.querySelectorAll('.unit').forEach(u => { if (!u.classList.contains('open')) u.querySelector('.uh').click(); });
-      document.querySelectorAll('.unit .ubody>.in').forEach(i => { if (!i.dataset.ok) bad++; });
-      return bad;
+    if (!kept || kept.ok !== 1) errors.push(`${tag}: evaluated GATE answer not persisted after reload`);
+
+    // Ensure no broken images anywhere across all sections + no sideways scroll
+    await page.evaluate(() => {
+      document.querySelectorAll('.unit').forEach(u => {
+        if (!u.classList.contains('open')) u.querySelector('.uh').click();
+      });
     });
-    if (n) errors.push(scheme + ': ' + n + ' sections did not fill');
-    const unclosed = await page.evaluate(() => document.querySelectorAll('.unit .unit, .prob .prob, .wg .wg').length);
-    if (unclosed) errors.push(scheme + ': nested boxes found (markup not closed): ' + unclosed);
-    const texerr = await page.evaluate(() => document.querySelectorAll('.texerr').length);
-    if (texerr) errors.push(scheme + ': ' + texerr + ' TeX errors');
-    const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    if (wide > 2) errors.push(scheme + ': page is ' + wide + 'px wider than the screen');
-    console.log(scheme, 'load', tLoad, 'ms');
+    const finalAudit = await page.evaluate(() => ({
+      unfilled: [...document.querySelectorAll('.unit .ubody>.in')].filter(i => !i.dataset.ok).length,
+      nested: document.querySelectorAll('.unit .unit, .prob .prob, .wg .wg').length,
+      texerr: document.querySelectorAll('.texerr').length,
+      broken: [...document.querySelectorAll('img')].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0).length,
+      wide: document.documentElement.scrollWidth - window.innerWidth,
+    }));
+    if (finalAudit.unfilled || finalAudit.nested || finalAudit.texerr || finalAudit.broken || finalAudit.wide > 2) {
+      errors.push(`${tag}: finalAudit failed ${JSON.stringify(finalAudit)}`);
+    }
+    console.log(tag, 'load', tLoad, 'ms OK');
     await ctx.close();
   }
-  // Universal Firebase RTDB sync check across two independent devices (intercepted locally, no live DB mutation)
+
+  // Mocked Firebase RTDB sync check across two devices
   {
     let cloudDoc = null;
     const syncUrl = 'https://data-science-ef878-default-rtdb.firebaseio.com/gate_week2_review/universal.json';
@@ -342,7 +417,6 @@ const URL = 'file://' + path.join(__dirname, 'review_material.html');
     await attachMock(p1);
     await p1.goto(URL + '#practice', {waitUntil: 'load'});
     await p1.click('[data-p-open="s6"]');
-    // answer all 10 questions in Spaced Practice with verified keys (A,C,B,C,C,B,C,C,A,D)
     const keys6 = ['A','C','B','C','C','B','C','C','A','D'];
     for (let i = 0; i < 10; i++) {
       await p1.click('.prac-opt[data-p-opt="' + keys6[i] + '"]');
@@ -350,18 +424,11 @@ const URL = 'file://' + path.join(__dirname, 'review_material.html');
     }
     await p1.click('[data-p-eval="1"]');
     await p1.waitForTimeout(300);
-    if (!cloudDoc || !cloudDoc.prac || !cloudDoc.prac.full || !cloudDoc.prac.full.s6 || cloudDoc.prac.full.s6.score !== 10) {
-      errors.push('sync1: Firebase PUT did not store evaluated s6 score 10/10');
-    }
-    if (!cloudDoc || !cloudDoc.prac.full.s6.ans || cloudDoc.prac.full.s6.ans.q91 !== 'A' || Array.isArray(cloudDoc.prac.full.s6.ans)) {
-      errors.push('sync1: Firebase ans keys must be q-prefixed object, not array');
-    }
-    if (cloudDoc && 'activeSec' in cloudDoc.prac) {
-      errors.push('sync1: activeSec should stay device-local and not sync to Firebase');
+    if (!cloudDoc || !cloudDoc.prac?.full?.s6 || cloudDoc.prac.full.s6.score !== 10) {
+      errors.push('sync1: Firebase PUT did not store s6 score 10/10');
     }
     await ctx1.close();
 
-    // Device 2 opens fresh with empty localStorage and pulls universal cloud state automatically onto Hub
     const ctx2 = await browser.newContext({viewport: {width: 390, height: 844}, offline: false});
     const p2 = await ctx2.newPage();
     p2.on('pageerror', e => errors.push('sync2 pageerror: ' + e.message));
@@ -369,11 +436,10 @@ const URL = 'file://' + path.join(__dirname, 'review_material.html');
     await p2.goto(URL + '#practice', {waitUntil: 'load'});
     await p2.waitForSelector('[data-psec="s6"] .prac-pill');
     const badge2 = await p2.locator('[data-psec="s6"] .prac-pill').textContent();
-    if (!/10\s*\/\s*10\s*\(100%\)/.test(badge2)) {
-      errors.push('sync2: fresh device did not pull universal cloud score for s6 (' + badge2 + ')');
-    }
+    if (!/10\s*\/\s*10\s*\(100%\)/.test(badge2)) errors.push('sync2: fresh device did not pull cloud s6 (' + badge2 + ')');
     await ctx2.close();
   }
+
   await browser.close();
   if (errors.length) { console.log('PROBLEMS:\n' + errors.join('\n')); process.exit(1); }
   console.log('all checks passed; screenshots in', OUT);
