@@ -14,6 +14,11 @@
 #                                             build with game/make_theory.py, game/make_content.py and
 #                                             gamify-duo build.py). Its theory images load from GitHub raw
 #                                             (main), so push game/theory/ before deploying.
+#   /physics/thermodynamics/module-1/         STUDY-PLAN-V8/week1/thermodynamics_module1/web/reader/ (CU-FYUGP Sem VI
+#                                             Thermodynamics Module 1 interactive reader; build it with make_figures.py
+#                                             and build_reader.py in that web/ folder), with manifest, sw.js, icons and z/ (image viewer copies).
+#   /nanoscience/assignment-1/                nano-papers-game/index.html (Nanoscience & Technology assignment
+#                                             papers quiz game, single static HTML file).
 #   /miles/                                   the Miles web app: build/web of the miles repo
 #                                             (build it there with tool/build_web.sh, base href /miles/)
 #   /review/gate/                             STUDY-PLAN-GATE-V1/dec/stage1/week2-review/review_material.html
@@ -53,6 +58,7 @@ DAY1="$HERE/week2/DAY1/prototype/day1.html"
 [ -f "$DAY1" ] || DAY1="$PREV/week2/DAY1/prototype/day1.html"
 
 PHY_W1="$HERE/STUDY-PLAN-V8/week1/game/index.html"
+NANO_A1="$HERE/nano-papers-game/index.html"
 
 PREPARE_DIR=""
 if [ "${1:-}" = "--prepare" ]; then
@@ -83,6 +89,21 @@ cp "$DAY1" "$PUB/week2-day1/index.html"
 [ -f "$PHY_W1" ] || { echo "missing $PHY_W1 (build it in STUDY-PLAN-V8/week1/game)" >&2; exit 1; }
 mkdir -p "$PUB/phy/week1"
 cp "$PHY_W1" "$PUB/phy/week1/index.html"
+
+# CU-FYUGP Sem VI Thermodynamics Module 1 interactive reader (web edition of the special book).
+THERMO_M1="$HERE/STUDY-PLAN-V8/week1/thermodynamics_module1/web/reader"
+mkdir -p "$PUB/physics/thermodynamics/module-1"
+for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
+  [ -f "$THERMO_M1/$f" ] || { echo "missing $THERMO_M1/$f (run build_reader.py there)" >&2; exit 1; }
+  cp "$THERMO_M1/$f" "$PUB/physics/thermodynamics/module-1/$f"
+done
+[ -d "$THERMO_M1/z" ] || { echo "missing $THERMO_M1/z (the image viewer copies; run build_reader.py)" >&2; exit 1; }
+cp -r "$THERMO_M1/z" "$PUB/physics/thermodynamics/module-1/z"
+
+# Nanoscience & Technology assignment papers quiz game (one static HTML file).
+[ -f "$NANO_A1" ] || { echo "missing $NANO_A1 (unzip nano-papers-game.zip into 2026/12/)" >&2; exit 1; }
+mkdir -p "$PUB/nanoscience/assignment-1"
+cp "$NANO_A1" "$PUB/nanoscience/assignment-1/index.html"
 
 # Miles web app (Flutter). Built in the miles repo with base href /miles/;
 # sign-in is required, so hosting it here exposes no data.
@@ -169,6 +190,8 @@ cat > "$TMP/firebase.json" <<'JSON'
     { "source": "/review/gate/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/review/gate/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },
     { "source": "/week/review/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/physics/thermodynamics/module-1/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/physics/thermodynamics/module-1/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },
     { "source": "/gate/today/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/gate/today/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },@GATE_HEADERS@
     { "source": "/week/review/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] }
@@ -207,6 +230,8 @@ echo "Study plan GATE V2: https://$PROJECT.web.app/study-plan-gate-v2/"
 echo "Study plan GATE V3: https://$PROJECT.web.app/study-plan-gate-v3/"
 echo "Week 2 Day 1:       https://$PROJECT.web.app/week2-day1/"
 echo "Physics Week 1:     https://$PROJECT.web.app/phy/week1/"
+echo "Thermodynamics M1:  https://$PROJECT.web.app/physics/thermodynamics/module-1/"
+echo "Nano assignment 1:  https://$PROJECT.web.app/nanoscience/assignment-1/"
 echo "Miles (web app):     https://$PROJECT.web.app/miles/"
 echo "Week 2 Review (app): https://$PROJECT.web.app/week/review/ (and /review/gate/)"
 echo "GATE today (app):    https://$PROJECT.web.app/gate/today/"

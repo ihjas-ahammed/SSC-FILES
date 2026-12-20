@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nano Papers</title>
+<meta name="claude:search" content="A Duolingo-style quiz game for the 24 Nanoscience &amp; Technology assignment papers: one-word recall questions on materials, methods and results, with streaks, hearts, arcade games, match-the-paper sets and an exam map showing readiness for each paper. Built for phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly study arcade, quick and encouraging, never noisy
+   IDEA: a chart of nuclides you stabilise; every concept is a nuclide tile whose memory has a half-life
+   PICTURE: Dee the deuteron and the zigzag line of nuclide nodes; in a lesson, the question card is the picture
+   COLOUR and TYPE: chart white / night ink; β+ red, β− blue, α yellow, stable black; Archivo, expanded for display
+   LAYOUT: one phone column, stats bar on top, five tabs at the thumb, sheets rise from the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121419);--ink:light-dark(#14161b,#eef0f5);--inkd:light-dark(#000,#a7adba);--mute:light-dark(#5d6271,#9ba2b1);--card:light-dark(#fff,#1b1e26);--soft:light-dark(#f0f1f4,#252935);--line:light-dark(#e2e4ea,#30353f);--red:#e0475b;--redd:#a8303f;--blue:#3d7fd6;--blued:#275ea6;--yel:#f2c230;--yeld:#b38a0d;--ora:#e8831a;--stb:light-dark(#14161b,#2c313d);--stbd:light-dark(#000,#0b0c10);--stt:light-dark(#fff,#eef0f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;text-wrap:balance;font-stretch:116%;font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{background:var(--ink);color:var(--bg);font-weight:700;padding:0 20px;box-shadow:0 4px 0 var(--inkd);transition:transform .06s,box-shadow .06s}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--redd)}.btn.yel{background:var(--yel);color:#14161b;box-shadow:0 4px 0 var(--yeld)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--inkd)}.btn.red:active{box-shadow:0 1px 0 var(--redd)}.btn:disabled{opacity:.35;cursor:default;transform:none}
+.ghost{border:1.5px solid var(--line);border-bottom-width:3.5px;padding:0 16px;font-weight:600}.ghost:active{transform:translateY(2px);border-bottom-width:1.5px}
+.small{font-size:13px;color:var(--mute)}.hide{display:none!important}.sec{font-size:22px;margin:26px 0 6px}
+svg.i{width:20px;height:20px;fill:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gP" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffaab7"/><stop offset=".5" stop-color="#e0475b"/><stop offset="1" stop-color="#8f1f30"/></radialGradient>
+<radialGradient id="gN" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#b3d1fb"/><stop offset=".5" stop-color="#3d7fd6"/><stop offset="1" stop-color="#18407f"/></radialGradient>
+</defs></svg>
+
+<!-- MASCOT + TOP BAR -->
+<style>
+.dee{display:block;color:var(--ink);overflow:visible}
+.dee .dw{fill:#fff}.dee .du{fill:#14161b;transition:transform .2s}
+.dee .da,.dee .dm{fill:none;stroke:#14161b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.dee .d2{fill:#14161b}
+.dee .da,.dee .d2,.dee .d3{display:none}
+.dee.happy .de,.dee.happy .d1{display:none}.dee.happy .da,.dee.happy .d2{display:inline}
+.dee.sad .d1{display:none}.dee.sad .d3{display:inline}.dee.sad .du{transform:translateY(3px)}
+.dee .dp,.dee .dn{transform-box:fill-box;transform-origin:50% 100%;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.dee.happy .dp{transform:translateX(3px)}.dee.happy .dn{transform:translateX(-3px)}
+.dee.sad .dp{transform:translate(-6px,2px) rotate(-7deg)}.dee.sad .dn{transform:translate(6px,2px) rotate(7deg)}
+.dee .dsh{fill:currentColor;opacity:.1}.dee.hop{animation:hop .6s}
+@keyframes hop{30%{transform:translateY(-10px)}60%{transform:translateY(0)}80%{transform:translateY(-3px)}}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line);padding:max(8px,env(safe-area-inset-top)) 16px 8px}
+.top>div{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:4px}
+.logo{width:32px;height:32px;border-radius:7px;background:var(--stb);color:var(--yel);display:grid;place-items:center;font-weight:800;font-size:15px;position:relative;flex:none;margin-right:8px}
+.logo small{position:absolute;top:2px;left:3px;font-size:8px;color:var(--stt);font-weight:700}
+.top h1{font-size:17px;font-stretch:100%;white-space:nowrap;margin-right:auto}
+.tb{display:flex;align-items:center;gap:4px;font-weight:800;font-size:16px;padding:0 7px;min-height:40px;border-radius:10px}
+.tb.fl{color:var(--ora)}.tb.ht{color:var(--red)}.tb.xp{color:var(--blue)}.tb.off{color:var(--mute)}
+@media(max-width:370px){.top h1{display:none}.top .logo{margin-right:auto}}
+</style>
+<header class="top"><div>
+  <span class="logo" aria-hidden="true"><small>124</small>Np</span><h1>Nano Papers</h1>
+  <button class="tb fl" id="tStreak" aria-label="Day streak"></button>
+  <button class="tb ht" id="tHearts" aria-label="Hearts"></button>
+  <button class="tb xp" id="tGoal" aria-label="Today’s XP"></button>
+</div></header>
+
+<main style="max-width:640px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))">
+
+<!-- LEARN -->
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;margin-top:18px;padding:16px;border:1.5px solid var(--line);border-radius:22px;background:var(--card)}
+.hero .dee{width:88px;height:72px}
+.say{position:relative;background:var(--soft);border-radius:14px;padding:10px 13px;font-weight:500;line-height:1.38;font-size:15px}
+.say::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:var(--soft)}
+.hero .acts{grid-column:1/-1;display:flex;gap:8px;margin-top:14px}.hero .acts button{flex:1;min-height:52px}
+.hero .ex{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.hero .ex button{flex:none;white-space:nowrap;min-height:36px;padding:0 10px;font-size:14px;font-weight:600;color:var(--blue)}
+.unit{margin-top:26px}
+.uh{position:relative;border-radius:18px;padding:14px 16px 16px;color:#fff;overflow:hidden}
+.uh .gl{position:absolute;right:12px;top:12px;width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.uh .gl .f{fill:currentColor;stroke:none}
+.uh .ht{margin-right:70px}.uh small{font-weight:600;opacity:.88;font-size:13px}.uh h2{font-size:23px;margin-top:2px}
+.uh p{font-size:14px;opacity:.94;margin-top:8px;line-height:1.4}
+.uh .mm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-top:10px}
+.uh .mm i{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}.uh .mm i b{display:block;height:100%;background:currentColor;border-radius:4px}
+.uh button{margin-top:12px;background:rgba(255,255,255,.2);color:inherit;font-size:14px;font-weight:700;padding:0 14px;min-height:40px}
+.c-red{background:var(--red)}.c-blue{background:var(--blue)}.c-yel{background:var(--yel);color:#14161b!important}.c-ink{background:var(--ink);color:var(--bg)!important}
+.c-yel .mm i,.c-ink .mm i{background:color-mix(in srgb,currentColor 22%,transparent)}
+.nodes{display:flex;flex-direction:column;align-items:center;gap:46px;padding:34px 0 10px}
+.nodes{position:relative}svg.trk{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.trk .t0{fill:none;stroke:var(--line);stroke-width:8;stroke-linecap:round;stroke-dasharray:1 17}
+.trk .t1{fill:none;stroke:var(--uc);stroke-width:10;stroke-linecap:round;opacity:.9}
+.trk .sp{fill:var(--yel);stroke:var(--bg);stroke-width:2.5}
+.node{--x:0px;z-index:1;position:relative;width:80px;height:74px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--soft);color:var(--mute);box-shadow:0 5px 0 var(--line);transform:translateX(var(--x));transition:transform .06s,box-shadow .06s}
+.node:active{transform:translateX(var(--x)) translateY(4px);box-shadow:0 1px 0 var(--line)}
+.node b{font-size:23px;font-weight:800;line-height:1}.node small{font-size:11px;font-weight:700;margin-top:4px;opacity:.85}
+.node .lk{position:absolute;top:7px;right:7px;width:13px;height:13px;fill:currentColor}
+.node.st{background:var(--stb);color:var(--yel);box-shadow:0 5px 0 var(--stbd)}
+.node.md{background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blued)}
+.node.lo{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--redd)}
+.node.gold{background:var(--yel);color:#14161b;box-shadow:0 5px 0 var(--yeld)}
+.node.cur{width:90px;height:84px;background:var(--nc);color:var(--nt);box-shadow:0 5px 0 var(--nd),0 0 0 8px color-mix(in srgb,var(--nc) 22%,transparent)}
+.node.cur::after{content:"";position:absolute;inset:-9px;border-radius:28px;border:3px solid var(--nc);opacity:0;animation:ring 2s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.16);opacity:0}}
+</style>
+<section id="t-path"></section>
+
+<!-- PRACTICE -->
+<style>
+.pc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:14px;margin-top:10px;width:100%;text-align:left}
+.pc:active{transform:translateY(2px);border-bottom-width:1.5px}
+.pc .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff}.pc .ic svg{width:25px;height:25px;fill:currentColor}
+.pc b{font-size:17px;display:block}.pc .n{font-weight:800;font-size:20px;text-align:right}
+.qst{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.qst div{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--yel);border-radius:6px}
+</style>
+<section id="t-practice" class="hide"></section>
+
+<!-- EXAM -->
+<style>
+.ready{display:flex;align-items:center;gap:14px;margin-top:10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.ready b{flex:none;font-size:46px;font-weight:800;font-stretch:112%;line-height:1}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:13px;padding:4px;margin:16px 0 4px}
+.seg button{font-weight:700;font-size:14px;min-height:42px;border-radius:10px;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.eq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;width:100%;text-align:left;padding:13px 2px;border-bottom:1.5px solid var(--line);border-radius:0;align-items:start}
+.eq .cd{font-weight:800;font-size:13px;background:var(--soft);border-radius:7px;padding:2px 7px;margin-top:1px}
+.eq .tx{font-size:15px;line-height:1.38}.eq .pc2{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.eq .m{grid-column:2/4;height:6px;border-radius:4px;background:var(--soft);overflow:hidden}.eq .m b{display:block;height:100%;background:var(--blue);border-radius:4px}
+.ol{padding-left:20px;margin:10px 0 0}.ol li{margin-bottom:12px;line-height:1.45}.ol li.lock{color:var(--mute)}
+</style>
+<section id="t-exam" class="hide"></section>
+
+<!-- CHART -->
+<style>
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
+.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--k)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin-top:10px}
+.tile{position:relative;aspect-ratio:1;border-radius:9px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:11px;line-height:1.15;min-height:0;overflow:hidden}
+.tile b{font-weight:800;line-height:1;font-size:22px;white-space:nowrap}.tile b.s3{font-size:18px}.tile b.s4{font-size:15px}.tile b.s5{font-size:12.5px}
+.tile.st{background:var(--stb);color:var(--stt)}.tile.st b{color:var(--yel)}.tile.md{background:var(--blue);color:#fff}.tile.lo{background:var(--red);color:#fff}
+.tile.un{border:1.5px dashed var(--line);color:var(--mute)}
+.tile.ms::after{content:"";position:absolute;top:0;right:0;border:9px solid transparent;border-top-color:var(--yel);border-right-color:var(--yel)}
+.tile span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+</style>
+<section id="t-chart" class="hide"></section>
+
+<!-- PROFILE -->
+<style>
+.rk{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:22px}.rk h2{font-size:30px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:10px}
+.days i{aspect-ratio:1;border-radius:4px;background:var(--soft)}.days i.on{background:var(--ora)}.days i.td{box-shadow:inset 0 0 0 2px var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1.5px solid var(--line);padding:0 14px;background:var(--card);font-weight:600}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}.stats b{display:block;font-size:22px}
+.xpc{position:relative;height:150px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;align-items:end;margin-top:24px;border-bottom:1px solid var(--line)}
+.xpc .b{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:0;min-height:0;padding:0}
+.xpc .b i{display:block;width:62%;max-width:30px;background:var(--blue);border-radius:4px 4px 0 0}
+.xpc .b em{position:absolute;font-style:normal;font-size:12px;font-weight:700;transform:translateY(-4px)}
+.xpc .b[data-tip]:hover::after,.xpc .b[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:4px 8px;border-radius:7px;white-space:nowrap;z-index:2}
+.xpc .gline{position:absolute;left:0;right:0;border-top:1px solid var(--mute);opacity:.55;pointer-events:none}
+.xpc .gline span{position:absolute;right:0;top:-18px;font-size:11px;color:var(--mute)}
+.dl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.mu{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin-top:9px}
+.mu i{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.mu i b{display:block;height:100%;background:var(--blue);border-radius:4px}
+.mu span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.bd{min-height:104px;border-radius:12px;border:1.5px dashed var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:8px;font-size:12px;line-height:1.2;color:var(--mute)}
+.bd b{font-size:clamp(18px,5vw,24px)}.bd.on{border-style:solid;border-color:var(--stb);background:var(--stb);color:var(--stt)}.bd.on b{color:var(--yel)}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:2px 14px;margin-top:10px}
+summary{font-weight:700;min-height:46px;display:flex;align-items:center;cursor:pointer}
+details li{margin:0 0 10px}details ul{padding-left:18px;margin:4px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:4px 0 12px}td,th{text-align:left;padding:5px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+input[type=date]{font:600 16px Archivo,sans-serif;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}
+</style>
+<section id="t-me" class="hide"></section>
+</main>
+
+<!-- TABS -->
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1.5px solid var(--line);padding:5px 6px max(5px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:640px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--mute);min-height:54px}
+.tabs button svg{width:25px;height:25px;fill:currentColor}
+.tabs button[aria-current=page]{color:var(--ink)}.tabs button[aria-current=page] svg{color:var(--red)}
+</style>
+<nav class="tabs" aria-label="Sections"><div id="tabs"></div></nav>
+
+<!-- SHEET -->
+<style>
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(10,12,16,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:640px;max-height:90dvh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 18px max(18px,env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font-size:24px}.sheet .row{display:flex;gap:8px;margin-top:16px}.sheet .row button{flex:1;min-height:52px}
+.def{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.dh{display:flex;gap:12px;align-items:center}
+.sym{width:56px;height:56px;border-radius:10px;background:var(--stb);color:var(--yel);display:grid;place-items:center;font-weight:800;font-size:21px;flex:none;white-space:nowrap}
+.sym.s4{font-size:16px}.sym.s5{font-size:13px}
+.dh b{display:block;font-size:19px;line-height:1.2}
+.def p{margin-top:10px;font-size:16px;line-height:1.5}
+.refs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--mute)}
+.refs span{background:var(--soft);color:var(--ink);border-radius:6px;padding:2px 8px;font-weight:700}
+.mem{margin-top:8px;font-size:13px;color:var(--mute)}
+</style>
+<div class="scrim hide" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<!-- LESSON -->
+<style>
+.ovl{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto}
+.lw{max-width:640px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px 240px}
+.lt{display:flex;align-items:center;gap:12px}
+.lt .x{width:44px;font-size:28px;line-height:1;color:var(--mute)}
+.prog{flex:1;height:16px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--blue);border-radius:9px;transition:width .35s cubic-bezier(.3,1.4,.5,1)}
+.prog.tm i{background:var(--ink);transition:none}.prog.low i{background:var(--red)}
+#lStat{font-weight:800;display:flex;align-items:center;gap:4px;color:var(--red);min-width:44px;justify-content:flex-end}
+.combo{height:30px;margin:10px 0 2px;font-weight:800;color:var(--ora);text-align:center}
+.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 16px}
+.card.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.meta>span:last-child{color:var(--mute)}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;margin-left:6px;font-size:12px}.tag.nw{background:var(--yel);color:#14161b}.tag.rv{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+#lUnit{color:var(--blue)}
+#lQ{font-size:clamp(21px,5.4vw,27px);font-weight:700;font-stretch:100%;margin:10px 0 16px;line-height:1.26}
+.tiles{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.tl{width:clamp(26px,7.5vw,34px);height:clamp(32px,9vw,40px);border-radius:7px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:18px;text-transform:uppercase}
+.tl.sp{background:none;width:10px}.tl.sym{background:none}.tl.rev{background:var(--yel);color:#14161b}.tl.ok{background:var(--ink);color:var(--bg)}.tl.bad{background:var(--red);color:#fff}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);border-bottom-width:4px;border-radius:15px;padding:10px 14px;font-weight:700;font-size:18px;background:var(--card);min-height:56px}
+.opt:active{transform:translateY(2px);border-bottom-width:1.5px}
+.opt kbd{width:28px;height:28px;flex:none;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font:700 13px Archivo,sans-serif;color:var(--mute)}
+.opt.no{opacity:.45;text-decoration:line-through}.opt.yes{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}.opt.ans{border-color:var(--red)}
+#lIn{width:100%;font:600 19px Archivo,sans-serif;padding:0 14px;min-height:54px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.tools button{flex:1 1 auto;font-size:15px}
+.tools .sure[aria-pressed=true]{background:var(--yel);color:#14161b;border-color:var(--yeld)}
+#lClue{margin-top:12px;font-weight:700;color:var(--red)}
+#lCheck{width:100%;min-height:56px;margin-top:14px;font-size:18px}
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;justify-content:center;animation:up .25s ease-out}
+.fb>div{width:100%;max-width:640px;max-height:82dvh;overflow:auto;padding:16px 18px max(18px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--card);border-top:4px solid var(--blue);box-shadow:0 -10px 30px -12px rgba(0,0,0,.35)}
+.fb.bad>div{border-color:var(--red)}
+.fbh{display:flex;align-items:center;gap:12px}.fbh .dee{width:62px;height:50px;flex:none}
+.fb h3{font-size:22px;color:var(--blue);flex:1;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.fb.bad h3{color:var(--red)}
+.fb h3 span{font-size:17px;font-stretch:100%}
+.fb .row{display:flex;gap:8px;margin-top:14px}.fb .row button{flex:1;min-height:54px}
+.burst{position:absolute;width:10px;height:10px;border-radius:2px;pointer-events:none;animation:bu .8s ease-out forwards}
+@keyframes bu{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+.cand{font-size:clamp(24px,7vw,32px);font-weight:800;text-align:center;padding:22px 10px;border:2px dashed var(--line);border-radius:16px;margin-bottom:14px;overflow-wrap:anywhere}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tfb button{min-height:64px;font-size:20px}
+.scb{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;justify-content:center;align-items:center;margin-bottom:14px;padding:6px;border-bottom:2px solid var(--line)}
+.scb span{width:34px;height:42px;border-radius:8px;background:var(--stb);color:var(--yel);display:grid;place-items:center;font-weight:800;font-size:20px}
+.scp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.scp button{width:46px;min-height:52px;border:1.5px solid var(--line);border-bottom-width:4px;border-radius:11px;font-weight:800;font-size:21px;background:var(--card)}.scp button:disabled{opacity:.2}
+.pr{display:grid;gap:8px}.pq{text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35;background:var(--card)}
+.pas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pa{border:1.5px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:0 14px;font-weight:700;background:var(--card)}
+.pq.sel,.pa.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}.pq.ok,.pa.ok{opacity:.3;background:var(--soft);pointer-events:none}
+.bossbar{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--red);font-size:15px}.bossbar i{flex:1;height:12px;border-radius:7px;background:var(--soft);overflow:hidden}.bossbar i b{display:block;height:100%;background:var(--red);transition:width .35s}
+.flash{animation:fl .4s}@keyframes fl{from{box-shadow:0 0 0 5px var(--fc)}}
+/* worked modes: derivation, order, match */
+.dvg{background:var(--soft);border-radius:14px;padding:10px 13px;font-size:15px;line-height:1.4}.dvg b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.dvl{list-style:none;padding:0;margin:12px 0 0;counter-reset:dv}
+.dvl li{counter-increment:dv;position:relative;padding:8px 0 10px 22px;border-left:3px solid var(--blue);margin-left:11px}.dvl li:last-child{animation:up .25s ease-out}
+.dvl li::before{content:counter(dv);position:absolute;left:-14px;top:8px;width:25px;height:25px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.dvl li span{display:block;font-size:13px;color:var(--mute);line-height:1.3}.dvl li b{display:block;font-size:17px;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.dvl li em{display:block;font-style:normal;font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+.dvn{margin-top:14px}.dvp{font-weight:700;margin-bottom:10px;line-height:1.35}
+.dvo span,.ordp button{font-size:16px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ordp{display:grid;gap:8px;margin-top:14px}.ordp button{text-align:left;border:1.5px solid var(--line);border-bottom-width:4px;border-radius:13px;padding:10px 12px;background:var(--card)}
+.ordp button:active{transform:translateY(2px);border-bottom-width:1.5px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.mtc{display:grid;gap:8px;align-content:start}
+.mi{border:1.5px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:8px 10px;background:var(--card);font-size:15px;font-weight:600;line-height:1.3;text-align:left;overflow-wrap:anywhere}
+.mi.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}.mi.ok{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,var(--card));pointer-events:none}
+.mi.bad,.ordp button.bad{border-color:var(--red);animation:sh .35s}
+</style>
+<section class="ovl hide" id="lesson"><div class="lw">
+  <div class="lt"><button class="x" id="lX" aria-label="Quit">×</button><div class="prog" id="lProg"><i id="lFill"></i></div><div id="lStat"></div></div>
+  <div class="combo" id="lCombo" aria-live="polite"></div>
+  <div class="card" id="lCard">
+    <div class="meta"><span><span id="lUnit"></span><span id="lTag"></span></span><span id="lNum"></span></div>
+    <h2 id="lQ"></h2>
+    <form id="lForm" autocomplete="off">
+      <div class="tiles" id="lTiles" aria-hidden="true"></div>
+      <div class="opts hide" id="lOpts"></div>
+      <input id="lIn" aria-label="Your one-word answer" placeholder="Type one word…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <div class="tools">
+        <button type="button" class="ghost sure" id="lSure" aria-pressed="false">I’m sure <span class="small">+3</span></button>
+        <button type="button" class="ghost" id="lHint">Reveal letter</button>
+        <button type="button" class="ghost" id="lPass">Pass</button>
+      </div>
+      <p id="lClue" role="status"></p>
+      <button class="btn red" id="lCheck" disabled>Check</button>
+    </form>
+  </div>
+</div></section>
+<div class="fb hide" id="fb" role="status"><div id="fbIn"></div></div>
+
+<!-- THEORY READER -->
+<style>
+.uh{cursor:pointer}.uh .ub{display:flex;flex-wrap:wrap;gap:8px}.uh .ub button{display:flex;align-items:center;gap:6px}.uh .ub svg{width:17px;height:17px;fill:currentColor}
+.tw{padding-bottom:60px}.tw .lt{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0 8px;margin:0 -4px;border-bottom:1.5px solid var(--line)}
+.tw .lt h2{font-size:19px;font-stretch:100%;line-height:1.15}
+.thc{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.thc button{flex:none;border:1.5px solid var(--line);border-radius:20px;padding:0 12px;min-height:36px;font-size:13.5px;font-weight:700;background:var(--card);white-space:nowrap}
+.rd{margin-top:18px;scroll-margin-top:70px}.rd>p{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:6px}
+.paper{background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;color:#14161b}.paper>img{display:block;width:100%;height:auto}.paper .tx{padding:12px 14px;line-height:1.5}
+@media (prefers-color-scheme:dark){.paper>img{filter:brightness(.9)}}
+/* Theory written as HTML (r.html): follows the theme; math is typeset by MathJax when the reader opens.
+   Reading classes start with r- so they never meet the app's own (.eq, .tb, .pic ...). */
+.paper.h{background:var(--card);color:var(--ink);--acc:light-dark(#275ea6,#8cb6ff);--wrm:light-dark(#a8432a,#f2a283);--grn:light-dark(#2d6a3e,#86d39a);--pl:light-dark(#213a73,#a9bdf0)}
+.paper.h .tx{padding:14px 16px 18px;font-size:16.5px;line-height:1.6;overflow-wrap:break-word}
+.paper.h p{margin:0 0 10px}.paper.h h3{font-size:17px;font-stretch:100%;color:var(--acc);margin:20px 0 8px}.paper.h h4{font-size:15.5px;font-stretch:100%;color:var(--grn);margin:16px 0 6px}
+.paper.h .r-rc{font-size:13px;color:var(--wrm);font-weight:700;margin-bottom:2px}.paper.h ol,.paper.h ul{padding-left:1.4em;margin:0 0 10px}.paper.h li{margin-bottom:8px}
+.paper.h .r-eq{overflow-x:auto;overflow-y:hidden;margin:4px 0 8px}.paper.h mjx-container[display=true]{margin:.3em 0}
+.paper.h .r-ex{border-left:3px solid var(--wrm);background:color-mix(in srgb,var(--wrm) 9%,transparent);border-radius:0 10px 10px 0;padding:9px 12px;margin:0 0 10px;font-size:15.5px}
+.paper.h .r-exl,.paper.h .r-exa{display:block;font-size:12.5px;color:var(--wrm);margin-bottom:3px}.paper.h .r-exa{color:var(--acc);margin-top:8px}.paper.h .r-exo{font-size:14.5px;margin-top:3px}.paper.h .r-exo>span{color:var(--mute);font-size:12.5px}
+.paper.h .r-bl{display:inline-block;width:1.7em;border-bottom:1px solid currentColor}.paper.h .r-exs{margin:6px 0;text-align:center}.paper.h .r-exs svg{max-width:100%;height:auto}
+.paper.h .r-pt{border-radius:10px;padding:9px 12px;margin:4px 0 12px;background:color-mix(in srgb,var(--c) 10%,transparent);--c:var(--grn)}.paper.h .r-pt>b{display:block;font-size:12.5px;color:var(--c)}.paper.h .r-pt p:last-child{margin:0}
+.paper.h .r-pt-prerequisite{--c:var(--pl)}.paper.h .r-pt-check{--c:var(--wrm)}
+.paper.h figure{margin:12px 0 14px;text-align:center}.paper.h figcaption{font-size:13.5px;line-height:1.45;color:var(--mute);text-align:left;margin-top:6px}
+.paper.h .r-ill{display:flow-root;margin:6px 0 10px}.paper.h .r-ill>.r-pic,.paper.h .r-ill>img.r-sch{float:left;width:38%;margin:3px 12px 4px 0}.paper.h .r-ill-example>.r-pic,.paper.h .r-ill-example>img.r-sch{width:44%}
+.paper.h .r-wex{display:block;font-size:12.5px;color:var(--wrm)}.paper.h .r-ill p:last-child{margin:0}
+.paper.h .r-pic{position:relative;display:block;container-type:inline-size;border-radius:8px;overflow:hidden;background:#fff}.paper.h figure .r-pic{max-width:520px;margin:0 auto}
+.paper.h .r-pic img,.paper.h img.r-sch{display:block;width:100%;height:auto}.paper.h figure img.r-sch{max-width:560px;margin:0 auto}
+.paper.h .r-lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:calc(var(--ls) * 1cqw);line-height:1.1;font-weight:600}
+.paper.h .r-lb mjx-container{white-space:nowrap!important}
+.paper.h .r-tb{overflow-x:auto;margin:8px 0 12px}.paper.h table{border-collapse:collapse;margin:0 auto;font-size:15px}.paper.h th,.paper.h td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:center}.paper.h th{border-bottom:2px solid var(--wrm)}
+:root[data-theme=dark] .paper.h .r-pic img{filter:brightness(.92)}:root[data-theme=dark] .paper.h .r-sch{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .paper.h .r-pic img{filter:brightness(.92)}:root:not([data-theme=light]) .paper.h .r-sch{filter:invert(1) hue-rotate(180deg)}}
+.wkb{margin-top:26px}
+</style>
+<section class="ovl hide" id="theory" aria-label="Unit theory"><div class="lw tw">
+  <div class="lt"><button class="x" id="thX" aria-label="Close theory">×</button><div style="flex:1"><span class="small" id="thU"></span><h2 id="thH"></h2></div></div>
+  <div id="thIn"></div>
+</div></section>
+
+<!-- RESULT -->
+<style>
+.res{text-align:center;padding-top:18px}
+.res .dee{width:150px;height:120px;margin:0 auto}
+.res h2{font-size:clamp(32px,9vw,44px);margin-top:6px}
+.res .sub{color:var(--mute);margin-top:6px}
+.rt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0}
+.rt div{border-radius:16px;padding:10px 6px;border:2px solid var(--k)}.rt b{display:block;font-size:26px;color:var(--k)}.rt span{font-size:12px;font-weight:700;color:var(--mute)}
+.res .grid{max-width:440px;margin:10px auto 0}
+.unl{display:flex;flex-direction:column;gap:6px;max-width:440px;margin:14px auto 0;text-align:left}
+.unl div{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:8px 10px;font-weight:600}
+.unl b{background:var(--yel);color:#14161b;border-radius:8px;padding:4px 8px;flex:none;display:flex}
+.res .goal{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-top:18px;text-align:left}
+.lw.res{padding-bottom:0}.res .row{display:flex;gap:8px;margin-top:18px;position:sticky;bottom:0;padding:16px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 26%)}.res .row button{flex:1;min-height:56px}
+</style>
+<section class="ovl hide" id="result"><div class="lw res" id="resIn"></div></section>
+
+<!-- TOAST -->
+<style>
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 14px 8px 8px;display:flex;gap:10px;align-items:center;transition:transform .3s,opacity .3s,visibility .3s;z-index:30;max-width:92vw;font-weight:600}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}.toast b{background:var(--yel);color:#14161b;border-radius:8px;padding:4px 8px;font-size:16px;flex:none;display:flex}
+</style>
+<div class="toast" id="toast" role="status"><b id="tsym"></b><span id="tmsg"></span></div>
+
+<script>
+{
+const CONF={"title": "Nano Papers", "logo": "Np", "key": "nanoPapers24.v1", "boss": "Pt-skin", "intro": "I’m Dee. {n} facts from 24 nanoscience papers. Let’s see what stuck after reading.", "search": "A Duolingo-style quiz game for the 24 Nanoscience & Technology assignment papers: one-word recall questions on materials, methods and results, with streaks, hearts, arcade games, match-the-paper sets and an exam map showing readiness for each paper. Built for phones."};
+const Q=[{"id": "i1", "t": "i", "s": "nm", "q": "One billionth of a metre is one ___?", "a": ["nanometre", "nanometer", "nm"], "o": ["micrometre", "picometre", "angstrom"], "h": "Ten atoms side by side span about one.", "x": "A nanometre (nm) is 10⁻⁹ m, about ten atoms in a row. A nanomaterial has at least one dimension between roughly 1 and 100 nm.", "e": "S1, S2, S3, S4"}, {"id": "i2", "t": "i", "s": "QD", "q": "Smaller quantum dots glow towards which colour?", "a": ["blue"], "o": ["red", "green", "infrared"], "h": "Smaller box, wider energy gaps, more energetic light.", "x": "Quantum dots are semiconductor nanocrystals whose colour is set by size: smaller dots emit bluer light, bigger dots redder. This is quantum confinement in action.", "e": "S1, S2"}, {"id": "i3", "t": "i", "s": "ψ", "q": "Energy levels spreading apart in a tiny crystal is called quantum ___?", "a": ["confinement"], "o": ["tunnelling", "entanglement", "superposition"], "h": "Think of a particle trapped in a small box.", "x": "Quantum confinement: when a crystal is smaller than the electron’s natural size, its allowed energy levels spread apart, like a particle in a box. It is why quantum-dot colour depends on size.", "e": "S1, S2"}, {"id": "i4", "t": "i", "s": "1D", "q": "Nanowires, nanorods and nanotubes are how-many-dimensional nanostructures?", "a": ["1", "one"], "o": ["0", "2", "3"], "h": "Count the directions that are NOT squeezed to the nanoscale.", "x": "A 1D nanostructure is long in one direction and nano-sized in the other two: nanowires, nanorods, nanotubes, carbon nanotubes. 0D = dots, 2D = films/sheets, 3D = bulk built from nano parts.", "e": "S2, S6, S13, S19, S20", "n": [1, 1]}, {"id": "i5", "t": "i", "s": "m²/g", "q": "Surface area per gram of a powder is measured by the ___ method?", "a": ["bet"], "o": ["xrd", "tga", "dls"], "h": "Gas molecules adsorbed on the surface are counted.", "x": "The BET method measures surface area from gas adsorption, in m²/g. High BET area means more surface to adsorb pollutants or catalyse reactions (e.g. MnO₂ nanorods: 277.87 m²/g).", "e": "S17, S18, S20"}, {"id": "i6", "t": "i", "s": "Kλ/β", "q": "Equation that gives crystal size from XRD peak width?", "a": ["scherrer"], "o": ["bragg", "arrhenius", "langmuir"], "h": "D = Kλ / (β cos θ).", "x": "The Scherrer equation, D = Kλ/(β cos θ), turns XRD peak broadening β into crystallite size D. Used for NiO (258 nm, Lu) and Fe₃O₄ (29.6 nm, Naidu).", "e": "S3, S22"}, {"id": "i7", "t": "i", "s": "TEM", "q": "Microscope whose electrons pass THROUGH a thin sample, revealing cores and shells?", "a": ["tem", "transmission electron microscope", "transmission"], "o": ["sem", "afm", "stm"], "h": "Its name says the electrons go across.", "x": "A transmission electron microscope (TEM) sends electrons through a very thin sample, showing internal detail such as core–shell structure and lattice rows. SEM instead scans the surface shape.", "e": "S3, S8, S9, S23"}, {"id": "i8", "t": "i", "s": "XPS", "q": "Spectroscopy that reveals elements and oxidation states such as Fe³⁺ and Ti⁴⁺?", "a": ["xps", "x-ray photoelectron spectroscopy"], "o": ["ftir", "xrd", "bet"], "h": "X-rays knock electrons out; their energies are measured.", "x": "X-ray photoelectron spectroscopy (XPS) identifies elements and their charge states, e.g. Fe³⁺ at 710.7 eV and Ti⁴⁺ at 458.3 eV in Ti-doped hematite.", "e": "S5, S6, S12, S23"}, {"id": "i9", "t": "i", "s": "Solv", "q": "Autoclave synthesis using an organic solvent instead of water is called?", "a": ["solvothermal"], "o": ["sol-gel", "sputtering", "calcination"], "h": "Hydrothermal’s cousin.", "x": "Solvothermal synthesis heats reactants in a sealed autoclave with an organic solvent (e.g. DMF) above its boiling point. With water it is hydrothermal. Sun 2015 grew Fe₂O₃ cubes this way.", "e": "S7"}, {"id": "i10", "t": "i", "s": "↓↑", "q": "Electron-beam lithography carves patterns from bigger material. Top-down or bottom-up?", "a": ["top-down", "topdown", "top"], "o": ["bottom-up", "self-assembly", "sol-gel"], "h": "Like sculpting rather than stacking bricks.", "x": "Top-down methods carve big material into small pieces (lithography, milling). Bottom-up methods build from atoms and molecules (sol–gel, co-precipitation, CVD). Parks made nanodots by e-beam lithography.", "e": "S21"}, {"id": "i11", "t": "i", "s": "Ar⁺", "q": "Knocking atoms off a target with fast ions to grow a thin film is called?", "a": ["sputtering", "sputter"], "o": ["evaporation", "calcination", "annealing"], "h": "A physical vapour deposition method.", "x": "Sputtering is a physical vapour deposition (PVD) method: ions knock atoms off a target and they land as a film. Qiao made Pt–Sb₂Te₃ films this way; Stamenkovic used it to clean Pt₃Ni.", "e": "S11, S23"}, {"id": "i12", "t": "i", "s": "gel", "q": "Heating a dried gel in air to burn off organics and crystallise the oxide is called?", "a": ["calcination", "calcining", "calcine"], "o": ["sintering", "quenching", "pyrolysis"], "h": "Lu did it at 500 °C.", "x": "Calcination is heating in air to remove organics and crystallise an oxide, the last step of sol–gel. Lu calcined their NiO gel at 500 °C for 2 hours.", "e": "S3"}, {"id": "m1", "t": "m", "s": "Au", "q": "Max diameter (nm) of gold particles carrying DNA in Jain’s review?", "a": ["13"], "o": ["50", "1.5", "200"], "h": "Smaller than the silicon nanotubes, bigger than the smallest pore.", "x": "In Jain (2007), short DNA pieces attach to gold nanoparticles no larger than 13 nm; they settle on a sensor only when complementary DNA is present.", "e": "S1", "n": [13, 13], "k": "Au NP size"}, {"id": "m2", "t": "m", "s": "fM", "q": "Detection limit of Jain’s gold-NP DNA test, in fmol/L?", "a": ["20"], "o": ["200", "2", "600"], "h": "Two tens.", "x": "Jain’s gold-nanoparticle DNA assay detects down to 20 fmol/L (femtomoles per litre), an extremely small amount. Anti-EGFR gold NPs bind cancer cells with 600% higher affinity.", "e": "S1", "n": [20, 20], "k": "Au DNA detection limit"}, {"id": "m3", "t": "m", "s": "Her2", "q": "Breast-cancer marker labelled with polyacrylate quantum dots (Jain)?", "a": ["her2", "her-2"], "o": ["psa", "braf", "egfr"], "h": "A receptor marker, name has a number.", "x": "Polyacrylate-coated quantum dots were used to label Her2, a breast-cancer marker. Coated QDs affect only 0.2% of the human genome, easing safety concerns.", "e": "S1"}, {"id": "m4", "t": "m", "s": "1.5", "q": "Width (nm) of the smallest nanopore in Jain, which tells DNA strands apart by mass?", "a": ["1.5"], "o": ["50", "13", "10"], "h": "Smaller than two nanometres.", "x": "A nanopore detects a molecule as a dip in current when it passes through. Jain describes 50 nm silicon nanotubes trapping DNA and a 1.5 nm pore reading single-stranded DNA by mass.", "e": "S1", "n": [1.5, 1.5], "k": "Smallest nanopore"}, {"id": "m5", "t": "m", "s": "SERS", "q": "Metal-NP-enhanced Raman technique whose bands are 1/50 the width of fluorescence?", "a": ["sers"], "o": ["fret", "mri", "fish"], "h": "Raman scattering, amplified by a metal surface.", "x": "SERS (surface-enhanced Raman scattering) uses metal nanoparticles to amplify a molecule’s Raman fingerprint; its bands are ~1/50 as wide as fluorescence. Silver SERS can identify a virus in under 60 s.", "e": "S1"}, {"id": "m6", "t": "m", "s": "PSA", "q": "Prostate-cancer marker detected by silicon-nanowire FETs (Jackson)?", "a": ["psa"], "o": ["her2", "braf", "egfr"], "h": "Three letters, often measured in men’s blood tests.", "x": "In Jackson et al. (2017), silicon-nanowire field-effect transistors detect PSA (prostate-specific antigen); a protein landing on the wire changes its current.", "e": "S2"}, {"id": "m7", "t": "m", "s": "🏺", "q": "Ancient Roman object coloured by Au/Ag nanoparticles (Jackson)? (one word)", "a": ["cup", "roman cup", "glass cup"], "o": ["sword", "vase", "mirror"], "h": "You drink from it.", "x": "Jackson’s review opens with history: a Roman glass cup coloured by gold and silver nanoparticles, and Damascene swords containing carbon nanostructures.", "e": "S2"}, {"id": "m8", "t": "m", "s": "T+D", "q": "One agent that does both therapy and diagnosis is called?", "a": ["theranostics", "theranostic"], "o": ["nanomedicine", "telemedicine", "prognostics"], "h": "A blend of two words.", "x": "Theranostics = therapy + diagnosis in one agent. Named in Jackson’s review as a goal of nanomedicine.", "e": "S2"}, {"id": "m9", "t": "m", "s": "💊", "q": "Swallowable capsule with LED, CMOS camera, battery and transmitter: a ___ smart pill?", "a": ["mems"], "o": ["fet", "sers", "cmos"], "h": "Micro-electro-mechanical.", "x": "MEMS (micro-electro-mechanical system) smart pills photograph the gut from inside. Jackson also mentions the Gluco-watch, a wrist point-of-care sensor.", "e": "S2"}, {"id": "m10", "t": "m", "s": "🌿", "q": "Plant whose extract was used to make NiO in Lu et al. (genus)?", "a": ["cressa", "cressa nudicaulis"], "o": ["neem", "aloe", "tulsi"], "h": "Species name: nudicaulis.", "x": "Lu et al. (2023) made NiO by green sol–gel using Cressa nudicaulis extract with nickel nitrate, then calcined at 500 °C to get cubic NiO (Fm3̄m).", "e": "S3"}, {"id": "m11", "t": "m", "s": "Dx", "q": "Drug carried by Lu’s NiO nanoparticles (anti-cancer and anti-depression)?", "a": ["doxepin"], "o": ["cisplatin", "insulin", "paclitaxel"], "h": "Not DOX; this one also treats depression.", "x": "Doxepin loaded onto NiO by electrostatic attraction and H-bonds: ~68% loading at pH 6 (0.02 g NiO, 12 h), ~73% released over 80 h, tested on Huh-7 liver-cancer cells.", "e": "S3"}, {"id": "m12", "t": "m", "s": "500", "q": "Calcination temperature (°C) for Lu’s NiO?", "a": ["500"], "o": ["300", "180", "950"], "h": "Half a thousand.", "x": "Lu’s gel (Cressa extract + Ni(NO₃)₂) was stirred at 70 °C, dried, then calcined 2 h at 500 °C, giving black cubic NiO powder.", "e": "S3", "n": [500, 500], "k": "NiO calcination temp"}, {"id": "m13", "t": "m", "s": "68%", "q": "Best doxepin loading (%) on NiO at pH 6?", "a": ["68"], "o": ["73", "90", "30"], "h": "Roughly two-thirds.", "x": "Optimum loading was ~68% (pH 6, 12 h, 0.02 g NiO); adding more NiO made it clump and lowered loading. About 73% of the drug was released over 80 h.", "e": "S3", "n": [66, 69], "k": "Doxepin loading"}, {"id": "m14", "t": "m", "s": "FA", "q": "Homing tag on Bano’s NiO core–shell particle that targets cancer cells?", "a": ["folic acid", "folate"], "o": ["bsa", "pvp", "aptes"], "h": "A B-vitamin whose receptors cancer cells over-express.", "x": "Folic acid (attached via EDC/NHS) guides Bano’s NOP-DOX@BSA-FA particles to cancer cells, which carry extra folate receptors.", "e": "S4"}, {"id": "m15", "t": "m", "s": "BSA", "q": "Protein forming the shell of Bano’s particle?", "a": ["bsa", "bovine serum albumin", "albumin"], "o": ["collagen", "chitosan", "gelatin"], "h": "A common protein from cow blood.", "x": "The shell is bovine serum albumin (BSA), crosslinked with 6% glutaraldehyde, holding the drug DOX around a 20–25 nm NiO core.", "e": "S4"}, {"id": "m16", "t": "m", "s": "655", "q": "Wavelength (nm) of the red LED that triggers DOX release in Bano’s work?", "a": ["655"], "o": ["532", "808", "405"], "h": "Red, a little under 700.", "x": "A 655 nm red LED (50 mW/cm²) released ~70% of DOX in 30 min, about 100× faster than in the dark, and generated singlet oxygen.", "e": "S4", "n": [650, 660], "k": "Red LED wavelength"}, {"id": "m17", "t": "m", "s": "¹O₂", "q": "Therapy Bano’s paper actually reports (the index wrongly says photothermal)?", "a": ["photodynamic", "pdt", "photodynamic therapy"], "o": ["photothermal", "radiotherapy", "hyperthermia"], "h": "Killing by reactive oxygen made with light; the temperature rose only 2.8 °C.", "x": "Photodynamic therapy (PDT): light + a photosensitiser make singlet oxygen that kills cells. NaN₃, a singlet-oxygen scavenger, proved this; heating was only 2.8 °C, so it is not photothermal.", "e": "S4"}, {"id": "m18", "t": "m", "s": "90%", "q": "Percentage of HeLa cancer cells killed by Bano’s chemo + PDT combination?", "a": ["90"], "o": ["50", "70", "99"], "h": "Nine in ten.", "x": "The light-triggered NiO core–shell killed 90% of HeLa cells, about 8 times better than free DOX.", "e": "S4", "n": [89, 91], "k": "HeLa inhibition"}, {"id": "h1", "t": "h", "s": "spray", "q": "Technique Biswas used to deposit Ti-doped hematite films on hot glass?", "a": ["spray pyrolysis", "pyrolysis"], "o": ["sputtering", "sol-gel", "electroplating"], "h": "A mist baked on glass at 450 °C.", "x": "Spray pyrolysis: a mist of precursor solution is sprayed onto glass at 450 °C (N₂ carrier, 15 min) and bakes into a ~180 nm Ti-doped α-Fe₂O₃ film.", "e": "S5"}, {"id": "h2", "t": "h", "s": "V₀", "q": "Missing oxygen atoms that supply free electrons in Biswas’s films are oxygen ___?", "a": ["vacancies", "vacancy"], "o": ["interstitials", "dopants", "ions"], "h": "Empty sites in the lattice.", "x": "Oxygen vacancies (missing O atoms) leave electrons behind, and Ti⁴⁺ on Fe³⁺ sites adds more. Together they make hematite n-type and conductive.", "e": "S5, S6"}, {"id": "h3", "t": "h", "s": "α⁻", "q": "A negative Seebeck coefficient shows the film is which type? (letter)", "a": ["n", "n-type", "ntype"], "o": ["p", "intrinsic", "metallic"], "h": "Electrons, not holes, carry the charge.", "x": "In the Seebeck effect a temperature difference creates a voltage; a negative coefficient (α = −ΔV/ΔT ‹ 0) means electrons are the majority carriers: n-type.", "e": "S5"}, {"id": "h4", "t": "h", "s": "STH", "q": "Solar-to-hydrogen efficiency (%) of Biswas’s as-grown film?", "a": ["4.18"], "o": ["0.31", "15", "12"], "h": "A little over four.", "x": "The as-grown film (with its oxygen vacancies) gave STH 4.18% and 3.4 mA/cm² at 1.23 V vs RHE. Annealing in air filled the vacancies and STH collapsed to 0.31%.", "e": "S5", "n": [4.1, 4.25], "k": "As-grown STH"}, {"id": "h5", "t": "h", "s": "15%", "q": "Theoretical maximum STH efficiency of hematite (%)?", "a": ["15"], "o": ["10", "6", "1"], "h": "Above the 10% needed for practical use.", "x": "With a ~2.2 eV band gap, hematite can reach ~15% solar-to-hydrogen in theory, above the 10% practical threshold (TiO₂ max 1%, WO₃ 6%).", "e": "S5", "n": [15, 15], "k": "Hematite max STH"}, {"id": "h6", "t": "h", "s": "O₂↓", "q": "Annealing Biswas’s films in air does what to the oxygen vacancies?", "a": ["fills", "fill", "filled", "fills them"], "o": ["creates", "doubles", "ionises"], "h": "Air contains oxygen.", "x": "Heating in air (100–400 °C) lets oxygen fill the vacancies: O/(Ti+Fe) rose 1.32 → 1.45, sheet resistance 15 → 112 kΩ/sq, and STH fell 4.18% → 0.31%.", "e": "S5"}, {"id": "h7", "t": "h", "s": "MOF", "q": "Porous crystal of metal ions + organic linkers coating Xiao’s nanorods?", "a": ["mof", "metal organic framework", "metal-organic framework"], "o": ["cnt", "pvp", "apfs"], "h": "Three letters; ZIF-8 is one too.", "x": "A metal–organic framework (MOF) is a porous crystal of metal nodes joined by organic linkers. Xiao grew a 6–9 nm MOF shell (2,6-naphthalenedicarboxylic acid linker) on hematite nanorods.", "e": "S6, S12"}, {"id": "h8", "t": "h", "s": "CVD", "q": "How was Xiao’s MOF shell grown?", "a": ["cvd", "chemical vapour deposition", "chemical vapor deposition"], "o": ["sputtering", "sol-gel", "spray pyrolysis"], "h": "From a vapour reacting on a surface.", "x": "Chemical vapour deposition (CVD): gas-phase precursors react on a hot surface to form a coating. Xiao used it for the MOF layer; Praharaj’s CNTs were also CVD-grown.", "e": "S6, S13"}, {"id": "h9", "t": "h", "s": "II", "q": "Heterojunction type that separates electrons and holes in Xiao’s photoanode? (Roman numeral)", "a": ["ii", "type ii", "type 2", "2"], "o": ["schottky", "ohmic", "homojunction"], "h": "Staggered energy levels.", "x": "In a Type II heterojunction the bands are staggered, so electrons go one way and holes the other, cutting recombination. Xiao’s MOF also narrowed the band gap 2.18 → 1.88 eV.", "e": "S6"}, {"id": "h10", "t": "h", "s": "2.1", "q": "Photocurrent of Ti:Fe₂O₃@MOF at 1.23 V vs RHE, in mA/cm²?", "a": ["2.1"], "o": ["0.25", "3.4", "1.0"], "h": "About twice the Ti-doped rods without MOF.", "x": "Xiao: bare Fe₂O₃ 0.25 → Ti-doped ~1.0 → Ti:Fe₂O₃@MOF 2.1 mA/cm² (≈8–10× bare). IPCE at 365 nm rose 2% → 12%.", "e": "S6", "n": [2.1, 2.1], "k": "MOF photoanode current"}, {"id": "h11", "t": "h", "s": "Eg", "q": "Band gap (eV) of hematite after the MOF coating (Xiao)?", "a": ["1.88"], "o": ["2.18", "2.26", "1.0"], "h": "Below 1.9.", "x": "The MOF coat narrowed the band gap from 2.18 to 1.88 eV, so the rods absorb more visible light; carrier lifetime rose 0.68 → 1.64 ns.", "e": "S6", "n": [1.88, 1.88], "k": "Band gap with MOF"}, {"id": "h12", "t": "h", "s": "Si", "q": "Silane coupling agent bonding Fe₂O₃ cubes covalently to epoxy (Sun 2015)?", "a": ["aptes"], "o": ["pvp", "teta", "ddm"], "h": "Aminopropyl triethoxysilane.", "x": "APTES is a coupling agent: one end bonds to the particle, its amine end reacts with epoxy. FTIR proof: the N–H peak at 1576 cm⁻¹ vanished.", "e": "S7"}, {"id": "h13", "t": "h", "s": "PVP", "q": "Polymer that kept Sun’s Fe₂O₃ cubes from clumping during solvothermal growth?", "a": ["pvp", "polyvinylpyrrolidone"], "o": ["peg", "bsa", "aptes"], "h": "Poly-vinyl-something, three letters.", "x": "PVP (about 7.7 wt% on the particles) wrapped each ~40 nm Fe₂O₃ cube during solvothermal synthesis in DMF (180 °C, 30 h), keeping them apart. PVP alone did not bond to epoxy.", "e": "S7"}, {"id": "h14", "t": "h", "s": "KIC", "q": "Fracture-toughness gain (%) at 4 wt% A-P-Fe₂O₃ in Sun 2015?", "a": ["106"], "o": ["50", "80", "26"], "h": "More than double.", "x": "At 4 wt% A-P-Fe₂O₃: K_IC 1.21 → 2.49 MPa·m½ (+106%) and tensile strength 59.3 → 89.1 MPa (+50%), via crack deflection.", "e": "S7", "n": [105, 107], "k": "Toughness gain 2015"}, {"id": "h15", "t": "h", "s": "N–H", "q": "FTIR peak (cm⁻¹) of N–H that vanished, proving APTES reacted with epoxy?", "a": ["1576"], "o": ["915", "1620", "3400"], "h": "Between 1500 and 1600.", "x": "The amine N–H band at 1576 cm⁻¹ disappeared and the epoxide band at 915 cm⁻¹ dropped: the amines had reacted with epoxy rings, forming covalent bonds.", "e": "S7", "n": [1576, 1576], "k": "N–H FTIR peak"}, {"id": "h16", "t": "h", "s": "core", "q": "Sun 2020: rigid Fe₂O₃ core inside a soft ___ shell (material type)?", "a": ["resin", "polymer", "apfs"], "o": ["silica", "protein", "metal"], "h": "Amino phenol–formaldehyde.", "x": "Fe₂O₃@APFS: a ~40 nm Fe₂O₃ core in a ~30 nm amino phenol–formaldehyde resin shell (~100 nm total). The soft shell absorbs crack energy; the hard core keeps stiffness.", "e": "S8"}, {"id": "h17", "t": "h", "s": "Tg", "q": "Symbol for the glass transition temperature raised to 177.8 °C by Fe₂O₃@APFS?", "a": ["tg"], "o": ["tc", "tm", "tx"], "h": "T with a subscript for glass.", "x": "The glass transition temperature Tg is where stiff epoxy softens. Pure epoxy 163.9 °C → 177.8 °C at 5 wt% Fe₂O₃@APFS (+13.9 °C).", "e": "S8"}, {"id": "h18", "t": "h", "s": "H₂O", "q": "Synthesis route for Fe₂O₃@APFS (4-aminophenol + HMT, 160 °C)?", "a": ["hydrothermal"], "o": ["spray pyrolysis", "sputtering", "co-precipitation"], "h": "Sealed autoclave, water as solvent.", "x": "Hydrothermal synthesis (water in a sealed autoclave, 160 °C, 4 h) grew the APFS resin shell on Fe₂O₃. Compare Sun 2015’s solvothermal route in DMF.", "e": "S8"}, {"id": "h19", "t": "h", "s": "5%", "q": "Filler loading (wt%) giving the best toughness and Tg in Sun 2020?", "a": ["5"], "o": ["4", "2", "7"], "h": "One more than the best-strength loading.", "x": "At 5 wt% Fe₂O₃@APFS: K_IC 0.95 → 1.71 (+80%) and Tg 177.8 °C. Best tensile strength (94.3 MPa) came at 4 wt%.", "e": "S8", "n": [5, 5], "k": "Best loading 2020"}, {"id": "p1", "t": "p", "s": "XC72", "q": "Carbon black support for Paperzh’s Pt (___ XC-72)?", "a": ["vulcan"], "o": ["ketjen", "graphene", "acetylene"], "h": "Named after the Roman god of fire.", "x": "Vulcan XC-72 is a porous carbon black (~250 m²/g) that holds Paperzh’s 2.0–2.6 nm Pt nanoparticles.", "e": "S9"}, {"id": "p2", "t": "p", "s": "JM", "q": "Company whose commercial Pt/C was Paperzh’s benchmark?", "a": ["johnson matthey", "jm", "matthey"], "o": ["basf", "tanaka", "umicore"], "h": "Initials JM.", "x": "Paperzh compared their G-series catalysts with Johnson Matthey Pt/C (JM20, JM40). G20 had 57% non-overlapping particles vs 40% (JM20).", "e": "S9"}, {"id": "p3", "t": "p", "s": "86%", "q": "Share of ECSA (%) Paperzh’s catalysts kept after 5000 stress cycles?", "a": ["86"], "o": ["82", "33", "75"], "h": "Commercial ones kept 82%.", "x": "After 5000 cycles (0.6–1.0 V) the G-series kept 86% of ECSA vs 82% for commercial; mass activity of JM20 fell to 33%, while the best G sample kept 75%.", "e": "S9", "n": [86, 86], "k": "ECSA retained"}, {"id": "p4", "t": "p", "s": "⁘", "q": "Paperzh’s key property: not just small size, but spatial ___ of Pt particles?", "a": ["uniformity", "uniform", "spacing"], "o": ["charge", "colour", "density"], "h": "Evenly spread, not crowded.", "x": "Paperzh showed that uniformly spaced small Pt particles resist merging and dissolving, so they stay active longer, beating the usual small-size-versus-stability trade-off.", "e": "S9"}, {"id": "p5", "t": "p", "s": "Iₘ", "q": "Mass activity = ECSA × ___ activity?", "a": ["specific"], "o": ["total", "peak", "molar"], "h": "Activity per unit area.", "x": "Mass activity (current per gram Pt) = ECSA (m²/g) × specific activity (current per m²). G20: ECSA 120 m²/g, mass activity ~1.5× commercial.", "e": "S9, S10"}, {"id": "p6", "t": "p", "s": "OH⁻", "q": "Ion that crosses the membrane of an alkaline (AEMFC) fuel cell?", "a": ["hydroxide", "oh-", "oh−", "oh"], "o": ["proton", "sodium", "oxide"], "h": "Anion-exchange membrane.", "x": "In an anion-exchange membrane fuel cell, OH⁻ carries charge: cathode ½O₂ + H₂O + 2e⁻ → 2OH⁻, anode H₂ + 2OH⁻ → 2H₂O + 2e⁻.", "e": "S10"}, {"id": "p7", "t": "p", "s": "(111)", "q": "Most active Pt facet for ORR in alkaline media? (Miller index)", "a": ["111"], "o": ["100", "110", "200"], "h": "The close-packed face of an octahedron.", "x": "In base the activity order is Pt(100) ‹ Pt(110) ‹ Pt(111). Octahedral {111} nanocages lost only 6% ECSA vs 13% for cubic {100}.", "e": "S10", "n": [111, 111], "k": "Best alkaline facet"}, {"id": "p8", "t": "p", "s": "4.69", "q": "Top mass activity in He’s review (A/mg Pt), from Pd₃Pb@Pt₃Pb nanocubes?", "a": ["4.69"], "o": ["1.18", "0.75", "0.21"], "h": "Between 4 and 5.", "x": "Core–shell Pd₃Pb@Pt₃Pb nanocubes reached 4.69 A/mgPt, the highest in He et al.’s table. Pt₃Ni(111) is 10× Pt(111) and 90× Pt/C.", "e": "S10", "n": [4.69, 4.69], "k": "Top mass activity"}, {"id": "p9", "t": "p", "s": "◇", "q": "Shape of the most durable Pt nanocages (only 6% ECSA lost)?", "a": ["octahedral", "octahedron"], "o": ["cubic", "spherical", "tetrahedral"], "h": "Eight triangular faces.", "x": "Octahedral nanocages expose {111} faces and lost only 6% ECSA after 5000 cycles, versus 13% for cubic {100} particles.", "e": "S10"}, {"id": "p10", "t": "p", "s": "HO₂⁻", "q": "Corrosive product of the unwanted 2-electron ORR route in base?", "a": ["peroxide", "hydroperoxide", "ho2-"], "o": ["water", "hydroxide", "ozone"], "h": "O–O bond not fully broken.", "x": "The good 4e⁻ ORR (E° = +0.401 V) makes OH⁻; the 2e⁻ route (E° = −0.076 V) makes HO₂⁻ peroxide, which corrodes the cell.", "e": "S10"}, {"id": "p11", "t": "p", "s": "Pt↑", "q": "Pt rising to the surface of Pt₃Ni on heating is called surface ___?", "a": ["segregation"], "o": ["diffusion", "oxidation", "sintering"], "h": "One element separates out at the surface.", "x": "Surface segregation: annealing Pt₃Ni at 950 K in vacuum brings Pt to the top, forming a 1-atom “Pt-skin” over a Ni-rich second layer.", "e": "S11"}, {"id": "p12", "t": "p", "s": "950K", "q": "Annealing temperature (K) that forms the Pt-skin?", "a": ["950"], "o": ["333", "500", "1500"], "h": "Just under a thousand kelvin.", "x": "Stamenkovic annealed Pt₃Ni at 950 K in ultra-high vacuum to form the Pt-skin; kinetics were measured at 293–333 K.", "e": "S11", "n": [950, 950], "k": "Pt-skin anneal"}, {"id": "p13", "t": "p", "s": "Ne⁺", "q": "Ion-scattering technique proving the top layer is 100% Pt?", "a": ["leiss", "leis", "low energy ion scattering"], "o": ["xrd", "aes", "bet"], "h": "Bounces low-energy ions off only the outermost atoms.", "x": "LEISS (low-energy ion scattering spectroscopy) probes only the outermost atomic layer, proving the Pt-skin. AES was used just to check cleanliness.", "e": "S11"}, {"id": "p14", "t": "p", "s": "4×", "q": "The Pt-skin’s ORR activity is how many times pure Pt (333 K)?", "a": ["4"], "o": ["10", "90", "2"], "h": "Same pathway, a few times faster.", "x": "Order: Pt-skin › Pt₃Ni › Pt. The Pt-skin was 4× pure Pt because subsurface Ni weakens OH binding (oxide onset +50 mV); still a 4e⁻ pathway.", "e": "S11", "n": [4, 4], "k": "Pt-skin enhancement"}, {"id": "p15", "t": "p", "s": "O=O", "q": "How does O₂ bind across two Pt atoms in Xue’s catalyst? (Griffiths mode)", "a": ["side-on", "sideon", "side"], "o": ["end-on", "vertical", "bridging"], "h": "Lying flat, not standing up.", "x": "Spin-tuned Pt binds O₂ side-on (Griffiths mode) across two atoms, which weakens and breaks the O=O bond more easily; OH also binds less tightly.", "e": "S12"}, {"id": "p16", "t": "p", "s": "ZIF", "q": "MOF heated to 950 °C to make Xue’s single-atom Fe carbon?", "a": ["zif-8", "zif8"], "o": ["mof-5", "uio-66", "hkust-1"], "h": "Zeolitic imidazolate framework.", "x": "Fe/ZIF-8 (a MOF) annealed at 950 °C becomes FeN₄ single-atom carbon, the support for ordered ~2.46 nm PtFe crystals.", "e": "S12"}, {"id": "p17", "t": "p", "s": "mW", "q": "Peak fuel-cell power density (mW/cm²) of Xue’s catalyst?", "a": ["1240"], "o": ["640", "2400", "820"], "h": "Just over 1200.", "x": "PtFe@FeSAs-N-C gave 1240 mW/cm² (H₂–O₂), mass activity 0.75 A/mgPt at 0.9 V (1.7× the DOE 2025 target) and 97% retention after 30k cycles.", "e": "S12", "n": [1240, 1240], "k": "Peak power"}, {"id": "p18", "t": "p", "s": "↑↓", "q": "Xue tunes which property of Pt’s d-orbital electrons?", "a": ["spin", "spin occupancy"], "o": ["charge", "mass", "colour"], "h": "Like a tiny top rotating on its axis.", "x": "Single Fe atoms push spin into Pt’s d(z²) orbital. This spin occupancy regulation gives side-on O₂ binding and weaker Pt–OH bonds.", "e": "S12"}, {"id": "p19", "t": "p", "s": "eΦ", "q": "Spectroscopy showing the work function drop 4.25 → 3.63 eV (Xue)?", "a": ["ups", "ultraviolet photoelectron spectroscopy"], "o": ["ftir", "xrd", "bet"], "h": "Like XPS, but with ultraviolet light.", "x": "UPS (ultraviolet photoelectron spectroscopy) measures the work function; Xue saw it fall from 4.25 to 3.63 eV, evidence that Pt’s electrons changed.", "e": "S12"}, {"id": "f1", "t": "f", "s": "MW", "q": "Type of carbon nanotube in Praharaj’s composite (several nested walls)?", "a": ["mwcnt", "multiwalled", "multi-walled"], "o": ["graphene", "fullerene", "nanowire"], "h": "Not single-walled.", "x": "Multi-walled carbon nanotubes (MWCNTs) are nested rolled graphene tubes, strong and conductive. Praharaj used CVD-grown MWCNTs (aspect ratio ~100).", "e": "S13"}, {"id": "f2", "t": "f", "s": "TETA", "q": "Amine used to put amide hooks on Praharaj’s CNTs?", "a": ["teta", "triethylenetetramine"], "o": ["aptes", "ddm", "edta"], "h": "Four nitrogens in a chain.", "x": "Functionalisation: acid adds –COOH → SOCl₂ makes –COCl → TETA forms –CONH– amide hooks (FTIR C–N at 1184 cm⁻¹) that lock CNTs into the resin.", "e": "S13"}, {"id": "f3", "t": "f", "s": "5%", "q": "Optimum MWCNT loading (wt%) in the vinyl ester/epoxy blend?", "a": ["5"], "o": ["7", "3", "1"], "h": "One step below the highest loading tried.", "x": "Strength, impact, hardness, conductivity, corrosion and dielectric strength (+71%) peaked at 5 wt%; at 7 wt% clumps and voids lowered them.", "e": "S13", "n": [5, 5], "k": "Optimum CNT loading"}, {"id": "f4", "t": "f", "s": "🍝", "q": "Why do properties fall at 7 wt% CNTs? The nanotubes ___.", "a": ["clump", "agglomerate", "aggregate", "cluster"], "o": ["melt", "dissolve", "oxidise"], "h": "Like boiled noodles tangling.", "x": "Too many nanotubes agglomerate (clump) and leave voids, which act as weak spots: the usual rise–peak–fall of nano-fillers.", "e": "S13"}, {"id": "f5", "t": "f", "s": "stir", "q": "Cheapest route to aluminium matrix composites in James’s review? (___ casting)", "a": ["stir", "stir casting"], "o": ["squeeze", "die", "sand"], "h": "Powder is mixed into molten metal with a rotating blade.", "x": "Stir casting costs about 1/3 to 1/2 of other routes: stir at 400–500 rpm for 5–10 min, blade with ~35% of melt below, bottom pouring to avoid slag.", "e": "S14"}, {"id": "f6", "t": "f", "s": "θ", "q": "Property measured by contact angle that decides particle–melt bonding?", "a": ["wettability", "wetting"], "o": ["viscosity", "hardness", "porosity"], "h": "Tall bead vs flat puddle.", "x": "Wettability: a small contact angle means the molten Al spreads on and grips the particle; poor wetting traps air and weakens the part.", "e": "S14"}, {"id": "f7", "t": "f", "s": "Li", "q": "Element added at 2–3% to help aluminium wet alumina?", "a": ["lithium", "li"], "o": ["zinc", "iron", "copper"], "h": "Lightest metal.", "x": "Fixes for poor wetting: cryolite flux (Na₃AlF₆) to break the oxide film, preheating particles (~200 °C), and 2–3% lithium for Al₂O₃.", "e": "S14"}, {"id": "f8", "t": "f", "s": "308", "q": "Highest tensile strength (MPa) in James’s table (A356 + 3 vol% TiB₂)?", "a": ["308"], "o": ["295", "52.8", "89.1"], "h": "Just over 300.", "x": "Best: 308 MPa (A356 + 3 vol% TiB₂); nano-SiC 295 MPa; lowest 52.8 MPa (AA6061 + 5 wt% SiCp). Avoid brittle Al₄C₃ above ~500 °C.", "e": "S14", "n": [308, 308], "k": "Best Al MMC strength"}, {"id": "f9", "t": "f", "s": "2PP", "q": "Printing where resin hardens only at a tight laser focus by absorbing two photons?", "a": ["2pp", "two-photon", "two-photon polymerisation", "two-photon polymerization"], "o": ["inkjet", "fdm", "casting"], "h": "Two photons at the same instant.", "x": "Two-photon polymerisation (2PP): resin hardens only where two photons are absorbed at once, at the laser focus, so 3D shapes are drawn inside the liquid.", "e": "S15"}, {"id": "f10", "t": "f", "s": "780", "q": "Laser wavelength (nm) used for El Aadad’s 2PP printing?", "a": ["780"], "o": ["405", "532", "1064"], "h": "Near-infrared, under 800.", "x": "Nanoscribe GT+ with a 780 nm, 100 fs, 50 mW, 80 MHz femtosecond laser printed the sol–gel/acrylate hybrid resist.", "e": "S15", "n": [780, 780], "k": "2PP laser"}, {"id": "f11", "t": "f", "s": "235", "q": "Best print resolution (nm) with the ternary SiO₂–CaO–P₂O₅ glass?", "a": ["235"], "o": ["350", "780", "60"], "h": "Under a quarter micrometre.", "x": "Adding P₂O₅ made NPs ~3× smaller (20 vs 60 nm) and improved resolution from 350 nm (binary) to 235 nm (ternary).", "e": "S15", "n": [235, 235], "k": "Best 2PP resolution"}, {"id": "f12", "t": "f", "s": "P", "q": "Element whose oxide made El Aadad’s prints sharper?", "a": ["phosphorus", "p"], "o": ["calcium", "silicon", "sodium"], "h": "P₂O₅.", "x": "Phosphorus (as P₂O₅) in the ternary glass shrank the nanoparticles and sharpened features to 235 nm.", "e": "S15"}, {"id": "f13", "t": "f", "s": "700", "q": "Sintering temperature (°C) that turned printed parts into pure glass?", "a": ["700"], "o": ["500", "1200", "350"], "h": "Organic bands gone at 500, –OH gone at this.", "x": "Heating to 700 °C burned off the resin (biggest TGA loss 87.4% between 200–550 °C) and removed –OH, with 55–57% shrinkage.", "e": "S15", "n": [700, 700], "k": "2PP sintering temp"}, {"id": "f14", "t": "f", "s": "20:80", "q": "Ink: 20% sol–gel glass sol plus 80% printable ___?", "a": ["resin", "acrylate", "acrylate resin"], "o": ["solvent", "metal", "wax"], "h": "PETA-based and light-curable.", "x": "The hybrid resist was 20 wt% inorganic sol–gel sol + 80 wt% organic acrylate resin (98% PETA + 2% BDEB photo-initiator).", "e": "S15"}, {"id": "f15", "t": "f", "s": "IR", "q": "What sintered each inkjet-printed silver layer? (an ___ lamp)", "a": ["infrared", "ir"], "o": ["ultraviolet", "laser", "xenon"], "h": "Invisible heat light.", "x": "An infrared lamp kept the surface at ~165 °C, drying the TGME solvent and fusing Ag NPs layer by layer, far below silver’s melting point.", "e": "S16"}, {"id": "f16", "t": "f", "s": "☕", "q": "Drying effect that left a trench along the middle of printed lines?", "a": ["coffee ring", "coffee-ring", "coffee"], "o": ["marangoni", "tyndall", "leidenfrost"], "h": "Seen when a spilled drink dries.", "x": "The coffee-ring effect: drying drops pile solids at their edges, leaving a central trench in printed silver lines.", "e": "S16"}, {"id": "f17", "t": "f", "s": "HV", "q": "Hardness (HV) of 750 dpi printed silver?", "a": ["66"], "o": ["26", "51", "75"], "h": "Cast silver is 26; 600 dpi gave 51.", "x": "Closer drops (750 dpi) cut micro-pores 75–77% and raised hardness 51 → 66 HV (+29%), more than twice cast pure silver (26 HV).", "e": "S16", "n": [66, 66], "k": "Printed Ag hardness"}, {"id": "f18", "t": "f", "s": "1000", "q": "Number of layers inkjet-printed by Vaithilingam?", "a": ["1000"], "o": ["100", "500", "2000"], "h": "A round thousand.", "x": "The JETx printer built the silver structures from 1000 layers of 30–35 wt% Ag NP ink (less than 100 nm particles in TGME).", "e": "S16", "n": [1000, 1000], "k": "Printed layers"}, {"id": "w1", "t": "w", "s": "δ", "q": "Mineral name of layered δ-MnO₂ used for cadmium (Huang)?", "a": ["birnessite"], "o": ["pyrolusite", "hollandite", "todorokite"], "h": "Layered manganese oxide, starts with b.", "x": "δ-MnO₂ (birnessite) is layered (2D sheets). Huang made it from KMnO₄ + MnSO₄, aged 60 days: BET 84.9 m²/g, XRD peaks at 12.36° and 25.14°.", "e": "S17"}, {"id": "w2", "t": "w", "s": "in", "q": "Binding of Cd(II) directly to δ-MnO₂ above pH 6 is ___-sphere?", "a": ["inner", "inner-sphere"], "o": ["outer", "second", "double"], "h": "Direct contact, no water between.", "x": "Below ~pH 5 Cd binds outer-sphere (loosely); above pH 6 inner-sphere (directly), so strongly that Ca²⁺/Mg²⁺ cannot displace it.", "e": "S17"}, {"id": "w3", "t": "w", "s": "ΔH+", "q": "ΔH° = +16.18 kJ/mol means Cd adsorption on δ-MnO₂ is?", "a": ["endothermic"], "o": ["isothermal", "adiabatic", "isobaric"], "h": "Positive ΔH: heat goes in.", "x": "Endothermic (ΔH° = +16.182 kJ/mol): warmer water helps. ΔG° = −21.0 to −23.5 kJ/mol means it is spontaneous.", "e": "S17"}, {"id": "w4", "t": "w", "s": "qₑ", "q": "Isotherm that fitted Huang’s data better than Langmuir?", "a": ["freundlich"], "o": ["bet", "temkin", "henry"], "h": "Allows an uneven surface.", "x": "Freundlich (R² 0.9994) beat Langmuir (0.8889). Capacity q_m ≈ 104 mg/g; pseudo-second-order kinetics (R² 0.9991).", "e": "S17"}, {"id": "w5", "t": "w", "s": "WHO", "q": "WHO drinking-water limit for cadmium (mg/L)?", "a": ["0.005"], "o": ["0.05", "0.5", "0.01"], "h": "Five thousandths.", "x": "The WHO Cd limit is 0.005 mg/L. δ-MnO₂ removed over 90% of Cd(II) in 3 h at pH 6 and ~98% across pH 6–9.", "e": "S17", "n": [0.005, 0.005], "k": "WHO Cd limit"}, {"id": "w6", "t": "w", "s": "k₂", "q": "Kinetic model fitting almost every MnO₂ paper: pseudo-___-order?", "a": ["second", "2nd", "2"], "o": ["first", "zero", "third"], "h": "Not first.", "x": "Pseudo-second-order kinetics fitted Huang (Cd), Le & Phuc (Pb, Co, Cu) and Sabna (RhB), usually with R² ≥ 0.999.", "e": "S17, S18, S20"}, {"id": "w7", "t": "w", "s": "γ", "q": "Liquid mixed with KMnO₄ at room temperature to make γ-MnO₂ spheres?", "a": ["ethanol", "c2h5oh"], "o": ["glucose", "acetone", "glycerol"], "h": "Drinking alcohol.", "x": "Le & Phuc: KMnO₄ + C₂H₅OH at room temperature for 4–5 h gave 10–18 nm γ-MnO₂ nanospheres (BET ~65 m²/g); best water:ethanol ratio 1:2.", "e": "S18"}, {"id": "w8", "t": "w", "s": "Pb", "q": "Metal γ-MnO₂ captured best (98.9% removed)?", "a": ["lead", "pb"], "o": ["cobalt", "copper", "cadmium"], "h": "Heaviest of the three tested.", "x": "Selectivity at pH 4: Pb 98.9% › Co 54.1% › Cu 41.3%. Lead also reached equilibrium fastest (80 min).", "e": "S18"}, {"id": "w9", "t": "w", "s": "qₘ", "q": "Langmuir capacity (mg/g) for Pb(II) on γ-MnO₂?", "a": ["200"], "o": ["104", "90.9", "83.3"], "h": "A round number, double Huang’s cadmium value.", "x": "Langmuir q_m: Pb 200 › Co 90.91 › Cu 83.33 mg/g. Redlich–Peterson fitted all three closely.", "e": "S18", "n": [200, 200], "k": "Pb capacity"}, {"id": "w10", "t": "w", "s": "S_F", "q": "A separation factor between 0 and 1 means adsorption is?", "a": ["favourable", "favorable"], "o": ["irreversible", "linear", "impossible"], "h": "The metal wants to stick.", "x": "S_F = 1/(1 + K_L C₀). 0 ‹ S_F ‹ 1 means favourable; S_F = 0 irreversible, 1 linear, above 1 unfavourable.", "e": "S18"}, {"id": "w11", "t": "w", "s": "PET", "q": "Fibre on which Chan grew β-MnO₂ nanotubes for easy recovery?", "a": ["pet", "polyester"], "o": ["cotton", "nylon", "wool"], "h": "The polymer in plastic bottles.", "x": "β-MnO₂ nanotubes were grown on PET (polyester) fibre after thiol seeding, so the catalyst can be lifted out instead of filtering powder.", "e": "S19"}, {"id": "w12", "t": "w", "s": "1.0", "q": "Band gap (eV) of β-MnO₂ that lets visible light drive photocatalysis?", "a": ["1.0", "1"], "o": ["1.2", "2.2", "3.2"], "h": "α-MnO₂ is 1.2.", "x": "β-MnO₂ (1×1 tunnels) has Eg = 1.0 eV, narrower than α-MnO₂ (1.2 eV), so visible light excites it.", "e": "S19", "n": [1.0, 1.0], "k": "β-MnO₂ band gap"}, {"id": "w13", "t": "w", "s": "RhB", "q": "Pink textile dye degraded in both Chan and Sabna?", "a": ["rhodamine b", "rhodamine", "rhb"], "o": ["methylene blue", "congo red", "methyl orange"], "h": "Pink, absorbs near 555 nm.", "x": "Rhodamine B (RhB) is a pink dye. Chan removed 90.4% in 120 min under visible light; Sabna’s nanorods ~100% in 3 min.", "e": "S19, S20"}, {"id": "w14", "t": "w", "s": "−Et", "q": "First step in Rhodamine B breakdown on β-MnO₂ (Chan)?", "a": ["n-deethylation", "deethylation"], "o": ["cycloreversion", "mineralisation", "polymerisation"], "h": "Ethyl groups are snipped off.", "x": "RhB degrades first by N-deethylation, then cycloreversion of the ring. Colour went pink → green → colourless; TOC fell only 18.6% in 420 min.", "e": "S19"}, {"id": "w15", "t": "w", "s": "90%", "q": "RhB removed (%) by β-MnO₂ on PET in 120 min?", "a": ["90.4", "90"], "o": ["53.1", "100", "18.6"], "h": "α-MnO₂ managed only 53%.", "x": "β-MnO₂/PET removed 90.3–90.4% of RhB in 120 min (first-order k = 0.022 min⁻¹) versus 53.1% for α-MnO₂.", "e": "S19", "n": [90, 90.5], "k": "Chan RhB removal"}, {"id": "w16", "t": "w", "s": "co-p", "q": "Synthesis of Sabna’s MnO₂ nanorods: redox ___?", "a": ["co-precipitation", "coprecipitation"], "o": ["sublimation", "sputtering", "pyrolysis"], "h": "Two solutions mixed, solid forms at once.", "x": "Redox co-precipitation of MnSO₄·H₂O with KMnO₄ (pH 12.5) gave nanorods 20 nm thick and over 750 nm long.", "e": "S20"}, {"id": "w17", "t": "w", "s": "BET", "q": "BET surface area (m²/g) of Sabna’s MnO₂ nanorods?", "a": ["277.87"], "o": ["6.96", "84.9", "65"], "h": "About 40× commercial MnO₂.", "x": "277.87 m²/g versus 6.96 m²/g for commercial MnO₂ (~40×), plus a low point of zero charge (pH 3.9).", "e": "S20", "n": [277, 279], "k": "Nanorod BET area"}, {"id": "w18", "t": "w", "s": "3′", "q": "Minutes for Sabna’s nanorods to decolourise 20 mg/L RhB?", "a": ["3"], "o": ["30", "120", "420"], "h": "Faster than boiling an egg.", "x": "At 0.5 g/L nanorods, 20 mg/L RhB was ~100% decolourised in about 3 min, without light (oxidative degradation by MnO₂). Reusable for 6 cycles.", "e": "S20", "n": [3, 3], "k": "Nanorod decolour time"}, {"id": "s1", "t": "s", "s": "MgO", "q": "Tunnel barrier beneath Parks’s Co-Fe-B nanodots?", "a": ["mgo", "magnesium oxide"], "o": ["sio2", "tin", "zno"], "h": "Oxide of a light alkaline-earth metal.", "x": "The dots sit on a 1 nm MgO tunnel barrier above a fixed layer, forming magnetic tunnel junctions (RA 5.4 Ω·µm²).", "e": "S21"}, {"id": "s2", "t": "s", "s": "~", "q": "Random flipping of tiny magnets by room-temperature heat alone is called?", "a": ["superparamagnetism", "superparamagnetic"], "o": ["ferroelectricity", "diamagnetism", "piezoelectricity"], "h": "Super + para.", "x": "Superparamagnetism: a small magnet’s energy barrier is so low that heat flips it randomly. Useful for p-bits; a problem for ordinary MRAM.", "e": "S21, S22"}, {"id": "s3", "t": "s", "s": "tip", "q": "Scanning-probe tool Parks used to read single nanodots? (abbreviation)", "a": ["cafm", "conductive afm", "c-afm"], "o": ["tem", "xrd", "stm"], "h": "An AFM that also passes current.", "x": "Conductive AFM (CAFM) put a tip on one dot at a time and recorded P/AP switching at room temperature (100 MHz, up to 500 G).", "e": "S21"}, {"id": "s4", "t": "s", "s": "EB", "q": "Pinning effect from the oxidised sidewall of the nanodots: exchange ___?", "a": ["bias"], "o": ["torque", "coupling", "splitting"], "h": "A one-way push on the magnet.", "x": "Sidewall-oxide exchange bias pins small dots more strongly (more rim per volume), so smaller dots flip less often. Training effects relaxed in 1–5 min.", "e": "S21"}, {"id": "s5", "t": "s", "s": "τ", "q": "Do smaller Co-Fe-B dots flip more or less often (Parks)?", "a": ["less", "less often"], "o": ["more", "equally", "never"], "h": "The opposite of the textbook expectation.", "x": "Retention per state: 20 nm 13.7 µs, 40 nm 19.8 µs, 60 nm 1.35 µs, 80 nm 0.49 µs. Small dots flip less, against simple theory.", "e": "S21"}, {"id": "s6", "t": "s", "s": "VMP", "q": "Atomistic spin-simulation code used by Parks?", "a": ["vampire"], "o": ["spice", "matlab", "ansys"], "h": "Named after a creature of the night.", "x": "VAMPIRE atomistic simulations with a 4 nm oxide shell reproduced the pinning behaviour.", "e": "S21"}, {"id": "s7", "t": "s", "s": "e⁻", "q": "Patterning method for the nanodots: electron-beam ___?", "a": ["lithography"], "o": ["evaporation", "welding", "milling"], "h": "Drawing patterns with electrons.", "x": "Electron-beam lithography wrote 20–80 nm circles (250 nm apart), transferred by ion milling: a top-down method.", "e": "S21"}, {"id": "s8", "t": "s", "s": "↺", "q": "Fe₃O₄ synthesis where iron salt is poured INTO base (Naidu): ___ co-precipitation?", "a": ["reverse", "reversed"], "o": ["normal", "forward", "slow"], "h": "Opposite of the usual order.", "x": "Reverse co-precipitation: 0.05 M FeSO₄·7H₂O added into NH₄OH (pH 13), 600 rpm for 1 h, so all particles nucleate together and stay uniform.", "e": "S22"}, {"id": "s9", "t": "s", "s": "29.6", "q": "Scherrer crystallite size (nm) of Naidu’s Fe₃O₄?", "a": ["29.6"], "o": ["2.46", "13", "258"], "h": "Just under 30.", "x": "D = Kλ/(β cos θ) with K = 0.98 and λ = 1.5418 Å (Cu Kα) gave 29.6 nm; SEM showed round particles without aggregates.", "e": "S22", "n": [29.5, 29.7], "k": "Fe₃O₄ size"}, {"id": "s10", "t": "s", "s": "K", "q": "Shape factor K used in Naidu’s Scherrer equation?", "a": ["0.98"], "o": ["0.89", "0.9", "0.94"], "h": "Close to 1.", "x": "Naidu used K = 0.98 (the common choice is 0.89–0.94), λ = 1.5418 Å, giving D = 29.6 nm.", "e": "S22", "n": [0.98, 0.98], "k": "Scherrer K"}, {"id": "s11", "t": "s", "s": "🔥", "q": "Target medical application of Naidu’s Fe₃O₄ nanoparticles?", "a": ["hyperthermia", "magnetic hyperthermia"], "o": ["imaging", "dialysis", "vaccination"], "h": "Heating tumours with an AC field.", "x": "Magnetic hyperthermia heats tumours using nanoparticles in an alternating field. Note: the table prints Hc = 5342 Oe despite the superparamagnetic claim.", "e": "S22"}, {"id": "s12", "t": "s", "s": "Pt", "q": "Element added to Sb₂Te₃ by Qiao?", "a": ["platinum", "pt"], "o": ["germanium", "titanium", "iron"], "h": "Electronegativity 2.2, higher than Sb and Te.", "x": "Pt (electronegativity 2.2 › Sb 2.05, Te 2.12) forms strong Pt–Te bonds in Pt₀.₁₄Sb₂Te₃ (PST), shrinking grains 50 → 5–10 nm.", "e": "S23"}, {"id": "s13", "t": "s", "s": "10y", "q": "10-year data-retention temperature (°C) of PST?", "a": ["104"], "o": ["85", "199", "236"], "h": "GST manages only about 85.", "x": "PST keeps data 10 years at 104 °C (Ea = 1.86 eV) vs ~85 °C for GST; its crystallisation temperature is 199 °C.", "e": "S23", "n": [104, 104], "k": "PST retention temp"}, {"id": "s14", "t": "s", "s": "ns", "q": "Switching speed (ns) of PST devices?", "a": ["6"], "o": ["10", "20", "100"], "h": "GST needs 10.", "x": "PST cells switch in 6 ns (SET 1.2 V / RESET 3.8 V) vs GST 10 ns (4.6/5.5 V); endurance ~5 × 10⁵ cycles.", "e": "S23", "n": [6, 6], "k": "PST speed"}, {"id": "s15", "t": "s", "s": "sp", "q": "How were Qiao’s PST films deposited?", "a": ["sputtering", "co-sputtering", "sputter"], "o": ["sol-gel", "inkjet", "spray pyrolysis"], "h": "Pt and Sb₂Te₃ targets bombarded by ions.", "x": "Co-sputtering of Pt and Sb₂Te₃ targets made 70 nm PST films in 0.13 µm CMOS test cells.", "e": "S23"}, {"id": "s16", "t": "s", "s": "1", "q": "Logic 1 in phase-change memory is the ___ state?", "a": ["crystalline", "crystal"], "o": ["amorphous", "molten", "gaseous"], "h": "Atoms in neat rows, low resistance.", "x": "Crystalline = low resistance = logic 1 (SET). Amorphous = high resistance = logic 0 (RESET, melt-quench).", "e": "S23, S24"}, {"id": "s17", "t": "s", "s": "VA", "q": "Language used to model the In₂Se₃ PCRAM cell?", "a": ["verilog-a", "veriloga", "verilog"], "o": ["vhdl", "python", "matlab"], "h": "A hardware description language for analog circuits.", "x": "Sourav et al. modelled In₂Se₃ PCRAM in Verilog-A and verified it with SPICE simulations, with no chip built.", "e": "S24"}, {"id": "s18", "t": "s", "s": "10ⁿ", "q": "In₂Se₃ resistance switching ratio is 2 × 10 to the power?", "a": ["5"], "o": ["2", "3", "9"], "h": "Five zeros after the 2.", "x": "RSR = 2 × 10⁵: R_SET ≈ 1 kΩ (logic 1) vs high-resistance amorphous state (R_RESET 630 kΩ), so 0 and 1 are easy to tell apart.", "e": "S24", "n": [5, 5], "k": "RSR exponent"}, {"id": "s19", "t": "s", "s": "Vth", "q": "Threshold voltage (V) of the In₂Se₃ cell?", "a": ["0.78"], "o": ["0.45", "1.2", "3.8"], "h": "Below 1 V; holding voltage is 0.45.", "x": "V_th = 0.78 V: above it the amorphous cell suddenly conducts. Holding V_H = 0.45 V. RESET 11.7 µA for 20 ns; SET 208 µA for 100 µs.", "e": "S24", "n": [0.78, 0.78], "k": "In₂Se₃ threshold"}, {"id": "s20", "t": "s", "s": "GST", "q": "Abbreviation of the benchmark phase-change material Ge₂Sb₂Te₅?", "a": ["gst"], "o": ["pst", "aist", "ito"], "h": "Initials of its three elements.", "x": "GST (Ge₂Sb₂Te₅) is the commercial PCM benchmark: loses data above ~85 °C, needs ~600 µA SET and 1200 µA RESET currents.", "e": "S23, S24"}];
+const BANK={"S": ["Jain (2007), Clinical Chemistry: how gold NPs, quantum dots, nanopores and SERS speed up diagnosis.", "Jackson, Patani & Ekpa (2017): nanowires, CNT breath sensors, MEMS pills and theranostics.", "Lu et al. (2023): green sol–gel NiO carrying doxepin, and its pH-triggered release.", "Bano et al. (2016): NiO@BSA–folic acid, red-light DOX release and photodynamic therapy.", "Biswas et al. (2020): oxygen vacancies and Ti doping in spray-pyrolysed hematite films.", "Xiao et al. (2021): Ti:Fe₂O₃ nanorods with a CVD MOF shell (Type II junction).", "Sun et al. (2015): PVP + APTES modified Fe₂O₃ cubes toughening epoxy.", "Sun et al. (2020): Fe₂O₃@APFS core–shell raising toughness and Tg of epoxy.", "Paperzh et al. (2021): size vs uniformity of Pt nanoparticles on Vulcan carbon.", "He et al. (review): Pt shapes, facets and alloys for alkaline ORR.", "Stamenkovic et al. (2002): surface segregation and the Pt-skin on Pt₃Ni.", "Xue et al. (2024): Pt d-orbital spin regulation by single Fe atoms (PtFe).", "Praharaj et al. (2015): amine-functionalised MWCNTs in vinyl ester/epoxy.", "James et al. (2021): wettability and stir casting of aluminium MMCs.", "El Aadad et al. (2024): two-photon printing of sol–gel bioglass oxides.", "Vaithilingam et al. (2018): 3D inkjet printing of silver nanoparticles.", "Huang et al. (2017): Cd(II) adsorption on layered δ-MnO₂ (birnessite).", "Le & Phuc (2015): Pb, Co and Cu sorption on γ-MnO₂ nanospheres.", "Chan et al. (2016): β-MnO₂ nanotubes on PET degrading Rhodamine B under visible light.", "Sabna et al. (2018): MnO₂ nanorods degrading Rhodamine B in minutes.", "Parks et al. (2020): superparamagnetic Co-Fe-B nanodots in MTJs.", "Naidu & Annapurna (2024): Fe₃O₄ nanoparticles by reverse co-precipitation.", "Qiao et al. (2022): Pt-modified Sb₂Te₃ phase-change memory.", "Sourav et al. (2016): In₂Se₃ phase-change RAM modelled in Verilog-A."], "P": [], "E": []};
+const U=[{"k": "i", "n": "Nano basics", "g": "Explain why size changes behaviour and name the tools that make and measure nanomaterials."}, {"k": "m", "n": "Medicine", "g": "Recall how nanoparticles detect disease and deliver drugs."}, {"k": "h", "n": "Iron oxide", "g": "Explain how hematite splits water and toughens epoxy."}, {"k": "p", "n": "Platinum energy", "g": "Describe how size, facets, skins and spin boost platinum fuel-cell catalysts."}, {"k": "f", "n": "Manufacturing", "g": "Recall how nano-fillers are mixed and how nanomaterials are 3D printed."}, {"k": "w", "n": "Clean water", "g": "Explain how MnO₂ traps heavy metals and destroys dyes."}, {"k": "s", "n": "Data storage", "g": "Describe magnetic and phase-change ways to store a bit."}];
+const NUC={"i": ["nm", "QD", "XRD"], "m": ["Au", "QD", "NiO", "Rx"], "h": ["Fe₂O₃", "MOF", "APS", "Tg", "HR"], "p": ["Pt", "111", "Ni", "Fe", "PR"], "f": ["CNT", "Al", "2PP", "Ag"], "w": ["δ", "γ", "β", "RhB"], "s": ["MTJ", "Fe₃O₄", "PST", "In", "SR"]};
+const NFACT={"i": "A nanometre is about ten atoms in a row.", "m": "Two reviews on diagnosis, two NiO drug carriers.", "h": "Same rust, two jobs: hydrogen and stronger glue.", "p": "Goal: more activity from less platinum.", "f": "Fillers help until they clump.", "w": "δ layers, γ spheres, β tubes, and nanorods.", "s": "Crystalline = 1, amorphous = 0."};
+const GLYPH={"_": "<path d=\"M10 14h40v34H10z\"/><path d=\"M30 14v34M16 22h9M16 30h9M35 22h9M35 30h9\"/>"};
+const TH={};
+const DER=[];
+const MAT=[{"id": "mx1", "u": "i", "t": "Match each tool to what it tells you", "p": [["XRD", "crystal phase, size"], ["SEM", "surface shape"], ["TEM", "inside detail"], ["XPS", "oxidation state"], ["BET", "surface area"]]}, {"id": "mx2", "u": "m", "t": "Match each paper to its material", "p": [["Jain 2007", "Au NPs, QDs, nanopores"], ["Jackson 2017", "nanowires, MEMS pills"], ["Lu 2023", "green sol–gel NiO"], ["Bano 2016", "NiO@BSA–folic acid"]]}, {"id": "mx3", "u": "h", "t": "Match each paper to its method", "p": [["Biswas 2020", "spray pyrolysis"], ["Xiao 2021", "CVD MOF shell"], ["Sun 2015", "solvothermal cubes"], ["Sun 2020", "hydrothermal shell"]]}, {"id": "mx4", "u": "p", "t": "Match each paper to its key idea", "p": [["Paperzh 2021", "uniform spacing"], ["He et al.", "Pt(111) facets"], ["Stamenkovic 2002", "Pt-skin"], ["Xue 2024", "spin tuning"]]}, {"id": "mx5", "u": "f", "t": "Match each paper to its headline", "p": [["Praharaj 2015", "best at 5 wt%"], ["James 2021", "308 MPa"], ["El Aadad 2024", "235 nm"], ["Vaithilingam 2018", "66 HV"]]}, {"id": "mx6", "u": "w", "t": "Match each paper to its MnO₂ form", "p": [["Huang 2017", "δ layers"], ["Le & Phuc 2015", "γ spheres"], ["Chan 2016", "β nanotubes on PET"], ["Sabna 2018", "nanorods"]]}, {"id": "mx7", "u": "s", "t": "Match each paper to its material", "p": [["Parks 2020", "Co-Fe-B nanodots"], ["Naidu 2024", "Fe₃O₄"], ["Qiao 2022", "Pt₀.₁₄Sb₂Te₃"], ["Sourav 2016", "In₂Se₃"]]}];
+
+const COL=['red','blue','yel','ink'];
+const BADGES=[
+ {id:'first',s:'²H',n:'First fusion',d:'First correct answer'},
+ {id:'chain',s:'²³⁵U',n:'Chain reaction',d:'5-answer combo'},
+ {id:'crit',s:'²³⁹Pu',n:'Critical mass',d:'10-answer combo'},
+ {id:'light',s:'γ',n:'Speed of light',d:'Typed answer in under 4 s'},
+ {id:'magic',s:'²⁰⁸Pb',n:'Doubly magic',d:'A lesson with no mistakes'},
+ {id:'bare',s:'p',n:'Bare nucleus',d:'Make a unit Legendary'},
+ {id:'ignite',s:'⁴He',n:'Fusion ignition',d:'1500+ in Blitz'},
+ {id:'half',s:'¹⁴C',n:'Half-life',d:'3-day streak'}
+];
+const RANKS=[[0,'Neutrino'],[200,'Electron'],[600,'Proton'],[1400,'Deuteron'],[3000,'Alpha particle'],[6000,'Iron-56'],[12000,'Doubly magic']];
+const QP=[{id:'xp',n:60,t:'Earn 60 XP'},{id:'combo',n:5,t:'Hit a 5-answer combo'},{id:'sure',n:3,t:'Get 3 right while marked “I’m sure”'},{id:'prac',n:1,t:'Finish a practice session'},{id:'perfect',n:1,t:'Finish a lesson with no mistakes'},{id:'learn',n:4,t:'Collect 4 new concepts'},{id:'first',n:8,t:'Answer 8 questions on the first try'},{id:'exam',n:1,t:'Finish an exam drill'},{id:'arcade',n:2,t:'Play 2 arcade games'}];
+
+// ═══ ICONS + MASCOT ═══
+const IC={check:'<path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',cycle:'<path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/>',heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',path:'<circle cx="7" cy="5" r="3"/><circle cx="17" cy="12" r="3"/><circle cx="7" cy="19" r="3"/><path d="M9 7l6 3M15 14l-6 3" stroke="currentColor" stroke-width="2"/>',dumb:'<path d="M2 10h3V7h3v10H5v-3H2zM22 10h-3V7h-3v10h3v-3h3zM8 11h8v2H8z"/>',grid:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5" opacity=".4"/>',user:'<circle cx="12" cy="8" r="4.5"/><path d="M3 22a9 9 0 0118 0z"/>',target:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4"/>',x:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',doc:'<path d="M6 2.5h8.5L19 7v14.5H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.5 12.5h6M9.5 16.5h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',up:'<path d="M12 4l7 8h-4.5v8h-5v-8H5z"/>',book:'<path d="M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 016.5 19H20" fill="none" stroke="currentColor" stroke-width="2.2"/>',steps:'<path d="M3 20h5v-5h5v-5h5V5h3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>',link:'<circle cx="6" cy="7" r="3.2"/><circle cx="18" cy="17" r="3.2"/><path d="M8.3 9.3l7.4 5.4" stroke="currentColor" stroke-width="2.4"/>',list:'<path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="6" r="1.9"/><circle cx="4" cy="12" r="1.9"/><circle cx="4" cy="18" r="1.9"/>'};
+const I=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const dee=(st='')=>`<svg class="dee ${st}" viewBox="0 0 120 96" aria-hidden="true"><ellipse class="dsh" cx="60" cy="90" rx="38" ry="5"/><g class="dp"><circle cx="43" cy="52" r="30" fill="url(#gP)"/><ellipse cx="32" cy="37" rx="7" ry="4" fill="#fff" opacity=".35"/><g class="de"><ellipse class="dw" cx="37" cy="48" rx="7.5" ry="9"/><circle class="du" cx="38.5" cy="49" r="4.2"/></g><path class="da" d="M30 49q7-8 14 0"/></g><g class="dn"><circle cx="77" cy="52" r="30" fill="url(#gN)"/><ellipse cx="72" cy="37" rx="7" ry="4" fill="#fff" opacity=".35"/><g class="de"><ellipse class="dw" cx="83" cy="48" rx="7.5" ry="9"/><circle class="du" cx="81.5" cy="49" r="4.2"/></g><path class="da" d="M76 49q7-8 14 0"/></g><path class="dm d1" d="M52 64q8 7 16 0"/><path class="dm d2" d="M50 62q10 15 20 0z"/><path class="dm d3" d="M52 70q8-7 16 0"/></svg>`;
+
+// ═══ ANSWER CHECKING ═══
+const base=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/½/g,'1/2').replace(/[\s_'’.]+$/,'').replace(/[\s_'’]/g,'');
+const keys=s=>{const n=base(s),d=n.replace(/-/g,'');return [...new Set([n,d,d.length>3&&d.endsWith('s')?d.slice(0,-1):d])].filter(Boolean)};
+Q.forEach(q=>{q.K=new Set(q.a.flatMap(keys));q.O=new Set((q.o||[]).flatMap(keys));q.F=q.a.map(a=>{const k=keys(a);return [a,k[1]||k[0]]}).filter(([,t])=>/^[a-z]+$/.test(t)&&t.length>=5)});
+const ALL=new Set(Q.flatMap(q=>[...q.K])),NEG=/^(in|un|non|dis|im|ir|il|anti)/;
+function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+function check(q,v){
+ const ik=keys(v);
+ if(ik.some(k=>q.K.has(k)))return{ok:1};
+ if(q.n){const x=parseFloat(String(v).replace(',','.'));if(!isNaN(x)&&x>=q.n[0]&&x<=q.n[1])return{ok:1}}
+ if(ik.some(k=>q.O.has(k)))return{ok:0};
+ if(!q.n&&!ik.some(k=>ALL.has(k))){const w=ik[1]||ik[0];for(const [a,t] of q.F){if(NEG.test(w)!==NEG.test(t)&&(w.endsWith(t)||t.endsWith(w)))continue;if(lev(w,t)<=(t.length>=9?2:1))return{ok:1,close:a}}}
+ return{ok:0};
+}
+
+// ═══ SETUP + STATE ═══
+const $=id=>document.getElementById(id);
+const DAY=864e5,REGEN=20*60e3,MAXH=5,DUE=.7;
+const UN={},byU={};U.forEach((u,i)=>{UN[u.k]=u.n;u.i=i;u.c=COL[i%4];byU[u.k]=[]});
+Q.forEach(q=>byU[q.t].push(q));
+const QI={};Q.forEach(q=>QI[q.id]=q);
+const NODES=[];
+U.forEach(u=>{const it=byU[u.k],nl=Math.ceil(it.length/6),sz=Math.ceil(it.length/nl),nu=NUC[u.k]||[];for(let li=0;li<nl;li++)NODES.push({id:u.k+'L'+li,u:u.i,kind:'l',li,nl,items:it.slice(li*sz,(li+1)*sz),z:nu[li]||String(li+1)});NODES.push({id:u.k+'R',u:u.i,kind:'r',items:it,z:nu[nl]||'R'})});
+const LINK={};Q.forEach(q=>q.e.split(',').map(s=>s.trim()).forEach(c=>(LINK[c]=LINK[c]||[]).push(q)));
+const MARKS={S:3,P:6,E:10},KIND={S:'Short answer',P:'Paragraph',E:'Essay'};
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DEF=()=>({xp:0,items:{},mis:[],done:{},leg:{},days:{},goal:60,hearts:MAXH,ht:Date.now(),badges:[],qd:'',qp:{},qc:[],blitz:0,ans:0,cor:0,sound:true,sn:0,sc:0,exam:'',ek:'S',best:{},wk:{},thp:{}});
+let S=DEF();
+try{const v=JSON.parse(localStorage.getItem(CONF.key)||'null');if(v)S=Object.assign(DEF(),v);else{const o=JSON.parse(localStorage.getItem('nucleonRush.v1')||'null');if(o){S.xp=Math.round((o.xp||0)/10);S.badges=(o.badges||[]).filter(b=>BADGES.some(x=>x.id===b))}}}catch(e){}
+if(![30,60,120].includes(S.goal))S.goal=S.goal<=30?30:S.goal<=60?60:120;
+const save=()=>{try{localStorage.setItem(CONF.key,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const disp=q=>q.d||q.a[0];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DV=DER.filter(d=>UN[d.u]&&d.steps&&d.steps.length),MS=MAT.filter(m=>UN[m.u]&&m.p&&m.p.length>=3),uDV=k=>DV.filter(d=>d.u===k),uMS=k=>MS.filter(m=>m.u===k),uTH=k=>TH[k]||[];
+const title=q=>q.k?`${q.k}: ${disp(q)}`:cap(disp(q));
+const symCls=s=>{const n=[...s].length;return n<=2?'':n===3?'s3':n===4?'s4':'s5'};
+
+// ═══ MEMORY: half-lives that grow most when recalled late ═══
+const recallAt=(id,t)=>{const m=S.items[id];if(!m||!m.c)return 0;return Math.pow(2,-Math.max(0,t-m.t)/(m.h*DAY))};
+const recall=id=>recallAt(id,Date.now());
+const collected=id=>!!(S.items[id]&&S.items[id].c);
+function learn(q,ok,grade,surprise){
+ const m=S.items[q.id]||(S.items[q.id]={h:.3,t:0,n:0,c:0,w:0});
+ const p=recall(q.id),isNew=!m.c;
+ m.n++;S.ans++;
+ if(ok){
+  if(isNew)m.h=grade==='mc'?.3:grade==='good'?1:.5;
+  else m.h=Math.min(365,m.h*(grade==='good'?1.2+2.6*(1-p):grade==='ok'?1.05+1.2*(1-p):1+.4*(1-p)));
+  m.c++;S.cor++;S.mis=S.mis.filter(i=>i!==q.id);
+ }else{m.h=surprise?.05:Math.max(.1,m.h*.35);m.w++;if(!S.mis.includes(q.id))S.mis.push(q.id)}
+ m.t=Date.now();m.l=ok?1:0;
+ return ok&&isNew;
+}
+const avgRecall=l=>l.length?l.reduce((s,q)=>s+recall(q.id),0)/l.length:0;
+const uStrength=u=>Math.round(100*avgRecall(byU[u.k]));
+const band=r=>r>=.75?'st':r>=.4?'md':'lo';
+const dueList=()=>Q.filter(q=>collected(q.id)&&recall(q.id)<DUE);
+const fmtH=h=>h<1?Math.max(1,Math.round(h*24))+' h':h.toFixed(h<10?1:0)+' days';
+const codeRd=c=>avgRecall(LINK[c]||[]);
+function readiness(){let w=0,t=0;for(const k of ['S','P','E'])BANK[k].forEach((_,i)=>{const c=k+(i+1);if(!LINK[c])return;w+=MARKS[k];t+=MARKS[k]*codeRd(c)});return w?t/w:0}
+
+// ═══ HEARTS · STREAK · XP · QUESTS · BADGES ═══
+function regen(){if(S.hearts>=MAXH){S.ht=Date.now();return}const g=Math.floor((Date.now()-S.ht)/REGEN);if(g>0){S.hearts=Math.min(MAXH,S.hearts+g);S.ht+=g*REGEN;if(S.hearts>=MAXH)S.ht=Date.now();save()}}
+const nextHeart=()=>{const s=Math.max(0,REGEN-(Date.now()-S.ht))/1000|0;return `${s/60|0}:${String(s%60).padStart(2,'0')}`};
+function loseHeart(){if(S.hearts>=MAXH)S.ht=Date.now();S.hearts=Math.max(0,S.hearts-1)}
+function streak(){let d=new Date(),n=0;if(!S.days[today(d)])d.setDate(d.getDate()-1);while(S.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const rankOf=xp=>{let i=0;RANKS.forEach((r,j)=>{if(xp>=r[0])i=j});return i};
+function quests(){
+ const t=today();if(S.qd!==t){S.qd=t;S.qp={};S.qc=[]}
+ let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;
+ const pool=QP.slice(),out=[];while(out.length<3){h=(h*1103515245+12345)>>>0;out.push(pool.splice(h%pool.length,1)[0])}
+ return out;
+}
+function bump(id,v,isMax){
+ const q=quests().find(x=>x.id===id);if(!q)return;
+ S.qp[id]=isMax?Math.max(S.qp[id]||0,v):(S.qp[id]||0)+v;
+ if(S.qp[id]>=q.n&&!S.qc.includes(id)){S.qc.push(id);S.xp+=10;S.days[today()]=(S.days[today()]||0)+10;if(X)X.xp+=10;note('+10','Quest complete: '+q.t)}
+}
+function addXP(n){
+ const t=today(),before=S.days[t]||0,r0=rankOf(S.xp);
+ S.xp+=n;S.days[t]=before+n;if(X)X.xp+=n;
+ if(before<S.goal&&S.days[t]>=S.goal)note(I('target'),'Daily goal reached');
+ const r1=rankOf(S.xp);if(r1>r0)note(I('up'),'Promoted to '+RANKS[r1][1]);
+ bump('xp',n);if(streak()>=3)award('half');
+}
+function award(id){if(S.badges.includes(id))return;S.badges.push(id);const b=BADGES.find(x=>x.id===id);note(b.s,'Badge: '+b.n)}
+function note(s,m){if(X&&!X.shown){X.unl.push([s,m]);return}toast(s,m)}
+let tt,tq=[];
+function toast(s,m){tq.push([s,m]);if(tq.length===1)showToast()}
+function showToast(){const[s,m]=tq[0];$('tsym').innerHTML=s;$('tmsg').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{$('toast').classList.remove('on');setTimeout(()=>{tq.shift();if(tq.length)showToast()},320)},2200)}
+
+// ═══ SOUND ═══
+let ac;
+function tone(f,d,type,w=0){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.11,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sGood=()=>{tone(660,.12,'triangle');tone(990,.18,'triangle',.09)};
+const sBad=()=>{tone(150,.25,'sawtooth');try{navigator.vibrate&&navigator.vibrate(110)}catch(e){}};
+const sWin=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',i*.1))};
+
+// ═══ SHEET ═══
+function openSheet(html){$('sheet').innerHTML=html;$('scrim').classList.remove('hide');const b=$('sheet').querySelector('button,input');if(b)b.focus({preventScroll:true})}
+function closeSheet(){$('scrim').classList.add('hide')}
+$('scrim').onclick=e=>{if(e.target.id==='scrim')closeSheet()};
+$('sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet();const w=e.target.closest('[data-wd]');if(w){const d=DV.find(x=>x.id===w.dataset.wd),th=thU;closeSheet();closeTheory();return start(w.dataset.wk,{d,th})}const g=e.target.closest('[data-go]');if(g){closeSheet();location.hash=g.dataset.go}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scrim').classList.contains('hide'))closeSheet()});
+const REF={S:'Short',P:'Paragraph',E:'Essay'};
+function defCard(q){
+ const m=S.items[q.id];
+ return `<div class="def"><div class="dh"><span class="sym ${symCls(q.s)}">${q.s}</span><div><span class="small">${UN[q.t]}</span><b>${title(q)}</b></div></div><p>${q.x}</p><div class="refs">Question bank ${q.e.split(',').map(s=>s.trim()).map(s=>`<span>${REF[s[0]]} ${s.slice(1)}</span>`).join('')}</div>${m&&m.c?`<div class="mem">Memory half-life ${fmtH(m.h)}, ${m.l===0?'flagged for review':'recall now '+Math.round(recall(q.id)*100)+'%'}</div>`:''}</div>`;
+}
+const tileHTML=q=>{if(!collected(q.id))return `<button class="tile un" data-q="${q.id}" aria-label="Not collected yet"><b>?</b><span>${UN[q.t]}</span></button>`;const m=S.items[q.id];return `<button class="tile ${band(recall(q.id))} ${m.h>=7?'ms':''}" data-q="${q.id}"><b class="${symCls(q.s)}">${q.s}</b><span>${q.k||cap(disp(q))}</span></button>`};
+function openDef(id){const q=QI[id];if(!collected(id))return openSheet(`<h3>Not collected yet</h3><p class="small" style="margin-top:6px">Answer it correctly in ${UN[q.t]} to add it to your chart.</p><div class="row"><button class="ghost" data-close>OK</button></div>`);openSheet(defCard(q)+`<div class="row"><button class="ghost" data-close>Close</button></div>`)}
+
+// ═══ THEORY: a unit's readings, then worked practice ═══
+let thU=null;
+function wkCard(kind,d){const sc=S.wk[(kind==='der'?'dv':'or')+d.id];return `<button class="pc" data-wk="${kind}" data-wd="${d.id}"><span class="ic" style="background:${kind==='der'?'var(--blue)':'var(--ora)'}">${I(kind==='der'?'steps':'list','')}</span><span><b>${esc(d.t)}</b><span class="small">${d.steps.length} steps, ${kind==='der'?'pick each next line':'tap the lines in order'}</span></span><span class="n" style="font-size:15px">${sc===undefined?'New':Math.round(sc*100)+'%'}</span></button>`}
+function pickDeriv(kind,k){
+ const L=(k?uDV(k):DV).filter(d=>kind==='der'||d.steps.length>=4);
+ openSheet(`<h3>${kind==='der'?'Step-by-step derivation':'Put the steps in order'}</h3><p class="small" style="margin-top:6px">${kind==='der'?'Try it on paper first, then pick each next line. Wrong picks cost nothing.':'Tap the lines of a derivation in the order they come.'} The score is your best first-try rate.</p>${U.filter(u=>L.some(d=>d.u===u.k)).map(u=>`<p style="font-weight:700;margin-top:16px">${u.n}</p>${L.filter(d=>d.u===u.k).map(d=>wkCard(kind,d)).join('')}`).join('')}<div class="row"><button class="ghost" data-close>Close</button></div>`);
+}
+function openTheory(ui){
+ const u=U[ui],R=uTH(u.k),dv=uDV(u.k),ms=uMS(u.k),ci=curIdx(),n=ci>=0&&NODES[ci].u===ui?NODES[ci]:null;thU=ui;
+ $('thU').textContent=`Unit ${ui+1}`;$('thH').textContent=u.n;
+ let h=R.length>1?`<div class="thc">${R.map((r,i)=>`<button data-rd="${i}">${esc(r.t)}</button>`).join('')}</div>`:'';
+ h+=R.map((r,i)=>`<div class="rd" id="rd${i}"><p><span>${esc(r.t)}</span><span>${esc(r.sub||'')}</span></p><div class="paper${r.img&&r.img.length?'':' h'}">${(r.img||[]).map(m=>`<img src="${esc(m.src)}" ${m.w?`width="${m.w}" height="${m.h}"`:''} loading="lazy" alt="${esc(r.t)}">`).join('')}${r.html?`<div class="tx">${r.html}</div>`:''}</div></div>`).join('');
+ if(n||dv.length||ms.length){
+  h+=`<h2 class="sec wkb">Practise this unit</h2><p class="small">${R.length?'Read as much as you need, then test yourself.':'Worked practice for this unit.'}</p>`;
+  if(n)h+=`<button class="pc" data-wl="${ci}"><span class="ic" style="background:var(--red)">${I('path','')}</span><span><b>${n.kind==='r'?'Unit review':'Lesson '+(n.li+1)}: ${n.z}</b><span class="small">Your next step on the path.</span></span><span class="n" style="font-size:15px">Go</span></button>`;
+  h+=dv.map(d=>wkCard('der',d)).join('');
+  const od=dv.filter(d=>d.steps.length>=4).length;
+  if(od)h+=`<button class="pc" data-wo="${u.k}"><span class="ic" style="background:var(--ora)">${I('list','')}</span><span><b>Put the steps in order</b><span class="small">Rebuild ${od>1?'a derivation':'the derivation'} from shuffled lines.</span></span><span class="n" style="font-size:15px">${od}</span></button>`;
+  if(ms.length)h+=`<button class="pc" data-wm="${u.k}"><span class="ic" style="background:var(--stb);color:var(--yel)">${I('link','')}</span><span><b>Match the following</b><span class="small">Pair each item with its partner.</span></span><span class="n" style="font-size:15px">${ms.length} set${ms.length>1?'s':''}</span></button>`;
+ }
+ $('thIn').innerHTML=h;
+ $('theory').classList.remove('hide');document.body.style.overflow='hidden';
+ $('theory').scrollTop=S.thp[u.k]||0;
+ const tx=[...$('thIn').querySelectorAll('.rd .tx')].map((el,i)=>({el,key:u.k+'.'+i}));
+ tx.forEach(o=>{if(TXC[o.key])o.el.innerHTML=TXC[o.key]});
+ const todo=tx.filter(o=>!TXC[o.key]&&/\\[(\[]/.test(o.el.innerHTML));
+ if(todo.length)mathJax().then(()=>MathJax.typesetPromise(todo.map(o=>o.el))).then(()=>{todo.forEach(o=>TXC[o.key]=o.el.innerHTML);if(thU===ui)$('theory').scrollTop=S.thp[u.k]||0}).catch(()=>{});
+}
+// MathJax 4 is loaded the first time theory with math is opened; typeset readings are kept for the session.
+const TXC={};let MJP=null;
+function mathJax(){
+ if(MJP)return MJP;
+ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},output:{displayOverflow:'linebreak',linebreaks:{inline:true}},startup:{typeset:false}};
+ return MJP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js';s.async=true;s.onload=()=>MathJax.startup.promise.then(ok,no);s.onerror=()=>{MJP=null;no()};document.head.appendChild(s)});
+}
+function closeTheory(){if(thU===null)return;S.thp[U[thU].k]=Math.round($('theory').scrollTop);save();$('theory').classList.add('hide');thU=null;if(!X)document.body.style.overflow=''}
+$('thX').onclick=closeTheory;
+$('thIn').onclick=e=>{
+ const r=e.target.closest('[data-rd]');if(r){$('rd'+r.dataset.rd).scrollIntoView({behavior:'smooth'});return}
+ const ui=thU;
+ const l=e.target.closest('[data-wl]');if(l){const n=NODES[+l.dataset.wl];closeTheory();return start(n.kind==='r'?'review':'lesson',{node:n,u:U[n.u],th:ui})}
+ const w=e.target.closest('[data-wd]');if(w){const d=DV.find(x=>x.id===w.dataset.wd);closeTheory();return start(w.dataset.wk,{d,th:ui})}
+ const o=e.target.closest('[data-wo]');if(o)return pickDeriv('ord',o.dataset.wo);
+ const m=e.target.closest('[data-wm]');if(m){closeTheory();return start('mat',{sets:shuffle(uMS(m.dataset.wm).slice()).slice(0,3),th:ui})}
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&thU!==null&&$('scrim').classList.contains('hide'))closeTheory()});
+
+// ═══ TABS ═══
+const TABS=[['path','Learn','path'],['practice','Practice','dumb'],['exam','Exam','doc'],['chart','Chart','grid'],['me','Profile','user']];
+let tab='path';
+$('tabs').innerHTML=TABS.map(([k,n,ic])=>`<button data-tab="${k}">${I(ic,'')}${n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)location.hash=b.dataset.tab};
+function route(){closeSheet();const h=location.hash.slice(1);tab=TABS.some(t=>t[0]===h)?h:'path';TABS.forEach(([k])=>$('t-'+k).classList.toggle('hide',k!==tab));document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+// ═══ RENDER: top bar ═══
+function renderTop(){
+ regen();const xt=S.days[today()]||0;
+ $('tStreak').innerHTML=I('flame')+streak();$('tStreak').classList.toggle('off',!S.days[today()]);
+ $('tHearts').innerHTML=I('heart')+S.hearts;
+ $('tGoal').innerHTML=I('bolt')+`${xt}/${S.goal}`;
+}
+$('tStreak').onclick=$('tGoal').onclick=()=>location.hash='me';
+$('tHearts').onclick=()=>openSheet(`<h3>${S.hearts} of ${MAXH} hearts</h3><p class="small" style="margin-top:6px">In lessons and unit reviews, a final mistake on a concept you’ve already learned costs one heart. New concepts never do. ${S.hearts<MAXH?'Your next heart arrives in '+nextHeart()+'. ':''}Finishing any practice session refills one.</p><div class="row"><button class="ghost" data-close>Close</button><button class="btn" data-go="practice">Practice</button></div>`);
+
+// ═══ RENDER: learn ═══
+const curIdx=()=>NODES.findIndex(n=>!S.done[n.id]);
+function examLine(){
+ if(!S.exam)return `<span>Add your exam date to get a daily target.</span><button id="exSet">Set date</button>`;
+ const d=Math.ceil((new Date(S.exam+'T00:00')-new Date(today()+'T00:00'))/DAY),left=Q.length-Q.filter(q=>collected(q.id)).length;
+ if(d<0)return `<span>Your exam date has passed.</span><button id="exSet">Change</button>`;
+ if(d===0)return `<span>Exam day. Run a final exam drill on your weakest questions.</span><button data-go="exam">Exam map</button>`;
+ return `<span>${d} day${d>1?'s':''} to your exam. ${left?`${left} concepts to collect, about ${Math.ceil(left/d)} a day.`:'Every concept collected. Keep them fresh.'}</span><button id="exSet">Change</button>`;
+}
+function renderPath(){
+ const ci=curIdx(),due=dueList().length,xt=S.days[today()]||0,started=Object.keys(S.items).length;
+ let say,st='';
+ if(ci===-1){say='Every nucleus on your path is stable. Daily review keeps it that way.';st='happy'}
+ else if(!started)say=CONF.intro.replace('{n}',Q.length);
+ else if(due>=3)say=`${due} concepts are decaying. A short review restores them before they fade.`;
+ else if(xt>=S.goal){say='Daily goal done and your streak is safe. Extra practice still counts.';st='happy'}
+ else say=`${S.goal-xt} XP to today’s goal. One lesson usually covers it.`;
+ const n=ci>=0?NODES[ci]:null;
+ let html=`<div class="hero">${dee(st)}<p class="say">${say}</p><div class="acts">${n?`<button class="btn red" id="goNext">${started?'Continue':'Start learning'}</button>`:`<button class="btn red" data-p="daily">Daily review</button>`}${due&&n?`<button class="ghost" data-p="daily">Review ${due} due</button>`:n?'':`<button class="ghost" data-go2="exam">Exam map</button>`}</div><div class="ex">${examLine()}</div></div>`;
+ U.forEach(u=>{
+  const ns=NODES.map((nd,i)=>[nd,i]).filter(([nd])=>nd.u===u.i),first=ns[0][1],locked=ci!==-1&&first>ci,leg=S.leg[u.k],str=uStrength(u);
+  html+=`<div class="unit"><div class="uh c-${leg?'yel':u.c}" ${unitHas(u)?`data-unit="${u.i}"`:''}><svg class="gl" viewBox="0 0 60 60" aria-hidden="true">${GLYPH[u.k]||GLYPH._}</svg><div class="ht"><small>Unit ${u.i+1}${leg?', Legendary':''}</small><h2>${u.n}</h2></div><p>${u.g}</p><div class="mm">Memory ${str}%<i><b style="width:${str}%"></b></i></div><div class="ub">${unitHas(u)?`<button data-unit="${u.i}">${I('book','')}${unitLab(u)}</button>`:''}${locked?`<button data-jump="${u.i}">Jump here</button>`:''}</div></div><div class="nodes" style="--uc:var(--${u.c})">`;
+  ns.forEach(([nd,i],j)=>{
+   const off=[0,62,92,62,0,-62,-92,-62][j%8],done=S.done[nd.id],cur=i===ci;
+   let cls='',lab=nd.kind==='r'?'Review':'Lesson '+(nd.li+1);
+   if(nd.kind==='r'&&leg)cls='gold';else if(done)cls=band(avgRecall(nd.items));else if(cur)cls='cur';
+   const vars=cur?`--nc:var(--${u.c==='ink'?'ink':u.c});--nd:var(--${u.c==='ink'?'inkd':u.c+'d'});--nt:${u.c==='yel'?'#14161b':u.c==='ink'?'var(--bg)':'#fff'};`:'';
+   html+=`<button class="node ${cls}" style="--x:${off}px;${vars}" data-node="${i}" ${done?'data-done="1"':''} aria-label="${lab}, ${u.n}, ${nd.z}${done?', done':cur?', current':', locked'}"><b>${nd.z}</b><small>${lab}</small>${!done&&!cur?`<svg class="lk" viewBox="0 0 24 24" aria-hidden="true">${IC.lock}</svg>`:''}</button>`;
+  });
+  html+='</div></div>';
+ });
+ $('t-path').innerHTML=html;requestAnimationFrame(drawPaths);
+}
+const unitHas=u=>uTH(u.k).length||uDV(u.k).length||uMS(u.k).length;
+function unitLab(u){const n=uTH(u.k).length,d=uDV(u.k).length;return n?`Theory · ${n} reading${n>1?'s':''}`:d?`Derivations · ${d}`:'Match the following'}
+const unitsHaveTheory=()=>U.some(u=>unitHas(u));
+const PROG={};let rz;
+function drawPaths(){
+ if(tab!=='path')return;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,f=n=>n.toFixed(1);
+ document.querySelectorAll('#t-path .nodes').forEach((box,ui)=>{
+  box.querySelector('svg.trk')?.remove();
+  const ns=[...box.querySelectorAll('.node')],bb=box.getBoundingClientRect();if(ns.length<2||!bb.width)return;
+  const pts=ns.map(n=>{const r=n.getBoundingClientRect();return [r.left+r.width/2-bb.left,r.top+r.height/2-bb.top]});
+  const seg=k=>{let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;for(let i=1;i<=k;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y1-y0)/2;d+=` C${f(x0)} ${f(y0+m)} ${f(x1)} ${f(y1-m)} ${f(x1)} ${f(y1)}`}return d};
+  let k=-1;ns.forEach((n,i)=>{if(n.dataset.done||n.classList.contains('cur'))k=i});
+  const prog=k>0?seg(k):'';
+  box.insertAdjacentHTML('afterbegin',`<svg class="trk" width="${f(bb.width)}" height="${f(bb.height)}" aria-hidden="true"><path class="t0" d="${seg(ns.length-1)}"/>${prog?`<path class="t1" d="${prog}"/><circle class="sp" r="5.5"><animateMotion dur="${f(1.4+k*.6)}s" repeatCount="indefinite" path="${prog}"/></circle>`:''}</svg>`);
+  const p1=box.querySelector('.t1');if(!p1)return;
+  const L=p1.getTotalLength(),prev=PROG[ui]||0;PROG[ui]=L;
+  if(rm){box.querySelector('svg.trk').pauseAnimations();return}
+  if(L>prev+1){p1.style.strokeDasharray=L;p1.animate([{strokeDashoffset:L-prev},{strokeDashoffset:0}],{duration:prev?900:1200,easing:'cubic-bezier(.3,.7,.3,1)',fill:'both'})}
+ });
+}
+addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawPaths,150)});
+if(document.fonts)document.fonts.ready.then(()=>drawPaths());
+function examSheet(){openSheet(`<h3>When is your exam?</h3><p class="small" style="margin-top:6px">${CONF.title} turns the days left into a daily target for new concepts.</p><input type="date" id="exIn" value="${S.exam}" min="${today()}" style="width:100%;margin-top:14px" aria-label="Exam date"><div class="row"><button class="ghost" id="exClr">Clear</button><button class="btn" id="exSave">Save</button></div>`);$('exSave').onclick=()=>{S.exam=$('exIn').value||'';save();closeSheet();render()};$('exClr').onclick=()=>{S.exam='';save();closeSheet();render()}}
+$('t-path').onclick=e=>{
+ if(e.target.closest('#exSet'))return examSheet();
+ const g2=e.target.closest('[data-go2],[data-go]');if(g2){location.hash=g2.dataset.go2||g2.dataset.go;return}
+ if(e.target.closest('#goNext')){const i=curIdx(),n=NODES[i];return start(n.kind==='r'?'review':'lesson',{node:n,u:U[n.u]})}
+ const p=e.target.closest('[data-p]');if(p)return practice(p.dataset.p);
+ const j=e.target.closest('[data-jump]');
+ if(j){const u=U[+j.dataset.jump];openSheet(`<h3>Jump to ${u.n}?</h3><p class="small" style="margin-top:6px">Pass a test of 8 typed questions from the units you’d skip. Three mistakes ends it, and there are no hints.</p><div class="row"><button class="ghost" data-close>Not now</button><button class="btn red" id="goJump">Start test</button></div>`);$('goJump').onclick=()=>{closeSheet();start('jump',{u})};return}
+ const uh=e.target.closest('[data-unit]');if(uh)return openTheory(+uh.dataset.unit);
+ const b=e.target.closest('[data-node]');if(!b)return;
+ const i=+b.dataset.node,n=NODES[i],u=U[n.u],done=S.done[n.id],open=done||i===curIdx();
+ if(!open)return openSheet(`<h3>${n.z} is locked</h3><p class="small" style="margin-top:6px">Finish the lessons before it, or use “Jump here” on the unit banner.</p><div class="row"><button class="ghost" data-close>OK</button></div>`);
+ if(n.kind==='l'){
+  const nw=n.items.filter(q=>!S.items[q.id]).length,mem=Math.round(100*avgRecall(n.items));
+  openSheet(`<span class="small">${u.n}, lesson ${n.li+1} of ${n.nl}</span><h3 style="margin-top:4px">${done?'Practise '+n.z:'Lesson '+(n.li+1)+': '+n.z}</h3><p style="margin-top:10px"><b>Goal:</b> ${u.g}</p><p class="small" style="margin-top:8px">${n.items.length} concepts${nw?`, ${nw} new: you’ll see options first, then type them`:`, memory ${mem}%`}. Every concept you solve opens its full definition.</p><div class="row"><button class="ghost" data-close>Later</button>${unitHas(u)?`<button class="ghost" id="goT">${uTH(u.k).length?'Theory':'Unit page'}</button>`:''}<button class="btn red" id="goL">${done?'Practise':'Start'}</button></div>`);
+  $('goL').onclick=()=>{closeSheet();start('lesson',{node:n,u})};if($('goT'))$('goT').onclick=()=>{closeSheet();openTheory(u.i)};
+ }else{
+  openSheet(`<span class="small">${u.n}</span><h3 style="margin-top:4px">Unit review: ${n.z}</h3><p class="small" style="margin-top:6px">${NFACT[u.k]||''} Ten typed questions mix this unit with earlier ones, so you have to pick the right idea, not just the latest one.</p>${done?`<div class="def" style="border-color:var(--yel)"><b>${S.leg[u.k]?'Legendary unlocked':'Go Legendary'}</b><p class="small" style="margin-top:4px">Every concept in the unit, typed, no hints, 20 seconds each, double XP, 3 mistakes allowed. Win to turn the unit gold.</p></div>`:''}<div class="row"><button class="${done?'ghost':'btn red'}" id="goR">${done?'Review again':'Start review'}</button>${done?'<button class="btn yel" id="goLeg">Legendary</button>':''}</div>`);
+  $('goR').onclick=()=>{closeSheet();start('review',{node:n,u})};
+  if(done)$('goLeg').onclick=()=>{closeSheet();start('legend',{u})};
+ }
+};
+
+// ═══ RENDER: practice ═══
+function weakUnit(){const st=U.filter(u=>byU[u.k].some(q=>collected(q.id)));if(!st.length){const i=curIdx();return U[i===-1?6:NODES[i].u]}return st.slice().sort((a,b)=>uStrength(a)-uStrength(b))[0]}
+const ARC=[
+ ['blitz','Blitz','Type as many answers as you can in 90 seconds.','bolt','var(--yel)','#14161b',()=>S.blitz?'Best '+S.blitz:'90s'],
+ ['tf','Fact or fiction','Is the answer shown right? Judge as many as you can in 60 seconds.','check','var(--blue)','#fff',()=>S.best.tf?'Best '+S.best.tf:'60s'],
+ ['pair','Pair up','Match questions to their answers, three rounds against the clock.','grid','var(--red)','#fff',()=>S.best.pair?'Best '+S.best.pair+'s':'3 rounds'],
+ ['sc','Scramble','Rebuild each answer from its shuffled letters.','cycle','var(--ora)','#fff',()=>'8 words'],
+ ['sd','Sudden death','Typed answers until your first mistake.','heart','var(--stb)','var(--yel)',()=>S.best.sd?'Best '+S.best.sd:'1 life'],
+ ['boss','Boss battle',`Knock out ${CONF.boss}’s HP with right answers before it takes your 3 lives.`,'crown','var(--red)','#fff',()=>S.best.boss?S.best.boss+' won':'3 lives']
+];
+function renderPractice(){
+ const seen=Q.filter(q=>collected(q.id)).length,due=dueList().length,w=weakUnit(),qs=quests();
+ $('t-practice').innerHTML=`<h2 class="sec">Practice</h2><p class="small">Practice never costs hearts, and finishing a session refills one.</p>
+ <button class="pc" data-p="daily"><span class="ic" style="background:var(--blue)">${I('cycle','')}</span><span><b>Daily review</b><span class="small">Concepts whose recall has dropped below 70%, mixed across units.</span></span><span class="n">${seen?due:'–'}</span></button>
+ <button class="pc" data-p="mistakes"><span class="ic" style="background:var(--red)">${I('x','')}</span><span><b>Mistakes</b><span class="small">Every question you missed, until you get it right.</span></span><span class="n">${S.mis.length}</span></button>
+ <button class="pc" data-p="drill"><span class="ic" style="background:var(--ink);color:var(--bg)">${I('target','')}</span><span><b>Drill: ${w.n}</b><span class="small">Your weakest unit right now, at ${uStrength(w)}% memory.</span></span><span class="n">${uStrength(w)}%</span></button>
+ <button class="pc" data-go2="exam"><span class="ic" style="background:var(--ora)">${I('doc','')}</span><span><b>Exam drill</b><span class="small">Pick a question-bank question and drill the concepts it needs.</span></span><span class="n">${Math.round(readiness()*100)}%</span></button>
+ ${DV.length||MS.length?`<h2 class="sec">Worked practice</h2><p class="small">Derivations and matching sets from your readings. Tap a unit banner on Learn to read its theory first.</p>
+ ${DV.length?`<button class="pc" data-w="der"><span class="ic" style="background:var(--blue)">${I('steps','')}</span><span><b>Step-by-step derivation</b><span class="small">Try it on paper, then build it here one line at a time.</span></span><span class="n" style="font-size:15px">${DV.filter(d=>S.wk['dv'+d.id]!==undefined).length}/${DV.length}</span></button>`:''}
+ ${DV.some(d=>d.steps.length>=4)?`<button class="pc" data-w="ord"><span class="ic" style="background:var(--ora)">${I('list','')}</span><span><b>Put in order</b><span class="small">Rebuild a derivation from its shuffled lines.</span></span><span class="n" style="font-size:15px">${DV.filter(d=>d.steps.length>=4).length}</span></button>`:''}
+ ${MS.length?`<button class="pc" data-w="mat"><span class="ic" style="background:var(--stb);color:var(--yel)">${I('link','')}</span><span><b>Match the following</b><span class="small">Three sets of pairs from the units you’ve reached.</span></span><span class="n" style="font-size:15px">${MS.length} sets</span></button>`:''}`:''}
+ <h2 class="sec">Arcade</h2><p class="small">Quick games on the concepts you’ve met. They never cost hearts.</p>
+ ${ARC.map(([k,n,d,ic,bg,fg,best])=>`<button class="pc" data-p="${k}"><span class="ic" style="background:${bg};color:${fg}">${I(ic,'')}</span><span><b>${n}</b><span class="small">${d}</span></span><span class="n" style="font-size:15px">${best()}</span></button>`).join('')}
+ <h2 class="sec">Daily quests</h2><p class="small">New quests every day, each worth 10 XP.</p>
+ ${qs.map(q=>{const v=Math.min(q.n,S.qp[q.id]||0),d=S.qc.includes(q.id);return `<div class="qst"><div><span>${q.t}</span><span class="small">${d?'Done':v+' / '+q.n}</span></div><div class="bar"><i style="width:${100*v/q.n}%"></i></div></div>`}).join('')}`;
+}
+function practice(p){
+ if(p==='daily'&&!Q.some(q=>collected(q.id)))return openSheet(`<h3>Nothing to review yet</h3><p class="small" style="margin-top:6px">Finish your first lesson to start collecting concepts.</p><div class="row"><button class="btn" data-go="path">Go to Learn</button></div>`);
+ if(p==='mistakes'&&!S.mis.length)return openSheet(`<h3>No mistakes saved</h3><p class="small" style="margin-top:6px">Questions you miss land here so you can retry them.</p><div class="row"><button class="ghost" data-close>OK</button></div>`);
+ start(p,{u:weakUnit()});
+}
+function matSets(){const lim=curIdx()===-1?U.length-1:NODES[curIdx()].u;let p=MS.filter(m=>U.find(u=>u.k===m.u).i<=lim);if(p.length<3)p=MS;return shuffle(p.slice()).slice(0,3)}
+$('t-practice').onclick=e=>{const g=e.target.closest('[data-go2]');if(g){location.hash=g.dataset.go2;return}const w=e.target.closest('[data-w]');if(w)return w.dataset.w==='mat'?start('mat',{sets:matSets()}):pickDeriv(w.dataset.w,null);const b=e.target.closest('[data-p]');if(b)practice(b.dataset.p)};
+
+// ═══ RENDER: exam map ═══
+function renderExam(){
+ const k=S.ek||'S',r=Math.round(readiness()*100);
+ $('t-exam').innerHTML=`<h2 class="sec">Exam map</h2><p class="small">Every question in your question bank, scored by how well you recall the concepts it needs.</p>
+ <div class="ready"><b>${r}%</b><span><b style="font-size:16px;font-stretch:100%;display:block">Exam readiness</b><span class="small">Weighted by marks: essays count most. It rises as you learn concepts and falls as memories decay.</span></span></div>
+ <div class="seg" role="tablist">${['S','P','E'].map(x=>`<button role="tab" data-k="${x}" aria-selected="${x===k}">${REF[x]} ${BANK[x].length}</button>`).join('')}</div>
+ <p class="small" style="margin:8px 0 2px">${KIND[k]} questions, ${MARKS[k]} marks each.</p>
+ ${BANK[k].map((t,i)=>{const c=k+(i+1),p=Math.round(codeRd(c)*100);return `<button class="eq" data-c="${c}"><span class="cd">${c}</span><span class="tx">${t}</span><span class="pc2">${p}%</span><i class="m"><b style="width:${p}%"></b></i></button>`}).join('')}`;
+}
+$('t-exam').onclick=e=>{
+ const s=e.target.closest('[data-k]');if(s){S.ek=s.dataset.k;save();renderExam();return}
+ const b=e.target.closest('[data-c]');if(!b)return;
+ const c=b.dataset.c,L=LINK[c]||[],k=c[0],i=+c.slice(1)-1;
+ openSheet(`<span class="small">${KIND[k]} ${i+1}, ${MARKS[k]} marks</span><h3 style="margin-top:4px;font-size:21px;font-stretch:100%;line-height:1.25">${BANK[k][i]}</h3><p class="small" style="margin-top:8px">Readiness ${Math.round(codeRd(c)*100)}% across ${L.length} linked concept${L.length>1?'s':''}.</p><div class="grid" id="exG">${L.map(tileHTML).join('')}</div><div class="row"><button class="ghost" id="exOut">Answer outline</button><button class="btn red" id="exDrill">Drill these</button></div><div id="exBox"></div>`);
+ $('exDrill').onclick=()=>{closeSheet();start('exam',{code:c})};
+ $('exOut').onclick=()=>{$('exBox').innerHTML=`<p style="font-weight:700;margin-top:16px">Points to cover</p><ol class="ol">${L.map(q=>collected(q.id)?`<li><b>${title(q)}</b><br>${q.x}</li>`:`<li class="lock"><b>Locked point</b><br>Answer this concept in a drill to unlock it here.</li>`).join('')}</ol>`;$('exOut').remove()};
+ $('exG').onclick=ev=>{const t=ev.target.closest('[data-q]');if(!t)return;const q=QI[t.dataset.q];$('exBox').innerHTML=collected(q.id)?defCard(q):`<p class="small" style="margin-top:14px">Not collected yet. Drill these concepts to unlock it.</p>`;if($('exOut')===null)return};
+};
+
+// ═══ RENDER: chart ═══
+function renderChart(){
+ const got=Q.filter(q=>collected(q.id)).length,ms=Q.filter(q=>collected(q.id)&&S.items[q.id].h>=7).length;
+ $('t-chart').innerHTML=`<h2 class="sec">Chart of concepts</h2><p class="small">${got} of ${Q.length} collected, ${ms} mastered. Each tile is a concept with its own memory half-life. Tap one to read its definition.</p>
+ <div class="lg"><span style="--k:var(--stb)">Stable, 75%+ recall</span><span style="--k:var(--blue)">Decaying</span><span style="--k:var(--red)">Fading, under 40%</span><span style="--k:var(--yel)">Corner: mastered</span></div>
+ ${U.map(u=>`<h3 style="font-size:17px;margin-top:22px">${u.n} <span class="small" style="font-weight:600">${byU[u.k].filter(q=>collected(q.id)).length}/${byU[u.k].length}</span></h3><div class="grid">${byU[u.k].map(tileHTML).join('')}</div>`).join('')}`;
+}
+$('t-chart').onclick=e=>{const b=e.target.closest('[data-q]');if(b)openDef(b.dataset.q)};
+
+// ═══ RENDER: profile ═══
+function renderMe(){
+ const ri=rankOf(S.xp),nx=RANKS[ri+1],st=streak();
+ const days14=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=today(d);return `<i class="${S.days[k]?'on':''} ${i===13?'td':''}" title="${k}"></i>`}).join('');
+ const got=Q.filter(q=>collected(q.id)),mast=got.filter(q=>S.items[q.id].h>=7).length;
+ const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{k:today(d),l:d.toLocaleDateString(undefined,{weekday:'short'}),v:S.days[today(d)]||0}});
+ const mx=Math.max(S.goal,...wk.map(w=>w.v))*1.12;
+ const tomorrow=got.filter(q=>recall(q.id)>=DUE&&recallAt(q.id,Date.now()+DAY)<DUE).length;
+ $('t-me').innerHTML=`<div class="rk"><h2>${RANKS[ri][1]}</h2><span class="small">${S.xp.toLocaleString()} XP total</span></div>
+ <div class="bar"><i style="width:${nx?Math.round(100*(S.xp-RANKS[ri][0])/(nx[0]-RANKS[ri][0])):100}%;background:var(--blue)"></i></div>
+ <p class="small" style="margin-top:4px">${nx?`${(nx[0]-S.xp).toLocaleString()} XP to ${nx[1]}`:'Top rank reached'}</p>
+ <h2 class="sec">${st}-day streak</h2><p class="small">Earn any XP in a day to keep it going. The last 14 days:</p><div class="days">${days14}</div>
+ <h2 class="sec">Results</h2>
+ <div class="stats"><div><b>${Math.round(readiness()*100)}%</b><span class="small">exam readiness</span></div><div><b>${got.length}/${Q.length}</b><span class="small">concepts collected</span></div><div><b>${mast}</b><span class="small">mastered (half-life 7+ days)</span></div><div><b>${S.ans?Math.round(100*S.cor/S.ans):0}%</b><span class="small">accuracy over ${S.ans} answers</span></div></div>
+ <p style="font-weight:700;margin-top:22px">XP in the last 7 days</p><p class="small">The line marks your daily goal of ${S.goal} XP.</p>
+ <div class="xpc" role="img" aria-label="Bar chart of XP earned in each of the last 7 days">${wk.map((w,i)=>`<button class="b" data-tip="${w.l}: ${w.v} XP" aria-label="${w.l}: ${w.v} XP"><i style="height:${w.v?Math.max(3,100*w.v/mx):0}%"></i>${i===6?`<em style="bottom:${Math.max(3,100*w.v/mx)}%">${w.v}</em>`:''}</button>`).join('')}<div class="gline" style="bottom:${100*S.goal/mx}%"></div></div>
+ <div class="dl">${wk.map((w,i)=>`<span>${i===6?'Today':w.l}</span>`).join('')}</div>
+ <details><summary>Show as a table</summary><table><tr><th>Day</th><th>XP</th></tr>${wk.map(w=>`<tr><td>${w.k}</td><td>${w.v}</td></tr>`).join('')}</table></details>
+ <p style="font-weight:700;margin-top:22px">Memory by unit</p>
+ ${U.map(u=>`<div class="mu"><span>${u.n}</span><i><b style="width:${uStrength(u)}%"></b></i><span>${uStrength(u)}%</span></div>`).join('')}
+ <p class="small" style="margin-top:14px">${got.length?`${tomorrow} concept${tomorrow===1?'':'s'} will drop below 70% recall by this time tomorrow. ${S.sn?`When you tap “I’m sure”, you’re right ${Math.round(100*S.sc/S.sn)}% of the time (${S.sn} answers).`:'Use “I’m sure” to track how well your confidence matches your results.'}`:'Results appear once you start collecting concepts.'}</p>
+ <h2 class="sec">Daily goal</h2><div class="chips">${[[30,'Casual'],[60,'Regular'],[120,'Serious']].map(([v,n])=>`<button class="chip" data-goal="${v}" aria-pressed="${S.goal===v}">${n}, ${v} XP</button>`).join('')}</div>
+ <h2 class="sec">Exam date</h2><div class="chips"><input type="date" id="meEx" value="${S.exam}" aria-label="Exam date"></div>
+ <h2 class="sec">Badges</h2><div class="badges">${BADGES.map(b=>`<div class="bd ${S.badges.includes(b.id)?'on':''}"><b>${b.s}</b><span>${b.n}<br><span style="opacity:.7">${b.d}</span></span></div>`).join('')}</div>
+ <details><summary>How ${CONF.title} teaches</summary><ul>
+ <li><b>Recognise, then recall.</b> A new concept appears first as four options, then comes back later in the lesson for you to type. Strong concepts lose their letter boxes, so recall gets harder as you improve.</li>
+ <li><b>Guess first, then check.</b> Trying a question before you know it, then seeing the answer, helps it stick. That’s why new concepts never cost hearts.</li>
+ <li><b>A clue before the answer.</b> A wrong first try gets a hint and a second chance. The answer only shows when you ask for it.</li>
+ <li><b>Definitions as the reward.</b> Every solved question opens a full explanation, which carries over to new questions better than a bare answer.</li>
+ <li><b>Memory half-lives.</b> Each concept’s half-life grows when you recall it, and grows most when you recall it just as it was fading. Reviewing too soon earns little, and Daily review brings back whatever has dropped below 70%.</li>
+ <li><b>Mixing topics.</b> Lessons slip in older concepts that are due, and unit reviews mix units. Mixed practice beat blocked practice for memory and problem-solving in undergraduate physics.</li>
+ <li><b>Aim at the exam.</b> The exam map links every question-bank question to their concepts, drills them, and builds an outline of points to cover.</li>
+ ${unitsHaveTheory()?'<li><b>Read, then build.</b> Tap a unit banner to read its theory. Derivations come as worked steps: try on paper first, then pick each next line, which keeps you explaining each step to yourself.</li>':''}
+ <li><b>The “I’m sure” bet.</b> Confident mistakes come back sooner, because a confident error that gets corrected tends to stick.</li></ul></details>
+ <details><summary>Settings</summary><div class="chips" style="margin:6px 0 12px"><button class="chip" id="snd" aria-pressed="${S.sound}">Sound ${S.sound?'on':'off'}</button><button class="chip" id="rst">Reset progress</button></div><p class="small" style="margin-bottom:12px">Progress is saved in this browser only.</p></details>`;
+}
+$('t-me').onclick=e=>{
+ const g=e.target.closest('[data-goal]');if(g){S.goal=+g.dataset.goal;save();render()}
+ if(e.target.closest('#snd')){S.sound=!S.sound;save();render()}
+ if(e.target.closest('#rst')){openSheet(`<h3>Reset all progress?</h3><p class="small" style="margin-top:6px">This clears XP, streak, the path, your chart and badges in this browser.</p><div class="row"><button class="ghost" data-close>Cancel</button><button class="btn red" id="rstY">Reset</button></div>`);$('rstY').onclick=()=>{try{localStorage.removeItem(CONF.key);localStorage.removeItem('nucleonRush.v1')}catch(e){}S=DEF();save();closeSheet();location.hash='path';render()}}
+};
+$('t-me').addEventListener('change',e=>{if(e.target.id==='meEx'){S.exam=e.target.value||'';save()}});
+function render(){renderTop();({path:renderPath,practice:renderPractice,exam:renderExam,chart:renderChart,me:renderMe})[tab]()}
+
+// ═══ SESSIONS ═══
+let X=null,raf=0;
+const CFG={lesson:{hearts:1,clue:1,hint:1,req:1,mc:1,mix:2},review:{hearts:1,clue:1,hint:1,req:1},legend:{max:3,timer:20,mult:2,bare:1},jump:{max:3},daily:{clue:1,hint:1,req:1,prac:1},mistakes:{clue:1,hint:1,req:1,prac:1},drill:{clue:1,hint:1,req:1,prac:1,mc:1},exam:{clue:1,hint:1,req:1,prac:1,mc:1},blitz:{blitz:90,arc:1},tf:{blitz:60,kind:'tf',arc:1},pair:{pair:1,arc:1},sc:{clue:1,req:1,kind:'sc',arc:1},sd:{max:1,endless:1,quick:1,arc:1},boss:{max:3,req:1,mc:1,boss:1,arc:1},der:{der:1,arc:1},ord:{ord:1,arc:1},mat:{mat:1,arc:1}};
+const NAMES={lesson:'Lesson',review:'Unit review',legend:'Legendary',jump:'Jump test',daily:'Daily review',mistakes:'Mistakes',drill:'Drill',exam:'Exam drill',blitz:'Blitz',tf:'Fact or fiction',pair:'Pair up',sc:'Scramble',sd:'Sudden death',boss:'Boss battle',der:'Derivation',ord:'Put in order',mat:'Match the following'};
+const P=(q,mode,x={})=>Object.assign({q,mode,id:q.id+mode},x);
+function items(type,o){
+ const arc=()=>{const c=Q.filter(q=>collected(q.id)),lim=curIdx()===-1?6:NODES[curIdx()].u;return c.length>=10?c:Q.filter(q=>unit(q.t)<=lim)};
+ const unit=k=>U.find(u=>u.k===k).i,lowest=a=>a.slice().sort((x,y)=>recall(x.id)-recall(y.id));
+ switch(type){
+  case 'lesson':return o.node.items;
+  case 'review':{const own=shuffle(byU[o.u.k].slice()),prev=shuffle(Q.filter(q=>unit(q.t)<o.u.i&&collected(q.id)));const take=prev.length?6:10;return own.slice(0,take).concat(prev.slice(0,10-Math.min(take,own.length)))}
+  case 'legend':return byU[o.u.k];
+  case 'jump':{const from=curIdx()===-1?0:NODES[curIdx()].u;return shuffle(Q.filter(q=>unit(q.t)<o.u.i&&unit(q.t)>=from)).slice(0,8)}
+  case 'daily':{const d=lowest(dueList());return (d.length>=6?d:lowest(Q.filter(q=>collected(q.id)))).slice(0,10)}
+  case 'mistakes':return shuffle(S.mis.map(i=>QI[i]).filter(Boolean)).slice(0,10);
+  case 'drill':return lowest(byU[o.u.k]).slice(0,8);
+  case 'exam':return LINK[o.code]||[];
+  case 'blitz':case 'tf':case 'sd':case 'pair':return arc();
+  case 'sc':return shuffle(arc().filter(q=>/^[a-z]{3,12}$/i.test(disp(q)))).slice(0,8);
+  case 'boss':return shuffle(arc()).slice(0,12);
+  case 'der':case 'ord':return o.d?[o.d]:[];
+  case 'mat':return o.sets||[];
+ }
+ return [];
+}
+function prompts(type,list,c){
+ if(!c.mc)return shuffle(list.map(q=>P(q,'t')));
+ const first=[],later=[];
+ list.forEach(q=>{if(!S.items[q.id]){first.push(P(q,'m',{nw:1}));later.push(P(q,'t'))}else first.push(P(q,'t'))});
+ if(c.mix)dueList().filter(q=>!list.includes(q)).sort((a,b)=>recall(a.id)-recall(b.id)).slice(0,c.mix).forEach(q=>later.push(P(q,'t',{rv:1})));
+ shuffle(first);shuffle(later);
+ if(first.length&&later.length>1&&later[0].q===first[first.length-1].q)[later[0],later[1]]=[later[1],later[0]];
+ return first.concat(later);
+}
+function start(type,o={}){
+ regen();const c=CFG[type];
+ if(c.hearts&&S.hearts<=0)return openSheet(`<h3>Out of hearts</h3><p class="small" style="margin-top:6px">Your next heart arrives in ${nextHeart()}. Finishing a practice session earns one now.</p><div class="row"><button class="ghost" data-close>Wait</button><button class="btn" data-go="practice">Practice</button></div>`);
+ const list=items(type,o);if(!list.length)return;
+ const md=c.kind==='tf'?'f':c.kind==='sc'?'s':'t';
+ const queue=c.pair||c.der||c.ord||c.mat?[]:c.blitz||c.endless||c.kind?shuffle(list.map(q=>P(q,md))):prompts(type,list,c);
+ X={type,o,c,queue,pool:list,ids:new Set(queue.map(p=>p.id)),solved:new Set(),retried:new Set(),first:0,miss:0,combo:0,best:0,xp:0,newC:[],unl:[],shown:false,score:0,bOK:0,bBad:0,state:'ask',wrongs:[],round:0,si:0,stage:'try',t1:performance.now()};
+ if(c.blitz)X.end=performance.now()+c.blitz*1000;
+ $('lesson').classList.remove('hide');$('result').classList.add('hide');
+ $('lProg').classList.toggle('tm',!!c.blitz);$('lProg').classList.remove('low');
+ document.body.style.overflow='hidden';
+ next();
+ cancelAnimationFrame(raf);if(c.blitz||c.timer)raf=requestAnimationFrame(tick);
+}
+function next(){
+ $('fb').classList.add('hide');
+ if(X.c.pair)return pairRound();
+ if(X.c.der||X.c.ord)return wkDraw();
+ if(X.c.mat)return matRound();
+ if((X.c.blitz||X.c.endless)&&!X.queue.length)X.queue=shuffle(X.pool.map(q=>P(q,X.c.kind==='tf'?'f':'t')));
+ if(!X.queue.length)return complete();
+ const p=X.p=X.queue.shift(),q=p.q,mc=p.mode==='m',m=S.items[q.id];
+ X.tries=0;X.hq=0;X.state='ask';X.t0=performance.now();X.sure=false;X.conf=false;
+ if(X.c.timer)X.qEnd=X.t0+X.c.timer*1000;
+ X.disp=disp(q);X.rev=new Set();[...X.disp].forEach((ch,i)=>{if(!/[a-z0-9]/i.test(ch))X.rev.add(i)});
+ const md=p.mode,cu=md==='f'||md==='s';
+ X.tilesOn=md==='t'&&!X.c.bare&&(!m||!m.c||m.h<3||m.l===0);
+ $('lUnit').textContent=UN[q.t];
+ $('lTag').innerHTML=p.nw?'<span class="tag nw">New concept</span>':p.rv?'<span class="tag rv">Review</span>':'';
+ $('lNum').textContent=X.c.blitz?`${X.bOK} correct`:X.c.endless?`${X.bOK} in a row`:X.c.timer?'':NAMES[X.type];
+ $('lQ').textContent=q.q;$('lClue').textContent='';
+ $('lOpts').classList.toggle('hide',!(mc||cu));$('lIn').classList.toggle('hide',mc||cu);$('lCheck').classList.toggle('hide',mc||cu);
+ $('lHint').classList.toggle('hide',mc||cu||!X.c.hint);$('lSure').classList.toggle('hide',!!(X.c.blitz||X.c.endless||cu));$('lPass').classList.toggle('hide',!!X.c.blitz);
+ $('lSure').setAttribute('aria-pressed','false');
+ if(mc){X.opts=shuffle([disp(q),...(q.o||[])]);$('lOpts').innerHTML=X.opts.map((v,i)=>`<button type="button" class="opt" data-o="${i}"><kbd>${i+1}</kbd><span>${v}</span></button>`).join('')}
+ else if(md==='f'){const o=q.o||[];X.cand=Math.random()<.5||!o.length?disp(q):o[Math.random()*o.length|0];$('lOpts').innerHTML=`<div class="cand">${X.cand}</div><div class="tfb"><button type="button" class="btn" data-tf="1">True</button><button type="button" class="btn red" data-tf="0">False</button></div>`}
+ else if(md==='s'){const w=disp(q).toUpperCase(),L=[...w];do shuffle(L);while(L.join('')===w&&new Set(L).size>1);X.word=w;X.built=[];$('lOpts').innerHTML=`<div class="scb" id="scB" aria-live="polite"></div><div class="scp">${L.map((c,i)=>`<button type="button" data-l="${i}">${c}</button>`).join('')}</div><div class="tools"><button type="button" class="ghost" id="scU">Undo</button><button type="button" class="ghost" id="scC">Clear</button></div>`}
+ else{$('lIn').value='';$('lIn').disabled=false;$('lCheck').disabled=true;$('lCheck').textContent='Check'}
+ tiles();hud();
+ if(md==='t')try{$('lIn').focus({preventScroll:true})}catch(e){}
+}
+function tiles(cls){
+ const on=cls||X.tilesOn;$('lTiles').classList.toggle('hide',!on);if(!on)return;
+ $('lTiles').innerHTML=[...X.disp].map((ch,i)=>{if(ch===' ')return '<span class="tl sp"></span>';const s=!/[a-z0-9]/i.test(ch),sh=cls||X.rev.has(i);return `<span class="tl ${s?'sym':cls?cls:sh?'rev':''}">${sh?ch.replace(/[<>&]/g,''):''}</span>`}).join('');
+}
+function hud(){
+ const st=$('lStat');
+ if(X.c.der||X.c.ord){$('lFill').style.width=(100*X.si/X.d.steps.length)+'%';st.textContent=`${X.bBad} miss${X.bBad===1?'':'es'}`;st.style.color='var(--ink)';$('lCombo').textContent=X.combo>=3?`${X.combo} in a row`:'';return}
+ if(X.c.mat){const tot=X.pool.reduce((s,m)=>s+m.p.length,0),dn=X.pool.slice(0,X.round).reduce((s,m)=>s+m.p.length,0)+(X.mset&&X.round<X.pool.length?X.mset.p.length-X.left:0);$('lFill').style.width=(100*dn/tot)+'%';st.textContent=`${X.bBad} miss${X.bBad===1?'':'es'}`;st.style.color='var(--ink)';$('lCombo').textContent=X.combo>=3?`${X.combo} in a row`:'';return}
+ if(X.c.pair){$('lFill').style.width=(100*(X.round*5+(5-(X.left??5)))/15)+'%';st.textContent=`${X.bBad} miss${X.bBad===1?'':'es'}`;st.style.color='var(--ink)';$('lCombo').textContent=X.combo>=3?`${X.combo} in a row`:'';return}
+ if(X.c.endless){st.textContent=X.bOK;st.style.color='var(--ink)';$('lFill').style.width=Math.min(100,100*X.bOK/Math.max(10,S.best.sd||0))+'%';$('lCombo').textContent=S.best.sd?`Best ${S.best.sd}`:'';return}
+ if(X.c.blitz){st.textContent=X.score.toLocaleString();st.style.color='var(--ink)'}
+ else if(X.c.max){st.textContent=`${X.c.max-X.miss} left`;st.style.color='var(--red)'}
+ else if(X.c.hearts){st.innerHTML=I('heart')+S.hearts;st.style.color='var(--red)'}
+ else st.textContent='';
+ if(!X.c.blitz)$('lFill').style.width=(100*X.solved.size/X.ids.size)+'%';
+ $('lCombo').textContent=X.combo>=3?`${X.combo} in a row${X.combo>=5?', +2 XP each':''}`:'';
+ if(X.c.boss){const hp=X.ids.size-X.solved.size;st.innerHTML=I('heart')+(X.c.max-X.miss);$('lCombo').innerHTML=`<div class="bossbar">${CONF.boss}<i><b style="width:${100*hp/X.ids.size}%"></b></i>${hp} HP</div>`}
+}
+function tick(now){
+ if(!X||X.state==='end')return;
+ if(X.c.blitz){const l=X.end-now;$('lFill').style.width=Math.max(0,100*l/(X.c.blitz*1000))+'%';$('lProg').classList.toggle('low',l<15000);if(l<=0)return complete()}
+ else if(X.c.timer&&X.state==='ask'){const l=X.qEnd-now;$('lNum').textContent=`${Math.max(0,Math.ceil(l/1000))}s`;if(l<=0)final('Time’s up')}
+ raf=requestAnimationFrame(tick);
+}
+$('lIn').oninput=()=>{$('lCheck').disabled=!$('lIn').value.trim()};
+$('lForm').onsubmit=e=>{e.preventDefault();if(!X)return;if(!$('fb').classList.contains('hide'))return cont();if(X.p.mode==='t')submit($('lIn').value.trim())};
+$('lOpts').onclick=e=>{
+ if(!X||X.state!=='ask')return;
+ const b=e.target.closest('[data-o]');if(b){if(!b.disabled)pickOpt(b);return}
+ const t=e.target.closest('[data-tf]');if(t)return pickTF(t.dataset.tf==='1');
+ const l=e.target.closest('[data-l]');if(l){if(!l.disabled){l.disabled=true;X.built.push(+l.dataset.l);scDraw()}return}
+ if(e.target.closest('#scU')){const i=X.built.pop();if(i!==undefined)$('lOpts').querySelector(`[data-l="${i}"]`).disabled=false;return scDraw()}
+ if(e.target.closest('#scC')){X.built=[];$('lOpts').querySelectorAll('[data-l]').forEach(x=>x.disabled=false);return scDraw()}
+ const pp=e.target.closest('[data-pq],[data-pa]');if(pp)return pairPick(pp);
+ if(e.target.closest('#dvGo')){X.stage='go';return wkStep()}
+ if(e.target.closest('[data-dvn]')){X.si++;return wkStep()}
+ const dv=e.target.closest('[data-dv]');if(dv){if(!dv.disabled)dvPick(dv);return}
+ const or=e.target.closest('[data-or]');if(or)return orPick(or);
+ const mi=e.target.closest('[data-ml],[data-mr]');if(mi)matTap(mi);
+};
+// ═══ WORKED MODES: derivation step by step, put in order, match the following ═══
+function wkHead(name,num,q){X.p={mode:'w',id:'w'};X.state='ask';$('lUnit').textContent=name;$('lTag').innerHTML='';$('lNum').textContent=num;$('lQ').textContent=q;$('lClue').textContent='';['lTiles','lIn','lCheck','lHint','lSure','lPass'].forEach(id=>$(id).classList.add('hide'));$('lOpts').classList.remove('hide')}
+const dvLines=(d,k,why)=>`<ol class="dvl">${d.steps.slice(0,k).map(s=>`<li><span>${esc(s.p)}</span><b>${esc(s.a)}</b>${why&&s.w?`<em>${esc(s.w)}</em>`:''}</li>`).join('')}</ol>`;
+function wkDraw(){
+ const d=X.d=X.pool[0],n=d.steps.length,ord=X.c.ord;
+ wkHead(UN[d.u],ord?NAMES.ord:X.stage==='try'?NAMES.der:`Step ${Math.min(X.si+1,n)} of ${n}`,d.t);
+ let h=`<div class="dvg"><b>Goal</b>${esc(d.goal)}</div>`;
+ if(ord){X.ordo=X.ordo||shuffle(d.steps.map((_,i)=>i));h+=`<p class="small" style="margin-top:10px">Tap the lines in the order they come in the derivation.</p>${dvLines(d,X.si,0)}<div class="ordp">${X.ordo.filter(i=>i>=X.si).map(i=>`<button type="button" data-or="${i}">${esc(d.steps[i].a)}</button>`).join('')}</div>`}
+ else if(X.stage==='try')h+=`<p style="margin-top:14px;line-height:1.45">Work it out on paper first. Then build it here one line at a time: at each step, pick the line that comes next.</p><button type="button" class="btn" id="dvGo" style="width:100%;min-height:54px;margin-top:16px">I’ve tried. Show the steps</button>`;
+ else{const s=d.steps[X.si];h+=dvLines(d,X.si,1);if(s)h+=`<div class="dvn"><p class="dvp">${esc(s.p)}</p>`+(s.o&&s.o.length?`<div class="opts">${X.opts.map((v,i)=>`<button type="button" class="opt dvo" data-dv="${i}"><kbd>${i+1}</kbd><span>${esc(v)}</span></button>`).join('')}</div>`:`<div class="dvg" style="background:none;border:1.5px dashed var(--line)"><b>Given</b>${esc(s.a)}</div><button type="button" class="btn" data-dvn style="width:100%;min-height:50px;margin-top:10px">Next step</button>`)+'</div>'}
+ $('lOpts').innerHTML=h;hud();
+}
+function wkStep(){
+ X.stry=0;const d=X.d;if(X.si>=d.steps.length)return complete();
+ const s=d.steps[X.si];if(s.o&&s.o.length)X.opts=shuffle([s.a,...s.o]);
+ wkDraw();const nx=$('lOpts').querySelector('.dvn,.ordp');if(nx&&X.si)nx.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function dvPick(b){
+ const s=X.d.steps[X.si];
+ if(X.opts[+b.dataset.dv]===s.a){if(!X.stry){X.bOK++;X.combo++;X.best=Math.max(X.best,X.combo)}sGood();flash('var(--blue)');X.si++;return wkStep()}
+ b.disabled=true;b.classList.add('no');X.stry++;X.bBad++;X.combo=0;sBad();shake();$('lClue').textContent='Not quite. '+(s.h||'Look at what the line before gives you.');hud();
+}
+function orPick(b){
+ if(+b.dataset.or===X.si){X.bOK++;X.combo++;X.best=Math.max(X.best,X.combo);sGood();X.si++;return wkStep()}
+ X.bBad++;X.combo=0;sBad();shake();b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);$('lClue').textContent=`Not next. Line ${X.si+1}: ${X.d.steps[X.si].p}`;hud();
+}
+const PCOL=['var(--blue)','var(--red)','var(--ora)','#2a9d6f','#8a5cd6','#c2417f'];
+function matRound(){
+ if(X.round>=X.pool.length)return complete();
+ const m=X.mset=X.pool[X.round];X.left=m.p.length;X.msel=null;
+ wkHead(UN[m.u],`Set ${X.round+1} of ${X.pool.length}`,m.t||NAMES.mat);
+ const ro=shuffle(m.p.map((_,i)=>i));
+ $('lOpts').innerHTML=`<p class="small" style="margin-bottom:10px">Tap an item on the left, then its partner on the right.</p><div class="mt"><div class="mtc">${m.p.map((p,i)=>`<button type="button" class="mi" data-ml="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mtc">${ro.map(i=>`<button type="button" class="mi" data-mr="${i}">${esc(m.p[i][1])}</button>`).join('')}</div></div>`;
+ hud();
+}
+function matTap(b){
+ const side=b.dataset.ml!==undefined?'l':'r',i=+(side==='l'?b.dataset.ml:b.dataset.mr);
+ if(!X.msel||X.msel.side===side){$('lOpts').querySelectorAll('.mi.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');X.msel={side,i,b};return}
+ const s0=X.msel;X.msel=null;s0.b.classList.remove('sel');
+ if(s0.i===i){const c=PCOL[(X.mset.p.length-X.left)%PCOL.length];[s0.b,b].forEach(x=>{x.style.setProperty('--pc',c);x.classList.add('ok')});X.bOK++;X.combo++;X.best=Math.max(X.best,X.combo);sGood();
+  if(!--X.left){X.round++;setTimeout(()=>{if(X&&X.state!=='end')matRound()},550)}}
+ else{X.bBad++;X.combo=0;sBad();shake();[s0.b,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),400)})}
+ hud();
+}
+function scDraw(){
+ const bs=[...$('lOpts').querySelectorAll('[data-l]')];$('scB').innerHTML=X.built.map(i=>`<span>${bs[i].textContent}</span>`).join('');
+ if(X.built.length<X.word.length)return;
+ if(X.built.map(i=>bs[i].textContent).join('')===X.word)return correct({});
+ X.built=[];bs.forEach(x=>x.disabled=false);setTimeout(()=>{if(X&&X.state==='ask'&&$('scB'))$('scB').innerHTML=''},380);wrong();
+}
+function arcHit(ok,q){
+ if(ok){X.combo++;X.best=Math.max(X.best,X.combo);X.bOK++;X.score+=Math.round(100*(X.combo>=10?3:X.combo>=5?2:X.combo>=3?1.5:1));sGood();flash('var(--blue)');if(X.combo>=5)award('chain');if(X.combo>=10)award('crit')}
+ else{X.combo=0;X.bBad++;X.wrongs.push(q);sBad();flash('var(--red)');shake()}
+ bump('combo',X.best,true);
+}
+function pickTF(v){const q=X.p.q,ok=v===(X.cand===disp(q));arcHit(ok,q);if(collected(q.id))learn(q,ok,'mc');hud();next()}
+function pairRound(){
+ if(X.round>=3)return complete();
+ const used=new Set(),set=[];for(const q of shuffle(X.pool.slice())){const d=disp(q).toLowerCase();if(used.has(d))continue;used.add(d);set.push(q);if(set.length===5)break}
+ X.pset=set;X.left=set.length;X.sel=null;X.state='ask';X.p={q:set[0],mode:'pair',id:'pair'};
+ $('lUnit').textContent='Pair up';$('lTag').innerHTML='';$('lNum').textContent=`Round ${X.round+1} of 3`;
+ $('lQ').textContent='Tap a question, then its answer.';$('lClue').textContent='';
+ ['lTiles','lIn','lCheck','lHint','lSure','lPass'].forEach(id=>$(id).classList.add('hide'));$('lOpts').classList.remove('hide');
+ $('lOpts').innerHTML=`<div class="pr">${set.map((q,i)=>`<button type="button" class="pq" data-pq="${i}">${q.q}</button>`).join('')}</div><div class="pas">${shuffle(set.map((q,i)=>i)).map(i=>`<button type="button" class="pa" data-pa="${i}">${disp(set[i])}</button>`).join('')}</div>`;
+ hud();
+}
+function pairPick(b){
+ const side=b.dataset.pq!==undefined?'q':'a',i=+(side==='q'?b.dataset.pq:b.dataset.pa);
+ if(!X.sel||X.sel.side===side){$('lOpts').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');X.sel={side,i,b};return}
+ const s0=X.sel;X.sel=null;s0.b.classList.remove('sel');
+ if(s0.i===i){const q=X.pset[i];[s0.b,b].forEach(x=>x.classList.add('ok'));X.bOK++;X.combo++;X.best=Math.max(X.best,X.combo);sGood();if(collected(q.id))learn(q,true,'mc');
+  if(!--X.left){X.round++;setTimeout(()=>{if(X&&X.state!=='end')pairRound()},450)}}
+ else{X.bBad++;X.combo=0;X.wrongs.push(X.pset[side==='q'?i:s0.i]);sBad();shake()}
+ hud();
+}
+$('lSure').onclick=()=>{if(!X||X.state!=='ask')return;X.sure=!X.sure;$('lSure').setAttribute('aria-pressed',X.sure)};
+$('lHint').onclick=()=>{if(!X||X.state!=='ask')return;X.tilesOn=true;const free=[...X.disp].map((c,i)=>i).filter(i=>!X.rev.has(i));if(free.length<=1){tiles();$('lClue').textContent='One box left. You’ve got this.';return}X.rev.add(free[Math.random()*free.length|0]);X.hq++;tiles();$('lIn').focus()};
+$('lPass').onclick=()=>{if(X&&X.state==='ask')final('Passed')};
+$('lX').onclick=()=>{if(!X)return;if(X.c.blitz)return complete();openSheet(`<h3>Quit this ${NAMES[X.type].toLowerCase()}?</h3><p class="small" style="margin-top:6px">You keep the XP and memory progress you’ve earned, but it won’t count as finished.</p><div class="row"><button class="btn" data-close>Keep going</button><button class="ghost" id="qY">Quit</button></div>`);$('qY').onclick=()=>{closeSheet();exit()}};
+document.addEventListener('keydown',e=>{
+ if(!X||$('lesson').classList.contains('hide')||!$('scrim').classList.contains('hide'))return;
+ if(!$('fb').classList.contains('hide')&&e.key==='Enter'&&!$('fb').contains(document.activeElement)){e.preventDefault();return cont()}
+ if(X.state==='ask'&&X.p.mode==='f'){if(/^(t|ArrowLeft)$/i.test(e.key))return pickTF(true);if(/^(f|ArrowRight)$/i.test(e.key))return pickTF(false)}
+ if(X.state==='ask'&&X.p.mode==='s'){if(e.key==='Backspace'){e.preventDefault();return $('scU').click()}if(/^[a-z]$/i.test(e.key)){const b=[...$('lOpts').querySelectorAll('[data-l]')].find(x=>!x.disabled&&x.textContent===e.key.toUpperCase());if(b)b.click();return}}
+ if(X.state==='ask'&&X.p.mode==='w'&&/^[1-4]$/.test(e.key)){const b=$('lOpts').querySelector(`[data-dv="${+e.key-1}"]`);if(b&&!b.disabled)b.click();return}
+ if(X.state==='ask'&&X.p.mode==='m'&&/^[1-4]$/.test(e.key)){const b=$('lOpts').querySelector(`[data-o="${+e.key-1}"]`);if(b&&!b.disabled)pickOpt(b)}
+});
+function burst(){const c=$('lCard'),cols=['var(--red)','var(--blue)','var(--yel)','var(--ink)'];for(let i=0;i<16;i++){const s=document.createElement('span');s.className='burst';const a=Math.random()*Math.PI*2,r=60+Math.random()*90;s.style.cssText=`left:50%;top:40%;background:${cols[i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;c.appendChild(s);setTimeout(()=>s.remove(),850)}}
+function flash(col){const c=$('lCard');c.style.setProperty('--fc',col);c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}
+function shake(){const c=$('lCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+function pickOpt(b){
+ if(X.state!=='ask')return;
+ if(X.opts[+b.dataset.o]===disp(X.p.q)){b.classList.add('yes');return correct({})}
+ b.disabled=true;b.classList.add('no');wrong();
+}
+function submit(v){
+ if(!X||X.state!=='ask'||!v)return;
+ const q=X.p.q,r=check(q,v);
+ if(X.c.blitz){
+  if(r.ok){X.combo++;X.best=Math.max(X.best,X.combo);X.bOK++;X.score+=Math.round(100*(X.combo>=10?3:X.combo>=5?2:X.combo>=3?1.5:1));learn(q,true,'good');sGood();flash('var(--blue)');if(X.combo>=5)award('chain');if(X.combo>=10)award('crit')}
+  else{X.combo=0;X.bBad++;X.wrongs.push(q);learn(q,false);sBad();flash('var(--red)');shake()}
+  bump('combo',X.best,true);hud();return next();
+ }
+ if(X.c.quick&&r.ok){X.combo++;X.best=Math.max(X.best,X.combo);X.bOK++;learn(q,true,'good');addXP(2);sGood();flash('var(--blue)');bump('combo',X.best,true);if(X.combo>=5)award('chain');if(X.combo>=10)award('crit');hud();return next()}
+ if(r.ok)correct(r);else{$('lIn').value='';$('lCheck').disabled=true;wrong()}
+}
+function correct(r){
+ const p=X.p,q=p.q,mc=p.mode==='m',now=performance.now();
+ X.state='done';X.combo++;X.best=Math.max(X.best,X.combo);X.solved.add(p.id);
+ const firstTry=X.tries===0;if(firstTry&&!X.retried.has(p.id))X.first++;
+ const grade=mc?'mc':p.mode==='s'?'ok':firstTry&&X.hq===0?'good':'ok';
+ if(X.sure&&firstTry){S.sn++;S.sc++;bump('sure',1)}
+ const isNew=learn(q,true,grade,X.conf);if(isNew){X.newC.push(q);bump('learn',1)}
+ let g=(mc?4:8)+(firstTry?2:0)+(!mc&&X.hq===0?2:0)-3*X.hq;g=Math.max(2,g);
+ if(X.sure&&firstTry)g+=3;if(X.combo>=5)g+=2;if(X.c.mult)g*=X.c.mult;
+ addXP(g);
+ if(firstTry)bump('first',1);bump('combo',X.best,true);
+ award('first');if(X.combo>=5)award('chain');if(X.combo>=10)award('crit');if(!mc&&firstTry&&now-X.t0<4000)award('light');
+ if(!mc)tiles('ok');burst();sGood();hud();save();$('lIn').blur();
+ showFB(true,`${r.close?'Close enough!':['Stable!','Nailed it!','Locked in!','Bound tight!'][Math.random()*4|0]}<span>+${g} XP</span>`,(r.close?`<p class="small" style="margin-top:6px">Spelling: ${r.close}</p>`:'')+defCard(q)+(isNew?`<p class="small" style="margin-top:8px">New concept added to your chart.</p>`:''),`<button class="btn" id="fbC">Continue</button>`);
+}
+function wrong(){
+ X.combo=0;sBad();shake();hud();
+ if(X.sure&&X.tries===0&&!X.conf){X.conf=true;S.sn++}
+ if(X.c.clue&&X.tries===0){X.tries=1;$('lClue').textContent='Not quite. Clue: '+X.p.q.h;if(X.p.mode==='t'){$('lCheck').textContent='Try again';$('lIn').focus()}return}
+ final('Decayed');
+}
+function final(why){
+ const p=X.p,q=p.q,known=collected(q.id),surprise=X.sure||X.conf;
+ if(X.sure&&!X.conf){S.sn++;X.conf=true}
+ X.state='miss';X.combo=0;X.miss++;X.retried.add(p.id);
+ learn(q,false,null,surprise);
+ const cost=X.c.hearts&&known;if(cost)loseHeart();
+ if(X.c.req){X.queue.splice(surprise?Math.min(2,X.queue.length):X.queue.length,0,p)}else X.solved.add(p.id);
+ hud();save();sBad();$('lIn').blur();
+ const out=(X.c.hearts&&S.hearts<=0)||(X.c.max&&X.miss>=X.c.max);
+ const msg=surprise?'You were sure, so it comes back in a moment. Confident mistakes are the easiest to fix once they’re caught.':!known&&X.c.hearts?'New concepts never cost hearts. Guessing first and then checking helps it stick.':X.c.req?'It will come back before this session ends.':'Saved to your Mistakes for later.';
+ showFB(false,`${why}<span>${cost?'−1 heart':X.c.max?(X.c.max-X.miss)+' left':''}</span>`,`<p style="margin-top:6px">${msg}</p><div id="fbAns"></div>`,`<button class="ghost" id="fbShow">Show answer and definition</button><button class="btn red" id="fbC">${out?'See results':'Continue'}</button>`);
+ $('fbShow').onclick=()=>{if(p.mode!=='m'){X.rev=new Set([...X.disp].keys());tiles('bad')}else{const i=X.opts.indexOf(disp(q));const ob=$('lOpts').querySelector(`[data-o="${i}"]`);if(ob)ob.classList.add('ans')}$('fbAns').innerHTML=defCard(q);$('fbShow').remove()};
+}
+function showFB(ok,h,body,btns){
+ $('fb').classList.toggle('bad',!ok);
+ $('fbIn').innerHTML=`<div class="fbh">${dee(ok?'happy hop':'sad')}<h3>${h}</h3></div>${body}<div class="row">${btns}</div>`;
+ $('fb').classList.remove('hide');
+ $('fbC').onclick=cont;setTimeout(()=>{try{$('fbC').focus({preventScroll:true})}catch(e){}},60);
+}
+function cont(){
+ if(!X||X.state==='end')return;
+ if(X.state==='miss'&&((X.c.hearts&&S.hearts<=0)||(X.c.max&&X.miss>=X.c.max)))return fail();
+ next();
+}
+function complete(){
+ if(X.state==='end')return;X.state='end';cancelAnimationFrame(raf);
+ const t=X.type,o=X.o;let head='Lesson complete!',sub='',won=true;
+ if(X.c.arc)bump('arcade',1);
+ if(X.c.blitz){
+  const k=t,prev=k==='blitz'?S.blitz:(S.best[k]||0),pb=X.score>prev;
+  addXP(X.bOK*3);if(pb){if(k==='blitz')S.blitz=X.score;else S.best[k]=X.score}if(k==='blitz'&&X.score>=1500)award('ignite');
+  head=X.score.toLocaleString()+' points';sub=pb&&X.score?'New personal best':NAMES[k]+' over';
+ }else if(X.c.pair){
+  const sec=Math.round((performance.now()-X.t1)/1000),pb=!S.best.pair||sec<S.best.pair;if(pb)S.best.pair=sec;
+  addXP(X.bOK*2+10);head=`${sec} seconds`;sub=`${X.bBad} mistake${X.bBad===1?'':'s'}${pb?', new best time':''}.`;
+ }else if(X.c.der||X.c.ord){
+  const d=X.d,k=(X.c.der?'dv':'or')+d.id,ask=X.c.der?d.steps.filter(s=>s.o&&s.o.length).length:d.steps.length,sc=X.c.der?(ask?X.bOK/ask:1):Math.max(0,1-X.bBad/ask);
+  S.wk[k]=Math.max(S.wk[k]||0,sc);addXP(X.c.der?10+2*X.bOK:8+X.bOK);X.sum=d;
+  head=X.c.der?'Derivation complete!':'All in order!';sub=X.bBad?`${X.bBad} wrong pick${X.bBad===1?'':'s'}. The whole derivation is below.`:'Every step right first time.';
+ }else if(X.c.mat){
+  addXP(5+2*X.bOK);X.pool.forEach(m=>{S.wk['mt'+m.id]=1});head='All matched!';sub=X.bBad?`${X.bBad} wrong pair${X.bBad===1?'':'s'} along the way.`:'No wrong pairs.';
+ }else if(X.c.boss){
+  S.best.boss=(S.best.boss||0)+1;addXP(30);head='Boss defeated!';sub=X.miss?`You won with ${X.c.max-X.miss} li${X.c.max-X.miss===1?'fe':'ves'} left.`:'Flawless: not a scratch.';
+ }else if(t==='sc'){addXP(10);head='Scramble done!';sub=X.miss?'Every word rebuilt.':'Every word right first time.';
+ }else{
+  const perfect=X.miss===0;
+  if(t==='lesson'||t==='review'){S.done[o.node.id]=true;addXP(perfect?15:10);if(perfect){award('magic');bump('perfect',1)}head=t==='review'?'Unit review done!':'Lesson complete!';sub=perfect?'Perfect: no mistakes.':'Every question answered correctly at least once.'}
+  if(t==='legend'){S.leg[o.u.k]=true;addXP(40);award('bare');head='Legendary!';sub=o.u.n+' is now gold.'}
+  if(t==='jump'){NODES.forEach(n=>{if(n.u<o.u.i)S.done[n.id]=true});addXP(30);head='Jump passed!';sub=o.u.n+' is unlocked.'}
+  if(X.c.prac){addXP(10);bump('prac',1);if(t==='exam')bump('exam',1);head=NAMES[t]+' done!';if(S.hearts<MAXH){S.hearts++;sub='One heart refilled.'}else sub='Every question answered correctly at least once.'}
+ }
+ sWin();save();showResult(head,sub,won);
+}
+function fail(){
+ X.state='end';cancelAnimationFrame(raf);
+ if(X.c.arc)bump('arcade',1);
+ if(X.c.endless){const pb=X.bOK>(S.best.sd||0);if(pb)S.best.sd=X.bOK;addXP(5);save();return showResult(`${X.bOK} in a row`,pb&&X.bOK?'New personal best.':`Sudden death over. Your best is ${S.best.sd||0}.`,true)}
+ if(X.c.boss){save();return showResult('The boss survived',`${CONF.boss} still has ${X.ids.size-X.solved.size} HP. Review and try again.`,false)}
+ save();
+ showResult(X.c.hearts?'Out of hearts':'Not this time',X.c.hearts?'Practice refills a heart, or one returns in '+nextHeart()+'.':'Three mistakes. Review the unit and try again.',false);
+}
+function showResult(head,sub,won){
+ $('fb').classList.add('hide');
+ const fast=X.c.blitz||X.c.pair||X.c.endless||X.c.der||X.c.ord||X.c.mat;
+ const acc=fast?(X.bOK+X.bBad?Math.round(100*X.bOK/(X.bOK+X.bBad)):0):Math.round(100*X.first/X.ids.size);
+ const xt=S.days[today()]||0,unl=X.unl;X.shown=true;
+ $('resIn').innerHTML=`${dee(won?'happy hop':'sad')}<h2>${head}</h2><p class="sub">${sub}</p>
+ <div class="rt"><div style="--k:var(--yeld)"><span>XP earned</span><b id="rXp">${X.xp}</b></div><div style="--k:var(--blue)"><span>${fast?'Accuracy':'First try'}</span><b>${acc}%</b></div><div style="--k:var(--ora)"><span>Best combo</span><b>${X.best}</b></div></div>
+ ${X.sum?`<div style="text-align:left"><p style="font-weight:700">${esc(X.sum.t)}</p>${dvLines(X.sum,X.sum.steps.length,1)}</div>`:''}
+ ${X.wrongs&&X.wrongs.length?`<p style="font-weight:700">Worth a second look</p><div class="grid">${[...new Set(X.wrongs)].slice(0,12).map(tileHTML).join('')}</div>`:''}
+ ${X.newC.length?`<p style="font-weight:700">New on your chart</p><div class="grid">${X.newC.map(tileHTML).join('')}</div>`:''}
+ ${unl.length?`<div class="unl">${unl.map(([s,m])=>`<div><b>${s}</b><span>${m}</span></div>`).join('')}</div>`:''}
+ <div class="goal"><div style="display:flex;justify-content:space-between;font-weight:700"><span>Daily goal</span><span>${Math.min(xt,S.goal)} / ${S.goal} XP</span></div><div class="bar"><i style="width:${Math.min(100,100*xt/S.goal)}%"></i></div><p class="small" style="margin-top:6px">${streak()}-day streak</p></div>
+ <div class="row">${!won&&X.c.hearts?'<button class="ghost" id="rP">Practice</button>':''}<button class="btn red" id="rC">Continue</button></div>`;
+ $('result').classList.remove('hide');$('lesson').classList.add('hide');$('result').scrollTop=0;
+ $('rC').onclick=exit;if($('rP'))$('rP').onclick=()=>{exit();location.hash='practice'};
+ $('resIn').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)openDef(b.dataset.q)});
+ if(X.xp>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const el=$('rXp'),to=X.xp,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ setTimeout(()=>{try{$('rC').focus({preventScroll:true})}catch(e){}},60);
+}
+function exit(){cancelAnimationFrame(raf);const th=X&&X.o?X.o.th:null;X=null;$('lesson').classList.add('hide');$('result').classList.add('hide');$('fb').classList.add('hide');document.body.style.overflow='';render();if(th!=null)openTheory(th)}
+
+quests();route();
+setInterval(()=>{if(!X){const h=S.hearts;regen();if(S.hearts!==h)renderTop()}},30000);
+}
+</script>
+</body>
+</html>
