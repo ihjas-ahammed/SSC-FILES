@@ -33,6 +33,8 @@ The two calculus questions are taught in order: the local test first (2024 Q.15)
 | General Aptitude | 9 | 9 | 9 | 0 |
 | **Total** | **40** | **52** | **56** | **4** |
 
+**End of Week 3.** Week 3 ended with this day: the user went on to Week 4, Day 1. The table above is the count at the end of Week 3 (56 real questions). The 4 unused slots (DBMS, Calculus, Linear Algebra, PDSA) go to the courses with the lowest counts from Week 4 on ([task_createday.md](../../task_createday.md), "Balance the courses", rule 6). The answers of this day are reviewed in [day4_review.md](day4_review.md).
+
 ## Study checklist and page map
 
 Pages are PDF / printed.

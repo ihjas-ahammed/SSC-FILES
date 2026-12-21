@@ -82,3 +82,12 @@ Keep these fixes if you edit the builder:
 - Do not wait for the art before the first build: a missing image builds as a placeholder box, so build early and often.
 - Do not crop official papers or textbooks; redraw.
 - Do not wait on a Codex job; there is always source text to write.
+
+## 10. Web app edition (Week 3 review on)
+
+1. **Start from the latest day reader.** Copy its `build_*.py`, `reader_day.js` and test into the review folder; point the builder at `review_sources/` and `practice.md`, and give it the week's storage names. The Week 3 builder (`week3-review/build_review_app.py`) is the template.
+2. **Build after the first day file.** One file builds in seconds and prints every GATE key it reads; a wrong key or a TeX error shows at once.
+3. **Write the keys while writing the question,** and re-derive every count (join rows, quotient tuples, IDS removals, digit counts) before moving on. The builder's key-spread check stops on a lopsided part; reorder options then.
+4. **Test one mode first.** `ONLY=phone-light node test_review_app.js` takes about 4 minutes for six parts and the full paper; the other three modes together take another 10. Run them in the background.
+5. **Traps already fixed:** a section without a `###` topic has no topic to finish (progress stops below 100%); the practice parser stripped code indentation (now kept after the three-space prefix); paper tables became cards on a phone (now real tables that stack).
+6. **Hosting:** the new review takes `/review/gate/`; the previous one moves to `/review/gate-<n>/` with its own manifest scope and cache prefix. Stage with `deploy-december.sh --prepare DIR` and check both before deploying.

@@ -7,7 +7,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 
 ---
 
-## Quick Matrix (15 Distinct Designs)
+## Quick Matrix (16 Distinct Designs)
 
 | # | Edition | Format | Illustration Style | Paper / Page | Primary + Accents | Typography (Head / Body / Mono) | Corner & Panel Language |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -26,6 +26,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 | 13 | Week 3 · Day 2 | Print + Web | Cut-paper collage (scissor-cut matte layers, shadows) | Pale cool grey-white `#F3F6FA` / dark `#15131B` | Deep plum `#5B1F5E`/`#5E1555` + Cobalt sky `#1F5FB0`, Tangerine `#E8701A`/`#F66F14`, Olive `#6E8B2A` | Inter / Libertinus Serif / Inconsolata | Plum title band w/ tangerine underline, pale olive See it, pale cobalt exam |
 | 14 | Week 3 · Day 3 | Web | Mid-century modern gouache (dry-brush, soft shapes) | Warm oatmeal `#F4ECDF` / dark `#16140F` | Deep forest `#1F4D2E` + Terracotta `#C2522D`, Ochre `#C98F1E`/`#E9B949`, Slate blue `#3F5F84` | Fraunces / Source Serif 4 / IBM Plex Mono | Rounded `10 px` cards, pill options, round disc cut-ball logo |
 | 15 | Week 3 · Day 4 | Web | Swiss risograph print (spot-colour grain, misregistration) | Cool off-white `#F5F4EF` / dark `#11131A` | Ink navy `#1B2A5E` + Teal `#0E8C80`, Signal coral `#E04A3A`, Mustard `#E2AA1E`/`#F2C230` | Space Grotesk / Literata / JetBrains Mono | **Strictly square `0 px` corners**, segmented progress bar, square valley+die logo |
+| 16 | Week 4 · Day 1 | Web | Hand-tinted copperplate engraving (hatching + watercolour tints) | Pale cool grey-green `#F1F3EE` / dark `#161B18` | Oxblood `#6E1C27` + Verdigris `#2F5E54`, Champagne gold `#E2C27A` | Playfair Display / Crimson Pro / Space Mono | Square corners, double-rule frames, dark verdigris GATE panel, lens-over-tokens plate logo |
 
 ---
 
@@ -155,6 +156,16 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 - **Logo motif (web `icon.svg`):** **Square** ink-navy badge `#1B2A5E`, teal U-valley curve `#14A596`, mustard minimum bar `#F2C230`, coral ball `#F05A47` resting inside, white square die corner showing two pips (no 1).
 - **Web layout:** **Zero rounding anywhere (all square corners)**, thin crisp rules, segmented mustard progress bar (one segment per topic), coral kicker tab, navy title band w/ teal underline, white section header w/ thick teal left edge (turns navy when open), pale teal exam panel w/ navy left rule, square checkboxes for MSQ, white check card w/ coral top rule, pale mustard Just look, navy-framed Rules card w/ examples, navy Evaluate button w/ unanswered link rows.
 
+
+### 16. Week 4 · Day 1 — *Test Each Candidate on Its Own*
+- **Folder:** [week4/day1/textbook-designs](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day1/textbook-designs) (`style.txt`, `p_cues-1..5.txt`, `p_teach-A/B.txt`, `cue_plan.json`, `crop-check.jpg`) + [week4/day1/build_reader.py](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day1/build_reader.py) (served at `/gate/today/`).
+- **Style:** **Hand-tinted copperplate engraving** (fine charcoal line work, parallel and cross-hatching, flat transparent watercolour tints, plenty of empty paper); the centering figure is exact TikZ.
+- **Palette (web):** Pale cool grey-green `#F1F3EE` / bench `#FAFAF5` / dark `#161B18`, oxblood `#6E1C27` (dark `#5A1A23`, bg `#EEDFDF`), verdigris exam panel `#2F5E54` (dark `#1D3A34`, teal bg `#DCE9E4`), champagne gold `#E2C27A`, coral bg `#F3DEDD`, rules `#B9C2BA`, ink `#23262B`.
+- **Typography:** Playfair Display (display), Crimson Pro (body), Space Mono (labels, legends, calculator).
+- **Logo motif (web `icon.svg`):** Verdigris plate with a gold-rimmed lens over three tokens (one candidate tested on its own).
+- **Web layout:** Square corners with double-rule frames, dark verdigris GATE panel with light option tiles, tables set side by side as in the paper, a column switch (centre, left, right) with a side view of docked titled pins and Createday/Review notes, a phone notes strip (1/8 screen, Reading only), a timer in the top bar with a Sessions day view in Settings, graphs with only a legend.
+- **Ids and keys:** first day with week-and-day ids (`w4d1-1`…), `gate_w4d1_v1`, `gate_week4_day1`, checked unique by `unique_keys()`.
+
 ---
 
 ## Already-Used / Overused Elements (Check Before Designing Next)
@@ -165,6 +176,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
   - *Paper-cut / cut-paper collage (layered shadows)*: W2D3, W3D2 (**2× — pause**)
   - *Soft 3D clay render*: W2D2 (1×)
   - *Mid-century modern gouache*: W3D3 (1×)
+  - *Hand-tinted copperplate engraving*: W4D1 (1×)
   - *Flat geometric / Bauhaus / offset vector*: W1D1, W1D2, W1D3, W1D5, W1 Review, W2D1 (6× across early weeks)
 - **Primary colour families already heavily used:**
   - *Deep navy + gold/saffron/mustard*: W1D1, W1D5, W2D2, W2 Review, W3D4 (**5× — pick something else next!**)
@@ -172,7 +184,8 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
   - *Deep forest green + terracotta/rust*: W1 Review, W2D1, W3D3 (**3× — avoid next!**)
   - *Deep indigo + teal/coral/saffron*: W3D1 (1×)
   - *Cobalt + magenta + ochre*: W2D4 (1×)
-- **Paper / background moods used:** Warm cream/ivory/oatmeal (**11×** — heavily used), cool grey-white/off-white (W2D2, W3D2, W3D4 — 3×), pale sage cover (W1D4), dark covers (W1D2, W1D3, W1D5, W1 Review).
+  - *Oxblood + verdigris + champagne*: W4D1 (1×)
+- **Paper / background moods used:** Warm cream/ivory/oatmeal (**11×** — heavily used), cool grey-white/off-white (W2D2, W3D2, W3D4 — 3×), pale cool grey-green (W4D1), pale sage cover (W1D4), dark covers (W1D2, W1D3, W1D5, W1 Review).
 - **Fonts already used:**
   - Display: Fraunces, Space Grotesk, Inter, Montserrat, Fira Sans, Newsreader, DejaVu/Georgia, Arial/TeX Gyre Heros, Cooper Hewitt-mood.
   - Body: Source Serif 4, Literata, Libertinus Serif, XCharter, Source Sans 3, TeX Gyre Pagella, Georgia, DejaVu Serif.
