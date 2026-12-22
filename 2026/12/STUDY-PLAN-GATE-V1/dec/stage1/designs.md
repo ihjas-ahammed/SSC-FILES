@@ -7,7 +7,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 
 ---
 
-## Quick Matrix (16 Distinct Designs)
+## Quick Matrix (17 Distinct Designs)
 
 | # | Edition | Format | Illustration Style | Paper / Page | Primary + Accents | Typography (Head / Body / Mono) | Corner & Panel Language |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 | 14 | Week 3 · Day 3 | Web | Mid-century modern gouache (dry-brush, soft shapes) | Warm oatmeal `#F4ECDF` / dark `#16140F` | Deep forest `#1F4D2E` + Terracotta `#C2522D`, Ochre `#C98F1E`/`#E9B949`, Slate blue `#3F5F84` | Fraunces / Source Serif 4 / IBM Plex Mono | Rounded `10 px` cards, pill options, round disc cut-ball logo |
 | 15 | Week 3 · Day 4 | Web | Swiss risograph print (spot-colour grain, misregistration) | Cool off-white `#F5F4EF` / dark `#11131A` | Ink navy `#1B2A5E` + Teal `#0E8C80`, Signal coral `#E04A3A`, Mustard `#E2AA1E`/`#F2C230` | Space Grotesk / Literata / JetBrains Mono | **Strictly square `0 px` corners**, segmented progress bar, square valley+die logo |
 | 16 | Week 4 · Day 1 | Web | Hand-tinted copperplate engraving (hatching + watercolour tints) | Pale cool grey-green `#F1F3EE` / dark `#161B18` | Oxblood `#6E1C27` + Verdigris `#2F5E54`, Champagne gold `#E2C27A` | Playfair Display / Crimson Pro / Space Mono | Square corners, double-rule frames, dark verdigris GATE panel, lens-over-tokens plate logo |
+| 17 | Week 4 · Day 2 | Web | Isometric axonometric technical drawing (flat tints, thin navy outlines) | Pale blue-grey / dark slate-blue | Prussian + Cerulean, Warm sand, Copper | Bitter / Atkinson Hyperlegible / Martian Mono | Square corners, folder tabs on the top edge of boxes, solid prussian GATE panel, isometric track logo |
 
 ---
 
@@ -158,13 +159,21 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 
 
 ### 16. Week 4 · Day 1 — *Test Each Candidate on Its Own*
-- **Folder:** [week4/day1/textbook-designs](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day1/textbook-designs) (`style.txt`, `p_cues-1..5.txt`, `p_teach-A/B.txt`, `cue_plan.json`, `crop-check.jpg`) + [week4/day1/build_reader.py](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day1/build_reader.py) (served at `/gate/today/`).
+- **Folder:** [week4/day1/textbook-designs](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day1/textbook-designs) (`style.txt`, `p_cues-1..5.txt`, `p_teach-A/B.txt`, `cue_plan.json`, `crop-check.jpg`) + [week4/day1/build_reader.py](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day1/build_reader.py) (archived at `/gate/week4/day1/`).
 - **Style:** **Hand-tinted copperplate engraving** (fine charcoal line work, parallel and cross-hatching, flat transparent watercolour tints, plenty of empty paper); the centering figure is exact TikZ.
 - **Palette (web):** Pale cool grey-green `#F1F3EE` / bench `#FAFAF5` / dark `#161B18`, oxblood `#6E1C27` (dark `#5A1A23`, bg `#EEDFDF`), verdigris exam panel `#2F5E54` (dark `#1D3A34`, teal bg `#DCE9E4`), champagne gold `#E2C27A`, coral bg `#F3DEDD`, rules `#B9C2BA`, ink `#23262B`.
 - **Typography:** Playfair Display (display), Crimson Pro (body), Space Mono (labels, legends, calculator).
 - **Logo motif (web `icon.svg`):** Verdigris plate with a gold-rimmed lens over three tokens (one candidate tested on its own).
 - **Web layout:** Square corners with double-rule frames, dark verdigris GATE panel with light option tiles, tables set side by side as in the paper, a column switch (centre, left, right) with a side view of docked titled pins and Createday/Review notes, a phone notes strip (1/8 screen, Reading only), a timer in the top bar with a Sessions day view in Settings, graphs with only a legend.
 - **Ids and keys:** first day with week-and-day ids (`w4d1-1`…), `gate_w4d1_v1`, `gate_week4_day1`, checked unique by `unique_keys()`.
+
+### 17. Week 4 · Day 2 — *Only the Allowed Choices Count*
+- **Folder:** [week4/day2/textbook-designs](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day2/textbook-designs) + [week4/day2/build_reader.py](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day2/build_reader.py) (served at `/gate/today/`).
+- **Style:** **Isometric axonometric technical drawing** (thin prussian outlines, flat tints, one copper accent for the thing to look at); the gaps and circle figures are exact TikZ.
+- **Palette (web):** Prussian, cerulean, warm sand and copper on pale blue-grey (values in `THEME_CSS`); forecast chart `#1B78B3` / `#C4570F` (dark `#4FA3D8` / `#E07B39`), checked for colour blindness and contrast.
+- **Typography:** Bitter (display), Atkinson Hyperlegible (body), Martian Mono (labels).
+- **Cover motif:** A track between two end posts, stairs of keys, a row of switches, and a sphere with one arrow.
+- **Web layout:** Folder tabs on the top edge of the boxes, solid prussian GATE panel with light options, sand Just look box, twin questions with a copper tag inside the wrong-answer card, dotted underline under terms that can be tapped.
 
 ---
 
@@ -177,6 +186,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
   - *Soft 3D clay render*: W2D2 (1×)
   - *Mid-century modern gouache*: W3D3 (1×)
   - *Hand-tinted copperplate engraving*: W4D1 (1×)
+  - *Isometric axonometric technical drawing*: W4D2 (1×)
   - *Flat geometric / Bauhaus / offset vector*: W1D1, W1D2, W1D3, W1D5, W1 Review, W2D1 (6× across early weeks)
 - **Primary colour families already heavily used:**
   - *Deep navy + gold/saffron/mustard*: W1D1, W1D5, W2D2, W2 Review, W3D4 (**5× — pick something else next!**)
@@ -185,11 +195,12 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
   - *Deep indigo + teal/coral/saffron*: W3D1 (1×)
   - *Cobalt + magenta + ochre*: W2D4 (1×)
   - *Oxblood + verdigris + champagne*: W4D1 (1×)
-- **Paper / background moods used:** Warm cream/ivory/oatmeal (**11×** — heavily used), cool grey-white/off-white (W2D2, W3D2, W3D4 — 3×), pale cool grey-green (W4D1), pale sage cover (W1D4), dark covers (W1D2, W1D3, W1D5, W1 Review).
+  - *Prussian + cerulean + sand + copper*: W4D2 (1×)
+- **Paper / background moods used:** Warm cream/ivory/oatmeal (**11×** — heavily used), cool grey-white/off-white (W2D2, W3D2, W3D4 — 3×), pale cool grey-green (W4D1), pale blue-grey (W4D2), pale sage cover (W1D4), dark covers (W1D2, W1D3, W1D5, W1 Review).
 - **Fonts already used:**
-  - Display: Fraunces, Space Grotesk, Inter, Montserrat, Fira Sans, Newsreader, DejaVu/Georgia, Arial/TeX Gyre Heros, Cooper Hewitt-mood.
-  - Body: Source Serif 4, Literata, Libertinus Serif, XCharter, Source Sans 3, TeX Gyre Pagella, Georgia, DejaVu Serif.
-  - Mono: IBM Plex Mono, JetBrains Mono, Fira Mono, Inconsolata, DejaVu Sans Mono.
+  - Display: Fraunces, Space Grotesk, Inter, Montserrat, Fira Sans, Newsreader, DejaVu/Georgia, Arial/TeX Gyre Heros, Cooper Hewitt-mood, Playfair Display, Bitter.
+  - Body: Source Serif 4, Literata, Libertinus Serif, XCharter, Source Sans 3, TeX Gyre Pagella, Georgia, DejaVu Serif, Crimson Pro, Atkinson Hyperlegible.
+  - Mono: IBM Plex Mono, JetBrains Mono, Fira Mono, Inconsolata, DejaVu Sans Mono, Space Mono, Martian Mono.
 - **Web logo shapes/motifs used:**
   - W2 Review: rounded navy square + gold serif `W` monogram.
   - W3D3: circular forest disc + terracotta sphere sliced by ochre plane + slate arrow.
@@ -201,7 +212,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
   - W3D4: strictly `0 px` square Swiss cards + segmented progress bar.
 
 ### Unexplored Directions for Future Days
-- **Styles not yet used:** *woodblock / Japanese ukiyo-e flat mineral colour*, *architectural blueprint / cyanotype*, *isometric axonometric technical drawing*, *vintage botanical / natural-history plate etching*, *chalkboard / slate pastel*, *watercolor wash + fine fountain-pen ink*, *embroidered / woven textile geometric*, *stained-glass / leaded geometric*, *embossed letterpress blind-deboss minimal*.
-- **Palettes not yet used:** *burnt sienna / espresso / dusty rose / powder blue*, *oxblood / charcoal / champagne / verdigris*, *prussian cyan / cerulean / warm sand / copper*, *olive drab / graphite / marigold / sky*, *slate violet / pewter / mint / amber-rust*, *sepia walnut / moss / dusty lavender / cream*.
-- **Font families not yet used (Google Fonts):** *Playfair Display / Crimson Pro*, *Syne / Plus Jakarta Sans*, *DM Serif Display / Work Sans*, *Bitter / Atkinson Hyperlegible*, *Instrument Serif / Karla*, *Spectral / Rubik*, *Vollkorn / Manrope*, *Cormorant Garamond / Heebo*, with mono options *Space Mono / Martian Mono / Azeret Mono*.
-- **Panel & layout shapes not yet used:** *notched/chamfered corner tickets*, *tabbed folder / index-card strips*, *pill-free hairline newspaper rules (no filled boxes)*, *double-rule ledger framing*, *top-edge folder tabs on sections*, *side-border colour dots*.
+- **Styles not yet used:** *woodblock / Japanese ukiyo-e flat mineral colour*, *architectural blueprint / cyanotype*, *chalkboard / slate pastel*, *watercolor wash + fine fountain-pen ink*, *embroidered / woven textile geometric*, *stained-glass / leaded geometric*, *embossed letterpress blind-deboss minimal*.
+- **Palettes not yet used:** *burnt sienna / espresso / dusty rose / powder blue*, *olive drab / graphite / marigold / sky*, *slate violet / pewter / mint / amber-rust*, *sepia walnut / moss / dusty lavender / cream*.
+- **Font families not yet used (Google Fonts):** *Syne / Plus Jakarta Sans*, *DM Serif Display / Work Sans*, *Instrument Serif / Karla*, *Spectral / Rubik*, *Vollkorn / Manrope*, *Cormorant Garamond / Heebo*, with mono options *Azeret Mono*.
+- **Panel & layout shapes not yet used:** *notched/chamfered corner tickets*, *pill-free hairline newspaper rules (no filled boxes)*, *side-border colour dots*.

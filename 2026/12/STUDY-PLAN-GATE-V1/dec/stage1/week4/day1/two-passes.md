@@ -277,7 +277,7 @@ It needs only $n-1$ passes: when the first $n-1$ keys are the $n-1$ smallest, in
 
 #### Check answers · Selection sort fixes one position per pass
 
-13. **(b)** The smallest key, 1, is swapped with `A[0]` = 6: [1, 2, 9, 6].
+13. **(c)** The smallest key, 1, is swapped with `A[0]` = 6: [1, 2, 9, 6].
 14. **(a)** The inner loop only finds the index; the swap is done once, after it.
 15. **(d)** Selection sort swaps the smallest into `A[0]`. Bubble sort carries the largest to the end; insertion sort only orders the first two keys.
 16. **(c)** The first two positions are final (1, 2); 3 is in place by chance; 5 and 4 still need a swap.

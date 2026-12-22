@@ -475,8 +475,7 @@ class DayBook(BRH.Book):
             return out
         if kind == "exam":
             out = super().box(kind, args, items, ans)
-            if " · MSQ · " in args:
-                out = out.replace('<div class="opts">', '<div class="opts multi">', 1)
+            # the review renderer marks an MSQ exam question as multi itself; a second mark here fell on check 1
             return group_tables(out)
         if kind == "pq":
             qtype, key, label = args.split("|")
