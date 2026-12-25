@@ -208,6 +208,23 @@ if (!ONLY || !ONLY.includes('/')) {   // no part named: four variants, each in f
         await ev.click();
         if (blank) { const w = await tu.locator('.evwarn').textContent(); if (!/1 question is not answered/.test(w)) errors.push(`${tag}: warning said ${w}`); await ev.click(); }
         await page.waitForTimeout(200);
+        if (isPrac && wrong + blank) {   // first wrong try: a hint, no answer, no card; green locks; the second wrong try opens all
+          const w = tu.locator('.wg.prac.waiting').first();
+          const first = await tu.evaluate(e => { const q = e.querySelector('.wg.prac.waiting');
+            return {n: e.querySelectorAll('.wg.prac.waiting').length, hint: !!(q && q.querySelector('.phint').offsetParent), sol: !!(q && q.querySelector('details.reveal').offsetParent), cards: e.querySelectorAll('.wronglist .wrong').length}; });
+          if (first.n !== wrong + blank || !first.hint || first.sol || first.cards) errors.push(`${tag} ${sid}: first try ${JSON.stringify(first)}`);
+          if (scheme === 'light') await w.screenshot({path: path.join(OUT, `${tag}-04h-hint-${sid}.png`)});
+          await w.locator('.conf [data-conf="g"]').click();
+          const sel = await w.locator('.opt.sel').evaluateAll(a => a.map(x => x.dataset.o).join(''));
+          await w.locator('.opt:not(.sel)').first().click();
+          if (sel !== await w.locator('.opt.sel').evaluateAll(a => a.map(x => x.dataset.o).join(''))) errors.push(`${tag} ${sid}: a green answer changed`);
+          await w.locator('[data-again]').click(); await page.waitForTimeout(200);
+          if (await tu.locator('.wg.prac.waiting').count()) errors.push(`${tag} ${sid}: still waiting after the second try`);
+          const note = tu.locator('.wg.prac:not(.twin) .unote').first();
+          await note.locator('button').click(); await note.locator('textarea').fill('a test note under the problem');
+          const saved = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem(window.__K + '_notes') || '{}')).filter(n => n.tag === 'review' && /under the problem/.test(n.text)).length);
+          if (saved !== 1) errors.push(`${tag} ${sid}: ${saved} notes saved under the problem`);
+        }
         const score = await tu.locator('.evscore').textContent();
         const isGate = await tu.evaluate(e => !!e.querySelector('details[data-sol]'));
         const total = isGate ? 1 : n;

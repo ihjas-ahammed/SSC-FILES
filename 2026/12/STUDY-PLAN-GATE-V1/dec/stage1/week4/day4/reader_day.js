@@ -8,7 +8,65 @@
    against time with a forecast, wrapping pins, and Python boxes that can be edited and reset.
    Day 3: a log of every graded answer, formulas in notes with a live preview, notes at full width with one line of
    small tools, a coloured code editor, and one study timer for all devices.
-   Day 4: only the two graphs are new (a cut in a game tree, the error of a turning line). */
+   Day 4: two graphs (a cut in a game tree, the error of a turning line); a practice problem that is wrong on the
+   first try shows a hint and no answer; three confidence dots on every question, green locks the answer; a note
+   box under the GATE question, each practice problem and each See it / Just look / Rules card box. */
+
+/* ---------- confidence dots, second try, notes under a box ---------- */
+function confOf(w){var r=S.q['cf-'+w.id];return r&&r.c?r.c:'';}
+function locked(w){return confOf(w)==='g';}
+function waiting(w){var r=S.q[w.id];return !!(r&&r.w);}
+function rightNow(w){return !waiting(w)&&isRight(w,answerOf(w));}
+function paintConf(w){
+  var h=$('.wh',w);if(!h)return;var c=$('.conf',h);
+  if(!c){c=document.createElement('span');c.className='conf';c.setAttribute('role','group');c.setAttribute('aria-label','How sure are you');
+    c.innerHTML=[['r','Not sure'],['y','Half sure'],['g','Sure: lock my answer']].map(function(x){
+      return '<button type="button" data-conf="'+x[0]+'" title="'+x[1]+'" aria-label="'+x[1]+'"><i></i></button>';}).join('');
+    h.insertBefore(c,$('.sc',h));}
+  var v=confOf(w);$$('button',c).forEach(function(b){b.classList.toggle('on',b.dataset.conf===v);b.setAttribute('aria-pressed',b.dataset.conf===v?'true':'false');});
+  w.classList.toggle('locked',v==='g');
+  var inp=$('.nat input',w);if(inp&&v==='g')inp.disabled=true;}
+function phint(w){var n=w.nextElementSibling;if(n&&n.classList.contains('phint'))return n;return $('.phint',w);}
+function paintAgain(w){
+  var wait=waiting(w),h=phint(w),bar=$('.again',w);
+  w.classList.toggle('waiting',wait);
+  if(h){if(h.parentNode!==$('.wb',w))$('.wb',w).appendChild(h);h.hidden=!wait;}
+  if(!wait){if(bar)bar.remove();return;}
+  if(!bar){bar=document.createElement('div');bar.className='again';bar.innerHTML='<button type="button" class="btn primary" data-again="1">Check again</button>';$('.wb',w).insertBefore(bar,$('.wb>.unote',w));}
+  msg(w,(answerOf(w)?'✗ Not yet. ':'✗ Not answered. ')+'Read the hint and try once more. The answer stays closed.','badc');}
+function unoteId(el){
+  if(el.classList.contains('wg'))return 'u-'+el.id;
+  var u=el.closest('.unit');return 'u-'+u.dataset.s+'-b'+$$('.note',u).indexOf(el);}
+function addNoteBoxes(root){
+  $$('.wg.exam,.wg.prac,.note.see,.note.look,.note.card',root).forEach(function(el){
+    if(el.classList.contains('twin')||el.closest('.wronglist'))return;
+    var box=$('.unote',el),id=unoteId(el),n=NOTES[id],text=n&&!n.del?n.text:'';
+    if(!box){box=document.createElement('div');box.className='unote';box.dataset.u=id;
+      box.innerHTML='<button type="button" data-unote="1">✎ Note</button>';(el.classList.contains('wg')?$('.wb',el):el).appendChild(box);}
+    var ta=$('textarea',box);
+    if(!ta&&text)ta=unoteField(box);
+    if(ta&&ta!==document.activeElement)ta.value=text;});}
+function unoteField(box){var ta=document.createElement('textarea');ta.setAttribute('aria-label','Note for the review');ta.placeholder='A note for the review';box.appendChild(ta);$('button',box).hidden=true;return ta;}
+document.addEventListener('input',function(e){
+  var box=e.target.closest&&e.target.closest('.unote');if(!box)return;
+  var id=box.dataset.u,text=e.target.value,n=NOTES[id],el=box.closest('.wg,.note'),u=el.closest('.unit'),tu=el.closest('.tunit');
+  if(!n){if(!text.trim())return;
+    var at=el.matches('.wg')?label(el).replace(/ \/ \d+/,''):txt($('.nh',el));
+    n=NOTES[id]={id:id,tag:'review',sid:u.dataset.s,sec:secName(u.dataset.s),topic:tu?txt($('.th h4',tu)):'',
+      pos:{t:tu?+tu.dataset.t:0,at:shortT(at,60),f:0,y:Math.round(window.pageYOffset)},day:'__DAYLABEL__',t:Date.now()};}
+  n.text=text;n.del=text.trim()?0:1;n.u=Date.now();saveNotesLocal();pushNote(id);paintNotes();});
+document.addEventListener('click',function(e){
+  var add=e.target.closest('[data-unote]');if(add){unoteField(add.closest('.unote')).focus();return;}
+  var cf=e.target.closest('[data-conf]');if(cf){var w=cf.closest('.wg'),v=cf.dataset.conf;
+    if(locked(w)){toast('Green: this answer is locked');return;}
+    if(v==='g'&&!answerOf(w)){toast('Choose your answer first, then green');return;}
+    S.q['cf-'+w.id]={c:confOf(w)===v?'':v};save(true);paintConf(w);return;}
+  var ag=e.target.closest('[data-again]');if(ag){var q=ag.closest('.wg'),c=answerOf(q);
+    if(!c){msg(q,q.dataset.nat?'Type your answer first.':'Choose an answer first.','badc');return;}
+    var hint=listHint(q,c);if(hint){msg(q,hint,'badc');return;}
+    S.q[q.id]={c:c,ok:isRight(q,c)?1:0,n:2};S.lab[q.id]=label(q);logAttempts([q]);save(true);
+    restoreIn($('.ubody>.in',q.closest('.unit')));paint();return;}
+});
 
 /* ---------- evaluate each topic ---------- */
 function lastTopic(unit){var ts=$$('.tunit',unit);return ts.length?ts[ts.length-1]:null;}
@@ -42,12 +100,14 @@ function isRight(w,c){
 function savedMsg(w){return 'Answer saved. It is checked when you evaluate'+(w.classList.contains('exam')?' your GATE answer.':' this topic.');}
 function pick(opt){
   var w=opt.closest('.wg');if(!w)return;
+  if(locked(w))return;
   if(isTwin(w)){twinPick(w,opt);return;}
-  var tu=scopeOf(w);if(tu&&evaluatedT(tu))return;
+  var tu=scopeOf(w);if(tu&&evaluatedT(tu)&&!waiting(w))return;
   var box=opt.closest('.opts');
   if(box.classList.contains('multi'))opt.classList.toggle('sel');
   else $$('.opt',box).forEach(function(o){o.classList.toggle('sel',o===opt);});
   var c=$$('.opt.sel',box).map(function(o){return o.dataset.o;}).join('');
+  if(waiting(w)){S.q[w.id]={c:c,w:1};save();return;}
   S.q[w.id]={c:c};save();
   msg(w,c?savedMsg(w)+(box.classList.contains('multi')?' MSQ: choose every right option.':''):'','saved');
   if(tu)evalBar(tu);
@@ -61,7 +121,9 @@ function listHint(w,v){
   if(a.length===n&&a.every(isFinite))return '';
   return 'Write '+n+' numbers as '+'abcdef'.slice(0,n).split('').join(',')+(w.dataset.ordered?', in this order.':'.');}
 function natSave(w,v){
+  if(locked(w))return;
   if(isTwin(w)){if(twinGraded(w))return;S.q[w.id]={c:String(v||'').trim()};save();msg(w,listHint(w,v),'saved');return;}
+  if(waiting(w)){S.q[w.id]={c:String(v||'').trim(),w:1};save();return;}
   var tu=scopeOf(w);if(tu&&evaluatedT(tu))return;
   S.q[w.id]={c:String(v||'').trim()};save();
   msg(w,String(v||'').trim()?(listHint(w,v)||savedMsg(w)):'','saved');
@@ -86,7 +148,7 @@ function restoreIn(root){
     var inp=$('.nat input',w);if(inp){inp.disabled=false;inp.classList.remove('ok','no');inp.value=c;}
     var qm=$('.qmsg',w);if(qm){qm.textContent='';qm.className='qmsg';}
     var sc=$('.wh .sc',w);if(sc){sc.textContent='';sc.className='sc';}
-    if(ev){
+    if(ev&&!waiting(w)){
       if(w.dataset.nat){showNat(w,c);return;}
       grade(w,c?c.split(''):[],true);
       if(!c)msg(w,'✗ Not answered. The answer is '+keyOf(w).split('').map(function(x){return '('+x+')';}).join(' and ')+'.','badc');
@@ -94,6 +156,8 @@ function restoreIn(root){
     }
     if(c){$$('.opt',w).forEach(function(o){o.classList.toggle('sel',c.indexOf(o.dataset.o)>=0);});msg(w,savedMsg(w),'saved');}
   });
+  $$('.wg.q',root).forEach(function(w){if(!isTwin(w))paintAgain(w);paintConf(w);});
+  addNoteBoxes(root);
   $$('.trynew',root).forEach(paintSelf);
   var tus=root.classList&&root.classList.contains('tunit')?[root]:$$('.tunit',root);
   tus.forEach(evalBar);
@@ -102,7 +166,7 @@ function restoreIn(root){
 /* ---------- twins: the same question with new values, inside the wrong-answer card, graded on its own ---------- */
 function twinGraded(w){var r=S.q[w.id];return !!(r&&r.g);}
 function twinPick(w,opt){
-  if(twinGraded(w))return;var box=opt.closest('.opts');
+  if(twinGraded(w)||locked(w))return;var box=opt.closest('.opts');
   if(box.classList.contains('multi'))opt.classList.toggle('sel');
   else $$('.opt',box).forEach(function(o){o.classList.toggle('sel',o===opt);});
   S.q[w.id]={c:$$('.opt.sel',box).map(function(o){return o.dataset.o;}).join('')};save();msg(w,'','');}
@@ -119,6 +183,7 @@ function paintTwin(w){
     bar.innerHTML='<button type="button" class="btn" data-twinre="1">Clear and try again</button>';}
   else{if(c)$$('.opt',w).forEach(function(o){o.classList.toggle('sel',c.indexOf(o.dataset.o)>=0);});
     bar.innerHTML='<button type="button" class="btn primary" data-twingo="1">Check my answer</button>';}
+  paintConf(w);
 }
 function twinsHome(root){$$('.wg.twin',root).forEach(function(w){var h=document.querySelector('.twinhome[data-for="'+w.dataset.twin+'"]');if(h)h.appendChild(w);});}
 function twinOf(w){var u=w.closest('.unit');return u?$('.twinhome[data-for="'+w.id+'"] .wg.twin',u):null;}
@@ -127,14 +192,14 @@ document.addEventListener('click',function(e){
     if(!c){msg(w,w.dataset.nat?'Type your answer first.':'Choose an answer first.','');return;}
     var hint=listHint(w,c);if(hint){msg(w,hint,'');return;}
     S.q[w.id]={c:c,g:1,r:isRight(w,c)?1:0};logAttempts([w]);save(true);paintTwin(w);return;}
-  var r=e.target.closest('[data-twinre]');if(r){var w2=r.closest('.wg');S.q[w2.id]={c:''};save(true);paintTwin(w2);}
+  var r=e.target.closest('[data-twinre]');if(r){var w2=r.closest('.wg');S.q[w2.id]={c:''};delete S.q['cf-'+w2.id];save(true);paintTwin(w2);}
 });
 function syncExam(u){var t=lastTopic(u);u.classList.toggle('exev',!!(t&&evaluatedT(t)));}
 function stemPreview(w){var p=$('.wb>p',w);return p?p.innerHTML.replace(/<(\/?)(b|a|button)\b[^>]*>/g,'<$1span>'):'';}   /* with its formulas; the line is cut by the page */
 function wrongCard(w){
   var c=answerOf(w),key=w.dataset.nat||keyOf(w),wb=$('.wb',w),stem=[];
   [].forEach.call(wb.children,function(n){
-    if(n.matches('.opts,.qmsg,details,.nat,.btn,button,[data-tosol]'))return;
+    if(n.matches('.opts,.qmsg,details,.nat,.btn,button,[data-tosol],.phint,.again,.unote'))return;
     stem.push(n.outerHTML);});
   var body='';
   if(w.dataset.nat){
@@ -165,17 +230,21 @@ function evalBar(tu){
   var left=qs.filter(function(w){return !answerOf(w);}),ans=qs.length-left.length;
   var isPrac=!!$('.wg.prac',tu);
   var what=isGate?'your answer to the GATE question at the top of this section':ans+' of '+qs.length+(isPrac?' practice questions':' checks')+' answered in this topic';
+  var tall=bar.offsetHeight;bar.style.minHeight='';
   if(!ev){
     bar.innerHTML='<div class="evh">'+(isGate?'Evaluate the GATE question':isPrac?'Evaluate the practice questions':'Evaluate this topic')+'</div><p>'+
       (isGate?(ans?'Your answer is saved: ':'Not answered yet: ')+what+'.':what+'. The answers'+(isPrac?' and worked solutions':'')+' open after you evaluate.')+'</p>'+
       '<button type="button" class="btn primary" data-evalt="'+topicKey(tu)+'">'+(isGate?'Evaluate my GATE answer':isPrac?'Evaluate practice':'Evaluate topic')+'</button>'+
       (left.length?'<div class="unans"><div class="ua-h">'+(left.length===1?'1 question not answered yet':left.length+' questions not answered yet')+'</div>'+
         left.map(function(w){return '<button type="button" class="ua" data-gotoq="'+w.id+'"><b>'+esc(label(w).replace(/^GATE question · /,'GATE · ').split(' · paper')[0])+'</b><span>'+stemPreview(w)+'</span><i>Go to ▴</i></button>';}).join('')+'</div>':'');
+    /* a list that gets shorter under the reader would pull the page up */
+    if(tall)bar.style.minHeight=tall+'px';
   }else{
-    var ok=qs.filter(function(w){return isRight(w,answerOf(w));}).length;
-    var bad=qs.filter(function(w){return !isRight(w,answerOf(w));});
+    var ok=qs.filter(rightNow).length,again=qs.filter(waiting);
+    var bad=qs.filter(function(w){return !waiting(w)&&!isRight(w,answerOf(w));});
     bar.innerHTML='<div class="evh">'+(isGate?'GATE question':isPrac?'Practice score':'Topic score')+'</div><p class="evscore"><b>'+ok+' / '+qs.length+'</b> correct'+
       (left.length?' · '+left.length+' not answered':'')+'</p>'+
+      (again.length?'<p class="againline">'+(again.length===1?'1 question waits':again.length+' questions wait')+' for a second try. Each has a hint.</p>':'')+
       '<button type="button" class="btn" data-reevalt="'+topicKey(tu)+'">Clear my answers and try again</button>'+
       (bad.length?'<div class="wronglist"><div class="wl-h">'+(bad.length===1?'1 question to look at again':bad.length+' questions to look at again')+'</div>'+
         bad.map(wrongCard).join('')+'</div>':'');
@@ -196,7 +265,7 @@ function logAttempts(ws){
     seen[w.id]=(seen[w.id]||0)+1;
     o[id]=ATT[id]={id:id,q:w.id,sid:u?u.dataset.s:'',sec:u?secName(u.dataset.s):'',topic:tu?txt($('.th h4',tu)):'',
       k:isTwin(w)?'twin':w.classList.contains('exam')?'exam':w.classList.contains('prac')?'prac':'check',
-      c:c,key:w.dataset.nat||keyOf(w),ok:isRight(w,c)?1:0,n:seen[w.id],t:now,day:'__DAYLABEL__'};});
+      c:c,conf:confOf(w),key:w.dataset.nat||keyOf(w),ok:isRight(w,c)?1:0,n:seen[w.id],t:now,day:'__DAYLABEL__'};});
   saveAtt();pushAtt(o);}
 function pullAtt(){
   if(navigator.onLine===false)return;
@@ -215,6 +284,8 @@ function evaluateTopic(k,btn){
     btn.parentNode.insertBefore(p,btn);return;}
   qs.forEach(function(w){var c=answerOf(w);S.q[w.id]={c:c,ok:isRight(w,c)?1:0};S.lab[w.id]=label(w);});
   logAttempts(qs);
+  /* a practice problem that is wrong on the first try: a hint and a second try, the answer stays closed */
+  qs.forEach(function(w){var r=S.q[w.id];if(w.classList.contains('prac')&&!r.ok&&phint(w)){r.w=1;delete S.q['cf-'+w.id];}});
   S.q[k]={c:'ev',t:Date.now()};
   save(true);var u=tu.closest('.unit');restoreIn($('.ubody>.in',u));paint();noteProgress();
   setTimeout(function(){var b=$('.evalbar',tu);if(b)scrollTo_(b);},40);
@@ -222,7 +293,7 @@ function evaluateTopic(k,btn){
 function retryTopic(k,btn){
   if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Tap again to clear this topic';return;}
   var tu=topicByKey(k);if(!tu)return;
-  topicQs(tu).forEach(function(w){S.q[w.id]={c:''};delete S.lab[w.id];if(S.q[w.id+'t'])S.q[w.id+'t']={c:''};});
+  topicQs(tu).forEach(function(w){S.q[w.id]={c:''};delete S.lab[w.id];delete S.q['cf-'+w.id];delete S.q['cf-'+w.id+'t'];if(S.q[w.id+'t'])S.q[w.id+'t']={c:''};});
   S.q[k]={c:''};
   save(true);var u=tu.closest('.unit');restoreIn($('.ubody>.in',u));paint();
 }

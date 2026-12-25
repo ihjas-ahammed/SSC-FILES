@@ -209,7 +209,7 @@ def practice(lines):
     for line in lines:
         m = re.match(r"(\d+)(b?)\.\s+\[(MCQ|MSQ|NAT)\]\s+(.*)$", line)
         if m:
-            probs.append(dict(id=m[1] + m[2], kind=m[3], stem=[m[4]], opts=[], key=None, sol=[], where="stem"))
+            probs.append(dict(id=m[1] + m[2], kind=m[3], stem=[m[4]], opts=[], key=None, sol=[], hint="", where="stem"))
             continue
         if not probs or not line.strip():
             continue
@@ -220,6 +220,8 @@ def practice(lines):
         elif st.startswith("Answer:"):
             p["key"] = st[7:].strip()
             p["where"] = "answer"
+        elif st.startswith("Hint:"):
+            p["hint"] = st[5:].strip()
         elif st.startswith("Solution:"):
             p["sol"].append(st[9:].strip())
             p["where"] = "sol"
@@ -260,6 +262,10 @@ def practice(lines):
         for part in p["stem"]:
             out += part.split("\n") + [""]
         out += p["opts"] + [":::", "", ":::ans Solution", " ".join(p["sol"]), ":::", ""]
+        if not twin:        # shown after a first wrong try, before the answer
+            if not p["hint"]:
+                sys.exit("practice %s needs a Hint: line" % p["id"])
+            out += [":::hint", p["hint"], ":::", ""]
     return out
 
 
@@ -700,9 +706,12 @@ class DayBook(BRH.Book):
             if not parts["steps"] or len(parts["num"]) < 2:
                 sys.exit("%s: a Just look box needs steps, a line with numbers and a closing sentence (%s)" % (self.sec_title, args))
             pic = '<div class="lkp">%s</div>' % self.render(parts["pic"]) if parts["pic"] else ""
-            return ('<div class="note look"><div class="nh">Just look · %s</div><div class="lookrow"><div class="lks">%s</div>%s</div>'
-                    '<div class="lookex"><b class="lkl">With numbers</b>%s</div><div class="lkend">%s</div></div>'
+            return ('<div class="note look"><div class="nh">Just look · %s</div>'
+                    '<div class="lks"><b class="lkpr">Proof.</b>%s<span class="qed" aria-label="end of proof">∎</span></div>%s'
+                    '<div class="lookex"><b class="lkl">Example</b>%s</div><div class="lkend">%s</div></div>'
                     % (self.inline(args), self.render(parts["steps"]), pic, self.render(parts["num"][:-1]), self.render(parts["num"][-1:])))
+        if kind == "hint":
+            return '<div class="phint" hidden><b>Hint</b>%s</div>' % self.render(items)
         if kind in ("wdm", "ndm"):
             return '<div class="%s">%s</div>' % (kind, self.render(items))
         if kind == "card":
@@ -1309,13 +1318,28 @@ table.ref.cards td::before{font-family:var(--f-b);font-size:.74rem;letter-spacin
 .qa{color:var(--qa);fill:var(--qa)} .qb{color:var(--qb);fill:var(--qb)} .qc{color:var(--qc);fill:var(--qc)} .qd{color:var(--qd);fill:var(--qd)}
 span.qa,span.qb,span.qc,span.qd{font-weight:700}
 /* Just look: the steps, the picture, a line with numbers, the closing sentence */
-.lookrow{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
-.lks{flex:1 1 21rem;min-width:0} .lkp{flex:0 1 15rem;min-width:0;margin:0 auto}
-.lkp .fig{margin:.2rem auto}
+.lks{font-family:var(--f-b);line-height:1.65}
+.lks .lkpr{font-style:italic;margin-right:.35rem} .lks .lkpr+p{display:inline}
+.lks .dm{margin:.45rem 0;text-align:center}
+.lks .qed{display:block;text-align:right;line-height:1}
+.lkp{max-width:22rem;margin:.3rem auto} .lkp .fig{margin:.2rem auto}
 .lookex{margin:.55rem 0 0;padding:.45rem .7rem;background:var(--bench);border:1.5px solid var(--lead)}
 .lookex .lkl{display:block;font-family:var(--f-m);font-size:.66rem;letter-spacing:.03em;color:rgb(var(--amber-rgb))}
 .lookex p{margin:.2rem 0} .lkend{margin:.5rem 0 0;font-weight:700} .lkend p{margin:0}
-@media (max-width:640px){.lks{flex-basis:100%}.lkp{flex-basis:15rem}}
+.phint{margin:.55rem 0 0;padding:.5rem .7rem;border:1.5px dashed rgb(var(--amber-rgb));background:var(--mustbg)}
+.phint[hidden]{display:none} .phint>b{display:block;color:rgb(var(--amber-rgb));font-size:.8rem} .phint p{margin:.2rem 0}
+.wg.waiting details.reveal,.wg.waiting [data-tosol]{display:none}
+.again{margin:.5rem 0 0}
+.conf{display:inline-flex;gap:2px;margin-left:auto;align-self:center}
+.conf button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;display:grid;place-items:center}
+.conf i{width:16px;height:16px;background:radial-gradient(circle,transparent 4.5px,var(--c) 5px 7px,transparent 7.5px);opacity:.6}
+.conf button.on i{background:radial-gradient(circle,var(--c) 7px,transparent 7.5px);opacity:1}
+.conf [data-conf="r"]{--c:#d3362d} .conf [data-conf="y"]{--c:#d99a00} .conf [data-conf="g"]{--c:#1f9d55}
+.wg.locked .opt,.wg.locked .nat input{cursor:default}
+.wg.locked .nat input{opacity:.8}
+.unote{margin:.5rem 0 0}
+.unote>button{font:inherit;font-size:.78rem;border:1px solid var(--rule);background:none;color:var(--dim);padding:.25rem .55rem;cursor:pointer;touch-action:manipulation}
+.unote textarea{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;font:inherit;font-size:16px;min-height:3.6rem;padding:.45rem;border:1px solid var(--lead);background:var(--paper);color:var(--ink)}
 .ex[data-lang="sql"] pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .wg.exam .ex{color:var(--ink);margin:.6rem 0}
 code{font-family:var(--f-m);font-size:.84em}

@@ -51,7 +51,7 @@ Pages are given as PDF page / printed page where both are known. The readings th
 
 The readings have 14, 14, 14 and 13 checks, and each ends with exactly four GATE-level practice problems: 55 checks (5 of them MSQ) and 16 problems in all. Every check and every problem has a **twin** with new values. The reader shows a twin only when the original was answered wrong or left out. All 142 keys, twins included, are worked out by [verify_keys.py](verify_keys.py) (binary search and alpha-beta are run, the solutions are listed), and the builder stops when a printed key differs.
 
-**Week 4, Day 4 is a web day.** The book is the interactive reader. It was made before Day 3 was finished; [task.md](task.md) says what is left to do.
+**Week 4, Day 4 is a web day.** The book is the interactive reader. After the Day 3 review (55 of 75, practice 8 of 16) each practice problem gives a hint and a second try before its solution, and the Just look boxes are written as textbook proofs with their own examples.
 
 ## GATE answer key
 
@@ -68,5 +68,5 @@ The keys were worked out directly; check them against the official keys from the
 
 ## Editions
 
-- Web reader: `reader/index.html` (built by `build_reader.py`), to be hosted at `/gate/today/` when Day 3 is finished.
+- Web reader: `reader/index.html` (built by `build_reader.py`), hosted at `/gate/today/` on 25 December 2026.
 - [Sources, illustration provenance and the steps that are left](task.md)

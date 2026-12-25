@@ -122,13 +122,16 @@ An **empty group** is ==a group with no star: two bars side by side, or a bar at
 > Answer: **(c)** The bar at the left end has no star before it, so $x_1=0$. Then come 3 stars and 1 star.
 
 > [look] Count all non-negative solutions
-> $$\begin{aligned}&\qa{n}\text{ stars and }\qb{k-1}\text{ bars} &&\text{one row for each solution}\\ &\qa{n}+\qb{k-1}\text{ places in the row} &&\text{each holds a star or a bar}\\ &\text{choose the }\qb{k-1}\text{ places of the bars} &&\text{the stars fill the rest}\\ &\text{number of solutions}=\qc{\binom{n+k-1}{k-1}} &&\text{a combination}\end{aligned}$$
+> Draw each solution of $x_1+\dots+x_k=n$ as a row of $\qa{n}$ stars cut by $\qb{k-1}$ bars. Such a row has
+> $$\qa{n}+\qb{k-1}$$
+> places, and each place holds a star or a bar. Once we choose the places of the bars, the stars fill the rest. Every choice gives one solution, and every solution comes from one choice. Hence the number of solutions is
+> $$\qc{\binom{n+k-1}{k-1}}.$$
 > <->
-> ![Seven places in a row; the bars stand at the places 3 and 6; the groups are 2, 2 and 1.](assets/setup-stars.png)
+> ![Eleven places in a row; the bars stand at the places 4 and 9; the groups are 3, 4 and 2.](assets/setup-stars.png)
 > <#>
-> $x_1+x_2+x_3=5$: [[a:5 stars]] and [[b:2 bars]] make 7 places. Choose the 2 places of the bars: [[c:7 · 6 / 2 = 21]] solutions.
+> $x_1+x_2+x_3=9$: [[a:9 stars]] and [[b:2 bars]] make 11 places. Choose the 2 places of the bars: [[c:11 · 10 / 2 = 55]] solutions.
 >
-> Every choice of the places gives one solution, and every solution comes from one choice.
+> Counting solutions is the same as choosing places for the bars.
 
 > [check 8]
 > How many non-negative solutions does $x_1+x_2+x_3=6$ have?
@@ -167,11 +170,17 @@ Now 0 is forbidden. Do not look for a new formula. Make the problem smaller, unt
 ![Four bowls get one ball each; the others wait in a jar.](assets/teach-give.jpg)
 
 > [look] Count the positive solutions
-> $$\begin{aligned}&x_i=\qb{1}+\qa{y_i},\quad \qa{y_i}\ge0 &&\text{one first, then the rest}\\ &\qa{y_1+\dots+y_k}=n-\qb{k} &&k\text{ units are gone}\\ &\binom{(n-\qb{k})+k-1}{k-1} &&\text{old count, }n-k\text{ stars}\\ &=\qc{\binom{n-1}{k-1}} &&\text{the two }k\text{ cancel}\end{aligned}$$
+> In a positive solution each $x_i$ is at least 1. So we can write
+> $$x_i=\qb{1}+\qa{y_i},\qquad \qa{y_i}\ge0.$$
+> Adding the $k$ equations gives
+> $$\qa{y_1+\dots+y_k}=n-\qb{k}.$$
+> This is a non-negative problem with $n-k$ stars. By the count above, it has
+> $$\binom{(n-\qb{k})+k-1}{k-1}=\qc{\binom{n-1}{k-1}}$$
+> solutions.
 > <->
-> ![Three boxes: each has one unit from the first round; four free units are shared as 2, 0 and 2.](assets/setup-give.png)
+> ![Four boxes: each has one unit from the first round; six free units are shared as 1, 3, 0 and 2.](assets/setup-give.png)
 > <#>
-> $x_1+x_2+x_3=7$: [[b:3]] units go out first, and [[a:4]] units are left to share freely. That is $\binom{4+2}{2}=$ [[c:15]]. The short formula gives the same: $\binom{6}{2}=$ [[c:15]].
+> $x_1+x_2+x_3+x_4=10$: [[b:4]] units go out first, and [[a:6]] are left to share freely. That is $\binom{9}{3}=$ [[c:84]].
 >
 > Positive solutions of the sum $n$ are as many as non-negative solutions of the sum $n-k$.
 
@@ -254,6 +263,7 @@ print("positive:", len(positive), " formula:", comb(n - 1, k - 1))
 
 1. [NAT] The number of integer solutions of $x_1+x_2+x_3+x_4=12$ in which every $x_i\ge2$ is ______ .
    Answer: 35
+   Hint: Make the lowest value 0 first: hand out the forced units before you count.
    Solution: **Give 2 to each first.** $4\cdot2=8$ units go out, and $12-8=4$ are left. **Share the rest freely** among 4 numbers: 4 stars and 3 bars make 7 places. **Count.** $\binom{7}{3}=\mathbf{35}$.
 1b. [NAT] The number of integer solutions of $x_1+x_2+x_3=15$ in which every $x_i\ge3$ is ______ .
    Answer: 28
@@ -264,6 +274,7 @@ print("positive:", len(positive), " formula:", comb(n - 1, k - 1))
    (C) $1/3$
    (D) $3/4$
    Answer: B
+   Hint: “At least one is 0” is the opposite of “all are positive”.
    Solution: **All solutions.** $\binom{9}{2}=36$. **No zero** means all numbers are positive: $\binom{6}{2}=15$. **At least one zero** is everything else: $36-15=21$. The probability is $21/36=7/12$. Answer **(B)**.
 2b. [MCQ] A program gives a random non-negative integer solution of $x_1+x_2+x_3=4$, and every solution has the same chance. What is the probability that **at least one** of the numbers is 0?
    (A) $1/5$
@@ -278,6 +289,7 @@ print("positive:", len(positive), " formula:", comb(n - 1, k - 1))
    (C) Exactly 10 non-negative solutions have $x_1=0$
    (D) There are as many positive solutions as non-negative solutions of $x_1+x_2+x_3=7$
    Answer: A, B, D
+   Hint: Test each statement with its own count. For $x_1=0$, one number less is left to share.
    Solution: **All.** $\binom{12}{2}=66$: (A) is true. **Positive.** $\binom{9}{2}=36$, and 36 is more than 33: (B) is true. **$x_1=0$.** Then $x_2+x_3=10$ has 11 solutions, because 0 to 10 are possible: (C) is false. **Give one first.** 3 units go out and 7 are left, so the counts are equal, $\binom{9}{2}=36$: (D) is true. Answer **(A), (B), (D)**.
 3b. [MSQ] Consider the integer solutions of $x_1+x_2+x_3=8$. Which of the following statements is/are correct?
    (A) There are 36 non-negative solutions
@@ -288,6 +300,7 @@ print("positive:", len(positive), " formula:", comb(n - 1, k - 1))
    Solution: **All.** $\binom{10}{2}=45$: (A) is false. **Positive.** $\binom{7}{2}=21$, less than half of 45: (B) is false. **$x_1=0$.** $x_2+x_3=8$ has 9 solutions: (C) is true. **Give one first.** 5 units are left, and $\binom{7}{2}=21$: (D) is true. Answer **(C), (D)**.
 4. [NAT] The number of integer solutions of $x_1+x_2+x_3\le8$ with $x_1\ge1$, $x_2\ge1$ and $x_3\ge1$ is ______ .
    Answer: 56
+   Hint: Turn “at most” into “equal” with one extra number. Which numbers may still be 0?
    Solution: **At most becomes equal.** Add $s\ge0$: $x_1+x_2+x_3+s=8$. **Give one first** to $x_1,x_2,x_3$, but not to $s$, because $s$ may be 0: 5 units are left. **Share them** among 4 numbers: 5 stars and 3 bars make 8 places. **Count.** $\binom{8}{3}=\mathbf{56}$.
 4b. [NAT] The number of integer solutions of $x_1+x_2+x_3\le7$ with $x_1\ge1$, $x_2\ge1$ and $x_3\ge1$ is ______ .
    Answer: 35

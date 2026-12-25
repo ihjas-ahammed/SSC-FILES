@@ -103,13 +103,19 @@ The **search range** is ==the positions at which $y$ can still be: from *low* to
 A *miss* is a comparison with the result "less" or "greater". After a miss the middle element is ruled out as well. So the two sides together have one key less than the range.
 
 > [look] How many keys are left after a miss
-> $$\begin{aligned}&\qa{n}=\qd{1}+\qb{L}+\qc{R} &&\text{middle, left side, right side}\\ &\qb{L}=\left\lfloor\tfrac{n-1}{2}\right\rfloor &&\text{the middle is rounded down}\\ &\qc{R}=\left\lfloor\tfrac{n}{2}\right\rfloor &&\text{the other keys}\\ &\qc{R}\ge\qb{L} &&\text{the right side is never smaller}\end{aligned}$$
+> Let the range hold $\qa{n}$ keys. One of them is the middle element. Call the number of keys on its left $\qb{L}$ and on its right $\qc{R}$. Then
+> $$\qa{n}=\qd{1}+\qb{L}+\qc{R}.$$
+> Because the middle position is rounded down, the left side gets the smaller half:
+> $$\qb{L}=\left\lfloor\frac{n-1}{2}\right\rfloor.$$
+> The other keys are on the right, so
+> $$\qc{R}=\left\lfloor\frac{n}{2}\right\rfloor\ge\qb{L}.$$
+> A miss keeps one side only. Hence at most $\lfloor n/2\rfloor$ keys are left.
 > <->
-> ![Ten tiles: four on the left, the middle one, five on the right.](assets/setup-halves.png)
+> ![Fourteen tiles: six on the left, the middle one, seven on the right.](assets/setup-halves.png)
 > <#>
-> A range of [[a:10]] keys: [[a:10]] = [[d:1]] + [[b:4]] + [[c:5]]. After a miss, [[b:4]] or [[c:5]] keys are left.
+> A range of [[a:14]] keys: [[a:14]] = [[d:1]] + [[b:6]] + [[c:7]]. After a miss, [[b:6]] or [[c:7]] keys are left.
 >
-> At most half of the range is left, $\lfloor n/2\rfloor$ keys, whatever the result of the comparison is.
+> The worst case keeps the right side, $\lfloor n/2\rfloor$ keys.
 
 > [check 6]
 > The search range has 40 keys, and the comparison is a miss. How many keys are left at most?
@@ -183,11 +189,16 @@ A picture shows all searches at once. In a **comparison tree** ==every node is o
 ![The comparison tree of six keys with three levels: 1, 2 and 3 nodes.](assets/setup-tree.png)
 
 > [look] How many keys k comparisons can handle
-> $$\begin{aligned}&\qa{1},\ \qa{2},\ \qa{4},\ \dots,\ \qa{2^{k-1}} &&\text{nodes in the levels, at most}\\ &\qa{1+2+4+\dots+2^{k-1}}=\qb{2^k-1} &&\text{add all levels}\\ &\qc{k}\text{ levels are enough when }n\le\qb{2^k-1} &&\text{one node for each key}\\ &2^{\qc{k}-1}\le n<2^{\qc{k}} &&\text{and }k-1\text{ are too few}\\ &\qc{k}=\lfloor\log_2n\rfloor+1 &&\text{the largest number of comparisons}\end{aligned}$$
+> Each comparison is one level of the comparison tree. Level by level, the tree holds at most $1,2,4,\dots$ nodes. So $k$ levels hold at most
+> $$\qa{1+2+4+\dots+2^{k-1}}=\qb{2^k-1}$$
+> nodes, one node for each key. Therefore $\qc{k}$ comparisons are enough when $n\le\qb{2^k-1}$, and $k-1$ are too few when $n>2^{k-1}-1$. Both together say
+> $$2^{\qc{k}-1}\le n<2^{\qc{k}}.$$
+> Taking $\log_2$ of all three parts gives
+> $$\qc{k}=\lfloor\log_2 n\rfloor+1.$$
 > <->
-> ![Three full levels with 1, 2 and 4 nodes: together 7.](assets/setup-levels.png)
+> ![Four full levels with 1, 2, 4 and 8 nodes: together 15.](assets/setup-levels.png)
 > <#>
-> 100 keys: [[a:1 + 2 + 4 + 8 + 16 + 32]] = [[b:63]] is too few, and one more level gives [[b:127]]. So [[c:7]] comparisons. The halving says the same: $100\to50\to25\to12\to6\to3\to1\to0$.
+> 500 keys: [[b:8]] levels hold only [[a:255]] nodes, and 9 levels hold [[a:511]]. So [[c:9]] comparisons.
 >
 > Find the powers of 2 on both sides of $n$. The exponent of the larger one is the answer.
 
@@ -269,12 +280,14 @@ print("fewest:", min(counts), " most:", max(counts))
 
 1. [NAT] The sorted array A has 600 distinct keys, and the sorted array B has 90 distinct keys. A key $y$ is looked up in A by recursive binary search. If it is not in A, it is looked up in B in the same way. Each comparison has the result equal, less or greater. The maximum number of comparisons if $y$ is in neither array is ______ .
    Answer: 17
+   Hint: Each array is searched on its own. Find the two powers of 2 around each size, then decide how the two counts combine.
    Solution: **Array A.** $2^9=512\le600<1024=2^{10}$, so 10 comparisons at most. **Array B.** $2^6=64\le90<128=2^7$, so 7 comparisons at most. **Both.** One absent key can be the worst case in both arrays: $10+7=\mathbf{17}$. Do not add the keys first: $690$ keys in one array would need only 10.
 1b. [NAT] The sorted array A has 300 distinct keys, and the sorted array B has 40 distinct keys. A key $y$ is looked up in A by recursive binary search. If it is not in A, it is looked up in B in the same way. Each comparison has the result equal, less or greater. The maximum number of comparisons if $y$ is in neither array is ______ .
    Answer: 15
    Solution: **Array A.** $2^8=256\le300<512=2^9$, so 9 at most. **Array B.** $2^5=32\le40<64=2^6$, so 6 at most. **Both.** $9+6=\mathbf{15}$.
 2. [NAT] A sorted array has 100 distinct keys. Recursive binary search uses mid $=\lfloor(\text{low}+\text{high})/2\rfloor$, and each comparison has the result equal, less or greater. The **minimum** number of comparisons after which it can say that $y$ is not in the array is ______ .
    Answer: 6
+   Hint: For the minimum, each miss should leave the smaller side. How many keys are on that side?
    Solution: **The best case for an absent key** is that each miss leaves the smaller side, $\lfloor(n-1)/2\rfloor$ keys. **Follow it:** $100\to49\to24\to11\to5\to2\to0$. The range is not empty 6 times, so there are $\mathbf{6}$ comparisons. The largest number is 7: the last level of the tree is not full.
 2b. [NAT] A sorted array has 40 distinct keys. Recursive binary search uses mid $=\lfloor(\text{low}+\text{high})/2\rfloor$, and each comparison has the result equal, less or greater. The **minimum** number of comparisons after which it can say that $y$ is not in the array is ______ .
    Answer: 5
@@ -285,6 +298,7 @@ print("fewest:", min(counts), " most:", max(counts))
    (C) Exactly 32 keys of A are found only with the 6th comparison
    (D) The key at position 32 is found with the first comparison
    Answer: A, C
+   Hint: 63 is one less than a power of 2. Draw the comparison tree level by level and test each statement on it.
    Solution: **Levels.** $63=2^6-1$, so the tree has 6 full levels with 1, 2, 4, 8, 16 and 32 nodes. **(A)** Every path to an empty range goes through all 6 levels: true. **(B)** 64 keys need a 7th level: false. **(C)** The 6th level has 32 nodes: true. **(D)** mid $=\lfloor62/2\rfloor=31$, not 32: false. Answer **(A), (C)**.
 3b. [MSQ] A sorted array A has 31 distinct keys at the positions 0 to 30. Binary search uses mid $=\lfloor(\text{low}+\text{high})/2\rfloor$ and three-way comparisons. Which of the following statements is/are correct?
    (A) The key at position 14 is found with the first comparison
@@ -302,6 +316,7 @@ print("fewest:", min(counts), " most:", max(counts))
    (C) 19, 31, 45, 38
    (D) 19, 38, 45
    Answer: C
+   Hint: Write low, high and mid for every step. Stop only when the range is empty.
    Solution: **0 to 11:** mid 5, key 19, greater. **6 to 11:** mid 8, key 31, greater. **9 to 11:** mid 10, key 45, less. **9 to 9:** mid 9, key 38, greater. **10 to 9:** empty, so 40 is absent. Answer **(C)**.
 4b. [MCQ] Binary search with mid $=\lfloor(\text{low}+\text{high})/2\rfloor$ looks for $y=8$ in this array. With which keys is $y$ compared, in this order?
    | Position | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |

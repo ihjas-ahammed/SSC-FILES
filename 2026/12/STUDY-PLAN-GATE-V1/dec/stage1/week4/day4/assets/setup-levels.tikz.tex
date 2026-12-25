@@ -13,11 +13,12 @@
  lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
  ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
 
-\foreach \l/\n/\d in {0/1/0,1/2/2.4,2/4/1.2} {
-  \foreach \k in {1,...,\n} {\node[pl,minimum size=6mm,fill=sea] (n\l-\k) at ({(\k-(\n+1)/2)*\d},-1.05*\l) {};}
-  \pgfmathtruncatemacro{\q}{\l+1}
-  \node[anchor=west,text=qa] at (2.5,-1.05*\l) {$\n$};}
-\draw[ln] (n0-1)--(n1-1) (n0-1)--(n1-2) (n1-1)--(n2-1) (n1-1)--(n2-2) (n1-2)--(n2-3) (n1-2)--(n2-4);
-\draw[grey] (2.35,-2.5)--(3.05,-2.5);\node[anchor=west,text=qb] at (2.5,-2.82) {$7=2^3-1$};
+\foreach \l/\n/\d in {0/1/0,1/2/2.8,2/4/1.4,3/8/0.7} {
+  \foreach \k in {1,...,\n} {\node[pl,minimum size=5mm,fill=sea] (n\l-\k) at ({(\k-(\n+1)/2)*\d},-0.95*\l) {};}
+  \node[anchor=west,text=qa] at (3,-0.95*\l) {$\n$};}
+\foreach \l/\m in {0/1,1/2,2/4} { \foreach \k in {1,...,\m} {
+  \pgfmathtruncatemacro{\q}{\l+1}\pgfmathtruncatemacro{\a}{2*\k-1}\pgfmathtruncatemacro{\b}{2*\k}
+  \draw[ln] (n\l-\k)--(n\q-\a) (n\l-\k)--(n\q-\b);}}
+\draw[grey] (2.85,-3.25)--(3.55,-3.25);\node[anchor=west,text=qb] at (2.6,-3.58) {$15=2^4-1$};
 
 \end{tikzpicture}\end{document}

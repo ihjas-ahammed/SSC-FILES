@@ -1,18 +1,10 @@
 # Week 4, Day 4 sources, illustration provenance and the steps that are left
 
-Week 4, Day 4 is a **web day**. The book is the interactive reader in `reader/`. It was made on 24 December 2026, **before Day 3 was finished**, so it is not hosted yet and it does not hold the Day 3 review. No textbook PDF was built; build one only on request.
+Week 4, Day 4 is a **web day**. The book is the interactive reader in `reader/`. It was made on 24 December 2026 and finished on 25 December with the Day 3 review ([day3_review.md](../day3/day3_review.md)), then hosted at `/gate/today/`; Day 3 is at `/gate/week4/day3/`. No textbook PDF was built.
 
-## When Day 3 is finished
+New in this reader (create-day web rules 36–40): Just look boxes as proofs with their own figures, a `Hint:` line on every practice problem with a second try, confidence dots, a note button under problems and boxes, and no scroll jump while answering. Rule 41 (SQL in the page) has no use today.
 
-Run these steps in `week4/day4/`. The readings, pictures, keys and tests are ready, so only the review has to go in.
-
-1. **Write the Day 3 review.** `python3 draft_review.py ../day3 --write` reads the cloud (GET only) and writes `../day3/day3_review.md` with the scores, every wrong or blank item, the attempts and the typed notes. Replace each TODO with the idea that was missed.
-2. **Move the `+createday` items** into `../../task_createday.md`, and the general ones into `STUDY-PLAN-V8/task_createday.md` and `STUDY-PLAN-V8/phy-study-4/task_createday.md`.
-3. **Adjust Day 4:** apply the new rules in `build_reader.py` and `reader_day.js`, and in the four readings where an idea of Day 3 needs a repair. Add one sentence about the repair to `index.md`, and change its two lines that say the day was made early.
-4. **Build and check:** `python3 build_reader.py` (it stops when a printed key is wrong), then the tests below. Everything that belongs to one day stands in the `CFG` block at the top of `test_reader.js`.
-5. **Host:** in `2026/12/deploy-december.sh` set `GATE_TODAY` to `week4/day4`, add `week4/day3` at the end of `GATE_ARCHIVE` and change the two comment lines at the top that name them. Deploy, then check `/gate/today/` and `/gate/week4/day3/`.
-
-The page has its own progress key (`gate_w4d4_v1`) and cloud path (`gate_week4_day4`), so nothing of Day 3 is touched.
+The page has its own progress key (`gate_w4d4_v1`) and cloud path (`gate_week4_day4`).
 
 ## Sources
 

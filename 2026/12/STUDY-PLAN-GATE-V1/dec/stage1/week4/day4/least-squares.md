@@ -97,13 +97,20 @@ The **sum of squared errors** $E(w)$ is ==the total of the squared errors of all
 Expand $E(w)$ for all points. The result is a parabola in $w$ that opens upward, so it has exactly one lowest point, and there its slope is 0. The sign $\sum$ means: add over all data points.
 
 > [look] The best slope
-> $$\begin{aligned}&E(w)=\textstyle\sum(y-wx)^2 &&\text{sum of squared errors}\\ &=\sum y^2-2w\,\qb{\textstyle\sum xy}+w^2\,\qa{\textstyle\sum x^2} &&\text{expand each square}\\ &E'(w)=-2\,\qb{\textstyle\sum xy}+2w\,\qa{\textstyle\sum x^2} &&\text{slope in }w\\ &w\,\qa{\textstyle\sum x^2}=\qb{\textstyle\sum xy} &&\text{set the slope to }0\\ &\qc{w}=\frac{\qb{\sum xy}}{\qa{\sum x^2}} &&\text{the best slope}\end{aligned}$$
+> The sum of squared errors of the model $y=wx$ is
+> $$E(w)=\sum(y-wx)^2.$$
+> Expanding each square and adding the terms gives
+> $$E(w)=\sum y^2-2w\,\qb{\sum xy}+w^2\,\qa{\sum x^2}.$$
+> This is a **parabola** (a U-shaped curve) in $w$. At its lowest point its slope $E'(w)$ is 0:
+> $$E'(w)=-2\,\qb{\sum xy}+2w\,\qa{\sum x^2}=0.$$
+> Solving for $w$, we obtain
+> $$\qc{w}=\frac{\qb{\sum xy}}{\qa{\sum x^2}}.$$
 > <->
-> ![The parabola E(w) for the points (1, 1) and (2, 3), with its lowest point at w = 1.4.](assets/setup-parabola.png)
+> ![The parabola E(w) for the points (2, 1) and (4, 4), with its lowest point at w = 0.9.](assets/setup-parabola.png)
 > <#>
-> Points $(1,1)$ and $(2,3)$: [[b:Σxy = 1 + 6 = 7]] and [[a:Σx² = 1 + 4 = 5]]. So [[c:w = 7/5 = 1.4]].
+> Points $(2,1)$ and $(4,4)$: [[b:Σxy = 2 + 16 = 18]] and [[a:Σx² = 4 + 16 = 20]]. So [[c:w = 18/20 = 0.9]].
 >
-> Many points become two sums. After that the whole problem is one division.
+> Many points become two sums. After that the problem is one division.
 
 The **least-squares slope** is ==the $w$ with the smallest sum of squared errors: $w=\dfrac{\sum xy}{\sum x^2}$.== Keep the signs in $\sum xy$. The numbers in $\sum x^2$ are never negative.
 
@@ -176,13 +183,18 @@ At the best slope the points pull on the line from both sides, and the pulls are
 ![A strip that turns about a pin; the middle one of three positions passes between three balls.](assets/teach-turn.jpg)
 
 > [look] Why the pulls add to zero
-> $$\begin{aligned}&\qb{\textstyle\sum xy}-w\,\qa{\textstyle\sum x^2}=0 &&\text{the best slope}\\ &\textstyle\sum x\,(y-wx)=0 &&\text{one sum, take out }x\\ &\textstyle\sum x\,\qc{r}=0 &&\qc{r}=y-wx\end{aligned}$$
+> At the best slope we have
+> $$\qb{\sum xy}-w\,\qa{\sum x^2}=0.$$
+> Both sums run over the same points, so we can write them as one sum and take out the factor $x$:
+> $$\sum x\,(y-wx)=0.$$
+> The bracket is the residual $\qc{r}=y-wx$. Therefore
+> $$\sum x\,\qc{r}=0.$$
 > <->
-> ![The points (1, 1) and (2, 3), the line y = 1.4x, and the residuals -0.4 and 0.2.](assets/setup-residuals.png)
+> ![The points (1, 3) and (2, 1), the line y = x, and the residuals 2 and -1.](assets/setup-residuals.png)
 > <#>
-> Points $(1,1)$ and $(2,3)$ with $w=1.4$: the residuals are [[c:−0.4]] and [[c:0.2]]. The pulls are $1\cdot(-0.4)+2\cdot0.2=0$.
+> Points $(1,3)$ and $(2,1)$ give $w=1$. The residuals are [[c:2]] and [[c:−1]]. The pulls are $1\cdot2+2\cdot(-1)=0$.
 >
-> The plain sum of the residuals is $-0.2$, not 0. Without a constant in the model only $\sum xr=0$ is certain.
+> The plain sum of the residuals is 1, not 0. Without a constant in the model only $\sum xr=0$ is certain.
 
 > [graph] loss The error E(w) while the line turns
 
@@ -260,6 +272,7 @@ for v in [w - 0.1, w, w + 0.1]:           # the error is larger on both sides
    | --- | --- | --- | --- | --- |
    | $y$ | −3 | 1 | 2 | 4 |
    Answer: 1.5
+   Hint: Make two extra columns, $xy$ and $x^2$, and add each column.
    Solution: **The two sums.** $\sum xy=6-1+2+8=15$ and $\sum x^2=4+1+1+4=10$. **Divide.** $w=15/10=\mathbf{1.5}$.
 1b. [NAT] The model $y=wx$ is fitted by least squares to the data in the table. The optimal value of $w$ is ______ (answer to one decimal place).
    | $x$ | −1 | 0 | 2 |
@@ -269,6 +282,7 @@ for v in [w - 0.1, w, w + 0.1]:           # the error is larger on both sides
    Solution: **The two sums.** $\sum xy=-1+0+8=7$ and $\sum x^2=1+0+4=5$. The point with $x=0$ adds nothing. **Divide.** $w=7/5=\mathbf{1.4}$.
 2. [NAT] The model $y=wx$ is fitted by least squares to the points $(1,1)$ and $(2,3)$. The **smallest value** of the sum of squared errors is ______ (answer to one decimal place).
    Answer: 0.2
+   Hint: Find the best slope first. The question asks for something else after that.
    Solution: **Best slope.** $w=(1+6)/(1+4)=1.4$. **Residuals.** $1-1.4=-0.4$ and $3-2.8=0.2$. **Squares.** $0.16+0.04=\mathbf{0.2}$. The question asks for the error, not for $w$.
 2b. [NAT] The model $y=wx$ is fitted by least squares to the points $(1,2)$ and $(3,4)$. The **smallest value** of the sum of squared errors is ______ (answer to one decimal place).
    Answer: 0.4
@@ -279,6 +293,7 @@ for v in [w - 0.1, w, w + 0.1]:           # the error is larger on both sides
    (C) The point $(0,10)$, added to the data, would not change $w$
    (D) If all $x$ values are doubled, $w$ is doubled
    Answer: A, C
+   Hint: Which sum is zero at the best slope? Then see what a change does to $\sum xy$ and to $\sum x^2$.
    Solution: **The two sums.** $\sum xy=3+2+6=11$ and $\sum x^2=14$, so $w=11/14$. **(A)** This is $\sum xr=0$: true. **(B)** $\sum r=6-6\cdot\tfrac{11}{14}$, and that is not 0: false. **(C)** $x=0$ adds 0 to both sums: true. **(D)** $\sum xy$ grows by the factor 2 and $\sum x^2$ by the factor 4, so $w$ is halved: false. Answer **(A), (C)**.
 3b. [MSQ] The model $y=wx$ is fitted by least squares to the points $(1,2)$, $(2,2)$ and $(4,3)$, and $r_1,r_2,r_3$ are the residuals. Which of the following statements is/are correct?
    (A) $r_1+r_2+r_3=0$
@@ -293,6 +308,7 @@ for v in [w - 0.1, w, w + 0.1]:           # the error is larger on both sides
    (C) $w+2n$
    (D) $w+2$
    Answer: D
+   Hint: Put the new $y$ into $\sum xy$ and split the sum into two.
    Solution: **New sum.** $\sum x(y+2x)=\sum xy+2\sum x^2$. $\sum x^2$ stays. **Divide by $\sum x^2$.** The new slope is $w+2$. **In the picture:** every point moves up by $2x$, exactly as a line with a slope that is larger by 2. Answer **(D)**.
 4b. [MCQ] The model $y=wx$ is fitted by least squares to $n$ points, not all with $x=0$, and the best slope is $w$. Then every $y$ is replaced by $y-3x$, and the model is fitted again. What is the new best slope?
    (A) $w-3$

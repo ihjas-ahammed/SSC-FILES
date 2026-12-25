@@ -110,13 +110,17 @@ You read the tree from left to right. Often you can stop early, because the rest
 ![A shelf at a middle height that a strong stand holds from below.](assets/term-cues/alpha.jpg)
 
 > [look] Why MIN's node can be left early
-> $$\begin{aligned}&\text{MAX has }\qa{\alpha}\text{ for sure} &&\text{from a move on the left}\\ &\text{the first child of }B\text{ is }\qb{x} &&B\text{ is a MIN node}\\ &\text{value}(B)\le\qb{x} &&\text{MIN takes the smallest}\\ &\text{if }\qb{x}\le\qa{\alpha}:\ \text{value}(B)\le\qa{\alpha} &&\text{no gain for MAX}\\ &\text{root}=\max(\qa{\alpha},\text{value}(B))=\qa{\alpha} &&\text{so skip the rest of }B\end{aligned}$$
+> Suppose that a move on the left already gives MAX the value $\qa{\alpha}$. Let $B$ be a MIN node, and let its first child have the value $\qb{x}$. MIN takes the smallest child, so
+> $$\text{value}(B)\le\qb{x}.$$
+> Now suppose that $\qb{x}\le\qa{\alpha}$. Then $\text{value}(B)\le\qa{\alpha}$ too. The root takes the larger of the two moves:
+> $$\text{root}=\max(\qa{\alpha},\,\text{value}(B))=\qa{\alpha}.$$
+> This holds whatever the other children of $B$ are. So they need no look.
 > <->
-> ![A MAX root with the left child 6 and the MIN node B; the first child of B is 4; the line to the next child is cut.](assets/setup-cut.png)
+> ![A MAX root with the left child 10 and the MIN node B; the first child of B is 7; the line to the next child is cut.](assets/setup-cut.png)
 > <#>
-> MAX has [[a:6]]. The first child of $B$ is [[b:4]], so $B$ is at most [[b:4]]. If the next child is 9, then $B=4$. If it is 1, then $B=1$. The root is [[a:6]] in both cases.
+> MAX has [[a:10]]. The first child of $B$ is [[b:7]], so $B$ is at most [[b:7]]. A next child 12 leaves $B=7$, and a next child 2 makes $B=2$. The root is [[a:10]] both times.
 >
-> One small child is enough to make $B$ useless for MAX. The other children of $B$ need no look.
+> One small child is enough to make $B$ useless for MAX.
 
 > [check 6]
 > The root is a MAX node, and its left child has the value 7. The next child is the MIN node $B$, and the first child of $B$ is 5. What is certain about the value of $B$?
@@ -205,13 +209,18 @@ A **subtree** is ==a node together with everything under it.== In a picture it i
 **Case 2: the letter is on the left and decides $\alpha$.** Then $\alpha$ itself depends on the letter. Work out $\alpha$ first, then ask for the cut.
 
 > [look] The letter stands in the first MIN node
-> $$\begin{aligned}&\qa{\alpha}=\min(\qd{k},\qb{y}) &&\text{value of the left MIN node}\\ &\text{cut when }\qc{c}\le\qa{\alpha} &&c\text{: first child on the right}\\ &\qc{c}\le\min(\qd{k},\qb{y}) &&\text{put it in}\\ &\qc{c}\le\qd{k}\ \text{ and }\ \qc{c}\le\qb{y} &&\text{below a minimum: below both}\end{aligned}$$
+> Let the first MIN node have the leaves $\qd{k}$ and $\qb{y}$, and let $\qc{c}$ be the first child of the second MIN node. The first MIN node gives MAX
+> $$\qa{\alpha}=\min(\qd{k},\qb{y}).$$
+> The second node is cut when $\qc{c}\le\qa{\alpha}$, that is, when
+> $$\qc{c}\le\min(\qd{k},\qb{y}).$$
+> A number is below the smaller of two numbers exactly when it is below both. So the condition is
+> $$\qc{c}\le\qd{k}\quad\text{and}\quad\qc{c}\le\qb{y}.$$
 > <->
-> ![A MAX root over two MIN nodes; the left one has the leaves 9 and y; the right one has the first leaf 4 and a triangle on a dotted line.](assets/setup-unknown.png)
+> ![A MAX root over two MIN nodes; the left one has the leaves 15 and y; the right one has the first leaf 8 and a triangle on a dotted line.](assets/setup-unknown.png)
 > <#>
-> $k=$ [[d:9]] and $c=$ [[c:4]]. For [[b:y = 6]]: $\alpha=$ [[a:6]], and $4\le6$, so the triangle is pruned. For [[b:y = 1]]: $\alpha=$ [[a:1]], and $4>1$, so it is not pruned.
+> $k=$ [[d:15]] and $c=$ [[c:8]]. For [[b:y = 11]]: $\alpha=$ [[a:11]], and $8\le11$, so the triangle is pruned. For [[b:y = 3]]: $\alpha=$ [[a:3]], and $8>3$, so it is not.
 >
-> $4\le9$ is true in any case, so only $y\ge4$ is left. A **large** $y$ gives the cut, because it keeps $\alpha$ high.
+> $8\le15$ is always true, so only $y\ge8$ is left: a **large** $y$ gives the cut.
 
 > [check 12]
 > The root is a MAX node with two MIN children. The first MIN node has the leaves 8 and $y$. The second MIN node has the first child 5 and then a subtree. For which $y$ is the subtree pruned?
@@ -282,6 +291,7 @@ print("root:", value(tree, True, -inf, inf), " leaves looked at:", seen)
    | second | 4, 9, 7 |
    | third | 7, 6, 3 |
    Answer: 2
+   Hint: Go node by node from the left and write α after each node. A node stops at the first leaf that is at most α.
    Solution: **First node.** All three leaves are read, and its value is $\min(5,8,6)=5$. So $\alpha=5$. **Second node.** The first leaf is $4\le5$: cut, and 9 and 7 are not looked at. **Third node.** $7>5$, $6>5$, and then $3\le5$, but no leaf is left to skip. **Count.** The number of skipped leaves is $\mathbf{2}$.
 1b. [NAT] The root of a game tree is a MAX node. Its three children are MIN nodes with the leaves shown, from left to right. Alpha-beta pruning looks at the tree from left to right. The number of leaves that are **not** looked at is ______ .
    | MIN node | Leaves |
@@ -297,6 +307,7 @@ print("root:", value(tree, True, -inf, inf), " leaves looked at:", seen)
    (C) $x\in(-\infty,6]$
    (D) $x\in[4,\infty)$
    Answer: D
+   Hint: First write the value of the first MIN node with $x$ in it. That value is α.
    Solution: **Alpha.** The first node has the value $\min(6,x,9)=\min(6,x)$, and this is $\alpha$. **Cut.** The first leaf 4 cuts when $4\le\min(6,x)$. $4\le6$ is true, so the condition is $x\ge4$. Answer **(D)**.
 2b. [MCQ] The root is a MAX node with two MIN children. The first MIN node has the leaves 9, $x$ and 7. The second MIN node has the first leaf 5 and then more leaves. For which values of $x$ are the other leaves of the second MIN node pruned by alpha-beta pruning (left to right)?
    (A) $x\in[5,\infty)$
@@ -311,6 +322,7 @@ print("root:", value(tree, True, -inf, inf), " leaves looked at:", seen)
    (C) For $z=8$ the value of the root is 8
    (D) For every $z$ the value of the root is 7
    Answer: B, D
+   Hint: The root is a MIN node, so carry β, the best value MIN has. A MAX node stops when its value reaches β.
    Solution: **Beta.** The first MAX node has the value 7, so $\beta=7$. **Cut** in the second MAX node: when $z\ge7$. **(A)** $5<7$, no cut: false. **(B)** $7\ge7$, cut: true. **(C)** MIN takes the 7, not the 8: false. **(D)** The second node has a value of at least 9 when all its leaves are read, and at least 7 when it is cut. MIN takes the first node: true. Answer **(B), (D)**.
 3b. [MSQ] The root is a **MIN** node with two MAX children. The first MAX node has the leaves 4 and 1. The second MAX node has the leaves $z$, 3 and 6, from left to right. Alpha-beta pruning goes from left to right. Which of the following statements is/are correct?
    (A) For $z=4$ the leaves 3 and 6 are pruned
@@ -321,6 +333,7 @@ print("root:", value(tree, True, -inf, inf), " leaves looked at:", seen)
    Solution: **Beta.** The first MAX node has the value 4, so $\beta=4$. **Cut** when $z\ge4$. **(A)** $4\ge4$, cut: true. **(B)** $2<4$, no cut: false. **(C)** The second node is worth at least 6 without a cut and at least 4 with a cut, so MIN takes 4: true. **(D)** MIN takes 4, not 9: false. Answer **(A), (C)**.
 4. [NAT] The root is a MAX node with 4 MIN children, and each MIN node has 5 leaves. All leaves have different utilities. If the children stand in the best possible order for alpha-beta pruning, the number of leaves that are looked at is ______ .
    Answer: 8
+   Hint: The first MIN node has no bound yet. In the best order, how many leaves does each later node need?
    Solution: **First MIN node.** There is no bound yet, so all 5 leaves are read. **The best order** puts the best MIN node first, and in each other node a leaf below $\alpha$ first. **Other MIN nodes.** One leaf is enough for the cut: $3\cdot1=3$ leaves. **Count.** $5+3=\mathbf{8}$ of the 20 leaves.
 4b. [NAT] The root is a MAX node with 3 MIN children, and each MIN node has 7 leaves. All leaves have different utilities. If the children stand in the best possible order for alpha-beta pruning, the number of leaves that are looked at is ______ .
    Answer: 9
