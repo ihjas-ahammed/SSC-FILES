@@ -21,9 +21,9 @@ The timer total is 2 h 17 min in 6 sessions.
 
 Database: 16 of 19 right. The common idea is **one sample trains in every split but one, and only the samples of LOOCV decide the number of splits**:
 
-- Check 8 / 14: chose b; key a.. One fixed sample trains in 4 of the 5 splits; it validates in only 1.
-- Check 12 / 14 · MSQ: chose bc; key ac.. 240 samples take part, so 240 splits of 239; the classes and the vector length change nothing.
-- Practice 4 · MCQ: chose A; key C.. Each left-out sample makes its own class the smaller one, so every split is wrong: accuracy 0.
+- Check 8 / 14: chose b; key a. One fixed sample trains in 4 of the 5 splits; it validates in only 1.
+- Check 12 / 14 · MSQ: chose bc; key ac. 240 samples take part, so 240 splits of 239; the classes and the vector length change nothing.
+- Practice 4 · MCQ: chose A; key C. Each left-out sample makes its own class the smaller one, so every split is wrong: accuracy 0.
 
 Problems: Q4
 
@@ -36,10 +36,10 @@ Problems: Q4
 
 Database: 14 of 18 right. The common idea is **count pairs, then keep by the conditions; `SELECT *` keeps both ID columns, and AND is done before OR**:
 
-- GATE question · Q.31, 2024: entered 1; key 3.. Apply every condition of the query to every pair; three rows stay.
-- Check 6 / 13: chose a; key d.. `SELECT *` keeps every column of both tables, so ID stands twice: 4 + 3 = 7.
-- Check 7 / 13: chose b; key c.. The join on a foreign key gives one row per referencing row: 9.
-- Practice 4 · MCQ: chose B; key D.. AND comes before OR, so the OR part keeps pairs whose IDs differ: 4 rows.
+- GATE question · Q.31, 2024: entered 1; key 3. Apply every condition of the query to every pair; three rows stay.
+- Check 6 / 13: chose a; key d. `SELECT *` keeps every column of both tables, so ID stands twice: 4 + 3 = 7.
+- Check 7 / 13: chose b; key c. The join on a foreign key gives one row per referencing row: 9.
+- Practice 4 · MCQ: chose B; key D. AND comes before OR, so the OR part keeps pairs whose IDs differ: 4 rows.
 
 Problems: Q4
 
@@ -52,11 +52,11 @@ Problems: Q4
 
 Database: 14 of 19 right. The common idea is **the chain rule: outer slope at the inner height, times the inner slope; a second derivative is the chain rule once more**:
 
-- Check 6 / 14: chose b; key c.. $(2x+1)^3$ needs the outer slope $3u^2=27$ times the inner slope 2.
-- Check 7 / 14: chose c; key d.. $1/(x+1)$ has slope $-1/u^2$ at $u=2$, not at $u=x$.
-- Practice 1 · NAT: entered 0.57; key 0.084.. $f''=f(1-f)(1-2f)$.
-- Practice 2 · NAT: entered 0.32; key 0.64.. $g=2f(2x)-1$ gives two factors of 2: $g'=4f(1-f)$.
-- Practice 3 · MSQ: chose BD; key ABD.. $f(-x)=1-f(x)$ is also true: the curve has a half-turn symmetry.
+- Check 6 / 14: chose b; key c. $(2x+1)^3$ needs the outer slope $3u^2=27$ times the inner slope 2.
+- Check 7 / 14: chose c; key d. $1/(x+1)$ has slope $-1/u^2$ at $u=2$, not at $u=x$.
+- Practice 1 · NAT: entered 0.57; key 0.084. $f''=f(1-f)(1-2f)$.
+- Practice 2 · NAT: entered 0.32; key 0.64. $g=2f(2x)-1$ gives two factors of 2: $g'=4f(1-f)$.
+- Practice 3 · MSQ: chose BD; key ABD. $f(-x)=1-f(x)$ is also true: the curve has a half-turn symmetry.
 
 Problems: Q1, Q2, Q3
 
@@ -68,14 +68,14 @@ Problems: Q1, Q2, Q3
 
 Database: 11 of 19 right. The common idea is **dependent vectors make the Gram matrix singular: dependence is a combination that gives zero, not only a multiple**:
 
-- Check 2 / 14: chose b; key d.. Independent means neither is a multiple of the other, and no zero vector.
-- Check 8 / 14: chose a; key c.. The null space holds the vectors the matrix sends to zero: $(2,-1)$.
-- Check 10 / 14: chose d; key a.. $\det(X^TX)=(\det X)^2=4$.
-- Check 14 / 14: chose c; key d.. Three vectors in $\mathbb{R}^2$ are dependent, so the determinant is 0.
-- Practice 1 · NAT: entered 0; key 3.. Build $X^TX$ from dot products; its determinant is 3 even though $X$ is not square.
-- Practice 2 · NAT: entered 0; key 2.. Not invertible exactly when $x_3$ is a combination of $x_1,x_2$: $a=2$.
-- Practice 3 · MSQ: chose BD; key ABD.. Dependence gives a zero eigenvalue and zero determinant, $z^TAz=\lVert Xz\rVert^2$ is never negative, diagonals are positive.
-- Practice 4 · MCQ: chose D; key B.. Full column rank makes $X^TX$ (3×3) invertible; $XX^T$ (5×5) is not.
+- Check 2 / 14: chose b; key d. Independent means neither is a multiple of the other, and no zero vector.
+- Check 8 / 14: chose a; key c. The null space holds the vectors the matrix sends to zero: $(2,-1)$.
+- Check 10 / 14: chose d; key a. $\det(X^TX)=(\det X)^2=4$.
+- Check 14 / 14: chose c; key d. Three vectors in $\mathbb{R}^2$ are dependent, so the determinant is 0.
+- Practice 1 · NAT: entered 0; key 3. Build $X^TX$ from dot products; its determinant is 3 even though $X$ is not square.
+- Practice 2 · NAT: entered 0; key 2. Not invertible exactly when $x_3$ is a combination of $x_1,x_2$: $a=2$.
+- Practice 3 · MSQ: chose BD; key ABD. Dependence gives a zero eigenvalue and zero determinant, $z^TAz=\lVert Xz\rVert^2$ is never negative, diagonals are positive.
+- Practice 4 · MCQ: chose D; key B. Full column rank makes $X^TX$ (3×3) invertible; $XX^T$ (5×5) is not.
 
 Problems: Q1, Q2, Q3, Q4
 
