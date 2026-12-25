@@ -1,5 +1,5 @@
 /* Week 3 Review app shell service worker (scoped to /review/gate/) */
-var VERSION = 'w3rev-gate-v2';
+var VERSION = 'w3rev-gate-v1';
 var SHELL = [
   './',
   './index.html',
@@ -61,7 +61,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  var isShell = rel === 'tex-svg.js' || SHELL.some(function (s) { return s.replace('./', '') === rel; });
+  var isShell = SHELL.some(function (s) { return s.replace('./', '') === rel; });
   if (isShell) {
     event.respondWith(
       caches.match(req).then(function (hit) {

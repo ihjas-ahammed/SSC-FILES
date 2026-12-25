@@ -1,6 +1,6 @@
 # Week 3 review: the record
 
-Built 21 December 2026, brought up to the newest `task_createday.md` (web rules 18–35) on 22 December 2026, from the four Week 3 day reviews, the latest `task_createday.md` (web edition) and the Week 2 practice-paper results. Rules: [make_review_default.md](../week2/make_review_default.md), [create_practice.md](create_practice.md). Live at `/review/gate/`; the Week 2 review moved to `/review/gate-2/` (and stays at `/week/review/`).
+Built 21 December 2026 from the four Week 3 day reviews, the latest `task_createday.md` (web edition) and the Week 2 practice-paper results. Rules: [make_review_default.md](../week2/make_review_default.md), [create_practice.md](create_practice.md). Live at `/review/gate/`; the Week 2 review moved to `/review/gate-2/` (and stays at `/week/review/`).
 
 ## Files
 
@@ -10,14 +10,11 @@ Built 21 December 2026, brought up to the newest `task_createday.md` (web rules 
 | `review_sources/w2-repair.md` | Part B, Week 2 paper repair (B1–B5) |
 | `review_sources/spaced.md` | Part C, schedule, sets S1 and S2, retest list |
 | `practice.md` | the 100-question paper (Practice tab) |
-| `twins.md` | 145 twins: every check and practice question of Days 2–4, Part B and Part C, and the 10 Day 1 questions that were wrong |
-| `questions.py` | reads every keyed question, twin and paper question as data (ids as in the page) |
-| `verify_keys.py`, `keys.lock.json` | works out all 449 keys by code; the lock holds the wording each rule was written for |
-| `make_figs.py` → `diagrams/` | exact TikZ figures (15) |
-| `build_review_app.py`, `reader_day.js` | the builder (Week 4 Day 3 reader + review dialect), output `app/` (with `tex-svg.js` for the formulas in notes) |
+| `make_figs.py` → `diagrams/` | exact TikZ figures (9) |
+| `build_review_app.py`, `reader_day.js` | the builder (Week 4 Day 1 reader + review dialect), output `app/` |
 | `test_review_app.js` | the app test (screenshots in `build/app-shots/`) |
 
-Storage: local `gate_w3rev_v1`, cloud `gate_week3_review` (`universal`, `attempts`, `notes`, `progress`), shared `gate_sessions` and `gate_timer_run`, cache `w3rev-gate-v2`.
+Storage: local `gate_w3rev_v1`, cloud `gate_week3_review`, cache `w3rev-gate-v1`.
 
 ## What the day reviews asked, and where it is answered
 
@@ -83,17 +80,6 @@ Storage: local `gate_w3rev_v1`, cloud `gate_week3_review` (`universal`, `attempt
 | S4 Day 4 | join 3, flat point 6, bend up 6, at least one 3 |
 | S5 Repair | Python 4, search 3, logic 3, vectors 5, short 3 |
 | S6 Spaced | Bayes, projection, limit, mean/median/mode, entropy, logic, A*, k-NN, rank, binomial |
-
-## Update of 22 December 2026 (Day 1 and set S1 were already done)
-
-- **Saved progress stays valid.** Question ids come from the position in the section, so no original question was added, removed or moved. A twin has the id `<original>t` and takes no number.
-- **Twins** stand in the wrong-answer card of their original and are graded on their own. Day 1 has twins only for the ten questions that were wrong.
-- **Keys.** `verify_keys.py` runs before each build. Its result for all printed keys: no difference. Five word analogies are judged by hand and named in its output. After a change of a question, look at its rule, then run `python3 verify_keys.py --lock`.
-- **Attempt log.** Answers graded before the log existed get one entry each (`seed-<question>`, paper: `p-<n>-<time>`), so the next review can read Day 1 as well.
-- **Forecast** starts at the topics that were done when the measuring began (the point `base`).
-- **Code inside a question** has Run and Edit only after the question was graded; the wrong-answer card holds its own copy.
-- **Just look boxes** (7) in the new layout: steps and picture, a line with numbers, a closing sentence, one colour for one quantity. New figures: fig-subset, fig-dot-picks, fig-turned, fig-zshift, fig-tangent-below, fig-chord-mid.
-- **No sources in the text**: book names, theorem and section numbers were removed; the results stand in the text.
 
 ## Decisions
 

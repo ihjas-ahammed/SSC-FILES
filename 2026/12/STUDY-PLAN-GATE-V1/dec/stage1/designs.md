@@ -7,7 +7,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 
 ---
 
-## Quick Matrix (18 Distinct Designs)
+## Quick Matrix (17 Distinct Designs)
 
 | # | Edition | Format | Illustration Style | Paper / Page | Primary + Accents | Typography (Head / Body / Mono) | Corner & Panel Language |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,6 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 | 15 | Week 3 · Day 4 | Web | Swiss risograph print (spot-colour grain, misregistration) | Cool off-white `#F5F4EF` / dark `#11131A` | Ink navy `#1B2A5E` + Teal `#0E8C80`, Signal coral `#E04A3A`, Mustard `#E2AA1E`/`#F2C230` | Space Grotesk / Literata / JetBrains Mono | **Strictly square `0 px` corners**, segmented progress bar, square valley+die logo |
 | 16 | Week 4 · Day 1 | Web | Hand-tinted copperplate engraving (hatching + watercolour tints) | Pale cool grey-green `#F1F3EE` / dark `#161B18` | Oxblood `#6E1C27` + Verdigris `#2F5E54`, Champagne gold `#E2C27A` | Playfair Display / Crimson Pro / Space Mono | Square corners, double-rule frames, dark verdigris GATE panel, lens-over-tokens plate logo |
 | 17 | Week 4 · Day 2 | Web | Isometric axonometric technical drawing (flat tints, thin navy outlines) | Pale blue-grey / dark slate-blue | Prussian + Cerulean, Warm sand, Copper | Bitter / Atkinson Hyperlegible / Martian Mono | Square corners, folder tabs on the top edge of boxes, solid prussian GATE panel, isometric track logo |
-| 18 | Week 4 · Day 3 | Web | Leaded stained glass (flat glowing panes, even dark lead lines) | Pale lavender `#ECE8F6` / dark `#15131E` | Slate violet `#3B3170` + Mint `#8FDDB2`, Pewter, Amber-rust `#B8560E` | Vollkorn / Karla / Azeret Mono | Square corners, 2 px lead outline, strip of three panes at the left of each head, solid violet GATE panel, leaded-window logo |
 
 ---
 
@@ -176,14 +175,6 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
 - **Cover motif:** A track between two end posts, stairs of keys, a row of switches, and a sphere with one arrow.
 - **Web layout:** Folder tabs on the top edge of the boxes, solid prussian GATE panel with light options, sand Just look box, twin questions with a copper tag inside the wrong-answer card, dotted underline under terms that can be tapped.
 
-### 18. Week 4 · Day 3 — *Use Only What the Answer Depends On*
-- **Folder:** [week4/day3/textbook-designs](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day3/textbook-designs) + [week4/day3/build_reader.py](file:///home/ihjas/Documents/GitHub/SSC-FILES/2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week4/day3/build_reader.py) (served at `/gate/today/`).
-- **Style:** **Leaded stained glass** (a few big flat panes, dark lead lines of one thickness, one amber pane for the thing to look at); the grids, bars, sigmoid and vector figures are exact TikZ.
-- **Palette (web):** Slate violet, mint, pewter and amber-rust on pale lavender (values in `THEME_CSS`). Quantity colours a-d: `#5A3FA8`, `#1C6B49`, `#A8480C`, `#A3246B` (dark `#C6B4FF`, `#8BE0B4`, `#FFB680`, `#FF9FCD`), each at least 4.5 to 1 on its box.
-- **Typography:** Vollkorn (display), Karla (body), Azeret Mono (labels).
-- **Cover motif:** A row of panes with one lifted out, a table with one amber row, an S-curve between two rails, and two arrows that span an amber area.
-- **Web layout:** A band of coloured panes under the title, three small panes at the left of each head, mint Just look box (steps left, picture right, a white line with numbers, a bold closing sentence), notes with one line of small tools under the text.
-
 ---
 
 ## Already-Used / Overused Elements (Check Before Designing Next)
@@ -196,7 +187,6 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
   - *Mid-century modern gouache*: W3D3 (1×)
   - *Hand-tinted copperplate engraving*: W4D1 (1×)
   - *Isometric axonometric technical drawing*: W4D2 (1×)
-  - *Leaded stained glass*: W4D3 (1×)
   - *Flat geometric / Bauhaus / offset vector*: W1D1, W1D2, W1D3, W1D5, W1 Review, W2D1 (6× across early weeks)
 - **Primary colour families already heavily used:**
   - *Deep navy + gold/saffron/mustard*: W1D1, W1D5, W2D2, W2 Review, W3D4 (**5× — pick something else next!**)
@@ -206,17 +196,15 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
   - *Cobalt + magenta + ochre*: W2D4 (1×)
   - *Oxblood + verdigris + champagne*: W4D1 (1×)
   - *Prussian + cerulean + sand + copper*: W4D2 (1×)
-  - *Slate violet + mint + pewter + amber-rust*: W4D3 (1×)
-- **Paper / background moods used:** Warm cream/ivory/oatmeal (**11×** — heavily used), cool grey-white/off-white (W2D2, W3D2, W3D4 — 3×), pale cool grey-green (W4D1), pale blue-grey (W4D2), pale lavender (W4D3), pale sage cover (W1D4), dark covers (W1D2, W1D3, W1D5, W1 Review).
+- **Paper / background moods used:** Warm cream/ivory/oatmeal (**11×** — heavily used), cool grey-white/off-white (W2D2, W3D2, W3D4 — 3×), pale cool grey-green (W4D1), pale blue-grey (W4D2), pale sage cover (W1D4), dark covers (W1D2, W1D3, W1D5, W1 Review).
 - **Fonts already used:**
-  - Display: Fraunces, Space Grotesk, Inter, Montserrat, Fira Sans, Newsreader, DejaVu/Georgia, Arial/TeX Gyre Heros, Cooper Hewitt-mood, Playfair Display, Bitter, Vollkorn.
-  - Body: Source Serif 4, Literata, Libertinus Serif, XCharter, Source Sans 3, TeX Gyre Pagella, Georgia, DejaVu Serif, Crimson Pro, Atkinson Hyperlegible, Karla.
-  - Mono: IBM Plex Mono, JetBrains Mono, Fira Mono, Inconsolata, DejaVu Sans Mono, Space Mono, Martian Mono, Azeret Mono.
+  - Display: Fraunces, Space Grotesk, Inter, Montserrat, Fira Sans, Newsreader, DejaVu/Georgia, Arial/TeX Gyre Heros, Cooper Hewitt-mood, Playfair Display, Bitter.
+  - Body: Source Serif 4, Literata, Libertinus Serif, XCharter, Source Sans 3, TeX Gyre Pagella, Georgia, DejaVu Serif, Crimson Pro, Atkinson Hyperlegible.
+  - Mono: IBM Plex Mono, JetBrains Mono, Fira Mono, Inconsolata, DejaVu Sans Mono, Space Mono, Martian Mono.
 - **Web logo shapes/motifs used:**
   - W2 Review: rounded navy square + gold serif `W` monogram.
   - W3D3: circular forest disc + terracotta sphere sliced by ochre plane + slate arrow.
   - W3D4: square navy badge + teal valley/coral ball + white 2-pip die.
-  - W4D3: square violet badge + leaded diamond window with one amber pane.
 - **Web panel shapes used:**
   - W2 Review: soft rounded cards (SSC-V7).
   - W3D2: plum title band w/ tangerine underline, classic rounded cards.
@@ -224,7 +212,7 @@ Every visual identity built in `dec/stage1/` is indexed here so no new day or re
   - W3D4: strictly `0 px` square Swiss cards + segmented progress bar.
 
 ### Unexplored Directions for Future Days
-- **Styles not yet used:** *woodblock / Japanese ukiyo-e flat mineral colour*, *architectural blueprint / cyanotype*, *chalkboard / slate pastel*, *watercolor wash + fine fountain-pen ink*, *embroidered / woven textile geometric*, *embossed letterpress blind-deboss minimal*.
-- **Palettes not yet used:** *burnt sienna / espresso / dusty rose / powder blue*, *olive drab / graphite / marigold / sky*, *sepia walnut / moss / dusty lavender / cream*.
-- **Font families not yet used (Google Fonts):** *Syne / Plus Jakarta Sans*, *DM Serif Display / Work Sans*, *Instrument Serif / Figtree*, *Spectral / Rubik*, *Alegreya / Manrope*, *Cormorant Garamond / Heebo*, with mono options *Red Hat Mono*, *Sometype Mono*.
+- **Styles not yet used:** *woodblock / Japanese ukiyo-e flat mineral colour*, *architectural blueprint / cyanotype*, *chalkboard / slate pastel*, *watercolor wash + fine fountain-pen ink*, *embroidered / woven textile geometric*, *stained-glass / leaded geometric*, *embossed letterpress blind-deboss minimal*.
+- **Palettes not yet used:** *burnt sienna / espresso / dusty rose / powder blue*, *olive drab / graphite / marigold / sky*, *slate violet / pewter / mint / amber-rust*, *sepia walnut / moss / dusty lavender / cream*.
+- **Font families not yet used (Google Fonts):** *Syne / Plus Jakarta Sans*, *DM Serif Display / Work Sans*, *Instrument Serif / Karla*, *Spectral / Rubik*, *Vollkorn / Manrope*, *Cormorant Garamond / Heebo*, with mono options *Azeret Mono*.
 - **Panel & layout shapes not yet used:** *notched/chamfered corner tickets*, *pill-free hairline newspaper rules (no filled boxes)*, *side-border colour dots*.
