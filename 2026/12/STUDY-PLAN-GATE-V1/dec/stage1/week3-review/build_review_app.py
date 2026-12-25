@@ -6,13 +6,23 @@ plus the day-reader boxes (:::pq, :::see, :::card, :::cue path|alt, :::check msq
 practice paper (6 sets, MCQ, answer key and worked solution), shown in the Practice tab.
 
 The renderer is ../week2-review/build_review_html.py, patched only from here (so /review/gate-2/, the Week 2 review,
-does not change). The reader mechanics are those of the newest day reader (week4/day1): topic Evaluate buttons, the
-GATE calculator, pins, the side view with notes, the study timer, square corners. The builder stops when one letter
-holds more than 40 percent of the single-answer keys of a part or of a practice set.
+does not change). The reader mechanics are those of the newest day reader (week4/day3): topic Evaluate buttons, twins
+of wrong answers, the attempt log, notes with drawn formulas and terms, one study timer for all devices, the coloured
+code editor, progress with a forecast, the GATE calculator, pins and the side view.
+
+  twins.md         for each check and practice question the same question with new values (:::twin / :::twinpq), hidden in
+                   the page until the original was evaluated and was not right; the id is <original>t
+  verify_keys.py   works out every key by code (originals, twins, the paper); one difference stops the build
+  TERMS            the definition a tap on a term puts into the notes
+  :::look          <-> splits the steps from the picture, <#> starts the line with numbers, the last paragraph is the
+                   closing sentence; \\qa{..} .. \\qd{..} and [[a:..]] give one quantity its colour
+The builder also stops when one letter holds more than 40 percent of the single-answer keys of a part, of its twins or
+of a practice set, and when a reading names a source or a source number.
 
 Run: python3 make_figs.py && python3 build_review_app.py     (writes app/: index.html, manifest, service worker, icons)
 Test: NODE_PATH=~/.cache/review-html/node_modules node test_review_app.js
 """
+import json
 import re
 import shutil
 import subprocess
@@ -26,7 +36,11 @@ OUTDIR = HERE / "app"
 SRC = HERE / "review_sources"
 sys.path.insert(0, str(REVIEW))
 
+sys.path.insert(0, str(HERE))
+
 import build_review as BR          # noqa: E402
+import questions                   # noqa: E402
+import verify_keys                 # noqa: E402
 import build_review_html as BRH    # noqa: E402
 
 PARTS = [p for p in ("w3d1", "w3d2", "w3d3", "w3d4", "w2-repair", "spaced") if (SRC / f"{p}.md").exists()]
@@ -36,7 +50,7 @@ DAYLABEL = "W3R"
 STORE_KEY = "gate_w3rev_v1"
 CLOUD_PATH = "gate_week3_review"
 SCOPE = "/review/gate/"
-SW_VERSION = "w3rev-gate-v1"
+SW_VERSION = "w3rev-gate-v2"
 KEY_SHARE_MAX = 0.40
 PRACTICE = HERE / "practice.md"
 
@@ -79,7 +93,83 @@ def collect_keys(text):
     return keys
 
 
+# a reading never sends the reader to a book: sources stand only in the task files
+SOURCE_WORDS = re.compile(r"Thomas|Strang|Cormen|CLRS|Goodrich|\bRoss\b|\bRice\b|Deisenroth|Bishop|Korth|Silberschatz|Rosen|Boyd|\bHan\b|textbook|§|"
+                          r"\b(?:Theorem|Lemma|Corollary|Section|Chapter|Exercise|Figure|Example|Eq\.|Equation|Remark)\s*\(?\d", re.I)
+
+
+def no_sources(path):
+    for k, line in enumerate(path.read_text().split("\n"), 1):
+        m = SOURCE_WORDS.search(line)
+        if m:
+            sys.exit("%s:%d names a source or a source number (%r): show the result here instead" % (path.name, k, m[0]))
+
+
+TWINS = questions.twins()
+ORIG = questions.originals()
+TWINS_USED = []
+
+
+def twin_keys():
+    """The key spread of the twins of each part."""
+    for part in PARTS:
+        key_spread("twins of " + part, [w["key"].upper() for q, w in TWINS.items()
+                                        if ORIG[q]["type"] != "NAT" and re.fullmatch(re.escape(part) + r"-\d+-\d+", q)])
+
+
+def quantities(tex):
+    r"""\\qa{..} -> \\class{qa}{..}: one colour for one quantity, set by the page's CSS (light and dark)."""
+    return re.sub(r"\\q([abcd])\{", r"\\class{q\1}{", tex)
+
+
+# ------------------------------------------------------------------ term definitions for the notes
+TERMS_ = {
+    "many to many": r"A relationship in which one entity of each set can be linked to many entities of the other set. It always needs its own table",
+    "one-to-many": r"A relationship in which one entity of the first set can have many partners, and each entity of the second set has at most one",
+    "many to one": r"A relationship in which each entity of the first set has at most one partner in the second set. The key of the partner can stand as a column in the table of the \"many\" side",
+    "total participation of": r"Every entity of $E$ takes part in the relationship at least once",
+    "trivial": r"A dependency $\alpha\to\beta$ with $\beta\subseteq\alpha$: the right side is already in the left side, so it always holds",
+    "superkey": r"A set of columns whose values are different in any two rows. It gives every other column",
+    "candidate key": r"A superkey with no column too many: without any one of its columns it is no longer a superkey",
+    "orthonormal": r"Vectors of length 1 that are perpendicular to each other: $q_i^Tq_j=0$ for $i\ne j$ and $q_i^Tq_i=1$",
+    "linearly independent": r"Vectors of which none can be made from the others: $c_1v_1+\dots+c_kv_k=0$ holds only when all $c_i=0$",
+    "orthonormal basis of": r"$n$ orthonormal vectors in $\mathbb{R}^n$. Every vector of the space is a combination of them",
+    "deviation": r"A value minus the mean: $x_i-\bar x$. The deviations of a data set add up to 0",
+    "select": r"$\sigma_{condition}(r)$ keeps the rows of $r$ that satisfy the condition",
+    "project": r"$\Pi_{columns}(r)$ keeps the listed columns. Equal rows become one row",
+    "cartesian product": r"$r\times s$ pairs every row of $r$ with every row of $s$: $n_r\cdot n_s$ rows",
+    "natural join": r"$r\bowtie s$ pairs the rows that agree on every column the two tables share. The shared columns stand once in the result",
+    "left-hand derivative": r"The slope from the left at $a$: $f'_-(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}{h}$",
+    "right-hand derivative": r"The slope from the right at $a$: $f'_+(a)=\lim_{h\to0^+}\frac{f(a+h)-f(a)}{h}$",
+    "referencing": r"The referencing table holds the foreign key. Each of its values must be there in the table it points to",
+    "referenced": r"The referenced table holds the key that a foreign key points to",
+    "on delete cascade": r"When a row of the referenced table is deleted, the rows that point to it are deleted too, and so on",
+    "dividend": r"In $r\div s$ the table $r$: pairs of a candidate and a value",
+    "divisor": r"In $r\div s$ the table $s$: the list of values each candidate must have",
+    "checklist": r"The divisor $s$ of a division: the values each candidate must have",
+    "quotient": r"The result of $r\div s$: the candidates that are paired in $r$ with every value of $s$",
+    "local minimum": r"A point $c$ with $f(c)\le f(x)$ for every $x$ near $c$",
+    "global": r"A global minimum at $c$ means $f(c)\le f(x)$ for every $x$ of the domain, not only near $c$",
+    "strictly convex": r"A strictly convex function lies below each of its chords, except at the two ends. It has at most one minimum point",
+    "mutate": r"To change the object itself. Every name that points to the object sees the change",
+    "rebinds": r"$=$ makes a name point to another object. The old object and its other names stay as they are",
+    "admissible": r"A heuristic $h$ that never says more than the true remaining cost: $h(n)\le h^*(n)$",
+}
+TERMS_["many-to-many"] = TERMS_["many to many"]
+TERM_NAMES = {"total participation of": "Total participation", "orthonormal basis of": "Orthonormal basis"}    # in the text a formula follows
+TERMS = {}
+
+
+def terms_ready():
+    """TERMS_ -> what the page needs: {term as the page shows it, in small letters: [Name, definition]}."""
+    for k, dfn in TERMS_.items():
+        if dfn.count("$") % 2 or "**" in dfn:
+            sys.exit("the definition of %r is not clean" % k)
+        TERMS[k] = [TERM_NAMES.get(k, k[0].upper() + k[1:]), dfn if dfn.endswith((".", "$")) else dfn + "."]
+
+
 def parse_source(name):
+    no_sources(SRC / f"{name}.md")
     text = (SRC / f"{name}.md").read_text()
     key_spread(name, collect_keys(text))
     old = BR.SRC
@@ -154,14 +244,22 @@ TCAPRUN = re.compile(r'(?:<figure class="tcap">.*?</figure>\s*){1,}', re.S)
 def group_tables(h):
     """A bold caption line and its table become one block; neighbouring captioned tables stand side by side."""
     h = CAPTABLE.sub(lambda m: '<figure class="tcap"><figcaption>%s</figcaption>%s</figure>' % (m[1], m[2]), h)
-    return TCAPRUN.sub(lambda m: '<div class="tblrow">%s</div>' % m[0].strip(), h)
+    # "in": already in a row, so a second pass over the same page part changes nothing
+    return TCAPRUN.sub(lambda m: '<div class="tblrow">%s</div>' % m[0].strip().replace('class="tcap"', 'class="tcap in"'), h)
 
 
 class DayBook(BRH.Book):
     def inline(self, text, plain=False):
         s = super().inline(text, plain)
         s = re.sub(r"!!(.+?)!!", r'<b class="warnm">\1</b>', s)
+        s = re.sub(r"\[\[([abcd]):(.+?)\]\]", r'<span class="q\1">\2</span>', s)
+        # the shared renderer takes "Line.." for a line label and a question in bold for a term
+        s = s.replace('<b class="lab">Linear', '<b class="term">Linear')
+        s = re.sub(r'<b class="term">([^<]*\?)</b>', r'<b class="lab">\1</b>', s)
         return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, s)
+
+    def m(self, tex, display=False):
+        return super().m(quantities(tex), display)
 
     def render(self, items, ctx="", plain=False):
         """As the review renderer, and a practice question (pq) takes the Solution box after it."""
@@ -182,7 +280,7 @@ class DayBook(BRH.Book):
         return "".join(out)
 
     def section_html(self, sec):
-        html_ = super().section_html(sec)
+        html_ = group_tables(super().section_html(sec))
         return html_.replace('data-next>Next: ', 'data-next>✓ Done · next: ')
 
     @staticmethod
@@ -191,19 +289,53 @@ class DayBook(BRH.Book):
         html_ = html_.replace('<span class="tag">%s</span>' % tag_from, '<span class="tag">%s</span>' % tag_to, 1)
         return html_
 
+    def twin(self, qid, kind, args):
+        """The twin of question qid, drawn as its original. It takes the id <qid>t and no number, and waits in a hidden
+        home until the original was evaluated and was not right."""
+        w = TWINS[qid]
+        TWINS_USED.append(qid)
+        keep = (self.qn, self.sec_check, dict(self.counts))
+        opts = ["%s(%s) %s" % ("- " if kind == "pq" else "", l, t) for l, t in w["opts"]]
+        items = BR.parse_blocks(w["stem"].split("\n") + opts)
+        key = ", ".join("(%s)" % l for l in w["key"]) if w["opts"] else ""
+        ans = ("ans", "Solution" if kind == "pq" else "Check",
+               BR.parse_blocks([("**%s** " % key if kind == "check" else "") + w["sol"]]))
+        if kind == "pq":
+            args = "|".join([args.split("|")[0], ",".join(w["key"]) if w["opts"] else w["key"], "twin"])
+        out = self.draw(kind, args, items, ans)
+        old = "%s-%d" % (self.sid, keep[0])
+        self.qn, self.sec_check = keep[0], keep[1]
+        self.counts.clear()
+        self.counts.update(keep[2])
+        if out.count(' id="%s"' % old) != 1:
+            sys.exit("twin of %s: id not found" % qid)
+        out = out.replace(' id="%s"' % old, ' id="%st" data-twin="%s"' % (qid, qid), 1)
+        out = out.replace('<div class="wg q ', '<div class="wg q twin ', 1)
+        out = re.sub(r'<span class="tag">[^<]*</span>', '<span class="tag">Same question, new values%s</span>' % (
+            " · MSQ" if "opts multi" in out else ""), out, count=1)
+        return '<div class="twinhome" data-for="%s">%s</div>' % (qid, out)
+
     def box(self, kind, args, items, ans=None):
+        qid = "%s-%d" % (self.sid, self.qn)
+        out = self.draw(kind, args, items, ans)
+        if kind in ("check", "pq"):
+            if ' id="%s"' % qid not in out:
+                sys.exit("%s: the page gives this question another id" % qid)
+            if qid in TWINS:
+                out += self.twin(qid, kind, args)
+        return out
+
+    def draw(self, kind, args, items, ans=None):
         if kind == "check":
             out = super().box(kind, "", items, ans)
             if args.strip() == "msq":
                 m = re.search(r'<span class="tag">(Check \d+ / \d+)</span>', out)
                 out = self.as_msq(out, m[1], m[1] + " · MSQ")
                 out = out.replace('class="wg q check"', 'class="wg q check msq"', 1)
-            return out
-        if kind == "exam":
-            out = super().box(kind, args, items, ans)
-            if " · MSQ · " in args:
-                out = out.replace('<div class="opts">', '<div class="opts multi">', 1)
             return group_tables(out)
+        if kind == "exam":
+            # the review renderer marks an MSQ exam question as multi itself
+            return group_tables(super().box(kind, args, items, ans))
         if kind == "pq":
             qtype, key, label = args.split("|")
             ans_items = ans[2] if ans else None
@@ -255,6 +387,22 @@ class DayBook(BRH.Book):
             body = "".join('<div class="seerow">%s</div>' % "".join(
                 '<div class="seep">%s</div>' % self.render(p) for p in r if p) for r in rows)
             return group_tables('<div class="note see"><div class="nh">See it · %s</div>%s</div>' % (self.inline(args), body))
+        if kind == "look":
+            parts, cur = {"steps": [], "pic": [], "num": []}, "steps"
+            for it in items:
+                mark = it[1] if it[0] == "para" else None
+                if mark == ["<->"]:
+                    cur = "pic"
+                elif mark == ["<#>"]:
+                    cur = "num"
+                else:
+                    parts[cur].append(it)
+            if not parts["steps"] or len(parts["num"]) < 2:
+                sys.exit("%s: a Just look box needs steps, a line with numbers and a closing sentence (%s)" % (self.sec_title, args))
+            pic = '<div class="lkp">%s</div>' % self.render(parts["pic"]) if parts["pic"] else ""
+            return ('<div class="note look"><div class="nh">Just look · %s</div><div class="lookrow"><div class="lks">%s</div>%s</div>'
+                    '<div class="lookex"><b class="lkl">With numbers</b>%s</div><div class="lkend">%s</div></div>'
+                    % (self.inline(args), self.render(parts["steps"]), pic, self.render(parts["num"][:-1]), self.render(parts["num"][-1:])))
         if kind in ("wdm", "ndm"):
             return '<div class="%s">%s</div>' % (kind, self.render(items))
         if kind == "card":
@@ -280,6 +428,13 @@ class DayBook(BRH.Book):
             return '<div class="cue" id="cue-%s">%s<div class="ctext">%s</div></div>' % (cids[0], "".join(imgs), text)
         return super().box(kind, args, items, ans)
 
+    def table(self, rows):
+        """A narrow table with long heads stays a table on the phone (the heads wrap); cards only for long cells."""
+        out = super().table(rows)
+        if 'class="ref cards"' in out and len(rows[0]) <= 4 and all(len(c) <= 12 for r in rows[1:] for c in r) and all(len(w) <= 12 for c in rows[0] for w in c.split()):
+            out = re.sub(r' data-lbl="[^"]*"', "", out.replace('class="ref cards"', 'class="ref matrix wraph"'))
+        return out
+
     def olist(self, data, plain):
         """Rules-card items: '**Name.** text. Example: ...' -> the example on its own line."""
         out = []
@@ -294,6 +449,11 @@ class DayBook(BRH.Book):
     def block(self, kind, data, ctx, plain, ans=None):
         if kind == "olist" and ctx != "solution" and any("Example:" in t for t in data):
             return self.olist(data, plain)
+        if kind == "math" and "&&" in data and data.strip().startswith(r"\begin{aligned}") and data.strip().endswith(r"\end{aligned}"):
+            # a derivation with a reasons column: on the phone each reason stands under its step, so the letters stay large
+            st = re.sub(r"\s*\\tag\{(\w+)\}", r"\\qquad(\1)", data.strip())
+            return ('<div class="wdm"><div class="dm">%s</div></div><div class="ndm"><div class="dm">%s</div></div>'
+                    % (self.m(st, True), self.m(BRH._stacked_aligned(st), True)))
         return super().block(kind, data, ctx, plain, ans)
 
     @staticmethod
@@ -329,7 +489,6 @@ class DayBook(BRH.Book):
 # A cyanotype drawing office: warm drafting paper, a Prussian-blue title band and open section heads, a deep
 # teal GATE panel with white cards, signal-yellow progress, vermilion warnings, plain ruled frames, square corners.
 # Bricolage Grotesque headings, Source Serif 4 body, IBM Plex Mono labels.
-# (Week 4, Day 1 identity below was the starting point; only the tokens and fonts changed.)
 # From textbook-designs/web-phone.png and web-desktop.png: a hand-tinted natural-history plate. Pale grey-green
 # paper, an oxblood title band and open section heads, a deep verdigris GATE panel with ivory cards inside,
 # champagne-gold progress and double-rule ledger frames, square corners. Playfair Display headings, Crimson Pro
@@ -351,6 +510,7 @@ LIGHT = """
   --tealbg:#DDECEF; --mustbg:#FBF0D3; --coralbg:#F7E0DA; --navybg:#E0E7EE;
   --shadow:0 1px 2px rgba(20,30,45,.07),0 6px 18px rgba(20,30,45,.08);
   --on-accent:#FFFFFF;
+  --lead:#C5C2B8; --qa:#1B4F8A; --qb:#B03A1E; --qc:#7B2F8E; --qd:#1F6B3A;
   color-scheme:light;
 """
 DARK = """
@@ -366,6 +526,7 @@ DARK = """
   --tealbg:#12303A; --mustbg:#2E2712; --coralbg:#35201B; --navybg:#16283A;
   --shadow:0 1px 2px rgba(0,0,0,.45);
   --on-accent:#0C1219;
+  --lead:#34424F; --qa:#9CC4F5; --qb:#FF9E85; --qc:#E0A6F0; --qd:#8FD9A8;
   color-scheme:dark;
 """
 THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){%s}}\n"
@@ -444,7 +605,8 @@ details.reveal.sol>summary{color:rgb(var(--green-rgb))}
 .btn.tosol{color:rgb(var(--green-rgb));border-color:rgba(var(--teal-rgb),.5);background:rgba(var(--teal-rgb),.08)}
 .wg.exam .btn.tosol{color:var(--exam-ink);border-color:var(--exam-rule);background:rgba(255,255,255,.08)}
 .cue{border-left:4px solid var(--teal)}
-.cue .cimg{background:var(--plate)}
+.cue .cimg{background:var(--plate);aspect-ratio:auto}
+.cue .cimg img{height:auto;object-fit:contain}
 .btn.primary{background:var(--navy);color:var(--on-navy)}
 #nav{border-top:2px solid var(--rule)}
 #nav button.on{color:var(--blue)} #nav button.on::before{background:var(--mustard)}
@@ -779,6 +941,104 @@ body.strip #pins{top:calc(var(--toph) + 12.5vh + .5rem)}
 .sess-ev.live{background:rgba(var(--coral-rgb),.18);border-color:var(--coral)}
 .sess-now{position:absolute;left:0;right:0;border-top:2px solid var(--coral)}
 .sess-now::before{content:'';position:absolute;left:-5px;top:-5px;width:8px;height:8px;background:var(--coral);border-radius:50%!important}
+
+/* ===== the parts of the newest day readers: twins, terms, notes, progress, quantities, the editor ===== */
+table.wraph th{max-width:7.5rem;white-space:normal}
+.seep:has(>.tblwrap){flex:0 1 auto;max-width:100%}
+.ua span svg{max-height:1.5em;width:auto;vertical-align:middle}
+/* a term with a definition: tap it to put it into the notes */
+b.term.tt{cursor:pointer;text-decoration:underline dotted 1.5px;text-underline-offset:3px;touch-action:manipulation}
+b.term.tt.in{text-decoration-style:solid}
+/* twins: hidden at home, shown inside a wrong-answer card */
+.twinhome{display:none}
+.wrong>.wg.twin{margin:.7rem 0 .1rem;border:1.5px solid var(--mustard);background:var(--bench)}
+.wrong>.wg.twin .wh .tag{background:rgb(var(--mustard-rgb));color:var(--on-accent);padding:.12rem .5rem}
+.wg.twin:not(.graded) details.reveal{display:none!important}
+.wg.twin.graded details.reveal{display:block!important}
+.twinbar{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
+/* Python boxes can be edited and reset */
+.ex textarea{display:block;width:100%;box-sizing:border-box;border:0;border-top:2px solid var(--mustard);background:var(--bench);color:var(--ink);padding:.6rem .8rem;
+  font-family:var(--f-m);line-height:1.55;tab-size:4;white-space:pre;overflow:auto;resize:vertical}
+.ex .exh{flex-wrap:wrap}
+@media (max-width:1099px){.ex textarea{font-size:16px}}
+/* pins in the side view: small ones side by side, then the next row */
+#side-pins{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+#side-pins .pin{flex:0 1 auto;width:auto;max-width:100%;min-width:9rem}
+#side-pins .pin.gpin{flex:1 1 100%;width:100%}
+#side-pins .sd-empty{flex:1 1 100%}
+#side-pins .pin .pinh{contain:inline-size}   /* the title never makes a small pin wide */
+#side-pins .pin .pinb .cimg{max-width:9.5rem}
+@media(max-width:700px){.pin:not(.sized){max-height:56vh}}   /* a new pin leaves room to read under it; the grip makes it larger */
+/* titles and table heads hold maths (ax² + bx + c, x): never in capitals */
+.note .nh,table.ref th,table.ref.cards td::before,.pin .pinh span{text-transform:none;letter-spacing:.02em;font-size:.76rem}
+table.ref.cards td::before{font-family:var(--f-b);font-size:.74rem;letter-spacing:0}
+/* notes: sort, place, terms */
+.nl-top{display:flex;align-items:center;gap:.5rem;margin:.7rem 0 .1rem}
+.nl-top b{flex:1;font-family:var(--f-m);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.nl-top select{font-family:var(--f-b);font-size:16px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);min-height:2.2rem;padding:0 .4rem}
+.nitem .npos{display:block;border:0;background:none;color:rgb(var(--green-rgb));font:inherit;font-size:.78rem;text-align:left;padding:.2rem 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.nitem .nt.term{background:rgb(var(--mustard-rgb));color:var(--on-accent)}
+.nitem .ndef{cursor:text;touch-action:manipulation}
+.nitem textarea{display:block;width:100%;box-sizing:border-box;min-height:4.5rem;font-family:var(--f-b);font-size:16px;border:1px solid var(--teal);background:var(--bench);color:var(--ink);padding:.35rem .45rem}
+.nitem .nreset{margin-top:.3rem;min-height:2rem}
+#nstrip .chip.term b{color:rgb(var(--mustard-rgb))}
+/* Settings > Progress and forecast */
+.prog-line{margin:.1rem 0 .5rem}
+.prog-line b{font-family:var(--f-b);font-size:1.35rem;color:var(--ink)}
+.prog-plot{position:relative;background:var(--bench);border:1px solid var(--rule-soft);touch-action:pan-y}
+.prog-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.prog-plot text{font-family:var(--f-b);font-size:11px;fill:var(--dim)}
+.prog-plot .gl{stroke:var(--rule-soft);stroke-width:1;fill:none} .prog-plot .ax{stroke:var(--rule);stroke-width:1;fill:none}
+.prog-plot .m{stroke:var(--teal);stroke-width:2;fill:none;stroke-linejoin:round} .prog-plot .f{stroke:var(--mustard);stroke-width:2;fill:none;stroke-dasharray:6 5}
+.prog-plot .pt{fill:var(--teal);stroke:var(--bench);stroke-width:2} .prog-plot .pf{fill:var(--mustard);stroke:var(--bench);stroke-width:2}
+.prog-plot .xh{stroke:var(--faint);stroke-width:1}
+.prog-tip{position:absolute;pointer-events:none;background:var(--navy);color:var(--on-navy);font-size:.78rem;padding:.25rem .5rem;white-space:nowrap;transform:translate(-50%,-130%)}
+.prog-leg{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.82rem;color:var(--dim);margin:.1rem 0 .4rem}
+.prog-leg i{display:inline-block;width:1.4rem;height:0;border-top:2px solid var(--teal);vertical-align:middle;margin-right:.35rem}
+.prog-leg i.f{border-top:2px dashed var(--mustard)}
+#progcard details{margin-top:.5rem} #progcard summary{cursor:pointer;color:var(--dim);font-size:.85rem}
+#progcard .tblwrap{max-height:14rem;overflow:auto}
+/* one colour for one quantity, in formulas and in words */
+.qa{color:var(--qa);fill:var(--qa)} .qb{color:var(--qb);fill:var(--qb)} .qc{color:var(--qc);fill:var(--qc)} .qd{color:var(--qd);fill:var(--qd)}
+span.qa,span.qb,span.qc,span.qd{font-weight:700}
+/* Just look: the steps, the picture, a line with numbers, the closing sentence */
+.lookrow{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
+.lks{flex:1 1 21rem;min-width:0} .lkp{flex:0 1 15rem;min-width:0;margin:0 auto}
+.lkp .fig{margin:.2rem auto}
+.lookex{margin:.55rem 0 0;padding:.45rem .7rem;background:var(--bench);border:1.5px solid var(--lead)}
+.lookex .lkl{display:block;font-family:var(--f-m);font-size:.66rem;letter-spacing:.03em;color:rgb(var(--amber-rgb))}
+.lookex p{margin:.2rem 0} .lkend{margin:.5rem 0 0;font-weight:700} .lkend p{margin:0}
+@media (max-width:640px){.lks{flex-basis:100%}.lkp{flex-basis:15rem}}
+code{font-family:var(--f-m);font-size:.84em}
+.wg .opt .ot code,.wg p code{overflow-wrap:anywhere}
+.nb:has(code){white-space:normal}
+/* a note: the text has the full width; tag, time, place and icons stand in one line under it */
+.nitem{display:block}
+.nitem .nx{display:block}
+.nmeta{display:flex;align-items:center;gap:.45rem;margin-top:.25rem;min-width:0}
+.nmeta time{flex:none;font-family:var(--f-m);font-size:.66rem;color:var(--faint)}
+.nitem .npos{flex:1 1 0;min-width:0;padding:.3rem 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
+.nmeta .gap{flex:1}
+.nitem .ndel,.nitem .nreset{flex:none;width:2.1rem;height:2.1rem;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--dim);font-size:1.05rem;line-height:1;cursor:pointer;touch-action:manipulation}
+#note-list.noplace .npos{display:none} #note-list.noplace .gap{display:block} .nmeta .npos+.gap{display:none}
+#note-place.on{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.nl-top .btn{min-height:2.2rem}
+.ntex svg{display:inline-block;max-width:100%;overflow:visible} .chip .ntex svg{max-height:1.3em}
+.nprev{border:1.5px dashed var(--rule);background:var(--bench);padding:.35rem .5rem;margin:.3rem 0 .45rem;font-size:.95em;word-break:break-word;white-space:pre-wrap}
+.nprev:empty{display:none}
+/* the code editor: the coloured script lies under a text field with clear letters */
+.ex textarea,.edwrap .edhl{border:0;font-size:.74rem}
+.edwrap{position:relative;border-top:2px solid var(--mustard);background:var(--bench);overflow:hidden}
+.edwrap .edhl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.edwrap .edhl code{display:block;font:inherit;white-space:pre;will-change:transform}
+.edwrap textarea{position:relative;background:transparent;color:transparent;caret-color:var(--ink);-webkit-text-fill-color:transparent}
+.edwrap textarea::selection{background:rgba(var(--blue-rgb),.28)}
+.edwrap .edhl,.edwrap textarea{margin:0;padding:.6rem .8rem;box-sizing:border-box;font-family:var(--f-m);font-weight:400;font-style:normal;line-height:1.55;letter-spacing:0;tab-size:4}
+.edwrap .edhl *{font-weight:400!important;font-style:normal!important}   /* a bold or slanted letter would move the text away from the cursor */
+@media (max-width:1099px){.edwrap textarea,.edwrap .edhl{font-size:16px}}
+/* "What does it print?": Run and Edit only after the answer was graded */
+.tunit:not(.evald) .wg.q:not(.twin) .ex .minibtn,.wg.twin:not(.graded) .ex .minibtn,.prac-qcard .prac-qstem .ex .minibtn{display:none!important}
+.wg.exam .qa,.wg.exam .qb,.wg.exam .qc,.wg.exam .qd{color:inherit;fill:currentColor}
 """
 
 # ------------------------------------------------------------------ the logo (an icon of the day's theme)
@@ -812,6 +1072,15 @@ def write_icons():
 DAY_JS = ((DAY / "reader_day.js").read_text().replace("__DAYLABEL__", DAYLABEL).replace("__DAYNAME__", DAYNAME)
           .replace("__BRAND__", BRAND))
 
+
+def day_js():
+    """The day's script with the term definitions of TERMS_."""
+    if DAY_JS.count("__TERMS__") != 1:
+        sys.exit("reader_day.js: __TERMS__ is missing")
+    return DAY_JS.replace("__TERMS__", json.dumps(TERMS, ensure_ascii=False).replace("</", "<\\/"))
+
+
+
 LAY_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/>'
             '<rect x="%s" y="6.5" width="8" height="11" fill="currentColor"/></svg>')
 TOP_TOOLS = (
@@ -832,6 +1101,12 @@ SESS_CARD = (
     '    <p class="sess-sum" id="sess-sum"></p>\n    <div class="sess-cal" id="sess-cal"></div>\n   </div>\n   ')
 
 
+PROG_CARD = (
+    '<div class="set-card" id="progcard">\n    <h3>Progress and forecast</h3>\n    <p class="prog-line" id="prog-line"></p>\n'
+    '    <div class="prog-leg"><span><i></i>Topics done</span><span><i class="f"></i>Forecast</span></div>\n'
+    '    <div class="prog-plot" id="prog-plot"></div>\n    <details><summary>The numbers</summary><div id="prog-table"></div></details>\n   </div>\n   ')
+
+
 def patch_page():
     """Point the review page template at this day: brand and logo, headline, storage, sync path, theme,
     the day-reader scripts, the practice paper with worked solutions; no study-mode and topic settings, no old calculator."""
@@ -844,7 +1119,7 @@ def patch_page():
             ("<h1>Week 2 <em>Review</em></h1>",
              '<p class="kick">GATE DA · weekly review</p><h1>Week 3 <em>Review</em></h1>'),
             ('<button class="iconbtn" id="calcbtn"', TOP_TOOLS + '<button class="iconbtn" id="calcbtn"'),
-            ('<div class="set-card">\n    <h3>Cloud sync &amp; app</h3>', SESS_CARD + '<div class="set-card">\n    <h3>Cloud sync &amp; app</h3>'),
+            ('<div class="set-card">\n    <h3>Cloud sync &amp; app</h3>', PROG_CARD + SESS_CARD + '<div class="set-card">\n    <h3>Cloud sync &amp; app</h3>'),
             ('<span class="brand" id="brand"><span>', '<span class="brand" id="brand">%s<span>' % logo),
             ('<div class="set-card">\n    <h3>Study mode</h3>', '<div class="set-card" hidden>\n    <h3>Study mode</h3>'),
             ('<div class="set-row"><span>Topics</span>', '<div class="set-row" hidden><span>Topics</span>'),
@@ -857,7 +1132,10 @@ def patch_page():
             ("var KEY='w2rev_v1';", "var KEY='%s';" % STORE_KEY),
             ("/gate_week2_review/universal.json", "/%s/universal.json" % CLOUD_PATH),
             ("dark?'#111013':'#F3EEE5'", "dark?'%s':'%s'" % (DARK_BAR, LIGHT_BAR)),
-            ("/* ---------------- cue cards (Leitner", DAY_JS + "/* ---------------- cue cards (Leitner"),
+            ("/* ---------------- cue cards (Leitner", day_js() + "/* ---------------- cue cards (Leitner"),
+            # a graded paper set goes to the attempt log too
+            ("  pracWarn=false;pracFilter='all';pracConfirmRetake=null;\n  save(true,true);\n  renderPractice();\n  window.scrollTo(0,0);\n  toast('Evaluated",
+             "  pracWarn=false;pracFilter='all';pracConfirmRetake=null;\n  logPaper(sid,ps.ans,now,false);\n  save(true,true);\n  renderPractice();\n  window.scrollTo(0,0);\n  toast('Evaluated"),
             ("Week 2 Cumulative Assessment", "Week 3 Cumulative Practice"),
             ("h.push('</div><div class=\"prac-revstatus '+stCls+'\">'+stTxt+'</div></div></div>');",
              "h.push('</div><div class=\"prac-revstatus '+stCls+'\">'+stTxt+'</div>'+(q.sol?'<details class=\"reveal sol\"'+(isOk?'':' open')+"
@@ -903,6 +1181,9 @@ MANIFEST = """{
 """
 
 
+TEX_JS = Path.home() / ".cache/review-html/node_modules/mathjax-full/es5/tex-svg.js"
+
+
 def write_shell():
     (OUTDIR / "manifest.webmanifest").write_text(MANIFEST % dict(scope=SCOPE))
     sw = (REVIEW / "sw.js").read_text()
@@ -914,7 +1195,12 @@ def write_shell():
         if sw.count(a) != 1:
             sys.exit("sw.js: expected one '%s'" % a)
         sw = sw.replace(a, b_)
+    a = "var isShell = SHELL.some("
+    if sw.count(a) != 1:
+        sys.exit("sw.js: expected one '%s'" % a)
+    sw = sw.replace(a, "var isShell = rel === 'tex-svg.js' || SHELL.some(")      # 2 MB: kept after its first use only
     (OUTDIR / "sw.js").write_text(sw)
+    shutil.copyfile(TEX_JS, OUTDIR / "tex-svg.js")
     write_icons()
 
 
@@ -933,6 +1219,13 @@ def patch_main():
 def main():
     OUTDIR.mkdir(exist_ok=True)
     unique_keys()
+    bad = verify_keys.check(True)
+    if bad:
+        sys.exit("answer keys that do not agree with the worked-out answers:\n  " + "\n  ".join(bad))
+    no_sources(PRACTICE)
+    no_sources(HERE / "twins.md")
+    twin_keys()
+    terms_ready()
     BR.parse_source = parse_source
     BRH.HERE = HERE
     BRH.OUT = OUTDIR / "index.html"
@@ -950,10 +1243,20 @@ def main():
         return svgs, defs
     BRH.render_math = render_math
     BRH.main()
+    if sorted(TWINS_USED) != sorted(TWINS):
+        sys.exit("twins without a home, or drawn twice: %s" % sorted(set(TWINS) ^ set(TWINS_USED) or TWINS_USED))
     write_shell()
     if errs:
         sys.exit("%d formulas failed to render (see TeX errors above)" % len(errs))
-    print("parts:", ", ".join(PARTS))
+    page = json.loads(re.search(r'id="bookdata"[^>]*>(.*?)</script>', BRH.OUT.read_text(), re.S)[1])
+    marks = [(k, m) for k, s in page["secs"].items() for m in re.findall(r"&lt;(?:-|==|#)&gt;|\[\[[abcd]:|\\\\q[abcd]\{|:::\w*", s)]
+    if marks:
+        sys.exit("layout marks printed as text (a mark needs an empty line before and after it): %s" % marks[:5])
+    shown = {re.sub(r"<[^>]+>", "", BRH.html.unescape(re.sub(r"<title>.*?</title>", "", w))).strip().lower()
+             for s in page["secs"].values() for w in re.findall(r'<b class="term">(.*?)</b>', s, re.S)}
+    print("parts:", ", ".join(PARTS), "| twins:", len(TWINS), "| terms with a definition:", len(TERMS))
+    if set(TERMS) - shown:
+        sys.exit("terms with a definition that the page does not show: %s" % sorted(set(TERMS) - shown))
 
 
 if __name__ == "__main__":

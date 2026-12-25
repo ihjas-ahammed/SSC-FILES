@@ -2,7 +2,7 @@
 
 This file holds the rules for the weekly review only. For every general teaching, figure, layout and tooling rule, follow the current [create-day file](../task_createday.md) (web edition): exam stems transcribed exactly as in the paper, figures redrawn and never printed as official or textbook crops, defined terms in bold at first use, Just look boxes, MSQ-capable checks with delayed answers, GATE-level practice with Evaluate, square corners, the GATE calculator, pins, notes and the timer. Where this file and the create-day file disagree on a review matter, this file wins.
 
-Updated 2026-12-21 from the Week 3 review (`../week3-review/make_review.md`), which moved the review from two A4 PDF editions to an interactive app. Before starting, read [speed.md](../week2-review/speed.md) (build order, traps) and [create_practice.md](../week3-review/create_practice.md) (the 100-question paper). A PDF edition is made only on request.
+Updated 2026-12-22: twins, code-checked keys, the attempt log and the new Just look layout (see "The newest web rules in a review"). Updated 2026-12-21 from the Week 3 review (`../week3-review/make_review.md`), which moved the review from two A4 PDF editions to an interactive app. Before starting, read [speed.md](../week2-review/speed.md) (build order, traps) and [create_practice.md](../week3-review/create_practice.md) (the 100-question paper). A PDF edition is made only on request.
 
 ## Where it lives
 
@@ -11,6 +11,8 @@ Updated 2026-12-21 from the Week 3 review (`../week3-review/make_review.md`), wh
 3. The app is built from Markdown: `review_sources/` (one file per day, plus `w<W-1>-repair.md` and `spaced.md`) and `practice.md`, by `build_review_app.py` (the latest day reader's builder with the review dialect of `week2-review/build_review.py`). Exact figures come from `make_figs.py` (TikZ).
 
 ## Read before writing
+
+Read the attempt log of each day too (`<cloud path>/attempts`, read only): it holds every graded answer, retries included.
 
 1. Read every day of the target week: each day's `day<N>_review.md`, `index.md` and readings. Create the week's `make_review.md` in the review folder. Record each `+review` request, each flagged practice problem (`Problems: Q…`), each missed check and GATE answer, and each `+createday` request that changes the app.
 2. Read the previous week's **practice-paper** results from the previous review's cloud state (`gate_week<W-1>_review`, `prac.full`; read only, never write). List every wrong and blank item with the idea it missed. These lists drive Part B and the retest.
@@ -41,6 +43,18 @@ Each reading is one section (`## d.r · title {disc=… | q=GATE DA year · Q.n}
 
 100 MCQ in six sets (18 per day, 18 repair, 10 spaced) in `practice.md`, written to [create_practice.md](../week3-review/create_practice.md): GATE level, flagged readings weighted, textbook problems first, all four-option OMR, keys spread, a worked solution per question shown after Evaluate.
 
+## The newest web rules in a review
+
+The review takes the web rules of the current create-day file as they stand on the build day. For a review they mean:
+
+1. **Twins** in `twins.md` (`@id`, stem, options, `= key`, `> ` explanation): the same question with new values for every check and every practice question of all parts. The builder stops when a twin has no home.
+2. **Keys by code.** `questions.py` reads every keyed question; `verify_keys.py` has one rule for each question, twin and paper question and runs before the build. Only word questions may be judged by hand, and the output names them. A changed wording stops the build until its rule was looked at (`--lock`).
+3. **Just look boxes**: steps `<->` picture `<#>` a line with numbers and a closing sentence; one colour for one quantity (`\qa{..}`, `[[a:..]]`), the same colours in the figure.
+4. **No sources in the text** (books, theorem numbers, section numbers); the builder checks it. The paper, year and question number of a GATE question stay.
+5. **Terms**: each term that is used in the week has a definition in `TERMS_` of the builder, so a tap puts it into the notes.
+6. **Reader mechanics** come from the newest day's `reader_day.js`; list the review's own changes in its header. The attempt log also takes the practice paper.
+7. **An update of a live review never moves a question.** Ids are positions; progress is saved under them. Add twins, notes and explanations, but no new original question before an old one. Test the new page with a copy of the old saved state.
+
 ## Rules every part follows
 
 1. **Every topic is finished in the app.** A topic with questions closes with Evaluate; a reading-only topic with its "next" button. Every section has at least one `###` topic.
@@ -50,8 +64,8 @@ Each reading is one section (`## d.r · title {disc=… | q=GATE DA year · Q.n}
 
 ## Build and test
 
-1. `python3 make_figs.py`, then `python3 build_review_app.py` (it prints every GATE key it reads; check them against the day index).
-2. Run `test_review_app.js` at phone and desktop size, light and dark. It answers every question of every topic with its key (one wrong on purpose), evaluates, checks scores, wrong-answer cards, maths, sideways scrolling, topic progress reaching 100%, the six practice sets and their solutions, square corners and 16px text fields. Firebase is mapped to 127.0.0.1 and answered by local routes: a test never writes the live cloud database. Look at the screenshots.
+1. `python3 make_figs.py`, `python3 verify_keys.py`, then `python3 build_review_app.py` (it prints every GATE key it reads; check them against the day index).
+2. Run `test_review_app.js` at phone and desktop size, light and dark. It runs in parts at the same time, about a minute each. It answers every question of every topic, once wrong on purpose so that every wrong-answer card and twin is seen, evaluates, checks scores, twins, the attempt log, notes, the shared timer, progress saved by an older version, maths, sideways scrolling, topic progress reaching 100%, the six practice sets and their solutions, square corners and 16px text fields. Firebase is mapped to 127.0.0.1 and answered by local routes: a test never writes the live cloud database. Look at the screenshots.
 3. Stage with `deploy-december.sh --prepare DIR`, check both review paths, deploy, and open the live `/review/gate/` and `/review/gate-<W-1>/`.
 
 # Solution format

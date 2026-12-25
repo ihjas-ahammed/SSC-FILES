@@ -17,14 +17,14 @@
    (C) 5
    (D) 6
    Answer: C
-   Solution: One table per entity set (3); the many-to-many relationship gets its own table (1); the one-to-many one is a foreign key in $E_3$ (0); the multivalued attribute gets a table of (key of $E_1$, value) (1). Total **5**. (Silberschatz §2.9, reduction to tables.)
+   Solution: One table per entity set (3); the many-to-many relationship gets its own table (1); the one-to-many one is a foreign key in $E_3$ (0); the multivalued attribute gets a table of (key of $E_1$, value) (1). Total **5**.
 3. [MCQ] A weak entity set $W$ with discriminator $d$ and another attribute $w$ is identified by the strong entity set $S(\underline{s},t)$. The primary key of the table for $W$ is
    (A) $d$
    (B) $s$
    (C) $\{s,d,w\}$
    (D) $\{s,d\}$
    Answer: D
-   Solution: A weak entity is identified by its owner's key together with its discriminator: $\{s,d\}$. $d$ alone repeats across owners; $w$ is not needed. (Silberschatz §2.6.)
+   Solution: A weak entity is identified by its owner's key together with its discriminator: $\{s,d\}$. $d$ alone repeats across owners; $w$ is not needed.
 4. [MCQ] $R(A,B,C)$ has the functional dependencies $A\to B$ and $B\to C$, and no others except those they imply. Which statement is correct?
    (A) $R$ is in BCNF
    (B) $R$ is in 3NF
@@ -45,7 +45,7 @@
    (C) Two tables $(eid, name, age)$ and $(eid, phone)$
    (D) Three tables $(eid, first)$, $(eid, last)$ and $(eid, phone)$
    Answer: B
-   Solution: A composite attribute is flattened into its parts; a multivalued attribute gets its own table with the key; a derived attribute is not stored. (Silberschatz §2.9.)
+   Solution: A composite attribute is flattened into its parts; a multivalued attribute gets its own table with the key; a derived attribute is not stored.
 7. [MCQ] $Defender(name,\dots)$, $Forward(name,\dots)$ and $Team(name,\dots)$ are relations. Which expression checks that every name in $Team$ appears in $Defender$ but **not** in $Forward$? ($\phi$ is the empty set.)
    (A) $\Pi_{name}(Team)\setminus(\Pi_{name}(Defender)\cup\Pi_{name}(Forward))=\phi$
    (B) $\Pi_{name}(Team)\setminus(\Pi_{name}(Defender)\cap\Pi_{name}(Forward))=\phi$
@@ -53,7 +53,7 @@
    (D) $\Pi_{name}(Team)\setminus(\Pi_{name}(Defender)\setminus\Pi_{name}(Forward))=\phi$
    Answer: D
    Solution: "In $D$ but not in $F$" is the set $D\setminus F$, and $T\subseteq X\iff T\setminus X=\phi$. (C) tests the reverse inclusion.
-8. [MCQ] With the same three relations, which expression checks that **no** name of $Team$ appears in both $Defender$ and $Forward$?
+8. [MCQ] $Defender(name,\dots)$, $Forward(name,\dots)$ and $Team(name,\dots)$ are relations. Which expression checks that **no** name of $Team$ appears in both $Defender$ and $Forward$?
    (A) $\Pi_{name}(Team)\setminus(\Pi_{name}(Defender)\cap\Pi_{name}(Forward))=\phi$
    (B) $\Pi_{name}(Team)\cap\Pi_{name}(Defender)\cap\Pi_{name}(Forward)=\phi$
    (C) $(\Pi_{name}(Defender)\cup\Pi_{name}(Forward))\setminus\Pi_{name}(Team)=\phi$
@@ -73,7 +73,7 @@
    (C) 1
    (D) it does not exist
    Answer: C
-   Solution: Both bounds tend to 1 as $x\to0$, so $u(x)\to1$ by the Sandwich Theorem. (Thomas §2.2, Example 11.)
+   Solution: Both bounds tend to 1 as $x\to0$, so $u(x)\to1$ by squeezing.
 11. [MCQ] $f(x)=x^{2}\sin\dfrac1x$ for $x\ne0$ and $f(0)=0$. Then $f'(0)$
    (A) equals 0
    (B) equals 1
@@ -94,7 +94,7 @@
    (C) $(\sqrt2,\ 2\sqrt2)$
    (D) $(2,\ 1)$
    Answer: A
-   Solution: For an orthonormal basis $c_i=q_i\cdot v$: $c_1=\tfrac4{\sqrt2}=2\sqrt2$, $c_2=\tfrac2{\sqrt2}=\sqrt2$. (B) forgets the $\tfrac1{\sqrt2}$. (Strang §4.4.)
+   Solution: For an orthonormal basis $c_i=q_i\cdot v$: $c_1=\tfrac4{\sqrt2}=2\sqrt2$, $c_2=\tfrac2{\sqrt2}=\sqrt2$. (B) forgets the $\tfrac1{\sqrt2}$.
 14. [MCQ] $Q$ is a $3\times3$ real matrix with orthonormal columns. Which statement is **not** always true?
    (A) $Q^{T}Q=I$
    (B) $QQ^{T}=I$
@@ -129,7 +129,7 @@
    (C) $(0,\tfrac95,\tfrac{12}5)$
    (D) $(2,\tfrac95,\tfrac{12}5)$
    Answer: D
-   Solution: $p=(q_1\cdot b)q_1+(q_2\cdot b)q_2=2(1,0,0)+3(0,\tfrac35,\tfrac45)$. (Strang §4.4: with orthonormal columns $P=QQ^{T}$.)
+   Solution: $p=(q_1\cdot b)q_1+(q_2\cdot b)q_2=2(1,0,0)+3(0,\tfrac35,\tfrac45)$. With orthonormal columns $P=QQ^{T}$.
 
 ## S2 · Day 2 — Do one step, then repeat (Q19–36)
 
@@ -139,14 +139,14 @@
    (C) 1.552
    (D) 0.817
    Answer: B
-   Solution: $(73600-54000)/16000=19600/16000=1.225$. (Han §3.5.2.)
+   Solution: $(73600-54000)/16000=19600/16000=1.225$.
 20. [MCQ] The minimum and maximum of *income* are ₹12,000 and ₹98,000. The min-max normalized value of ₹73,600 on $[0,1]$ is closest to
    (A) 0.716
    (B) 0.627
    (C) 1.225
    (D) 0.736
    Answer: A
-   Solution: $(73600-12000)/(98000-12000)=61600/86000\approx0.716$. (Han §3.5.2.)
+   Solution: $(73600-12000)/(98000-12000)=61600/86000\approx0.716$.
 21. [MCQ] The values of an attribute range from $-1000$ to $917$. After normalization by decimal scaling, 917 becomes
    (A) 0.917
    (B) 9.17
@@ -154,20 +154,20 @@
    (D) 0.00917
    Answer: C
    Solution: Every $|v/10^{j}|$ must be **below** 1; $j=3$ gives $-1000/1000=-1$, not below 1, so $j=4$ and $917\to0.0917$.
-22. [MCQ] Han's variant of the z-score divides by the **mean absolute deviation** $s_A=\tfrac1n\sum|v_i-\bar A|$. For the values 2, 4, 6, 8, 10, the z-score of 10 with $s_A$ is closest to
+22. [MCQ] A variant of the z-score divides by the **mean absolute deviation** $s_A=\tfrac1n\sum|v_i-\bar A|$. For the values 2, 4, 6, 8, 10, the z-score of 10 with $s_A$ is closest to
    (A) 1.414
    (B) 1.265
    (C) 1.667
    (D) 2.000
    Answer: C
-   Solution: Mean 6; absolute deviations 4, 2, 0, 2, 4, so $s_A=12/5=2.4$; $(10-6)/2.4\approx1.667$. (A) uses the standard deviation $\sqrt8$. (Han §3.5.2.)
+   Solution: Mean 6; absolute deviations 4, 2, 0, 2, 4, so $s_A=12/5=2.4$; $(10-6)/2.4\approx1.667$. (A) uses the standard deviation $\sqrt8$.
 23. [MCQ] $employee(person\text{-}name, street, city)$ and $works(person\text{-}name, company\text{-}name, salary)$; some employees may work for no company. Which expression gives the names of the employees who do **not** work for First Bank Corporation (FBC)?
    (A) $\Pi_{person\text{-}name}(\sigma_{company\text{-}name\ne\text{“FBC”}}(works))$
    (B) $\Pi_{person\text{-}name}(employee)-\Pi_{person\text{-}name}(\sigma_{company\text{-}name=\text{“FBC”}}(works))$
    (C) $\Pi_{person\text{-}name}(employee\bowtie\sigma_{company\text{-}name\ne\text{“FBC”}}(works))$
    (D) $\Pi_{person\text{-}name}(\sigma_{company\text{-}name=\text{“FBC”}}(employee\times works))$
    Answer: B
-   Solution: "Not" needs a set difference from **all** employees. (A) and (C) miss the employees with no company. (Silberschatz Exercise 3.5(e).)
+   Solution: "Not" needs a set difference from **all** employees. (A) and (C) miss the employees with no company.
 24. [MCQ] **employee**
    | pn | city |
    | --- | --- |
@@ -263,7 +263,7 @@
    (C) $T(n)=T(n-1)+n$
    (D) $T(n)=T(n/2)+n$
    Answer: D
-   Solution: $n+\tfrac n2+\tfrac n4+\dots\le2n$. (A) $\Theta(\log n)$, (B) $\Theta(n\log n)$, (C) $\Theta(n^{2})$. (Cormen §2.3, §4.)
+   Solution: $n+\tfrac n2+\tfrac n4+\dots\le2n$. (A) $\Theta(\log n)$, (B) $\Theta(n\log n)$, (C) $\Theta(n^{2})$.
 35. [MCQ] Binary search with $mid=\lfloor(lo+hi)/2\rfloor$ runs on a sorted array $A[1..16]$ for a value **larger** than every entry. The number of comparisons with array entries is
    (A) 4
    (B) 5
@@ -347,7 +347,7 @@
    (C) $\Pi_{bname}(\sigma_{bcity=\text{“Brooklyn”}}(branch))\div\Pi_{cname,bname}(depositor\bowtie account)$
    (D) $\Pi_{cname,bname}(depositor\bowtie account)-\Pi_{bname}(\sigma_{bcity=\text{“Brooklyn”}}(branch))$
    Answer: A
-   Solution: Dividend: who has an account where; divisor: the Brooklyn checklist. (B) gives "at least one" Brooklyn branch; (C) is the wrong way round; (D) is not union compatible. (Silberschatz §3.2.3.)
+   Solution: Dividend: who has an account where; divisor: the Brooklyn checklist. (B) gives "at least one" Brooklyn branch; (C) is the wrong way round; (D) is not union compatible.
 44. [MCQ] $r(A,B)$ has 12 tuples and $s(B)$ has 4 tuples. The largest possible number of tuples in $r\div s$ is
    (A) 3
    (B) 4
@@ -421,7 +421,7 @@
    (C) $\{(1,-1,1),\ (0,2,1)\}$
    (D) $\{(1,1,0)\}$
    Answer: A
-   Solution: $X$ is a plane: dimension 2. Both vectors of (A) satisfy the equation and are independent. (B) is dependent, (C) is not in $X$, (D) is too small. (CS 2007 Q.27 pattern.)
+   Solution: $X$ is a plane: dimension 2. Both vectors of (A) satisfy the equation and are independent. (B) is dependent, (C) is not in $X$, (D) is too small.
 54. [MCQ] $S_1=\{x\in\mathbb{R}^{3}:x^{T}x\le9\}$ and $S_2$ is a subspace of $\mathbb{R}^{3}$ of dimension 3. The volume of $S_1\cap S_2$ is
    (A) $9\pi$
    (B) $27\pi$
@@ -439,7 +439,7 @@
    (D) 0
    Answer: A
    Solution: Match on $B$ **and** $C$: (x, p) and (x, q) match; (y, q) has no partner. Joining on $B$ alone would give 5.
-56. [MCQ] With $R$ and $S$ of Q55, the number of tuples in $\Pi_{A}\big(\sigma_{D>7\ \vee\ C=q}(R\bowtie S)\big)$ is
+56. [MCQ] $R(A,B,C)$ holds (1, x, p), (2, y, q), (3, x, q) and $S(B,C,D)$ holds (x, p, 7), (x, q, 8), (y, p, 9). The number of tuples in $\Pi_{A}\big(\sigma_{D>7\ \vee\ C=q}(R\bowtie S)\big)$ is
    (A) 0
    (B) 2
    (C) 1
@@ -529,7 +529,7 @@
    (C) neither convex nor concave
    (D) strictly convex
    Answer: B
-   Solution: $f''=-1/x^{2}<0$ on an interval: strictly concave (Boyd §3.1.4, applied to $-f$).
+   Solution: $f''=-1/x^{2}<0$ on an interval: strictly concave.
 69. [MCQ] $f''(x)>0$ for all $x\in\mathbb{R}$, with $f'(-1)=-2$ and $f'(3)=5$. Which statement is correct?
    (A) $f$ has exactly one stationary point, in $(-1,3)$, and it is the global minimizer
    (B) $f$ has two stationary points
