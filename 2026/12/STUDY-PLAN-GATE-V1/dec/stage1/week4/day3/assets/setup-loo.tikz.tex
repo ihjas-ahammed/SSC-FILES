@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{241F3A}\definecolor{qa}{HTML}{5A3FA8}\definecolor{qb}{HTML}{1C6B49}
+\definecolor{qc}{HTML}{B14A0A}\definecolor{qd}{HTML}{A3246B}\definecolor{grey}{HTML}{7D7A8C}
+\definecolor{lav}{HTML}{C9B8F0}\definecolor{mint}{HTML}{A9E3C2}\definecolor{amber}{HTML}{F5A623}\definecolor{pew}{HTML}{B9B7C4}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},pane/.style={draw=ink,line width=1.1pt}]
+
+\foreach \s in {0,...,8} {
+  \foreach \i in {0,...,8} {
+    \ifnum\i=\s \fill[amber] (\i*0.46,-\s*0.46) rectangle +(0.46,0.46); \else \fill[mint] (\i*0.46,-\s*0.46) rectangle +(0.46,0.46); \fi
+    \draw[ink,line width=0.7pt] (\i*0.46,-\s*0.46) rectangle +(0.46,0.46);}
+  \pgfmathtruncatemacro{\n}{\s+1}\node[lab,anchor=east,font=\sffamily\footnotesize] at (-0.1,{-\s*0.46+0.23}) {\n};}
+\draw[ink,line width=3pt] (4.5,0.6) -- (4.5,-3.82);
+\fill[lav] (4.86,-1.84) rectangle +(0.46,0.46);\draw[ink,line width=0.9pt] (4.86,-1.84) rectangle +(0.46,0.46);
+\node[lab,align=center,text=qd] at (5.1,-2.2) {test};
+\node[lab] at (2.07,0.78) {9 samples take part};
+\node[lab,rotate=90] at (-0.75,-1.6) {9 splits};
+
+\end{tikzpicture}\end{document}

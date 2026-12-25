@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{1D3127}\definecolor{qa}{HTML}{1F6B45}\definecolor{qb}{HTML}{C0341D}
+\definecolor{qc}{HTML}{1F5FA8}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{6B7687}
+\definecolor{sea}{HTML}{DDEBDD}\definecolor{straw}{HTML}{F6CFC5}\definecolor{rasp}{HTML}{E8890C}\definecolor{stone}{HTML}{D3D9E2}\definecolor{sky}{HTML}{D3E3F5}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
+ tile/.style={draw=ink,line width=0.9pt},
+ pl/.style={circle,draw=ink,line width=1.3pt,minimum size=8.5mm,inner sep=0pt,fill=white},
+ lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
+ ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
+
+\tikzset{mx/.style={regular polygon,regular polygon sides=3,draw=ink,line width=1.1pt,minimum size=7.5mm,inner sep=0pt,fill=white},mn/.style={mx,shape border rotate=180}}
+\node[mx] (r) at (0,0) {};\node[anchor=east] at (-4.6,0) {MAX};\node[anchor=east] at (-4.6,-1.7) {MIN};
+\foreach \i/\x in {1/-3.4,2/0,3/3.4} {\node[mn] (m\i) at (\x,-1.7) {};}
+\draw[->,line width=0.9pt] (r)--(m1) node[midway,above left=-1pt] {1};\draw[->,line width=0.9pt] (r)--(m2) node[midway,left=1pt] {2};\draw[->,line width=0.9pt] (r)--(m3) node[midway,above right=-1pt] {3};
+\foreach \i/\x/\a/\b/\c in {1/-3.4/8/6/-1,2/0/1/5/7,3/3.4/-4/-3/-12} {
+  \foreach \k/\d/\v in {1/-1.1/\a,2/0/\b,3/1.1/\c} {\node[mx] (l) at (\x+\d,-3.6) {};\node at (\x+\d,-4.25) {$\v$};
+    \draw[->,line width=0.9pt] (m\i)--(l);}
+  \node at (\x-0.78,-2.5) {1};\node at (\x-0.17,-2.75) {2};\node at (\x+0.78,-2.5) {3};}
+
+\end{tikzpicture}\end{document}

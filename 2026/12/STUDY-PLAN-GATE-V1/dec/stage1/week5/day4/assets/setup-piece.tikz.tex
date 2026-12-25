@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{1F2B24}\definecolor{qa}{HTML}{B02A1C}\definecolor{qb}{HTML}{0F6B45}
+\definecolor{qc}{HTML}{2A5CA0}\definecolor{qd}{HTML}{7A3E93}\definecolor{grey}{HTML}{66736B}
+\definecolor{sea}{HTML}{E2EDE4}\definecolor{straw}{HTML}{F3E6CC}\definecolor{rasp}{HTML}{C23B2A}\definecolor{stone}{HTML}{D5DBD6}\definecolor{sky}{HTML}{D3E3F5}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
+ tile/.style={draw=ink,line width=0.9pt},
+ pl/.style={circle,draw=ink,line width=1.3pt,minimum size=8.5mm,inner sep=0pt,fill=white},
+ lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
+ ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
+
+\begin{scope}[x=1.55cm,y=3.6cm]
+\fill[sea] plot[domain=0:4.3,samples=60] (\x,{exp(-\x)})--(4.3,0)--(0,0)--cycle;
+\fill[qa!55] plot[domain=2:3,samples=30] (\x,{exp(-\x)})--(3,0)--(2,0)--cycle;
+\foreach \k in {1,2,3,4} {\draw[line width=0.8pt] (\k,0)--(\k,{exp(-\k)});}
+\draw[qb,line width=1.8pt] plot[domain=0:4.3,samples=60] (\x,{exp(-\x)});
+\draw[->,line width=1pt] (-0.15,0)--(4.65,0) node[anchor=west] {$x$};\draw[->,line width=1pt] (0,-0.04)--(0,1.15);
+\foreach \k in {0,1,2,3,4} {\node[anchor=north] at (\k,-0.03) {$\k$};}
+\node[text=qb,anchor=west] at (0.75,0.55) {$e^{-x}$};
+\draw[->,qa,line width=1pt] (2.75,0.42)--(2.5,0.05);\node[text=qa,anchor=south] at (2.95,0.41) {$P(\lfloor X\rfloor=2)$};
+\end{scope}
+
+\end{tikzpicture}\end{document}

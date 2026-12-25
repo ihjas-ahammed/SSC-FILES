@@ -1,0 +1,24 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{33261D}\definecolor{qa}{HTML}{0B6F75}\definecolor{qb}{HTML}{A8431B}
+\definecolor{qc}{HTML}{2F5DA8}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{776E66}
+\definecolor{sea}{HTML}{EFE3D0}\definecolor{straw}{HTML}{CFEAEA}\definecolor{rasp}{HTML}{0E8C90}\definecolor{stone}{HTML}{D9D4CC}\definecolor{sky}{HTML}{D3E3F5}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
+ tile/.style={draw=ink,line width=0.9pt},
+ pl/.style={circle,draw=ink,line width=1.3pt,minimum size=8.5mm,inner sep=0pt,fill=white},
+ lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
+ ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
+
+\foreach \i/\a/\v/\w in {0/5/20/{$4+16$},1/4/16/{$2\cdot8$},2/2/8/{$2\cdot4$},3/1/4/{$4+0$},4/0/0/{stop}} {
+  \node[draw=qa,line width=1.3pt,minimum size=8mm,inner sep=0pt,text=qa,fill=sea!45] (d\i) at (0,-\i*1.12) {$\a$};
+  \node[draw=qb,line width=1.3pt,minimum width=10mm,minimum height=8mm,inner sep=0pt,text=qb,fill=white] (u\i) at (3.1,-\i*1.12) {$\v$};
+  \node[anchor=west] at (3.8,-\i*1.12) {\w};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4} {\draw[->,qa,line width=1.2pt] (d\i)--(d\j);\draw[->,qb,line width=1.2pt] (u\j)--(u\i);}
+\draw[->,line width=1.2pt] (d4)--(u4);
+\node[lab,text=qa,anchor=south] at (0,0.5) {inputs, down};\node[lab,text=qb,anchor=south] at (3.1,0.5) {values, up};
+
+\end{tikzpicture}\end{document}

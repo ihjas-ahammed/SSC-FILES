@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{1D3127}\definecolor{qa}{HTML}{1F6B45}\definecolor{qb}{HTML}{C0341D}
+\definecolor{qc}{HTML}{1F5FA8}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{6B7687}
+\definecolor{sea}{HTML}{DDEBDD}\definecolor{straw}{HTML}{F6CFC5}\definecolor{rasp}{HTML}{E8890C}\definecolor{stone}{HTML}{D3D9E2}\definecolor{sky}{HTML}{D3E3F5}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
+ tile/.style={draw=ink,line width=0.9pt},
+ pl/.style={circle,draw=ink,line width=1.3pt,minimum size=8.5mm,inner sep=0pt,fill=white},
+ lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
+ ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
+
+\foreach \r/\a/\b/\c in {0/7/2/9,1/8/-1/3,2/4/6/5} {\foreach \k/\v in {0/\a,1/\b,2/\c} {\draw[tile,fill=sea!60] (\k*0.95,-\r*0.75) rectangle +(0.95,-0.75);\node at (\k*0.95+0.475,-\r*0.75-0.375) {$\v$};}
+  \pgfmathtruncatemacro{\n}{\r+1}\node[anchor=east] at (-0.15,-\r*0.75-0.375) {$\n$};}
+\foreach \k in {0,1,2} {\pgfmathtruncatemacro{\n}{\k+1}\node at (\k*0.95+0.475,0.3) {$\n$};}
+\foreach \r/\k/\v/\c in {0/1/2/qa,1/1/-1/qb,2/0/4/qc} {\draw[\c,line width=1.9pt] (\k*0.95+0.06,-\r*0.75-0.06) rectangle +(0.83,-0.63);
+  \draw[->,\c,line width=1pt] (2.95,-\r*0.75-0.375)--(3.5,-\r*0.75-0.375);\node[anchor=west,text=\c] at (3.55,-\r*0.75-0.375) {$\v$};}
+\node[anchor=west,text=qd,lab] at (4.25,-1.875) {largest: strategy 3};
+
+\end{tikzpicture}\end{document}

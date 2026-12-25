@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{33261D}\definecolor{qa}{HTML}{0B6F75}\definecolor{qb}{HTML}{A8431B}
+\definecolor{qc}{HTML}{2F5DA8}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{776E66}
+\definecolor{sea}{HTML}{EFE3D0}\definecolor{straw}{HTML}{CFEAEA}\definecolor{rasp}{HTML}{0E8C90}\definecolor{stone}{HTML}{D9D4CC}\definecolor{sky}{HTML}{D3E3F5}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
+ tile/.style={draw=ink,line width=0.9pt},
+ pl/.style={circle,draw=ink,line width=1.3pt,minimum size=8.5mm,inner sep=0pt,fill=white},
+ lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
+ ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
+
+\begin{scope}[x=5.2cm,y=8.5cm]
+\draw[->,line width=0.9pt] (-0.68,0)--(0.7,0) node[anchor=north] {$x$};\draw[->,line width=0.9pt] (0,-0.03)--(0,0.37) node[anchor=south] {$y$};
+\draw[qc,line width=1.5pt,dash pattern=on 4pt off 3pt] plot[domain=-0.57:0.57,samples=60] (\x,{\x*\x});
+\draw[qb,line width=1.7pt] plot[domain=-0.62:0.62,samples=90] (\x,{ln((1+3*\x*\x)*cos(deg(2*\x)))});
+\foreach \v in {-0.3,0.3} {\draw (\v,-0.008)--(\v,0.008);\node[anchor=north] at (\v,-0.012) {$\v$};}
+\draw[qa,line width=1.1pt] (0,0) circle [radius=0.75cm];
+\node[text=qc,anchor=west] at (0.58,0.32) {$x^2$};
+\node[text=qb,anchor=east] at (0.53,-0.2) {$\ln\left((1+3x^2)\cos 2x\right)$};
+\node[text=qa,lab,anchor=north] at (0,-0.1) {here they agree};
+\end{scope}
+
+\end{tikzpicture}\end{document}

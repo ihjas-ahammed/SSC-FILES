@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{13294B}\definecolor{qa}{HTML}{1746A2}\definecolor{qb}{HTML}{B45309}
+\definecolor{qc}{HTML}{0F766E}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{6B7687}
+\definecolor{sea}{HTML}{CFE0F7}\definecolor{straw}{HTML}{FBD38A}\definecolor{rasp}{HTML}{E8890C}\definecolor{stone}{HTML}{D3D9E2}\definecolor{sky}{HTML}{CDEBE7}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
+ tile/.style={draw=ink,line width=0.9pt},
+ pl/.style={circle,draw=ink,line width=1.3pt,minimum size=8.5mm,inner sep=0pt,fill=white},
+ lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
+ ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
+
+\foreach \r in {1,...,4} \foreach \c in {1,...,5} {
+  \pgfmathtruncatemacro{\s}{\c>\r?1:0}
+  \ifnum\s=1 \fill[sky] (\c*0.62,-\r*0.62) rectangle +(0.62,0.62);\else \fill[straw] (\c*0.62,-\r*0.62) rectangle +(0.62,0.62);\fi
+  \draw[tile] (\c*0.62,-\r*0.62) rectangle +(0.62,0.62);}
+\node[text=qb,anchor=east,align=right] at (0.5,-1.0) {$1+2+3+4$};\node[text=qc,anchor=west] at (3.85,-1.0) {$4+3+2+1$};
+\draw[<->,ink] (0.62,0.2)--(3.72,0.2) node[midway,above] {$n=5$};\node[text=qd,anchor=north] at (2.17,-2.55) {$n-1=4$ rows, $20$ tiles, half of them: $10$};
+
+\end{tikzpicture}\end{document}

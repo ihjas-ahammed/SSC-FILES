@@ -1,0 +1,26 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{241F3A}\definecolor{qa}{HTML}{5A3FA8}\definecolor{qb}{HTML}{1C6B49}
+\definecolor{qc}{HTML}{B14A0A}\definecolor{qd}{HTML}{A3246B}\definecolor{grey}{HTML}{7D7A8C}
+\definecolor{lav}{HTML}{C9B8F0}\definecolor{mint}{HTML}{A9E3C2}\definecolor{amber}{HTML}{F5A623}\definecolor{pew}{HTML}{B9B7C4}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},pane/.style={draw=ink,line width=1.1pt}]
+
+\begin{scope}[x=0.95cm,y=3.3cm]
+\draw[grey!60] (-4.4,0.5) -- (4.4,0.5);\draw[grey,->] (-4.6,0) -- (4.8,0) node[right,font=\small,text=ink] {$x$};
+\draw[grey,dashed] (-4.4,1) -- (4.4,1);
+\draw[grey] (0,0) -- (0,1);
+\foreach \a/\s/\h/\c in {-2.1972/0.09/0.1/qb,0/0.25/0.5/qc,2.1972/0.09/0.9/qb} {
+  \draw[\c,line width=2.1pt] ({\a-1.35},{\h-1.35*\s}) -- ({\a+1.35},{\h+1.35*\s});}
+\draw[qa,line width=1.7pt,domain=-4.4:4.4,samples=120] plot (\x,{1/(1+exp(-\x))});
+\foreach \a/\h in {-2.1972/0.1,0/0.5,2.1972/0.9} {\fill[ink] (\a,\h) circle (2.4pt);}
+\node[font=\small,anchor=south east] at (-2.15,0.17) {height $0.1$, slope \textcolor{qb}{$0.09$}};
+\node[font=\small,anchor=west] at (0.35,0.42) {height $0.5$, slope \textcolor{qc}{$0.25$}};
+\node[font=\small,anchor=north west] at (1.75,0.8) {height $0.9$, slope \textcolor{qb}{$0.09$}};
+\node[font=\small,anchor=east] at (-4.45,1) {$1$};\node[font=\small,anchor=east] at (-4.7,0) {$0$};
+\end{scope}
+
+\end{tikzpicture}\end{document}

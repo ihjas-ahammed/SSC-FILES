@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{1D3127}\definecolor{qa}{HTML}{1F6B45}\definecolor{qb}{HTML}{C0341D}
+\definecolor{qc}{HTML}{1F5FA8}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{6B7687}
+\definecolor{sea}{HTML}{DDEBDD}\definecolor{straw}{HTML}{F6CFC5}\definecolor{rasp}{HTML}{E8890C}\definecolor{stone}{HTML}{D3D9E2}\definecolor{sky}{HTML}{D3E3F5}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
+ tile/.style={draw=ink,line width=0.9pt},
+ pl/.style={circle,draw=ink,line width=1.3pt,minimum size=8.5mm,inner sep=0pt,fill=white},
+ lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
+ ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
+
+\tikzset{bx/.style={draw=ink,line width=1.1pt,rounded corners=2pt,minimum height=6.5mm,inner xsep=5pt,fill=white,font=\sffamily\small}}
+\node[bx] (a) at (0,0) {all};\node[bx] (s) at (2.7,1.1) {sick};\node[bx] (h) at (2.7,-1.1) {healthy};
+\draw[ln] (a.east)--(s.west) node[midway,above left=-2pt,text=qa] {$0.2$};\draw[ln] (a.east)--(h.west) node[midway,below left=-2pt] {$0.8$};
+\foreach \n/\y/\t/\c in {sp/1.65/{$+$}/qb,sn/0.55/{$-$}/grey,hp/-0.55/{$+$}/qc,hn/-1.65/{$-$}/grey} {\node[draw=\c,circle,line width=1.2pt,minimum size=6.5mm,inner sep=0pt,text=\c] (\n) at (5.6,\y) {\t};}
+\draw[ln,qb] (s.east)--(sp) node[midway,above] {$0.9$};\draw[ln,grey] (s.east)--(sn) node[midway,below] {$0.1$};
+\draw[ln,qc] (h.east)--(hp) node[midway,above] {$0.15$};\draw[ln,grey] (h.east)--(hn) node[midway,below] {$0.85$};
+\node[anchor=west,text=qb] at (6.1,1.65) {$0.18$};\node[anchor=west,text=qc] at (6.1,-0.55) {$0.12$};
+\draw[qd,line width=1.2pt] (7.1,1.75)--(7.3,1.75)--(7.3,-0.65)--(7.1,-0.65);\node[anchor=west,text=qd] at (7.4,0.55) {$0.30$};
+
+\end{tikzpicture}\end{document}

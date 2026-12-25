@@ -28,8 +28,8 @@
 #                                             scope and cache prefix, so the apps do not clear each other's caches.
 #   /gate/today/                              the current GATE day's interactive reader: <day>/reader/ (build it with
 #                                             build_reader.py in that day's folder) + any PDFs it links.
-#                                             GATE_TODAY names the day folder (now week4/day2); change it for a new day.
-#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2 to week4/day1). Each copy
+#                                             GATE_TODAY names the day folder (now week4/day3); change it for a new day.
+#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2 to week4/day2). Each copy
 #                                             gets its own manifest scope and service-worker cache name, so it does
 #                                             not clash with /gate/today/; saved answers stay (each day has its own key).
 #                                             From Week 3, Day 3 the reader is the book: textbook PDFs only on request.
@@ -119,7 +119,7 @@ cp -r "$MILES_WEB" "$PUB/miles"
 REVIEW3_DIR="$HERE/STUDY-PLAN-GATE-V1/dec/stage1/week3-review/app"
 [ -f "$REVIEW3_DIR/index.html" ] || { echo "missing $REVIEW3_DIR/index.html (run build_review_app.py)" >&2; exit 1; }
 mkdir -p "$PUB/review/gate"
-for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
+for f in index.html manifest.webmanifest sw.js tex-svg.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
   [ -f "$REVIEW3_DIR/$f" ] || { echo "missing $REVIEW3_DIR/$f" >&2; exit 1; }
   cp "$REVIEW3_DIR/$f" "$PUB/review/gate/$f"
 done
@@ -146,14 +146,16 @@ grep -q "'w2rev-gate-" "$PUB/review/gate-2/sw.js" "$PUB/week/review/sw.js" && { 
 
 # GATE today: the current day's interactive reader (same app family as /review/gate/) and any PDFs it links.
 GATE_DAYS="$HERE/STUDY-PLAN-GATE-V1/dec/stage1"
-GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week4/day2}"
-GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2 week3/day3 week3/day4 week4/day1}"
+GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week4/day3}"
+GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2 week3/day3 week3/day4 week4/day1 week4/day2}"
 [ -f "$GATE_TODAY/reader/index.html" ] || { echo "missing $GATE_TODAY/reader/index.html (run build_reader.py there)" >&2; exit 1; }
 mkdir -p "$PUB/gate/today"
 for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
   [ -f "$GATE_TODAY/reader/$f" ] || { echo "missing $GATE_TODAY/reader/$f" >&2; exit 1; }
   cp "$GATE_TODAY/reader/$f" "$PUB/gate/today/$f"
 done
+# from Week 4, Day 3 the page draws the formulas of the notes with its own copy of MathJax
+if grep -q "tex-svg.js" "$GATE_TODAY/reader/index.html"; then cp "$GATE_TODAY/reader/tex-svg.js" "$PUB/gate/today/tex-svg.js"; fi
 # the reader links to the day's PDFs by file name (e.g. day2_textbook.pdf)
 # (inside the page's JSON data, so the quotes are escaped: href=\"day2_textbook.pdf\")
 stage_pdfs() {  # stage_pdfs DAYDIR DEST: copy the PDFs the reader links (none on a web-only day)
@@ -176,6 +178,7 @@ for DAYREL in $GATE_ARCHIVE; do
     [ -f "$SRC/reader/$f" ] || { echo "missing $SRC/reader/$f" >&2; exit 1; }
     cp "$SRC/reader/$f" "$DEST/$f"
   done
+  if grep -q "tex-svg.js" "$SRC/reader/index.html"; then cp "$SRC/reader/tex-svg.js" "$DEST/tex-svg.js"; fi
   stage_pdfs "$SRC" "$DEST"
   sed -i "s|/gate/today/|/gate/$DAYREL/|g; s|\"name\": \"GATE Today · |\"name\": \"GATE · |; s|\"short_name\": \"GATE Today\"|\"short_name\": \"GATE ${W#week}.${N#day}\"|" "$DEST/manifest.webmanifest"
   sed -i "s|'gate-today-|'$TAG|g; s|scoped to /gate/today/|scoped to /gate/$DAYREL/|" "$DEST/sw.js"

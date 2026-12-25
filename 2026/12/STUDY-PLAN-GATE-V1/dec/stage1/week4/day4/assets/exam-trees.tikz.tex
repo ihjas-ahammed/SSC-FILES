@@ -1,0 +1,29 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{14312F}\definecolor{qa}{HTML}{0B6B63}\definecolor{qb}{HTML}{B0174C}
+\definecolor{qc}{HTML}{23549B}\definecolor{qd}{HTML}{8A5A00}\definecolor{grey}{HTML}{75807D}
+\definecolor{sea}{HTML}{BFE0DF}\definecolor{straw}{HTML}{F6D97A}\definecolor{rasp}{HTML}{E0457B}\definecolor{stone}{HTML}{C9CCC6}\definecolor{sky}{HTML}{BCD2F0}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
+ tile/.style={draw=ink,line width=0.9pt},
+ pl/.style={circle,draw=ink,line width=1.3pt,minimum size=8.5mm,inner sep=0pt,fill=white},
+ lf/.style={rectangle,draw=ink,line width=1.3pt,minimum size=6.6mm,inner sep=1pt,fill=white},
+ ln/.style={line width=1.3pt},cutln/.style={line width=1.3pt,dash pattern=on 1.4pt off 2pt}]
+
+\node[lab,font=\normalsize] at (-2.55,0) {MAX};\node[lab,font=\normalsize] at (-2.55,-1.65) {MIN};
+\node[pl,minimum size=10mm] (A) at (0,0) {$A$};\node[lf] (l) at (-1.1,-1.65) {$2$};\node[pl,minimum size=10mm] (B) at (1.1,-1.65) {$B$};
+\node[lf] (x) at (0,-3.3) {$x$};\node[lf] (o) at (2.2,-3.3) {$1$};
+\draw[ln] (A)--(l) (A)--(B) (B)--(x);\draw[cutln] (B)--(o);
+\node at (0,-4.4) {Tree-1};
+\begin{scope}[xshift=6.6cm]
+\node[pl,minimum size=10mm] (C) at (0,0) {$C$};\node[pl,minimum size=10mm] (D) at (-1.1,-1.65) {$D$};\node[pl,minimum size=10mm] (E) at (1.1,-1.65) {$E$};
+\node[lf] (f) at (-1.65,-3.3) {$5$};\node[lf] (y) at (-0.55,-3.3) {$y$};\node[lf] (t) at (0.55,-3.3) {$2$};
+\draw[ln] (1.65,-2.8)--(2.2,-3.85)--(1.1,-3.85)--cycle;
+\draw[ln] (C)--(D) (C)--(E) (D)--(f) (D)--(y) (E)--(t);\draw[cutln] (E)--(1.65,-2.8);
+\node at (0,-4.4) {Tree-2};
+\end{scope}
+
+\end{tikzpicture}\end{document}

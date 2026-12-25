@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
+\setmathfont{LibertinusMath-Regular.otf}
+\definecolor{ink}{HTML}{241F3A}\definecolor{qa}{HTML}{5A3FA8}\definecolor{qb}{HTML}{1C6B49}
+\definecolor{qc}{HTML}{B14A0A}\definecolor{qd}{HTML}{A3246B}\definecolor{grey}{HTML}{7D7A8C}
+\definecolor{lav}{HTML}{C9B8F0}\definecolor{mint}{HTML}{A9E3C2}\definecolor{amber}{HTML}{F5A623}\definecolor{pew}{HTML}{B9B7C4}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},pane/.style={draw=ink,line width=1.1pt}]
+
+\foreach \b/\n [count=\r from 0] in {1/Atlas,2/Birds,3/Comet} {
+  \node[anchor=east,text=qa] at (-0.12,{-\r*0.85+0.42}) {\n, ID \b};
+  \foreach \t [count=\c from 0] in {1,3,2,3} {
+    \ifnum\b=\t \fill[amber] (\c*1.15,-\r*0.85) rectangle +(1.15,0.85); \node at ({\c*1.15+0.575},{-\r*0.85+0.42}) {$\b=\t$};
+    \else \fill[pew!28] (\c*1.15,-\r*0.85) rectangle +(1.15,0.85); \node[text=grey] at ({\c*1.15+0.575},{-\r*0.85+0.42}) {$\b\ne\t$}; \fi
+    \draw[pane] (\c*1.15,-\r*0.85) rectangle +(1.15,0.85);}}
+\foreach \t [count=\c from 0] in {1,3,2,3} {\pgfmathtruncatemacro{\n}{\c+1}
+  \node[text=qb,align=center,anchor=south,font=\small] at ({\c*1.15+0.575},0.9) {sale \n\\ID \t};}
+
+\end{tikzpicture}\end{document}
