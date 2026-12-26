@@ -17,6 +17,8 @@
 #   /physics/thermodynamics/module-1/         STUDY-PLAN-V8/week1/thermodynamics_module1/web/reader/ (CU-FYUGP Sem VI
 #                                             Thermodynamics Module 1 interactive reader; build it with make_figures.py
 #                                             and build_reader.py in that web/ folder), with manifest, sw.js, icons and z/ (image viewer copies).
+#   /physics/thermodynamics-1/                thermo-rush/ (Thermo Rush: Module 1 recall game, one HTML file + its Q&A PDF;
+#                                             rebuild with python3 make.py in thermo-rush/source).
 #   /nanoscience/assignment-1/                nano-papers-game/index.html (Nanoscience & Technology assignment
 #                                             papers quiz game, single static HTML file).
 #   /miles/                                   the Miles web app: build/web of the miles repo
@@ -102,6 +104,14 @@ for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.pn
 done
 [ -d "$THERMO_M1/z" ] || { echo "missing $THERMO_M1/z (the image viewer copies; run build_reader.py)" >&2; exit 1; }
 cp -r "$THERMO_M1/z" "$PUB/physics/thermodynamics/module-1/z"
+
+# Thermo Rush: Thermodynamics Module 1 recall game (self-contained page and the PDF it links).
+RUSH="$HERE/thermo-rush"
+mkdir -p "$PUB/physics/thermodynamics-1"
+for f in index.html Thermo_Module_1_QA.pdf; do
+  [ -f "$RUSH/$f" ] || { echo "missing $RUSH/$f (unzip Thermo_Rush.zip into 2026/12/)" >&2; exit 1; }
+  cp "$RUSH/$f" "$PUB/physics/thermodynamics-1/$f"
+done
 
 # Nanoscience & Technology assignment papers quiz game (one static HTML file).
 [ -f "$NANO_A1" ] || { echo "missing $NANO_A1 (unzip nano-papers-game.zip into 2026/12/)" >&2; exit 1; }
@@ -255,6 +265,7 @@ echo "Study plan GATE V3: https://$PROJECT.web.app/study-plan-gate-v3/"
 echo "Week 2 Day 1:       https://$PROJECT.web.app/week2-day1/"
 echo "Physics Week 1:     https://$PROJECT.web.app/phy/week1/"
 echo "Thermodynamics M1:  https://$PROJECT.web.app/physics/thermodynamics/module-1/"
+echo "Thermo Rush:        https://$PROJECT.web.app/physics/thermodynamics-1/"
 echo "Nano assignment 1:  https://$PROJECT.web.app/nanoscience/assignment-1/"
 echo "Miles (web app):     https://$PROJECT.web.app/miles/"
 echo "Week 3 Review (app): https://$PROJECT.web.app/review/gate/"
