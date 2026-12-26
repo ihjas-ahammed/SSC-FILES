@@ -1,6 +1,6 @@
 # Week 1 · Day 3: headings carried from Day 2
 
-Day 2 took two headings per course (the [day-size rule](../../task_createday.md)). These headings of section 2 were left over and come first on Day 3. Day 3 is not built yet.
+Day 2 took two headings per course (the [day-size rule](../../task_createday.md)). These headings of section 2 were left over and come first on Day 3. **Built on 2026-12-26**: see [index.md](index.md) for what was taken.
 
 ## Electrodynamics I: Product rules and second derivatives (Griffiths §§1.2.6–1.2.7, Unit 2)
 

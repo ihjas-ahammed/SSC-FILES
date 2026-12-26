@@ -37,3 +37,4 @@ In `phy-study-4/week1/day<D>/task.md`, list relative paths and page ranges for t
 
 - [Day 1](day1/index.md): section 1 of Module 1 for all three courses.
 - [Day 2](day2/index.md): section 2 of Module 1, two headings per course. Left-over headings are in [day3/carried.md](day3/carried.md).
+- [Day 3](day3/index.md): the headings carried from Day 2, then Electrodynamics I Unit 3 (gradient theorem) and Mechanics II Units 4–5. Left-over headings are in [day4/carried.md](day4/carried.md).
