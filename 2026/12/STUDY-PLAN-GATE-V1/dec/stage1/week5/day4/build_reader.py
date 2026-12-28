@@ -1,4 +1,4 @@
-"""Build reader/index.html: Week 5, Day 3 as an interactive web reader (served at /gate/today/).
+"""Build reader/index.html: Week 5, Day 4 as an interactive web reader (served at /gate/today/).
 
 The web page is the book (the PDFs are built only on request). The four readings (all-pairs.md,
 price-of-size.md, must-follow.md, same-base.md) and index.md are translated into the Week 2 review dialect and rendered by
@@ -59,19 +59,19 @@ LESSONS = (
     ("must-follow", "Artificial Intelligence", "GATE DA 2026 · Q.24", 16),
     ("same-base", "General Aptitude", "GATE DA 2025 · Q.9", 8),
 )
-DAYNAME = "day3"
-BRAND = "Week 5 · Day 3"
-DAYLABEL = "W5D3"
-STORE_KEY = "gate_w5d3_v1"
-CLOUD_PATH = "gate_week5_day3"
+DAYNAME = "day4"
+BRAND = "Week 5 · Day 4"
+DAYLABEL = "W5D4"
+STORE_KEY = "gate_w5d4_v1"
+CLOUD_PATH = "gate_week5_day4"
 SCOPE = "/gate/today/"
-SW_VERSION = "gate-today-w5d3-v1"
+SW_VERSION = "gate-today-w5d4-v1"
 KEY_SHARE_MAX = 0.40
 # Every id and key names the week and the day, so no two days share one: the section and question ids
-# (w5d3-1, w5d3-1-3, ...), the local progress key, the notes key, the cloud path and the cache name.
-# DAYNAME is used only for the review file name (day3_review.md). unique_keys() stops the build when an
+# (w5d4-1, w5d4-1-3, ...), the local progress key, the notes key, the cloud path and the cache name.
+# DAYNAME is used only for the review file name (day4_review.md). unique_keys() stops the build when an
 # earlier day under stage1/ already uses one of them.
-PART_ID = "w5d3"
+PART_ID = "w5d4"
 
 
 def unique_keys():
@@ -533,7 +533,7 @@ def make_cues(items):
 def day_source():
     keys = answer_keys()
     theme = next(l for l in INDEX[""] if l.startswith("**Theme**"))
-    lines = ["# %s {tab=WEEK 5 · DAY 3 · FOUR READINGS}" % theme.split("·", 1)[1].strip(), ""]
+    lines = ["# %s {tab=WEEK 5 · DAY 4 · FOUR READINGS}" % theme.split("·", 1)[1].strip(), ""]
     total = 0
     for (name, course, q, page), key in zip(LESSONS, keys):
         body, n = reading(name, course, q, page, key)
@@ -784,7 +784,7 @@ BRH_code_html = BRH.code_html
 BRH.code_html = code_html
 
 
-# ------------------------------------------------------------------ theme: Week 5, Day 3 identity
+# ------------------------------------------------------------------ theme: Week 5, Day 4 identity
 # From textbook-designs/web-phone.png: cloisonne enamel. A pearl page, white cards with a thin edge and a row of small
 # enamel cells between gold wires along the top, a small enamel tile at each head, a plum title band and GATE panel, a pale
 # rose Just look box, saffron only for the inlay, progress and the main button, square corners. Right is green, wrong
@@ -1323,7 +1323,7 @@ table.ref.cards td::before{font-family:var(--f-b);font-size:.74rem;letter-spacin
 .prog-leg i.f{border-top:2px dashed var(--mustard)}
 #progcard details{margin-top:.5rem} #progcard summary{cursor:pointer;color:var(--dim);font-size:.85rem}
 #progcard .tblwrap{max-height:14rem;overflow:auto}
-/* ===== Week 4, Day 4 and 5; Week 5, Day 1 to 3 ===== */
+/* ===== Week 4, Day 4 and 5; Week 5, Day 2 to 3 ===== */
 /* one colour for one quantity, in formulas and in words */
 .qa{color:var(--qa);fill:var(--qa)} .qb{color:var(--qb);fill:var(--qb)} .qc{color:var(--qc);fill:var(--qc)} .qd{color:var(--qd);fill:var(--qd)}
 span.qa,span.qb,span.qc,span.qd{font-weight:700}
@@ -1438,7 +1438,7 @@ def patch_page():
         (BRH.TEMPLATE, "TEMPLATE", [
             ("localStorage.getItem('w2rev_v1'", "localStorage.getItem('%s'" % STORE_KEY),
             ("<h1>Week 2 <em>Review</em></h1>",
-             '<p class="kick">GATE DA · today</p><h1>Week 5 · <em>Day 3</em></h1>'),
+             '<p class="kick">GATE DA · today</p><h1>Week 5 · <em>Day 4</em></h1>'),
             ('<button class="iconbtn" id="calcbtn"', TOP_TOOLS + '<button class="iconbtn" id="calcbtn"'),
             ('<div class="set-card">\n    <h3>Cloud sync &amp; app</h3>', PROG_CARD + SESS_CARD + '<div class="set-card">\n    <h3>Cloud sync &amp; app</h3>'),
             ('<span class="brand" id="brand"><span>', '<span class="brand" id="brand">%s<span>' % logo),
@@ -1471,9 +1471,9 @@ def patch_page():
 
 MANIFEST = """{
   "id": "%(scope)s",
-  "name": "GATE Today · Week 5 Day 3",
+  "name": "GATE Today · Week 5 Day 4",
   "short_name": "GATE Today",
-  "description": "Interactive GATE DA reading for Week 5, Day 3: the variance from all pairs, the price of large weights, what a sentence entails, and powers with one base.",
+  "description": "Interactive GATE DA reading for Week 5, Day 4: the variance from all pairs, the price of large weights, what a sentence entails, and powers with one base.",
   "start_url": "%(scope)s",
   "scope": "%(scope)s",
   "display": "standalone",

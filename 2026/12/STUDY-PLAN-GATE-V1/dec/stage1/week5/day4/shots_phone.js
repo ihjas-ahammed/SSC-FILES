@@ -10,7 +10,7 @@ const OUT = process.argv[2] || path.join(__dirname, 'build', 'phone-shots'); fs.
     const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')));
     const wide = [];
     for (let s = 1; s <= 4; s++) {
-      const u = p.locator(`#w5d3-${s}`); if (!(await u.isVisible())) await p.locator('.mod .mh').first().click();
+      const u = p.locator(`#w5d4-${s}`); if (!(await u.isVisible())) await p.locator('.mod .mh').first().click();
       if (!(await u.evaluate(e => e.classList.contains('open')))) await u.locator('.uh').click();
       for (let t = 0; t < 5; t++) {
         const tu = u.locator(`.tunit[data-t="${t}"]`); if (!(await tu.evaluate(e => e.classList.contains('open')))) await tu.locator('.th').click();

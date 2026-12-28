@@ -19,19 +19,20 @@ The page has its own progress key (`gate_w5d3_v1`) and cloud path (`gate_week5_d
 The index lists the official question, the books and the pages of each reading. The readings name no book.
 
 - The checks, the practice problems and all their twins are original, on the pattern of the four GATE questions.
-- `verify_keys.py` works out all 140 keys: 52 checks, 16 problems and their 68 twins, and the four GATE keys. Data and losses are worked out from the printed numbers with exact fractions, every logic sentence is tested in all its worlds, and the power equations are solved. 136 wrong keys, planted one at a time, were all found.
-- 2025 Q.9: the book map names Khattar Ch. 2; in the edition used here surds and indices are in Ch. 4, from p. 86.
-- 2026 Q.37 (ridge: bias and variance), 2026 Q.38 and 2026 Q.4 are not used and not given away. 2026 Q.23 and 2024 Q.18 wait for a later chapter.
+- `verify_keys.py` works out all 140 keys: 52 checks, 16 problems and their 68 twins, and the four GATE keys. Queries run in SQLite, the printed limits are read and solved with SymPy, matrices are tested with exact fractions, and the printed functions are run with their calls counted. 136 wrong keys, planted one at a time, were all found.
+- **SymPy** is needed for the build. It lies in `~/.cache/review-html/py`; if the folder is gone: `python3 -m pip install --target ~/.cache/review-html/py sympy`.
+- **2024 Q.60:** `map_2024.md` names Thomas §4.5; in the edition used here l'Hôpital's rule is §7.5.
+- 2026 Q.45 (another limit of this kind), 2026 Q.39, 2026 Q.58 and 2024 Q.41 (recursion) and 2025 Q.56 (EXISTS and NULL) are not used and not given away.
 
 ## Illustrations
 
-The style is in `textbook-designs/style.txt`: cloisonné enamel, saffron only for the thing to look at, no text in the images. All sheets were made by GPT Image through Codex (`gpt-6.1-terra`), one prompt file per sheet (`p_*.txt`, log in `log_*.txt`):
+The style is in `textbook-designs/style.txt`: wood inlay, turquoise only for the thing to look at, no text in the images. All sheets were made by GPT Image through Codex (`gpt-6.1-terra`), one prompt file per sheet (`p_*.txt`, log in `log_*.txt`):
 
 - `cover.png` (only its band is shown) and the layout reference `web-phone.png`;
-- `cues-1.png` to `cues-5.png`, 45 terms (`cue_plan.json` gives the order). `cues-fix.png` has two cells drawn again: the balance of the mean and the square on the vector (`REDRAWN` in `make_assets.py`);
-- `teach-A.png`: three of its four pictures are used. Its first cell joined only neighbours, not every two points, so that picture is drawn exactly instead (`setup-threads`).
+- `cues-1.png` to `cues-5.png`, 40 terms (`cue_plan.json` gives the order; the fifth sheet has 2 by 2 cells). The dial of the rotation matrix was drawn with the clock, so `make_assets.py` mirrors it (`MIRRORED`);
+- `teach-A.png`: four teaching pictures.
 
-`make_assets.py` crops each cell. `make_tikz.py` draws the five exact figures. The four interactive graphs are drawn by `reader_day.js` from their formulas.
+`make_assets.py` crops each cell. `make_tikz.py` draws the four exact figures. The four interactive graphs are drawn by `reader_day.js` from their formulas.
 
 ## Checks
 

@@ -8,10 +8,9 @@
    against time with a forecast, wrapping pins, and Python boxes that can be edited and reset.
    Day 3: a log of every graded answer, formulas in notes with a live preview, notes at full width with one line of
    small tools, a coloured code editor, and one study timer for all devices.
-   Week 4 Day 5: graphs with several named curves.
-   Week 5 Day 1: several named curves, their names in one line above the plot.
-   Week 5 Day 2: only the four graphs are new (larger and smaller values, a quotient close to 0, the length of Ax on the
-   unit circle, the number of calls); a curve has a gap where its function gives no number. */
+   Week 5 Day 1: graphs with several named curves.
+   Week 5 Day 2: only the four graphs are new (a test at every base rate, the limit of a classifier, two kinds of opponent,
+   digit products and their sums); the names of the curves stand in one line above the plot. */
 
 /* ---------- evaluate each topic ---------- */
 function lastTopic(unit){var ts=$$('.tunit',unit);return ts.length?ts[ts.length-1]:null;}
@@ -633,30 +632,32 @@ document.addEventListener('keydown',function(e){
 /* ---------- graphs: only the graph and its legend (drag on the graph, tap the legend) ---------- */
 /* several named curves over one axis: curves [name, function, colour name]; x moves in steps; read(x) is the bold line */
 function lineg(o){o.kind='lines';return o;}
-/* values of a table: how many are larger and how many are smaller than the place v */
-function countg(a,top,x0,ticks){var L=function(v){return a.filter(function(b){return b>v;}).length;},S=function(v){return a.filter(function(b){return b<v;}).length;};
-  return lineg({curves:[['larger',L,'must'],['smaller',S,'teal']],xr:[0,top],yr:[0,a.length+0.35],x0:x0,step:1,ticks:ticks,ylab:[0,2,4,6],n:top*12,
-    read:function(v){var l=L(v),s=S(v),e=a.length-l-s;return 'value '+v+':  '+l+' larger,  '+s+' smaller,  '+e+' equal';}});}
-/* a quotient with the 0/0 form at 0 and the level it runs to */
-function nearg(q,lim,yr,ylab){return lineg({curves:[['quotient',q,'must'],['limit '+fmt4(lim),function(){return lim;},'dim']],xr:[-0.5,0.5],yr:yr,x0:0.4,step:0.01,ticks:[-0.5,-0.25,0,0.25,0.5],ylab:ylab,
-  read:function(x){return Math.abs(x)<1e-9?'x = 0:  0/0, no value':'x = '+fmt4(x)+':  quotient '+(+q(x).toFixed(3)).toString().replace('-','−');}});}
-/* x = (cos t, sin t) goes round the unit circle; the length of Ax */
-function turng(a,b,c,d){var f=function(t){var r=t*Math.PI/180,x=Math.cos(r),y=Math.sin(r);return Math.hypot(a*x+b*y,c*x+d*y);};
-  return lineg({curves:[['length of Ax',f,'must'],['length of x',function(){return 1;},'dim']],xr:[0,360],yr:[0,2.2],x0:30,step:1,ticks:[0,90,180,270,360],ylab:[0,1,2],
-    read:function(t){return 'x at '+t+'°:  length of Ax = '+fmt4(f(t));}});}
-/* the number of calls of three functions; above the top of the plot the curve stops */
-var CT={};function treeCalls(n){return n<3?1:CT[n]||(CT[n]=1+treeCalls(n-1)+treeCalls(n-3));}
-function callsg(top,high,x0,ticks,ylab){var A=function(n){return Math.floor(n)+1;},B=function(n){n=Math.floor(n);var k=1;while(n>0){n=Math.floor(n/2);k++;}return k;},C=function(n){return treeCalls(Math.floor(n));};
-  function clip(f){return function(n){var v=f(n);return v>high?NaN:v;};}
-  return lineg({curves:[['n−1',clip(A),'teal'],['n//2',clip(B),'must'],['n−1 and n−3',clip(C),'vio']],xr:[0,top],yr:[0,high],x0:x0,step:1,ticks:ticks,ylab:ylab,n:top*12,
-    read:function(n){return 'n = '+n+':  '+A(n)+',  '+B(n)+',  '+C(n)+' calls';}});}
+/* a test with the sensitivity 0.9 at every base rate p */
+function ppvg(f){var P=function(p){return p*0.9/(p*0.9+(1-p)*f);};
+  return lineg({curves:[['sick among the positive',P,'teal'],['without a test',function(p){return p;},'dim']],xr:[0,1],yr:[0,1.04],x0:0.2,step:0.01,ticks:[0,0.2,0.4,0.6,0.8,1],ylab:[0,0.5,1],
+    read:function(p){return 'base rate '+fmt4(p)+':  P(sick | +) = '+fmt4(P(p));}});}
+/* scores of A and B items lie around mA and mB; b is the share of the B items; the program says B above the limit t */
+function tail(z){var t=1/(1+0.2316419*Math.abs(z)),q=0.3989423*Math.exp(-z*z/2)*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?q:1-q;}
+function limitg(mA,mB,b){var R=function(t){return tail((t-mB)/1.4);},W=function(t){return tail((t-mA)/1.4);},P=function(t){return b*R(t)/(b*R(t)+(1-b)*W(t));};
+  return lineg({curves:[['precision of B',P,'must'],['recall of B',R,'teal']],xr:[0,10],yr:[0,1.04],x0:5,step:0.1,ticks:[0,2,4,6,8,10],ylab:[0,0.5,1],
+    read:function(t){return 'limit '+fmt4(t)+':  precision '+fmt4(P(t))+',  recall '+fmt4(R(t));}});}
+/* three moves; the opponent answers at random in q of 100 games and gives the worst reply in the others */
+function oppg(rows){var C=['teal','must','vio'],V=rows.map(function(r){var m=Math.min.apply(0,r),a=r.reduce(function(s,v){return s+v;},0)/r.length;return function(q){return m+(a-m)*q/100;};});
+  var top=Math.max.apply(0,V.map(function(v){return v(100);})),low=Math.min(0,Math.min.apply(0,V.map(function(v){return v(0);})));
+  return lineg({curves:rows.map(function(r,i){return [(i+1)+':  '+r.join(', ').replace(/-/g,'−'),V[i],C[i]];}),xr:[0,100],yr:[low-0.4,top*1.06],x0:40,step:1,ticks:[0,25,50,75,100],
+    ylab:[Math.round(low)].concat([Math.round(top/2),Math.round(top)]).filter(function(v,i,a){return a.indexOf(v)===i;}),
+    read:function(q){var w=V.map(function(v){return v(q);}),m=Math.max.apply(0,w),b=[];w.forEach(function(v,i){if(m-v<1e-9)b.push(i+1);});
+      return (q?q<100?'random in '+q+' of 100 games':'always random':'always the worst reply')+':  '+(b.length>1?'moves '+b.join(' and '):'move '+b[0])+' best';}});}
+/* every way to write p as a product of three digits (the order does not matter) */
+function splits3(p){var o=[],a,b,c;for(a=1;a<10;a++)for(b=a;b<10;b++){c=p/(a*b);if(c>=b&&c<10&&c===Math.floor(c))o.push([a,b,c]);}return o;}
+function splitg(lo,hi,x0,ticks,top){var pts=[];for(var p=lo;p<=hi;p++){var s=splits3(p);s.forEach(function(d){pts.push([p,d[0]+d[1]+d[2],s.length===1?'must':'teal']);});}
+  return {kind:'dots',names:[['one split: the sum is fixed','must'],['several splits','teal']],pts:pts,xr:[lo-1,hi+1],yr:[0,top+1],x0:x0,step:1,ticks:ticks,ylab:[0,5,10,15,20,25].filter(function(v){return v<=top;}),
+    read:function(p){var s=splits3(p);return p+':  '+(s.length?s.map(function(d){return d.join(' ');}).join(',  '):'no split into three digits');}};}
 var GRAPHS={
-  counts:{head:'six values; count from every place on the line',fns:{'Runner':countg([12,8,8,15,20,10],24,12,[0,4,8,12,16,20,24]),'many equal':countg([6,6,6,6,14,18],24,6,[0,4,8,12,16,20,24]),'far apart':countg([1,3,5,9,17,23],24,9,[0,4,8,12,16,20,24])}},
-  nearzero:{head:'drag to 0: where does the quotient go?',fns:{'sin 5x / x':nearg(function(x){return Math.sin(5*x)/x;},5,[0,5.6],[0,1,2,3,4,5]),
-    '(1 − cos 3x) / x²':nearg(function(x){return (1-Math.cos(3*x))/(x*x);},4.5,[0,5.2],[0,1,2,3,4,5]),
-    'ln((1 + 3x²) cos 2x) / x²':nearg(function(x){return Math.log((1+3*x*x)*Math.cos(2*x))/(x*x);},1,[-0.6,1.3],[-0.5,0,0.5,1])}},
-  turn:{head:'x has the length 1 and goes once round the circle',fns:{'turn by 90°':turng(0,-1,1,0),'stretch':turng(2,0,0,0.5),'crush':turng(1,1,1,1)}},
-  calls:{head:'one new call or two: how many calls in all?',fns:{'n to 8':callsg(8,20,6,[0,2,4,6,8],[0,5,10,15,20]),'n to 16':callsg(16,60,9,[0,4,8,12,16],[0,20,40,60]),'n to 100':callsg(100,110,100,[0,25,50,75,100],[0,50,100])}}
+  ppv:{head:'sensitivity 0.9; the base rate runs from 0 to 1',fns:{'false alarms 5%':ppvg(0.05),'false alarms 15%':ppvg(0.15),'false alarms 30%':ppvg(0.3)}},
+  threshold:{head:'the program says B when the score is above the limit',fns:{'classes far apart':limitg(3,7,0.4),'classes overlap':limitg(4,6,0.4),'few B items':limitg(3,7,0.05)}},
+  opponent:{head:'mean result of moves 1, 2, 3; right: more random replies',fns:{'table 1':oppg([[7,2,9],[8,-1,3],[4,6,5]]),'table 2':oppg([[5,9],[6,7],[3,20]]),'table 3':oppg([[6,8],[4,9],[0,11]])}},
+  splits:{head:'across: digit product, up: digit sum of three digits',fns:{'1 to 50':splitg(1,50,24,[1,10,20,30,40,50],16),'51 to 150':splitg(51,150,72,[51,75,100,125,150],20),'151 to 350':splitg(151,350,168,[151,200,250,300,350],25)}}
 };
 var GPAD={l:36,r:12,t:62,b:24};
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';}
@@ -699,8 +700,8 @@ function drawGraph(g){
   var names=F.kind==='dots'?F.names:F.curves.map(function(q){return [q[0],q[2]];});
   if(F.kind==='lines'){
     F.curves.forEach(function(q){c.strokeStyle=COL[q[2]];c.lineWidth=q[2]==='dim'?2:3;c.lineCap='round';c.lineJoin='round';c.setLineDash(q[2]==='dim'?[5,5]:[]);c.beginPath();
-      for(var i=0,N=F.n||240,pen=false;i<=N;i++){var x=F.xr[0]+i/N*(F.xr[1]-F.xr[0]),y=q[1](x);if(y!==y){pen=pen&&F.xr[0]<0;continue;}if(pen)c.lineTo(X(x),Y(y));else c.moveTo(X(x),Y(y));pen=true;}c.stroke();c.setLineDash([]);});
-    F.curves.forEach(function(q){if(q[1](x0)!==q[1](x0))return;c.fillStyle=COL[q[2]];c.strokeStyle=paper;c.lineWidth=2;c.beginPath();c.arc(X(x0),Y(q[1](x0)),5,0,7);c.fill();c.stroke();});
+      for(var i=0;i<=240;i++){var x=F.xr[0]+i/240*(F.xr[1]-F.xr[0]);if(i)c.lineTo(X(x),Y(q[1](x)));else c.moveTo(X(x),Y(q[1](x)));}c.stroke();c.setLineDash([]);});
+    F.curves.forEach(function(q){c.fillStyle=COL[q[2]];c.strokeStyle=paper;c.lineWidth=2;c.beginPath();c.arc(X(x0),Y(q[1](x0)),5,0,7);c.fill();c.stroke();});
   }else F.pts.forEach(function(p){var on=p[0]===x0;c.fillStyle=COL[p[2]];c.beginPath();c.arc(X(p[0]),Y(p[1]),on?4.5:F.xr[1]-F.xr[0]>120?2.2:3,0,7);c.fill();if(on){c.strokeStyle=ink;c.lineWidth=2;c.stroke();}});
   /* what the axes show, the bold read-out, the names of the curves in one line, the ticks */
   c.textAlign='left';put(spec.head,8,15,['',12],dim);

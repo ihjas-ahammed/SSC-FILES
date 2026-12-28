@@ -7,9 +7,9 @@ HEAD = r"""\documentclass[tikz,border=6pt]{standalone}
 \setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
 \setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
 \setmathfont{LibertinusMath-Regular.otf}
-\definecolor{ink}{HTML}{1F2B24}\definecolor{qa}{HTML}{B02A1C}\definecolor{qb}{HTML}{0F6B45}
-\definecolor{qc}{HTML}{2A5CA0}\definecolor{qd}{HTML}{7A3E93}\definecolor{grey}{HTML}{66736B}
-\definecolor{sea}{HTML}{E2EDE4}\definecolor{straw}{HTML}{F3E6CC}\definecolor{rasp}{HTML}{C23B2A}\definecolor{stone}{HTML}{D5DBD6}\definecolor{sky}{HTML}{D3E3F5}
+\definecolor{ink}{HTML}{2E1D2C}\definecolor{qa}{HTML}{9A4B00}\definecolor{qb}{HTML}{A3265C}
+\definecolor{qc}{HTML}{2B5FA3}\definecolor{qd}{HTML}{5B3FA0}\definecolor{grey}{HTML}{756B78}
+\definecolor{sea}{HTML}{F3E3E8}\definecolor{straw}{HTML}{FBE3C2}\definecolor{rasp}{HTML}{D97E0C}\definecolor{stone}{HTML}{DAD5DE}\definecolor{sky}{HTML}{D3E3F5}
 \usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
 \begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
  tile/.style={draw=ink,line width=0.9pt},
@@ -20,55 +20,54 @@ HEAD = r"""\documentclass[tikz,border=6pt]{standalone}
 TAIL = "\n\\end{tikzpicture}\\end{document}\n"
 FIGS = {}
 
-# two copies of the ids of the reading; a line for every pair with the same album
-def _partners():
-    album = ["Sun", "Sea", "Sun", "Ice", "Sun", "Sea", "Sun"]
-    out = [r"\node[lab] at (0,0.75) {A.id};\node[lab] at (5,0.75) {B.id};"]
-    for i, a in enumerate(album):
-        for j, b in enumerate(album):
-            if a == b:
-                out.append(r"\draw[%s] (0.32,%.2f)--(4.68,%.2f);" % ("qb,line width=2pt" if i == 1 else "grey!70,line width=0.7pt", -0.72 * i, -0.72 * j))
-    for i, a in enumerate(album):
-        for x, side in ((0, "east"), (5, "west")):
-            c = "qa" if (i == 1 and x == 0) else "qb" if a == "Sea" and x == 5 else "ink"
-            out.append(r"\node[draw=%s,line width=1.2pt,fill=white,minimum size=6mm,inner sep=0pt] at (%d,%.2f) {$%d$};\node[lab,anchor=%s] at (%.2f,%.2f) {%s};" % (c, x, -0.72 * i, i + 1, side, x + (-0.45 if x == 0 else 0.45), -0.72 * i, a))
-    return "\n".join(out)
+# the values 1, 3, 8 with the mean 4: the difference 8 - 1 is d_i - d_j
+FIGS["setup-pairs"] = r"""
+\draw[->,line width=1pt] (-0.2,0)--(7.6,0);
+\foreach \v/\x in {1/0.8,3/2.4,8/6.4} {\fill (\x,0) circle (0.11);\node[anchor=north] at (\x,-0.18) {$\v$};}
+\draw[line width=1.3pt] (3.2,-0.16)--(3.2,1.0);\node[anchor=north] at (3.2,-0.18) {$\bar x=4$};
+\draw[->,qa,line width=1.8pt] (3.2,0.5)--(6.4,0.5);\node[text=qa,anchor=south] at (4.8,0.52) {$d_i=4$};
+\draw[->,qb,line width=1.8pt] (3.2,0.5)--(0.8,0.5);\node[text=qb,anchor=south] at (2.0,0.52) {$d_j=-3$};
+\draw[<->,line width=1.2pt] (0.8,1.45)--(6.4,1.45);\node[anchor=south] at (4.6,1.47) {$x_i-x_j=4-(-3)=7$};
+\draw[grey,line width=0.7pt,dash pattern=on 2pt off 2pt] (0.8,0.1)--(0.8,1.55) (6.4,0.1)--(6.4,1.55);
+"""
 
+# five values: every two joined, and the same five joined only to their mean
+FIGS["setup-threads"] = r"""
+\foreach \i in {0,...,4} {\coordinate (a\i) at ({90+72*\i}:1.6);\coordinate (b\i) at ($(5.2,0)+({90+72*\i}:1.6)$);}
+\foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4,3/4} {\draw[qb,line width=1.2pt] (a\i)--(a\j);}
+\foreach \i in {0,...,4} {\draw[rasp,line width=1.6pt] (b\i)--(5.2,0);\fill (a\i) circle (0.17);\fill (b\i) circle (0.17);}
+\fill[rasp] (5.2,0) circle (0.23);
+\node[lab,anchor=north,text=qb] at (0,-1.85) {every two of them};\node[lab,anchor=north,text=qa] at (5.2,-1.85) {each one to the mean};
+"""
 
-FIGS["setup-partners"] = _partners()
-
-# the density with rate 1 over unit pieces; the piece from 2 to 3
-FIGS["setup-piece"] = r"""
-\begin{scope}[x=1.55cm,y=3.6cm]
-\fill[sea] plot[domain=0:4.3,samples=60] (\x,{exp(-\x)})--(4.3,0)--(0,0)--cycle;
-\fill[qa!55] plot[domain=2:3,samples=30] (\x,{exp(-\x)})--(3,0)--(2,0)--cycle;
-\foreach \k in {1,2,3,4} {\draw[line width=0.8pt] (\k,0)--(\k,{exp(-\k)});}
-\draw[qb,line width=1.8pt] plot[domain=0:4.3,samples=60] (\x,{exp(-\x)});
-\draw[->,line width=1pt] (-0.15,0)--(4.65,0) node[anchor=west] {$x$};\draw[->,line width=1pt] (0,-0.04)--(0,1.15);
-\foreach \k in {0,1,2,3,4} {\node[anchor=north] at (\k,-0.03) {$\k$};}
-\node[text=qb,anchor=west] at (0.75,0.55) {$e^{-x}$};
-\draw[->,qa,line width=1pt] (2.75,0.42)--(2.5,0.05);\node[text=qa,anchor=south] at (2.95,0.41) {$P(\lfloor X\rfloor=2)$};
+# the weight vector (2, -1) and circles of equal squared length
+FIGS["setup-weights"] = r"""
+\begin{scope}[scale=0.95]
+\foreach \r in {1,5,9} {\draw[qc,line width=1pt] (0,0) circle ({sqrt(\r)});}
+\draw[->,line width=0.9pt] (-3.4,0)--(3.7,0) node[anchor=west] {$w_1$};\draw[->,line width=0.9pt] (0,-3.4)--(0,3.6) node[anchor=south] {$w_2$};
+\draw[->,qb,line width=2pt] (0,0)--(2,-1);\node[text=qb,anchor=north west] at (1.98,-0.98) {$w$};
+\node[text=qc,fill=white,inner sep=1.5pt] at (-0.707,0.707) {$1$};\node[text=qc,fill=white,inner sep=1.5pt] at (-1.581,1.581) {$5$};\node[text=qc,fill=white,inner sep=1.5pt] at (-2.121,2.121) {$9$};
+\draw (2,-0.07)--(2,0.07);\node[anchor=south,fill=white,inner sep=1pt] at (1.95,0.1) {$2$};
+\draw[grey,line width=0.7pt,dash pattern=on 2pt off 2pt] (0,-1)--(2,-1)--(2,0);\node[anchor=north east,fill=white,inner sep=1pt] at (-0.08,-1.08) {$-1$};
 \end{scope}
 """
 
-# v, its kept part in the plane of u1 and u2, and the upright lost part
-FIGS["setup-kept"] = r"""
-\coordinate (O) at (0,0);\coordinate (p) at (3.9,0.55);\coordinate (v) at (3.9,3.1);
-\fill[sea] (-1.0,-1.05)--(4.9,-1.05)--(6.5,1.65)--(0.6,1.65)--cycle;\draw[grey,line width=0.8pt] (-1.0,-1.05)--(4.9,-1.05)--(6.5,1.65)--(0.6,1.65)--cycle;
-\draw[->,line width=1.2pt] (O)--(1.45,0) node[anchor=north] {$u_1$};\draw[->,line width=1.2pt] (O)--(0.62,0.95) node[anchor=south east,inner sep=1pt] {$u_2$};
-\draw[->,line width=1.8pt] (O)--(v) node[anchor=south west,inner sep=2pt] {$v$};
-\draw[->,qa,line width=2pt] (O)--(p);\node[text=qa,anchor=north] at (2.9,0.3) {$Av$};
-\draw[->,qc,line width=2pt] (p)--(v);\node[text=qc,anchor=west] at (4.02,1.95) {$v-Av$};
-\draw[line width=0.8pt] ($(p)+(0,0.3)$)--($(p)+(-0.3,0.258)$)--($(p)+(-0.3,-0.042)$);
+# four worlds; the true worlds of X lie inside those of Y
+FIGS["setup-worlds"] = r"""
+\foreach \x/\y/\w in {0/0/11,0/-1.7/10,2.1/0/01,2.1/-1.7/00} {\node[draw=ink,line width=1pt,minimum size=10mm,fill=white,font=\large] at (\x,\y) {$\w$};}
+\draw[qa,line width=1.7pt,rounded corners=5pt] (-0.75,0.75) rectangle (0.75,-2.45);
+\draw[qb,line width=1.7pt,rounded corners=7pt] (-1.0,1.0)--(3.0,1.0)--(3.0,-0.8)--(1.05,-0.8)--(1.05,-2.7)--(-1.0,-2.7)--cycle;
+\node[text=qa,anchor=east] at (-1.15,-0.85) {$X=P$};\node[text=qb,anchor=west] at (3.1,0.1) {$Y=P\lor Q$};
 """
 
-# fifteen items: the middle one, and the half that is lost
-FIGS["setup-half"] = r"""
-\foreach \i in {1,...,7} {\node[draw=ink,line width=1.1pt,minimum size=5.6mm,inner sep=0pt,fill=sea] at (0.56*\i,0) {};\node[lab,anchor=north] at (0.56*\i,-0.34) {\i};}
-\node[draw=qa,line width=1.8pt,minimum size=5.6mm,inner sep=0pt,fill=white,text=qb] at (0.56*8,0) {$55$};\node[lab,anchor=north,text=qa] at (0.56*8,-0.34) {8};
-\foreach \i in {9,...,15} {\node[draw=grey,line width=0.8pt,minimum size=5.6mm,inner sep=0pt] at (0.56*\i,0) {};\draw[grey,line width=0.8pt] (0.56*\i-0.28,-0.28)--(0.56*\i+0.28,0.28);\node[lab,anchor=north,text=grey] at (0.56*\i,-0.34) {\i};}
-\draw[->,qa,line width=1.6pt] (0.56*8,1.15)--(0.56*8,0.36);\node[lab,anchor=south,text=qa] at (0.56*8,1.15) {middle};
-\draw[qc,line width=1.2pt] (0.3,-0.9)--(0.3,-1.02)--(4.2,-1.02)--(4.2,-0.9);\node[text=qc,anchor=north] at (2.25,-1.06) {$40$ can only be here};
+# the exponents x^2 and x + 2 of the look box meet at -1 and 2
+FIGS["setup-exponents"] = r"""
+\begin{scope}[x=1.15cm,y=0.78cm]
+\draw[->,line width=0.9pt] (-2.6,0)--(3.3,0) node[anchor=west] {$x$};\draw[->,line width=0.9pt] (0,-0.5)--(0,6.2);
+\draw[qb,line width=1.7pt] plot[domain=-2.35:2.42,samples=60] (\x,{\x*\x});\draw[qc,line width=1.7pt] (-2.4,-0.4)--(3.1,5.1);
+\foreach \x/\y in {-1/1,2/4} {\fill (\x,\y) circle (0.09cm);\draw[dash pattern=on 2pt off 2pt] (\x,\y)--(\x,0);\node[anchor=north] at (\x,-0.08) {$\x$};}
+\node[text=qb,anchor=east] at (-2.3,5) {$x^2$};\node[text=qc,anchor=west] at (2.75,4.45) {$x+2$};
+\end{scope}
 """
 
 

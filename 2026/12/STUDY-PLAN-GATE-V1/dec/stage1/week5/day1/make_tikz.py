@@ -7,9 +7,9 @@ HEAD = r"""\documentclass[tikz,border=6pt]{standalone}
 \setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
 \setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
 \setmathfont{LibertinusMath-Regular.otf}
-\definecolor{ink}{HTML}{1D3127}\definecolor{qa}{HTML}{1F6B45}\definecolor{qb}{HTML}{C0341D}
-\definecolor{qc}{HTML}{1F5FA8}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{6B7687}
-\definecolor{sea}{HTML}{DDEBDD}\definecolor{straw}{HTML}{F6CFC5}\definecolor{rasp}{HTML}{E8890C}\definecolor{stone}{HTML}{D3D9E2}\definecolor{sky}{HTML}{D3E3F5}
+\definecolor{ink}{HTML}{13294B}\definecolor{qa}{HTML}{1746A2}\definecolor{qb}{HTML}{B45309}
+\definecolor{qc}{HTML}{0F766E}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{6B7687}
+\definecolor{sea}{HTML}{CFE0F7}\definecolor{straw}{HTML}{FBD38A}\definecolor{rasp}{HTML}{E8890C}\definecolor{stone}{HTML}{D3D9E2}\definecolor{sky}{HTML}{CDEBE7}
 \usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
 \begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
  tile/.style={draw=ink,line width=0.9pt},
@@ -20,54 +20,102 @@ HEAD = r"""\documentclass[tikz,border=6pt]{standalone}
 TAIL = "\n\\end{tikzpicture}\\end{document}\n"
 FIGS = {}
 
-# the GATE tree of 2026 Q.30, drawn again: MAX triangles up, MIN triangles down
-FIGS["gate-tree"] = r"""
-\tikzset{mx/.style={regular polygon,regular polygon sides=3,draw=ink,line width=1.1pt,minimum size=7.5mm,inner sep=0pt,fill=white},mn/.style={mx,shape border rotate=180}}
-\node[mx] (r) at (0,0) {};\node[anchor=east] at (-4.6,0) {MAX};\node[anchor=east] at (-4.6,-1.7) {MIN};
-\foreach \i/\x in {1/-3.4,2/0,3/3.4} {\node[mn] (m\i) at (\x,-1.7) {};}
-\draw[->,line width=0.9pt] (r)--(m1) node[midway,above left=-1pt] {1};\draw[->,line width=0.9pt] (r)--(m2) node[midway,left=1pt] {2};\draw[->,line width=0.9pt] (r)--(m3) node[midway,above right=-1pt] {3};
-\foreach \i/\x/\a/\b/\c in {1/-3.4/8/6/-1,2/0/1/5/7,3/3.4/-4/-3/-12} {
-  \foreach \k/\d/\v in {1/-1.1/\a,2/0/\b,3/1.1/\c} {\node[mx] (l) at (\x+\d,-3.6) {};\node at (\x+\d,-4.25) {$\v$};
-    \draw[->,line width=0.9pt] (m\i)--(l);}
-  \node at (\x-0.78,-2.5) {1};\node at (\x-0.17,-2.75) {2};\node at (\x+0.78,-2.5) {3};}
+# larger than the maximum = larger than all three
+FIGS["setup-over"] = r"""
+\begin{scope}[x=0.125cm]
+\draw[qc,line width=5pt,opacity=.35] (62,0)--(84,0);\draw[ln,->] (32,0)--(86,0) node[right] {points};
+\foreach \x in {40,48,62} {\draw[ln] (\x,-0.16)--(\x,0.16);\fill[qa] (\x,0) circle (2.6pt);\node[text=qa] at (\x,-0.5) {$\x$};}
+\draw[qb,line width=1.5pt] (62,-0.2)--(62,0.75);\node[text=qb,anchor=south] at (62,0.75) {$m=62$};
+\draw[draw=qc,fill=white,line width=1.4pt] (62,0) circle (3.4pt);\node[text=qc,anchor=south] at (74,0.2) {$x>m$};
+\end{scope}
 """
 
-# the two groups and the two results, with shares
-FIGS["setup-tree"] = r"""
-\tikzset{bx/.style={draw=ink,line width=1.1pt,rounded corners=2pt,minimum height=6.5mm,inner xsep=5pt,fill=white,font=\sffamily\small}}
-\node[bx] (a) at (0,0) {all};\node[bx] (s) at (2.7,1.1) {sick};\node[bx] (h) at (2.7,-1.1) {healthy};
-\draw[ln] (a.east)--(s.west) node[midway,above left=-2pt,text=qa] {$0.2$};\draw[ln] (a.east)--(h.west) node[midway,below left=-2pt] {$0.8$};
-\foreach \n/\y/\t/\c in {sp/1.65/{$+$}/qb,sn/0.55/{$-$}/grey,hp/-0.55/{$+$}/qc,hn/-1.65/{$-$}/grey} {\node[draw=\c,circle,line width=1.2pt,minimum size=6.5mm,inner sep=0pt,text=\c] (\n) at (5.6,\y) {\t};}
-\draw[ln,qb] (s.east)--(sp) node[midway,above] {$0.9$};\draw[ln,grey] (s.east)--(sn) node[midway,below] {$0.1$};
-\draw[ln,qc] (h.east)--(hp) node[midway,above] {$0.15$};\draw[ln,grey] (h.east)--(hn) node[midway,below] {$0.85$};
-\node[anchor=west,text=qb] at (6.1,1.65) {$0.18$};\node[anchor=west,text=qc] at (6.1,-0.55) {$0.12$};
-\draw[qd,line width=1.2pt] (7.1,1.75)--(7.3,1.75)--(7.3,-0.65)--(7.1,-0.65);\node[anchor=west,text=qd] at (7.4,0.55) {$0.30$};
+# x^3 - 12x + 5 on [-5, 5]: three pieces, three roots
+FIGS["setup-roots"] = r"""
+\begin{scope}[x=0.62cm,y=0.035cm]
+\draw[grey,->] (-5.7,0)--(5.9,0) node[right,text=ink] {$x$};\draw[grey,->] (0,-68)--(0,82) node[above,text=ink] {$f(x)$};
+\draw[qb,dashed,line width=0.9pt] (-2,-62)--(-2,74) (2,-62)--(2,74);
+\draw[qa,line width=1.8pt,domain=-5:5,samples=90] plot (\x,{\x*\x*\x-12*\x+5});
+\fill[qa] (-5,-60) circle (2.6pt) (5,70) circle (2.6pt);
+\fill[qb] (-2,21) circle (2.8pt) (2,-11) circle (2.8pt);
+\foreach \r in {-3.6614,0.4231,3.2383} {\draw[draw=ink,fill=straw,line width=1pt] (\r,0) circle (3pt);}
+\node[anchor=west,font=\footnotesize] at (-4.95,-60) {$-60$};\node[anchor=east,font=\footnotesize] at (4.85,70) {$70$};
+\node[anchor=south west,font=\footnotesize] at (-2.05,24) {$21$};\node[anchor=north west,font=\footnotesize] at (2.05,-13) {$-11$};
+\node[text=qb,font=\footnotesize,anchor=north] at (-2,-62) {$-2$};\node[text=qb,font=\footnotesize,anchor=north] at (2,-62) {$2$};
+\end{scope}
 """
 
-# recall: the row; precision: the column
-FIGS["setup-row-column"] = r"""
-\foreach \r/\c/\v/\f in {0/0/36/straw,0/1/4/white,1/0/12/white,1/1/8/sea} {\draw[tile,fill=\f] (\c*1.3,-\r*0.9) rectangle +(1.3,-0.9);\node at (\c*1.3+0.65,-\r*0.9-0.45) {$\v$};}
-\node[lab,anchor=base] at (0.65,0.25) {“cat”};\node[lab,anchor=base] at (1.95,0.25) {“dog”};
-\node[lab,anchor=east] at (-0.15,-0.45) {cat};\node[lab,anchor=east] at (-0.15,-1.35) {dog};
-\draw[qb,line width=1.8pt] (-0.05,0.05) rectangle (2.65,-0.95);\draw[qc,line width=1.8pt] (-0.12,0.1) rectangle (1.35,-1.87);
-\node[anchor=west,text=qb] at (2.75,-0.45) {row: $40$};\node[anchor=north,text=qc] at (0.62,-1.95) {column: $48$};
+# the system of the back substitution box
+FIGS["setup-system"] = r"""
+\foreach \r/\a/\b/\c/\d in {0/{$x$}/{$+2y$}/{$-z$}/5,1/{}/{$2y$}/{$+z$}/8,2/{}/{}/{$3z$}/6} {
+  \foreach \k in {0,1,2} {\ifnum\k<\r \fill[stone!45] (\k*1.15,-\r*0.8) rectangle +(1.15,-0.8);\else \fill[sea] (\k*1.15,-\r*0.8) rectangle +(1.15,-0.8);\fi \draw[tile] (\k*1.15,-\r*0.8) rectangle +(1.15,-0.8);}
+  \node at (0.575,-\r*0.8-0.4) {\a};\node at (1.725,-\r*0.8-0.4) {\b};\node at (2.875,-\r*0.8-0.4) {\c};\node[anchor=west] at (3.6,-\r*0.8-0.4) {$=\d$};}
+\draw[qb,line width=1.6pt,->] (5.1,-2.1)--(5.1,-0.3);\node[text=qb,lab,anchor=west,align=left] at (5.25,-1.2) {solve\\upwards};
+\foreach \r in {1,2} \foreach \k in {0,1} {\ifnum\k<\r \node[text=grey] at (\k*1.15+0.575,-\r*0.8-0.4) {$0$};\fi}
 """
 
-# row minima of the move table
-FIGS["setup-minima"] = r"""
-\foreach \r/\a/\b/\c in {0/7/2/9,1/8/-1/3,2/4/6/5} {\foreach \k/\v in {0/\a,1/\b,2/\c} {\draw[tile,fill=sea!60] (\k*0.95,-\r*0.75) rectangle +(0.95,-0.75);\node at (\k*0.95+0.475,-\r*0.75-0.375) {$\v$};}
-  \pgfmathtruncatemacro{\n}{\r+1}\node[anchor=east] at (-0.15,-\r*0.75-0.375) {$\n$};}
-\foreach \k in {0,1,2} {\pgfmathtruncatemacro{\n}{\k+1}\node at (\k*0.95+0.475,0.3) {$\n$};}
-\foreach \r/\k/\v/\c in {0/1/2/qa,1/1/-1/qb,2/0/4/qc} {\draw[\c,line width=1.9pt] (\k*0.95+0.06,-\r*0.75-0.06) rectangle +(0.83,-0.63);
-  \draw[->,\c,line width=1pt] (2.95,-\r*0.75-0.375)--(3.5,-\r*0.75-0.375);\node[anchor=west,text=\c] at (3.55,-\r*0.75-0.375) {$\v$};}
-\node[anchor=west,text=qd,lab] at (4.25,-1.875) {largest: strategy 3};
+# two staircases make a rectangle of 5 by 4
+FIGS["setup-stairs"] = r"""
+\foreach \r in {1,...,4} \foreach \c in {1,...,5} {
+  \pgfmathtruncatemacro{\s}{\c>\r?1:0}
+  \ifnum\s=1 \fill[sky] (\c*0.62,-\r*0.62) rectangle +(0.62,0.62);\else \fill[straw] (\c*0.62,-\r*0.62) rectangle +(0.62,0.62);\fi
+  \draw[tile] (\c*0.62,-\r*0.62) rectangle +(0.62,0.62);}
+\node[text=qb,anchor=east,align=right] at (0.5,-1.0) {$1+2+3+4$};\node[text=qc,anchor=west] at (3.85,-1.0) {$4+3+2+1$};
+\draw[<->,ink] (0.62,0.2)--(3.72,0.2) node[midway,above] {$n=5$};\node[text=qd,anchor=north] at (2.17,-2.55) {$n-1=4$ rows, $20$ tiles, half of them: $10$};
 """
 
-# two splits of 63
-FIGS["setup-split"] = r"""
-\foreach \r/\a/\b/\c/\u/\v/\w/\s in {0/3/3/7/qa/qa/qb/13,1/1/9/7/qc/qa/qb/17} {
-  \foreach \k/\d/\q in {0/\a/\u,1/\b/\v,2/\c/\w} {\draw[tile,fill=sea!60] (\k*1.05,-\r*1.05) rectangle +(0.78,-0.78);\node[text=\q,font=\large] at (\k*1.05+0.39,-\r*1.05-0.39) {$\d$};}
-  \node[anchor=west] at (3.15,-\r*1.05-0.39) {product $63$, sum $\s$};}
+# the comparisons of three passes over four keys
+FIGS["setup-passes"] = r"""
+\foreach \p/\n/\c in {0/3/qa,1/2/qb,2/1/qc} {
+  \foreach \k in {0,...,3} {\pgfmathtruncatemacro{\u}{\k>\n?1:0}
+    \ifnum\u=1 \draw[tile,fill=stone!60] (\k*1.0,-\p*1.25) rectangle +(0.62,0.42);\else \draw[tile,fill=sea] (\k*1.0,-\p*1.25) rectangle +(0.62,0.42);\fi}
+  \foreach \k in {1,...,\n} \draw[\c,line width=1.6pt] (\k*1.0-0.69,-\p*1.25+0.46) .. controls +(0.15,0.38) and +(-0.15,0.38) .. (\k*1.0+0.31,-\p*1.25+0.46);
+  \node[text=\c,anchor=west] at (4.0,-\p*1.25+0.2) {$\n$};}
+\node[lab,text=grey] at (1.8,-2.9) {grey: at its place already};
+"""
+
+
+# worked solutions: the rents between the two inner numbers
+FIGS["sol-between"] = r"""
+\begin{scope}[x=0.42cm]
+\fill[sky] (24,-0.12) rectangle (33,0.12);\draw[ln,->] (16.5,0)--(38,0) node[right] {rent};
+\foreach \x in {18,21,24,33,36} {\fill[grey] (\x,0) circle (2.6pt);\node[text=grey] at (\x,-0.5) {$\x$};}
+\foreach \x in {27,30} {\fill[qc] (\x,0) circle (3.4pt);\node[text=qc] at (\x,-0.5) {$\x$};}
+\draw[qa,line width=1.5pt] (24,-0.22)--(24,0.7) node[above] {first number $24$};
+\draw[qb,line width=1.5pt] (33,-0.22)--(33,0.7) node[above] {second number $33$};
+\end{scope}
+"""
+
+# x^3 - 12x: the lift c must keep the hump above the axis and the hollow below it
+FIGS["sol-shift"] = r"""
+\begin{scope}[x=0.72cm,y=0.055cm]
+\draw[grey,->] (-4.6,0)--(4.8,0) node[right,text=ink] {$x$};
+\draw[qa,line width=1.8pt,domain=-4.25:4.25,samples=80] plot (\x,{\x*\x*\x-12*\x});
+\draw[qb,<->,line width=1.2pt] (-2,1)--(-2,15.2) node[midway,right] {$16$};\draw[qb,<->,line width=1.2pt] (2,-1)--(2,-15.2) node[midway,left] {$16$};
+\fill[qb] (-2,16) circle (2.8pt) (2,-16) circle (2.8pt);
+\node[anchor=south] at (-2,17.5) {$f(-2)=16+c$};\node[anchor=north] at (2,-17.5) {$f(2)=-16+c$};
+\end{scope}
+"""
+
+# two triangles of products
+FIGS["sol-two"] = r"""
+\foreach \r in {0,...,4} \foreach \c in {0,...,4} {
+  \ifnum\c<\r \fill[straw] (\c*0.5,-\r*0.5) rectangle +(0.5,-0.5);\fi \ifnum\c=\r \fill[stone!60] (\c*0.5,-\r*0.5) rectangle +(0.5,-0.5);\fi
+  \ifnum\c>\r \fill[sky] (4+\c*0.5,-\r*0.5) rectangle +(0.5,-0.5);\fi \ifnum\c=\r \fill[stone!60] (4+\c*0.5,-\r*0.5) rectangle +(0.5,-0.5);\fi
+  \draw[tile] (\c*0.5,-\r*0.5) rectangle +(0.5,-0.5) (4+\c*0.5,-\r*0.5) rectangle +(0.5,-0.5);}
+\node at (1.25,0.35) {$Lc=b$};\node at (5.25,0.35) {$Ux=c$};
+\node[text=qb] at (1.25,-2.95) {$\frac{n(n-1)}{2}$ products};\node[text=qc] at (5.25,-2.95) {$\frac{n(n-1)}{2}$ products};
+\draw[qb,->,line width=1.4pt] (-0.35,-0.2)--(-0.35,-2.3);\draw[qc,->,line width=1.4pt] (6.85,-2.3)--(6.85,-0.2);
+"""
+
+# 2 3 1 4 5: three passes with a stop
+FIGS["sol-stop"] = r"""
+\foreach \p/\n/\a/\b/\c/\d/\e/\t in {0/4/2/3/1/4/5/{one swap},1/3/2/1/3/4/5/{one swap},2/2/1/2/3/4/5/{no swap: stop}} {
+  \foreach \k/\v in {0/\a,1/\b,2/\c,3/\d,4/\e} {\pgfmathtruncatemacro{\u}{\k>\n?1:0}
+    \ifnum\u=1 \draw[tile,fill=stone!60] (\k,-\p*1.35) rectangle +(0.66,0.5);\else \draw[tile,fill=sea] (\k,-\p*1.35) rectangle +(0.66,0.5);\fi
+    \node at (\k+0.33,-\p*1.35+0.25) {$\v$};}
+  \foreach \k in {1,...,\n} \draw[qa,line width=1.5pt] (\k-0.67,-\p*1.35+0.54) .. controls +(0.15,0.36) and +(-0.15,0.36) .. (\k+0.33,-\p*1.35+0.54);
+  \node[anchor=west,text=qa] at (5,-\p*1.35+0.25) {$\n$};\node[lab,anchor=west,text=qb] at (5.5,-\p*1.35+0.25) {\t};}
 """
 
 

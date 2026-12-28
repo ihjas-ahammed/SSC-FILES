@@ -1,7 +1,7 @@
 """Build reader/index.html: Week 5, Day 2 as an interactive web reader (served at /gate/today/).
 
-The web page is the book (the PDFs are built only on request). The four readings (each-row-asks.md,
-zoom-in.md, same-length.md, call-chain.md) and index.md are translated into the Week 2 review dialect and rendered by
+The web page is the book (the PDFs are built only on request). The four readings (positive-test.md,
+row-or-column.md, worst-reply.md, digit-product.md) and index.md are translated into the Week 2 review dialect and rendered by
 ../../week2-review/build_review_html.py. That shared renderer is only patched from here, so /review/gate/
 does not change.
 
@@ -54,10 +54,10 @@ import build_review_html as BRH    # noqa: E402
 
 # (file, course, GATE question, paper page) in reading order, as in index.md
 LESSONS = (
-    ("each-row-asks", "Database Management & Warehousing", "GATE DA 2026 · Q.60", 38),
-    ("zoom-in", "Calculus & Optimization", "GATE DA 2024 · Q.60", 38),
-    ("same-length", "Linear Algebra", "GATE DA 2025 · Q.52", 28),
-    ("call-chain", "Programming, DS & Algorithms", "GATE DA 2025 · Q.63", 33),
+    ("positive-test", "Probability & Statistics", "GATE DA 2026 · Q.57", 37),
+    ("row-or-column", "Machine Learning", "GATE DA 2026 · Q.47", 31),
+    ("worst-reply", "Artificial Intelligence", "GATE DA 2026 · Q.30", 20),
+    ("digit-product", "General Aptitude", "GATE DA 2026 · Q.2", 1),
 )
 DAYNAME = "day2"
 BRAND = "Week 5 · Day 2"
@@ -343,46 +343,42 @@ def note_text(t):
 
 # a definition must stand on its own in the notes; these replace a clause that needs its paragraph
 FULL_DEF = {
-    "outer row": "The one row of the outer table that is tested at this moment. The outer query tests its rows one after another",
-    "outer reference": "A name such as A.km inside the inner query. It stands for the value in the outer row",
-    "correlated subquery": "An inner query with an outer reference: it has to be worked out again for every outer row",
-    "inner count": "The result of COUNT(*) in the inner query for one outer row. When no row fits, it is 0, not NULL",
-    "larger count": "The number of rows whose value is larger than that of the row itself. Equal values are not counted",
-    "rank": "The larger count of a row plus 1. The largest value has rank 1, and equal values share a rank",
-    "lower half test": "Keeps a row when at least as many values are larger than its own as are smaller: the small values stay, and the middle one when the two counts are equal",
-    "exists test": "EXISTS (inner query) is true when the inner query gives at least one row. What the row holds plays no part",
-    "not exists test": "NOT EXISTS (inner query) is true when the inner query gives no row at all: there is no better one",
-    "group size": "The number of rows that agree with the outer row in one column. The row counts itself, so it is at least 1",
-    "0/0 form": "A quotient whose top and bottom both go to 0. It does not tell you the limit: more work is needed",
-    "slope rule": "L'Hôpital's rule for the 0/0 form: replace the top by its derivative and the bottom by its derivative, each on its own, and take the limit again",
-    "second round": "The slope rule used once more, when the new quotient has the 0/0 form again",
-    "splitting the logarithm": r"A product inside becomes a sum outside: $\ln(ab)=\ln a+\ln b$",
-    "small model": r"The first term of a function that is not 0 when $x$ is close to 0, for example $x$ for $\sin x$ and $\frac{x^2}{2}$ for $1-\cos x$",
-    "substitution": r"Put a small expression in the place of $x$ on both sides of a model: $\ln(1+x)$ has the model $x$, so $\ln(1+3x^2)$ has the model $3x^2$",
-    "leading term": r"The term with the smallest power of $x$. Close to 0 the higher powers can be dropped",
-    "power comparison": "Put the leading power of the top beside that of the bottom. Equal: the limit is the quotient of the numbers in front. Higher at the top: 0. Higher at the bottom: no finite limit",
-    "next term": r"The term that is left after the first ones have cancelled, for example $\frac{x^3}{6}$ in $x-\sin x$",
-    "log trick": r"For a power whose base goes to 1: take the logarithm, find its limit $L$, and give back $e^L$",
-    "length-preserving matrix": r"A matrix that never changes the length of a vector: $\lVert Ax\rVert=\lVert x\rVert$ for every $x$",
-    "test product": r"The matrix $A^TA$. Its entries are the dot products of the columns of $A$: lengths on the diagonal, right angles beside it",
-    "orthogonal matrix": r"A square matrix with $A^TA=I$: every column has length 1, and any two columns are perpendicular",
-    "rotation matrix": r"Turns every vector by the same angle $\theta$, against the clock. Its first column is $(\cos\theta,\sin\theta)^T$",
-    "reflection matrix": "Mirrors every vector in a line through 0. Mirrored twice, everything is back",
-    "permutation matrix": "Has one 1 in each row and in each column and only zeros elsewhere: it changes the order of the entries",
-    "inverse": r"The matrix that undoes the step. For an orthogonal matrix it is the transpose: $A^{-1}=A^T$",
-    "full rank": r"Only $x=0$ gives $Ax=0$: the columns are independent, and $A$ has an inverse",
-    "determinant": r"For an orthogonal matrix it is $1$ or $-1$: a turn has 1, a mirror in the plane has $-1$",
-    "unit-size eigenvalue": r"An eigenvalue with $|\lambda|=1$. It can be 1, −1, or a complex number such as $i$",
-    "recursive function": "A function that calls itself with another input, usually a smaller one",
-    "stopping case": "The input for which the function gives back a value without a new call. Every chain of calls must reach it",
-    "call chain": "The list of inputs, from the first call down to the stopping case",
-    "waiting work": "What a call still has to do when the inner call comes back, for example add 2",
-    "halving call": "A call that goes from an even input to half of it. The chain becomes short: about one step for each doubling",
-    "trace table": "One line for each call: write the inputs downwards, then fill in the values from the last line upwards",
-    "call stack": "Holds all calls that have started and are not finished yet. The newest one is on top and finishes first",
-    "closed form": "A formula that gives the value of the function without any call. Test it on the stopping case and on one step",
-    "call tree": "Every call is a node, and the calls that it makes stand below it. The number of nodes is the number of calls",
-    "whole-number division": "In Python // gives a whole number and drops the rest, while / always gives a decimal number: 7//2 is 3, 7/2 is 3.5",
+    "base rate": r"The share of all people who have the disease, before any test is done: $P(\text{sick})$",
+    "sensitivity": r"The share of the sick people who get a positive result: $P(+\mid\text{sick})$",
+    "specificity": r"The share of the healthy people who get a negative result: $P(-\mid\text{healthy})$",
+    "false positive rate": r"The share of the healthy people who get a positive result: 1 minus the specificity",
+    "count table": "A table that splits a round number of people, say 1000, first by the disease and then by the result. Every probability is then one count divided by another",
+    "total positive share": r"The share of all people who get a positive result, sick and healthy together: $P(+)$",
+    "positive predictive value": r"The share of the positive people who are really sick: $P(\text{sick}\mid +)$",
+    "bayes' formula": r"$P(\text{sick}\mid +)$ is the path sick and positive, divided by the sum of all paths that end in a positive result",
+    "updated base rate": "The probability after the first result, used as the base rate for the next test. This is right when the two results are independent inside each group",
+    "confusion matrix": "A table that counts the items by true class (here the row) and by predicted class (here the column)",
+    "correct cell": "The count of the items of a class that were predicted right: the class total minus its mistakes. It stands on the main diagonal",
+    "accuracy": "The number of right predictions divided by the number of all items",
+    "majority baseline": "The accuracy you get when you always say the largest class. A useful classifier must be better",
+    "recall": "Correct cell divided by the row total: how many of the items that really are in this class were found",
+    "precision": "Correct cell divided by the column total: how often the program is right when it names this class",
+    "decision threshold": "The limit for the score above which an item gets the label. A higher limit gives this label to fewer items",
+    "f1 score": r"One number made of precision $P$ and recall $R$: $F_1=\frac{2PR}{P+R}$",
+    "macro average": "The plain mean of a number over the classes: every class counts the same, large or small",
+    "strategy": "In this reading: the number of the move at the root, not the number at the end of the game",
+    "move table": "One row for each move of MAX and one column for each reply of MIN. The cell holds the result of the game",
+    "worst reply": "The reply of MIN that gives the smallest result in the row of this move",
+    "guaranteed value": "The smallest number in the row of a move: MAX gets at least this much, whatever MIN does",
+    "best strategy": "The row with the largest guaranteed value. The answer is the row number",
+    "value of the game": "The result when both players play as well as they can: the largest guaranteed value",
+    "line of best play": "The moves that are really played when both players play as well as they can: the best strategy, then the worst reply to it",
+    "random opponent": "A player who takes every reply with the same probability, without looking at the result. Then compare the means of the rows",
+    "dominated move": "A move whose result is never better than that of another move, and worse for at least one reply",
+    "place value": r"What a digit is worth at its place: ones, tens, hundreds. For example $472=4\cdot100+7\cdot10+2$",
+    "digit sum": "All digits of a number added",
+    "digit product": "All digits of a number multiplied",
+    "prime number": "A whole number larger than 1 that only 1 and itself divide without a rest",
+    "prime factorization": r"A number written as a product of prime numbers only, for example $56=2^3\cdot7$",
+    "digit split": "A way to put all prime factors of the product into the digits, so that each digit is at most 9. An empty place gets a 1",
+    "arrangement": "One order of the chosen digits. Three different digits have 6 arrangements, two equal ones and a third have 3",
+    "leading digit": "The digit at the left end of a number. It has the largest place value",
+    "zero digit": "A digit 0. It makes the whole digit product 0, and it cannot be the leading digit",
 }
 
 
@@ -780,46 +776,46 @@ BRH.code_html = code_html
 
 
 # ------------------------------------------------------------------ theme: Week 5, Day 2 identity
-# From textbook-designs/web-phone.png: wood inlay. A light warm grey page, white cards with a thin edge and a strip of
-# veneer pieces along the top, a small inlaid square at each head, a walnut title band and GATE panel, a maple Just look
-# box, turquoise only for the inlay, progress and the main button, square corners. Right is green, wrong is a red
-# brown that is far from the walnut. Zilla Slab headings, Mulish body, Red Hat Mono labels.
-FONTS = ("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700"
-         "&family=Mulish:ital,wght@0,400;0,700;1,400&family=Red+Hat+Mono:wght@400;700&display=swap")
-LIGHT_BAR, DARK_BAR = "#ECE8E2", "#17120E"
+# From textbook-designs/web-phone.png: modelling clay pressed on a sheet. Cream page with a breath of green, white cards that
+# stand on a thicker sage edge like a flat slab, a small clay ball at each head, a deep forest title band and GATE panel, a
+# pale sage Just look box, tomato red only for the ball, progress and the main button, square corners. A wrong answer is
+# plum, so it is never taken for the tomato accent. Fredoka headings, Figtree body, Fira Code labels.
+FONTS = ("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600"
+         "&family=Figtree:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;700&display=swap")
+LIGHT_BAR, DARK_BAR = "#ECEFE2", "#111B15"
 
 LIGHT = """
-  --red-rgb:172,32,36; --blue-rgb:88,56,34; --green-rgb:32,104,56; --amber-rgb:32,104,56;
-  --teal-rgb:146,92,46; --coral-rgb:184,40,44; --mustard-rgb:10,112,118; --navy-rgb:74,51,36;
-  --navy:#4A3324; --on-navy:#FDFAF5; --navy-hi:#A6E7E8;
-  --exam-bg:#4A3324; --exam-ink:#FDFAF5; --exam-rule:rgba(166,231,232,.5);
-  --ink-rgb:51,38,29;
-  --void:#ECE8E2; --paper:#F8F6F2; --bench:#FFFEFC; --panel:#E8DFD2; --panel2:#DACDBB;
-  --rule:#B0A08D; --rule-soft:#E4DCD1;
-  --ink:#33261D; --dim:#5F5046; --faint:#73655A;
-  --code-bg:#F6F1E9; --code-line:#E9E0D3; --plate:#FDFDFD; --lead:#BFAE98; --stitch:#D8CCBC;
-  --tealbg:#F0E6D8; --mustbg:#F7ECD9; --coralbg:#F9E1DE; --navybg:#EADFD0;
-  --pv:#4A3324; --pm:#C3A27C; --pa:#0E8C90;
-  --qa:#0B6F75; --qb:#A8431B; --qc:#2F5DA8; --qd:#7A2E8E;
+  --red-rgb:150,26,82; --blue-rgb:29,82,55; --green-rgb:22,96,60; --amber-rgb:22,96,60;
+  --teal-rgb:52,124,82; --coral-rgb:166,34,92; --mustard-rgb:196,52,30; --navy-rgb:29,74,51;
+  --navy:#1D4A33; --on-navy:#FBFCF6; --navy-hi:#FFD3B5;
+  --exam-bg:#1D4A33; --exam-ink:#FBFCF6; --exam-rule:rgba(255,211,181,.5);
+  --ink-rgb:29,49,39;
+  --void:#ECEFE2; --paper:#F8F9F2; --bench:#FFFFFC; --panel:#DDE6D6; --panel2:#CCDAC6;
+  --rule:#9DB09F; --rule-soft:#DCE4D8;
+  --ink:#1D3127; --dim:#4A6153; --faint:#617568;
+  --code-bg:#F3F6EC; --code-line:#E2E9DB; --plate:#FDFDFD; --lead:#A9BFAA; --stitch:#C5D5C3;
+  --tealbg:#E1EDDF; --mustbg:#E3EEDF; --coralbg:#F8E0EA; --navybg:#DCE9DA;
+  --pv:#1D4A33; --pm:#8DB597; --pa:#D9432A;
+  --qa:#1F6B45; --qb:#C0341D; --qc:#1F5FA8; --qd:#7A2E8E;
   --shadow:none;
   --on-accent:#FFFFFF;
   color-scheme:light;
 """
 DARK = """
-  --red-rgb:255,158,148; --blue-rgb:232,200,164; --green-rgb:146,214,166; --amber-rgb:146,214,166;
-  --teal-rgb:212,160,108; --coral-rgb:244,128,118; --mustard-rgb:92,208,210; --navy-rgb:232,200,164;
-  --navy:#64462F; --on-navy:#FDF8F1; --navy-hi:#A6E7E8;
-  --exam-bg:#523A28; --exam-ink:#FBF5EC; --exam-rule:rgba(166,231,232,.42);
-  --ink-rgb:240,231,220;
-  --void:#17120E; --paper:#1F1813; --bench:#261E18; --panel:#3A2E25; --panel2:#483A2F;
-  --rule:#7E6A59; --rule-soft:#3A2F27;
-  --ink:#F0E7DC; --dim:#CBBCAC; --faint:#A89888;
-  --code-bg:#1B1511; --code-line:#2D251E; --plate:#FDFDFD; --lead:#6B5644; --stitch:#54443A;
-  --tealbg:#382B20; --mustbg:#33281C; --coralbg:#4B2320; --navybg:#483626;
-  --pv:#E0BC92; --pm:#A88560; --pa:#5CD0D2;
-  --qa:#84DFE0; --qb:#FFB08C; --qc:#A5C5FF; --qd:#E3B0F2;
+  --red-rgb:246,160,200; --blue-rgb:160,216,180; --green-rgb:146,214,172; --amber-rgb:146,214,172;
+  --teal-rgb:98,178,130; --coral-rgb:234,120,170; --mustard-rgb:246,124,98; --navy-rgb:160,216,180;
+  --navy:#2A6446; --on-navy:#F7FBF4; --navy-hi:#FFCDAE;
+  --exam-bg:#21523A; --exam-ink:#F5FAF2; --exam-rule:rgba(255,205,174,.42);
+  --ink-rgb:228,239,230;
+  --void:#111B15; --paper:#17231C; --bench:#1C2A22; --panel:#28392F; --panel2:#33483B;
+  --rule:#5E7A69; --rule-soft:#2B3D32;
+  --ink:#E4EFE6; --dim:#B2C5B7; --faint:#8FA596;
+  --code-bg:#142019; --code-line:#213028; --plate:#FDFDFD; --lead:#4B6857; --stitch:#3A5445;
+  --tealbg:#21382B; --mustbg:#1F3529; --coralbg:#43202F; --navybg:#294535;
+  --pv:#8CCBA3; --pm:#6FA886; --pa:#F67C62;
+  --qa:#93DDB0; --qb:#FFAA94; --qc:#A3CBFF; --qd:#E3B0F2;
   --shadow:none;
-  --on-accent:#06262A;
+  --on-accent:#2A0A03;
   color-scheme:dark;
 """
 THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){%s}}\n"
@@ -827,9 +823,9 @@ THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-them
 :root{
   --teal:rgb(var(--teal-rgb)); --coral:rgb(var(--coral-rgb)); --mustard:rgb(var(--mustard-rgb));
   --accent-rgb:var(--blue-rgb); --accent:var(--blue);
-  --f-d:'Zilla Slab',Rockwell,Georgia,serif;
-  --f-b:'Mulish','Segoe UI',Verdana,Arial,sans-serif;
-  --f-m:'Red Hat Mono',Consolas,'SF Mono',Menlo,monospace;
+  --f-d:'Fredoka','Trebuchet MS',Verdana,sans-serif;
+  --f-b:'Figtree','Segoe UI',Verdana,Arial,sans-serif;
+  --f-m:'Fira Code',Consolas,'SF Mono',Menlo,monospace;
 }
 /* square corners everywhere; a round dot only for a single-choice option */
 *,*::before,*::after{border-radius:0!important}
@@ -858,7 +854,7 @@ body{font-size:calc(1.06rem*var(--fs))}
 .th h4{font-family:var(--f-d);font-weight:700;color:var(--blue)}
 h5{display:inline-block;font-family:var(--f-d);font-weight:700;font-size:.98rem;background:var(--navy);color:var(--on-navy);padding:.2rem .65rem;border-bottom:1px solid var(--navy-hi)}
 b.term{color:rgb(var(--green-rgb))} b.lab{color:var(--blue)} b.warnm{color:rgb(var(--red-rgb))}
-/* the GATE question: a walnut panel with white cards inside */
+/* the GATE question: a deep forest panel with white cards inside */
 .wg.exam{border:1px solid var(--exam-rule);outline:3px solid var(--exam-bg);background:var(--exam-bg);color:var(--exam-ink);box-shadow:none}
 .wg.exam .wh{background:transparent;border-bottom:1px solid var(--exam-rule)}
 .wg.exam .wh .tag,.wg.exam .wh .ttl{color:var(--navy-hi)}
@@ -1232,16 +1228,14 @@ body.strip #pins{top:calc(var(--toph) + 12.5vh + .5rem)}
 /* >= stays two signs in SQL and Python: the code font would join them to one */
 :root{font-variant-ligatures:common-ligatures} code,pre,textarea,.ex,.ex *,.edhl,.edhl *{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 .wg.exam .wb>p code{color:var(--exam-ink);background:rgba(255,255,255,.16)}
-/* inlay: a thin edge, a strip of veneer pieces along the top, and a small inlaid square at the left of each head */
-.wg.check,.wg.prac,.note.see,.note.look,.note.card,.igraph,.ex,.wg.exam,.evalbar,.sd-sec,.set-card{border:1.5px solid var(--lead)}
-.wg.check,.wg.prac,.note.see,.note.look,.igraph,.ex{border-top:5px solid transparent;background-image:repeating-linear-gradient(90deg,var(--pm) 0 34px,var(--pv) 34px 52px,var(--lead) 52px 86px)!important;
-  background-size:100% 5px!important;background-repeat:no-repeat!important;background-position:0 0!important;background-origin:border-box!important;background-clip:border-box!important}
-.wg.exam{border-color:var(--exam-bg);outline:0}
+/* a slab of clay: a thin edge that is thicker at the foot, and a small ball at the left of each head */
+.wg.check,.wg.prac,.note.see,.note.look,.note.card,.igraph,.ex,.wg.exam,.evalbar,.sd-sec,.set-card{border:1.5px solid var(--lead);border-bottom-width:5px}
+.wg.exam{border-color:var(--exam-bg);border-bottom-color:var(--pm);outline:0}
 .wg .wh::before,.note .nh::before,.igraph .ig-h::before,.ex .exh::before,.sd-h::before{content:'';display:inline-block;flex:none;width:.95rem;height:.95rem;vertical-align:-.16rem;margin-right:.5rem;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%234A3324'/%3E%3Cpath d='M8 0l8 8-8 8-8-8z' fill='%23D9BC94'/%3E%3Cpath d='M8 4l4 4-4 4-4-4z' fill='%2312989C'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.wg.exam .wh::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%23D9BC94'/%3E%3Cpath d='M8 0l8 8-8 8-8-8z' fill='%234A3324'/%3E%3Cpath d='M8 4l4 4-4 4-4-4z' fill='%237FE0E0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23D9432A'/%3E%3Cellipse cx='5.8' cy='5' rx='2.6' ry='1.5' transform='rotate(-35 5.8 5)' fill='%23F08C74'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.wg.exam .wh::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23FFB48F'/%3E%3Cellipse cx='5.8' cy='5' rx='2.6' ry='1.5' transform='rotate(-35 5.8 5)' fill='%23FFE3D2'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .masthead h1{border:0;margin-bottom:0;padding-bottom:1.15rem}
-.masthead h1::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.45rem;height:5px;background:repeating-linear-gradient(90deg,var(--pm) 0 34px,var(--mustard) 34px 44px,var(--panel2) 44px 78px)}
+.masthead h1::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.45rem;border-bottom:4px dotted var(--pm)}
 .masthead{padding-bottom:1.1rem}
 .hero{aspect-ratio:auto;background:#FDFDFD;border:1.5px solid var(--lead);box-shadow:none} .hero img{height:auto}
 .wg .wh,.ex .exh{border-bottom:1px solid var(--stitch)}
@@ -1318,7 +1312,7 @@ table.ref.cards td::before{font-family:var(--f-b);font-size:.74rem;letter-spacin
 .prog-leg i.f{border-top:2px dashed var(--mustard)}
 #progcard details{margin-top:.5rem} #progcard summary{cursor:pointer;color:var(--dim);font-size:.85rem}
 #progcard .tblwrap{max-height:14rem;overflow:auto}
-/* ===== Week 4, Day 4 and 5; Week 5, Day 1 and 2 ===== */
+/* ===== Week 4, Day 4 and 5; Week 5, Day 2 ===== */
 /* one colour for one quantity, in formulas and in words */
 .qa{color:var(--qa);fill:var(--qa)} .qb{color:var(--qb);fill:var(--qb)} .qc{color:var(--qc);fill:var(--qc)} .qd{color:var(--qd);fill:var(--qd)}
 span.qa,span.qb,span.qc,span.qd{font-weight:700}
@@ -1362,11 +1356,11 @@ code{font-family:var(--f-m);font-size:.84em}
 """
 
 # ------------------------------------------------------------------ the logo (an icon of the day's theme)
-# An inlaid square: walnut, a maple square on its corner, a turquoise heart. Turn it by 90 degrees and it is the same.
+# A forest tray with four round cups; one of them holds the tomato ball: which total, which side?
 ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" fill="#4A3324"/><path d="M32 6L58 32 32 58 6 32z" fill="#E3C79F"/>
-<path d="M32 6L58 32H32z" fill="#CFAE82"/><path d="M32 58L6 32H32z" fill="#CFAE82"/>
-<path d="M32 19L45 32 32 45 19 32z" fill="#12989C"/>
+<rect width="64" height="64" fill="#1D4A33"/><rect x="5" y="5" width="54" height="54" fill="#F8F9F2"/>
+<g fill="#A9C9AF"><circle cx="20.500" cy="20.500" r="10.500"/><circle cx="43.500" cy="20.500" r="10.500"/><circle cx="20.500" cy="43.500" r="10.500"/><circle cx="43.500" cy="43.500" r="10.500"/></g>
+<circle cx="20.500" cy="20.500" r="8" fill="#D9432A"/><ellipse cx="17.800" cy="17" rx="3" ry="1.700" transform="rotate(-35 17.800 17)" fill="#F08C74"/>
 </svg>"""
 
 
@@ -1376,7 +1370,7 @@ def write_icons():
                             (192, "icon-maskable-192.png", 1), (512, "icon-maskable-512.png", 1)):
         out = OUTDIR / name
         if pad:
-            subprocess.run(["magick", "-background", "#4A3324", "-density", "600", str(OUTDIR / "icon.svg"),
+            subprocess.run(["magick", "-background", "#1D4A33", "-density", "600", str(OUTDIR / "icon.svg"),
                             "-resize", "%dx%d" % (int(size * .8), int(size * .8)), "-gravity", "center",
                             "-extent", "%dx%d" % (size, size), str(out)], check=True)
         else:
@@ -1468,12 +1462,12 @@ MANIFEST = """{
   "id": "%(scope)s",
   "name": "GATE Today · Week 5 Day 2",
   "short_name": "GATE Today",
-  "description": "Interactive GATE DA reading for Week 5, Day 2: a query inside a query, limits of the form 0/0, matrices that keep every length, and functions that call themselves.",
+  "description": "Interactive GATE DA reading for Week 5, Day 2: what a positive test means, precision and recall, the best move against the worst reply, and the digits behind a product.",
   "start_url": "%(scope)s",
   "scope": "%(scope)s",
   "display": "standalone",
-  "background_color": "#ECE8E2",
-  "theme_color": "#4A3324",
+  "background_color": "#ECEFE2",
+  "theme_color": "#1D4A33",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -1554,12 +1548,6 @@ def main():
     old_webp = BRH.webp_data
     BRH.webp_data = lambda path, kind: old_webp("assets/cover-band.png" if kind == "cover" else path, kind)
     BRH.main()
-    page = BRH.OUT.read_text()          # the head of a code box says what it holds, not "text"
-    old_head = r'data-lang=\"text\"><div class=\"exh\"><span class=\"lbl\">text<'
-    if old_head not in page:
-        sys.exit("the heads of the code boxes look different: change old_head")
-    page = page.replace(old_head, old_head[:-5] + "Code<")
-    BRH.OUT.write_text(page)
     write_shell()
     if errs:
         sys.exit("%d formulas failed to render (see TeX errors above)" % len(errs))

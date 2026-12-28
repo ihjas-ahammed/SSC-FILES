@@ -12,12 +12,15 @@
 // Day 3 additions (part "new"): two devices that share an in-memory stand-in for the cloud. The attempt log (a retry adds
 // entries), formulas in notes with the live preview, the note line (full width, icons, hidden place), the coloured code
 // editor, one running timer and one total for both devices, and the Just look boxes (colours, numbers, closing sentence).
-// The four variants (phone/desktop, light/dark) run in five independent parts each (answers to readings 1-2 and 3-4, tools, notes, new), at the same time.
+// The four variants (phone/desktop, light/dark) run in six independent parts each (answers to readings 1-2 and 3-4, tools, notes, new, mech), at the same time.
 // Week 4, Day 1 additions: the GATE tables side by side (phone too), pin titles, graphs with only a legend (no
 // slider, no read-out) that redraw on a drag and can be pinned, a list NAT answered in an equivalent form, the
 // column switch and side view with docked pins (desktop), Createday / Review notes saved locally and sent to
 // <CLOUD_PATH>/notes, the notes strip on the phone (1/8 of the screen, Reading topics only), the copied review
 // draft, and the study timer with its Settings day view (sessions sent to gate_sessions).
+// Week 5, Day 1 additions (part "mech"): formulas in a number field, no scrolling past an answer without a dot, dots fixed after
+// the final evaluation, maths and growing height in the notes under a box, a twin that stays in place when an option is chosen
+// and when news comes from the cloud, SQL that runs in the page, tiles and roots as graphs inside a Just look box.
 // Firebase is never reached: the host is mapped to 127.0.0.1 and every request is answered by a local route;
 // the writes the page tries are recorded and checked.
 // Fails on any console error; writes screenshots.
@@ -30,20 +33,22 @@ const OUT = process.argv[3] || path.join(__dirname, 'build', 'reader-shots');
 fs.mkdirSync(OUT, {recursive: true});
 // ---- everything that belongs to this day only: a new day changes this block and nothing below it ----
 const CFG = {
-  part: 'w5d1', label: 'W5D1', store: 'gate_w5d1_v1', cloud: 'gate_week5_day1', otherDay: 'W4D5',
-  exam: {1: '0.77', 2: ['A', 'B'], 3: '2', 4: ['B']},          // letters, or the number as text
+  part: 'w5d1', label: 'W5D1', store: 'gate_w5d1_v2', cloud: 'gate_week5_day1_v2', otherDay: 'W4D2',
+  exam: {1: '3', 2: ['B', 'D'], 3: ['B'], 4: ['B', 'C', 'D']},          // letters, or the number as text
   // screenshots of the boxes: section, topic, selector, name
-  shots: [[1, 0, '.cue', '05-cue'], [1, 1, '.note.see', '06-see'], [1, 2, '.note.look', '07-look-tree'], [2, 1, '.note.look', '08-look-cell'], [1, 2, '.igraph', '09-graph'],
-          [2, 2, '.igraph', '09-limit'], [3, 2, '.igraph', '09-opponent'], [4, 2, '.igraph', '09-splits'], [1, 2, '.ex', '10-code'], [2, 1, '.wg.check:has(table)', '11-check-table'], [3, 0, '.note.see', '12-see-moves'], [3, 3, '.wg.prac', '13-practice'],
-          [3, 1, '.note.look', '08b-look-minima'], [4, 1, '.note.look', '08c-look-split'], [4, 2, '.note.see', '12b-see-splits']],
-  graph: {s: 1, t: 2, legend: /^false alarms \d+%$/, third: /^false alarms 30%$/},      // three legend buttons; a tap on the third one
-  cues3: [1, 0],                                                        // a topic with three cue pictures or more
-  seePin: {s: 1, t: 1, title: /^Table/},                                // a table in a [see] box, pinned by a long press
-  term: {s: 1, t: 1, word: 'positive predictive value', def: /^The share of the positive people/, tex: '$P(\\text{sick}', formulas: 1},      // from FULL_DEF
-  draft: {title: 'A positive test is not yet the disease', topic: 'Count 1000 people'},           // desktop: the topic of seePin, where the note is written
-  attempts: {s: 1, t: 1, topic: 'Count 1000 people'},              // single-answer checks and MSQs, no NAT
-  code: {s: 4, t: 2, head: /^# all three-digit numbers/, from: 'target = 24', to: 'target = 36'},      // a script with a keyword, a string and a number
-  look: {boxes: 4, pictures: 4},
+  shots: [[1, 0, '.cue', '05-cue'], [1, 0, '.note.see', '06-see'], [1, 2, '.note.look', '07-look-over'], [2, 2, '.note.look', '08-look-roots'], [2, 1, '.igraph', '09-graph'],
+          [3, 2, '.igraph', '09-cost'], [4, 2, '.igraph', '09-looks'], [1, 2, '.ex[data-db]', '10-code'], [2, 1, '.wg.check:has(table)', '11-check-table'], [2, 1, '.note.see', '12-see-ends'], [2, 3, '.wg.prac', '13-practice'],
+          [3, 2, '.note.look', '08b-look-stairs'], [3, 1, '.note.look', '08c-look-system'], [4, 1, '.note.look', '08d-look-passes']],
+  graph: {s: 2, t: 1, legend: /^[(\[]−\d, \d[)\]]$/, third: /^\[−4, 4\)$/},      // three legend buttons; a tap on the third one
+  cues3: [1, 1],                                                        // a topic with three cue pictures or more
+  seePin: {s: 1, t: 0, title: /^Table/},                                // a table in a [see] box, pinned by a long press
+  term: {s: 2, t: 2, word: 'sign change', def: /^One of the values/, tex: '$f(a)$', formulas: 4},      // from FULL_DEF
+  draft: {title: 'First the inner number, then the rows', topic: 'One number from many rows'},           // section 1, topic 1
+  attempts: {s: 1, t: 1, topic: 'A query inside a query'},              // single-answer checks and MSQs, no NAT
+  code: {s: 1, t: 2, head: /^SELECT A\.name/, from: "'Red'", to: "'Blue'", run: ['Eli', '70'], run2: null, type: "\n-- hi 'x' <b>"},      // a SQL box: the first run gives these cells, the changed one no row
+  look: {boxes: 5, pictures: 5},                                        // a graph counts as a picture
+  nat: {s: 1, k: 0},                                                    // a practice topic with a number field
+  tiles: {s: 3, t: 2, g: 'stairs'},
 };
 const sec = k => `${CFG.part}-${k}`;
 const SECS = [1, 2, 3, 4].map(sec);
@@ -86,18 +91,20 @@ const MATH_AUDIT = (sel) => {
 
 const errors = [];
 const report = {};
-if (!ONLY || !ONLY.includes('/')) {   // no part named: four variants, each in five independent parts, seven browsers at a time;
+if (!ONLY || !ONLY.includes('/')) {   // no part named: four variants, each in six independent parts, seven browsers at a time;
   // a group ("phone", "desktop-dark", "tools") runs only its parts, so groups can run side by side; WORKERS sets the browsers of one group
   const {spawn} = require('child_process');
-  const jobs = ['notes', 'tools', 'answers12', 'answers34', 'new'].flatMap(p => ['phone-light', 'phone-dark', 'desktop-light', 'desktop-dark'].map(v => v + '/' + p)).filter(j => !ONLY || j.includes(ONLY)), all = jobs.length, res = [];
+  const jobs = ['mech', 'notes', 'tools', 'answers12', 'answers34', 'new'].flatMap(p => ['phone-light', 'phone-dark', 'desktop-light', 'desktop-dark'].map(v => v + '/' + p)).filter(j => !ONLY || j.includes(ONLY)), all = jobs.length, res = [];
   const next = () => { const v = jobs.shift(); if (!v) return Promise.resolve();
     return new Promise(done => { const p = spawn(process.execPath, [__filename, URL, OUT, v]); let o = '';
       p.stdout.on('data', d => o += d); p.stderr.on('data', d => o += d); p.on('close', c => { res.push([v, c, o]); console.log(`${v}: ${c ? 'FAILED\n' + o : 'ok'}`); done(); }); }).then(next); };
   Promise.all(Array.from({length: +process.env.WORKERS || 7}, next)).then(() => { console.log(`${res.filter(x => x[1] === 0).length} of ${res.length} parts ok`);
     process.exit(all > 0 && res.length === all && res.every(x => x[1] === 0) ? 0 : 1); });
 } else (async () => {
-  const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome-stable',
-    args: ['--no-sandbox', '--host-resolver-rules=MAP *.firebaseio.com 127.0.0.1']});
+  const browser = await chromium.launch({executablePath: process.env.CHROME || ['/usr/bin/google-chrome-stable', '/opt/pw-browsers/chromium'].find(f => fs.existsSync(f)),
+    args: ['--no-sandbox', '--host-resolver-rules=MAP *.firebaseio.com 127.0.0.1',
+    // behind a proxy the proxy looks the host up: send it past the proxy, so that the line above holds for it too
+    ...(process.env.HTTPS_PROXY ? ['--proxy-server=' + process.env.HTTPS_PROXY, '--proxy-bypass-list=*.firebaseio.com'] : [])]});
   const answerQ = async (q, wrongOnPurpose) => {   // answer one keyed question with its key
     const nat = await q.getAttribute('data-nat');
     if (nat !== null) { await q.locator('.nat input').fill(wrongOnPurpose ? String(+nat + 7) : nat); return; }
@@ -114,6 +121,7 @@ if (!ONLY || !ONLY.includes('/')) {   // no part named: four variants, each in f
     const tag = `${size}-${scheme}`;
     if (tag !== ONLY.split('/')[0]) continue;
     const PART = ONLY.split('/')[1], T0 = Date.now();
+    if (PART === 'mech') { await mechParts(browser, tag, dev, scheme); report[tag + ' seconds'] = Math.round((Date.now() - T0) / 1000); continue; }
     if (PART === 'new') { await newParts(browser, tag, dev, scheme); report[tag + ' seconds'] = Math.round((Date.now() - T0) / 1000); continue; }
     const ctx = await browser.newContext({...dev, colorScheme: scheme});
     const writes = [];
@@ -208,6 +216,23 @@ if (!ONLY || !ONLY.includes('/')) {   // no part named: four variants, each in f
         await ev.click();
         if (blank) { const w = await tu.locator('.evwarn').textContent(); if (!/1 question is not answered/.test(w)) errors.push(`${tag}: warning said ${w}`); await ev.click(); }
         await page.waitForTimeout(200);
+        if (isPrac && wrong + blank) {   // first wrong try: a hint, no answer, no card; green locks; the second wrong try opens all
+          const w = tu.locator('.wg.prac.waiting').first();
+          const first = await tu.evaluate(e => { const q = e.querySelector('.wg.prac.waiting');
+            return {n: e.querySelectorAll('.wg.prac.waiting').length, hint: !!(q && q.querySelector('.phint').offsetParent), sol: !!(q && q.querySelector('details.reveal').offsetParent), cards: e.querySelectorAll('.wronglist .wrong').length}; });
+          if (first.n !== wrong + blank || !first.hint || first.sol || first.cards) errors.push(`${tag} ${sid}: first try ${JSON.stringify(first)}`);
+          if (scheme === 'light') await w.screenshot({path: path.join(OUT, `${tag}-04h-hint-${sid}.png`)});
+          await w.locator('.conf [data-conf="g"]').click();
+          const sel = await w.locator('.opt.sel').evaluateAll(a => a.map(x => x.dataset.o).join(''));
+          await w.locator('.opt:not(.sel)').first().click();
+          if (sel !== await w.locator('.opt.sel').evaluateAll(a => a.map(x => x.dataset.o).join(''))) errors.push(`${tag} ${sid}: a green answer changed`);
+          await w.locator('[data-again]').click(); await page.waitForTimeout(200);
+          if (await tu.locator('.wg.prac.waiting').count()) errors.push(`${tag} ${sid}: still waiting after the second try`);
+          const note = tu.locator('.wg.prac:not(.twin) .unote').first();
+          await note.locator('button').click(); await note.locator('textarea').fill('a test note under the problem');
+          const saved = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem(window.__K + '_notes') || '{}')).filter(n => n.tag === 'review' && /under the problem/.test(n.text)).length);
+          if (saved !== 1) errors.push(`${tag} ${sid}: ${saved} notes saved under the problem`);
+        }
         const score = await tu.locator('.evscore').textContent();
         const isGate = await tu.evaluate(e => !!e.querySelector('details[data-sol]'));
         const total = isGate ? 1 : n;
@@ -493,7 +518,7 @@ if (!ONLY || !ONLY.includes('/')) {   // no part named: four variants, each in f
         await page.click('#laysw [data-lay="centre"]'); await page.waitForTimeout(150);
       }
       // the Python box
-      const t0 = await openT(sec(CFG.code.s), CFG.code.t), ex = t0.locator('.ex'); await ex.scrollIntoViewIfNeeded();
+      const t0 = await openT(sec(CFG.code.s), CFG.code.t), ex = t0.locator('.ex[data-py]'); await ex.scrollIntoViewIfNeeded();
       const orig = await ex.evaluate(e => e._src);
       await ex.locator('[data-pyedit]').click();
       if ((await ex.locator('textarea').inputValue()) !== orig || !CFG.code.head.test(orig)) errors.push(`${tag}: editor does not hold the code`);
@@ -641,19 +666,20 @@ async function newParts(browser, tag, dev, scheme) {
     if (again.shown || !again.saved) bad('the hidden place after a reload', again);
     if (dev.isMobile) await A.click('#notesbtn'); else await A.click('#laysw [data-lay="centre"]'); }
   // 32: the coloured editor
-  { const tu = await open(A, sec(CFG.code.s), CFG.code.t), ex = tu.locator('.ex[data-lang="python"]'); await ex.scrollIntoViewIfNeeded(); await ex.locator('[data-pyedit]').click(); await wait(150);
+  { const tu = await open(A, sec(CFG.code.s), CFG.code.t), ex = tu.locator('.ex[data-py]'); await ex.scrollIntoViewIfNeeded(); await ex.locator('[data-pyedit]').click(); await wait(150);
     const same = await ex.evaluate(e => { const t = e.querySelector('textarea'), p = e.querySelector('.edhl'), a = getComputedStyle(t), b = getComputedStyle(p), c = getComputedStyle(p.querySelector('code')), ks = ['fontSize', 'fontFamily', 'lineHeight', 'letterSpacing', 'tabSize', 'fontWeight'];
       const col = s => getComputedStyle(p.querySelector(s)).color; const src = document.createElement('div');
       return {diff: ks.filter(k => a[k] !== b[k] || a[k] !== c[k]), pad: a.paddingLeft === b.paddingLeft && a.paddingTop === b.paddingTop, clear: /, 0\)|transparent/.test(a.webkitTextFillColor || a.color), text: p.textContent === t.value + '\n',
-        cols: new Set(['.k', '.s1', '.mi', '.c1', '.nb'].map(col)).size, off: [t.getBoundingClientRect().left - p.getBoundingClientRect().left, t.getBoundingClientRect().top - p.getBoundingClientRect().top], old: [...e.querySelectorAll(':scope > pre')].some(x => x.offsetParent), fs: parseFloat(a.fontSize)}; });
+        cols: new Set(['.k', '.s1', '.mi', '.c1', '.nb'].filter(q => p.querySelector(q)).map(col)).size, kinds: ['.k', '.s1', '.mi', '.c1', '.nb'].filter(q => p.querySelector(q)).length, off: [t.getBoundingClientRect().left - p.getBoundingClientRect().left, t.getBoundingClientRect().top - p.getBoundingClientRect().top], old: [...e.querySelectorAll(':scope > pre')].some(x => x.offsetParent), fs: parseFloat(a.fontSize)}; });
     report[tag + ' editor'] = same;
-    if (same.diff.length || !same.pad || !same.clear || !same.text || same.cols < 4 || same.off.some(v => Math.abs(v) > .5) || same.old || (dev.isMobile && same.fs < 16)) bad('editor', same);
-    await ex.locator('textarea').press('Control+End'); await A.keyboard.type('\nfor k in range(3): # hi "x" <b>\n'); await wait(100);
+    if (same.diff.length || !same.pad || !same.clear || !same.text || same.cols < Math.min(4, same.kinds) || same.kinds < 2 || same.off.some(v => Math.abs(v) > .5) || same.old || (dev.isMobile && same.fs < 16)) bad('editor', same);
+    await ex.locator('textarea').press('Control+End'); await A.keyboard.type(CFG.code.type + '\n'); await wait(100);
     const typed = await ex.evaluate(e => { const c = e.querySelector('.edhl code'), t = e.querySelector('textarea'); return {ok: c.textContent === t.value + '\n', com: [...c.querySelectorAll('.c1')].pop().textContent, inj: !!c.querySelector('b'), src: e.querySelector('script.src').textContent === t.value}; });
-    if (!typed.ok || typed.com !== '# hi "x" <b>' || typed.inj || !typed.src) bad('typing in the editor', typed);
+    if (!typed.ok || typed.com !== CFG.code.type.trim() || typed.inj || !typed.src) bad('typing in the editor', typed);
     await ex.locator('textarea').evaluate(t => { t.style.width = '180px'; t.scrollLeft = 90; }); await wait(100);
+    if (await ex.getAttribute('data-db')) await ex.locator('textarea').evaluate(t => { t.style.whiteSpace = 'pre'; t.scrollLeft = 90; }); await wait(60);
     const tr = await ex.locator('.edhl code').evaluate(c => c.style.transform); if (!/translate\(-90px/.test(tr)) bad('the colours do not scroll with the text', tr);
-    await ex.locator('textarea').evaluate(t => { t.style.width = ''; t.scrollLeft = 0; });
+    await ex.locator('textarea').evaluate(t => { t.style.width = ''; t.style.whiteSpace = ''; t.scrollLeft = 0; });
     await ex.screenshot({path: path.join(OUT, `${tag}-32-editor.png`)}); await ex.locator('[data-pyreset]').click();
     if (await ex.locator('.edwrap').count()) bad('reset leaves the editor open', ''); }
   // 33: one timer for all devices
@@ -674,7 +700,8 @@ async function newParts(browser, tag, dev, scheme) {
     db.gate_timer_run = {s: Date.now() - 6e4, day: CFG.otherDay, u: Date.now() + 5}; await C.clock.runFor(31000); await wait(400);
     const c1 = await st(C); if (c1.run !== db.gate_timer_run.s) bad('the 30-second check', c1); await C.context().close();
     // an older day page on device A stops the run: it only removes the start time
-    await sync(A); await wait(1600); await A.evaluate(() => localStorage.removeItem('gate_timer_run')); await sync(A); if (db.gate_timer_run.s !== 0) bad('a stop on an older day page is not shared', db.gate_timer_run);
+    await wait(1600); await sync(A); if ((await st(A)).run !== db.gate_timer_run.s) bad('device A did not take the new run', await st(A));      // the page looks at most every 1.5 s
+    await wait(1600); await A.evaluate(() => localStorage.removeItem('gate_timer_run')); await sync(A); if (db.gate_timer_run.s !== 0) bad('a stop on an older day page is not shared', db.gate_timer_run);
     await A.locator('#gtimer').screenshot({path: path.join(OUT, `${tag}-33-timer.png`)}); await A.click('#gt-x'); }
   // 34: Just look boxes
   { const lum = c => { let m = c.match(/[\d.]+/g).map(Number); if (/^color\(srgb/.test(c)) m = m.map(v => v * 255); const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); };
@@ -682,10 +709,91 @@ async function newParts(browser, tag, dev, scheme) {
     for (const sid of SECS) for (let t = 0; t < 3; t++) { await open(A, sid, t);
       const L = await A.evaluate(id => [...document.querySelectorAll(id + ' .note.look')].map(e => { const vis = [...e.querySelectorAll('.qa, .qb, .qc, .qd')].filter(x => (x.ownerSVGElement || x).getClientRects().length), by = {};
         vis.forEach(x => { const k = x.getAttribute('class').trim(), c = getComputedStyle(x); (by[k] = by[k] || new Set()).add(x.ownerSVGElement ? c.fill : c.color); });
-        return {title: e.querySelector('.nh').textContent, by: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, [...v]])), num: !!e.querySelector('.lookex p'), end: (e.querySelector('.lkend') || {}).textContent, pic: !!e.querySelector('.lkp img'), bg: [getComputedStyle(e).backgroundColor, getComputedStyle(e.querySelector('.lookex')).backgroundColor]}; }), `#${sid} .tunit[data-t="${t}"]`);
+        return {title: e.querySelector('.nh').textContent, by: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, [...v]])), num: !!e.querySelector('.lookex p'), end: (e.querySelector('.lkend') || {}).textContent, pic: !!e.querySelector('.lkp img, .lkp canvas'), bg: [getComputedStyle(e).backgroundColor, getComputedStyle(e.querySelector('.lookex')).backgroundColor]}; }), `#${sid} .tunit[data-t="${t}"]`);
       for (const x of L) { total++; if (x.pic) pics++; const cols = Object.values(x.by).flat();
         if (Object.keys(x.by).length < 2 || Object.values(x.by).some(v => v.length !== 1) || new Set(cols).size !== cols.length || !x.num || !x.end) bad('look box', x);
         for (const c of cols) for (const g of x.bg) { const r = (Math.max(lum(c), lum(g)) + .05) / (Math.min(lum(c), lum(g)) + .05); if (r < 4.5) bad('weak colour ' + r.toFixed(2), c + ' on ' + g); } } }
     report[tag + ' look boxes'] = total + ', with a picture ' + pics; if (total !== CFG.look.boxes || pics < CFG.look.pictures) bad('look boxes', [total, pics]); }
   await A.context().close(); await B.context().close();
+}
+
+async function mechParts(browser, tag, dev, scheme) {
+  const db = {}, bad = (what, x) => errors.push(`${tag} mech: ${what} ${typeof x === 'string' ? x : JSON.stringify(x)}`.slice(0, 500));
+  const c = await browser.newContext({...dev, colorScheme: scheme}); c.setDefaultTimeout(7000);
+  await c.addInitScript(k => { window.__K = k; }, CFG.store); await c.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await c.route(/firebaseio\.com/, r => { const q = r.request(), p = q.url().replace(/^https:\/\/[^/]+\//, '').replace(/\.json.*$/, '').split('/');
+    if (/event-stream/.test(q.headers().accept || '')) return r.fulfill({status: 200, contentType: 'text/event-stream', body: ''});
+    let o = db; for (const k of p.slice(0, -1)) o = (o[k] = o[k] || {}); const last = p[p.length - 1];
+    if (q.method() === 'PUT') o[last] = JSON.parse(q.postData()); else if (q.method() === 'PATCH') o[last] = Object.assign(o[last] || {}, JSON.parse(q.postData()));
+    return r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(o[last] === undefined ? null : o[last])}); });
+  const A = await c.newPage(), wait = ms => A.waitForTimeout(ms);
+  A.on('pageerror', e => bad('pageerror', e.message)); A.on('console', m => { if (m.type() === 'error' && !/net::ERR_FAILED|ERR_BLOCKED|fonts\./.test(m.text())) bad('console', m.text()); });
+  await A.goto(URL, {waitUntil: 'load'}); await A.waitForSelector('.mod');
+  const open = async (sid, t) => { if (!(await A.locator('#' + sid).isVisible())) await A.click('#part-0 .mh');
+    if (!(await A.locator('#' + sid).evaluate(e => e.classList.contains('open')))) { await A.click(`#${sid} .uh`); await wait(250); }
+    const tu = A.locator(`#${sid} .tunit[data-t="${t}"]`); if (!(await tu.evaluate(e => e.classList.contains('open')))) { await tu.locator('.th').click(); await wait(250); } return tu; };
+  const topIn = l => l.evaluate(e => Math.round(e.getBoundingClientRect().top)), scrollY = () => A.evaluate(() => Math.round(window.pageYOffset));
+  // a number field that calculates
+  { const tu = await open(sec(CFG.nat.s), 3), q = tu.locator('.wg.prac[data-nat]:not(.twin)').nth(CFG.nat.k), inp = q.locator('.nat input'), key = await q.getAttribute('data-nat');
+    const cases = [['=2+3*4', '14'], ['=2^10', '1024'], ['=-2^2', '4'], ['=(1+2)/4', '0.75'], ['=50%*8', '4'], ['=1/0', '#DIV/0!'], ['=FOO(1)', '#NAME?'], ['=SUM(1,2,3)-AVERAGE(2,4)', '3'], ['=COMBIN(9,2)', '36'], ['=fact(5)', '120'],
+      ['=SQRT(16)+LOG2(8)', '7'], ['=LOG(1000)', '3'], ['=LOG(8,2)', '3'], ['=ROUND(2.345,2)', '2.35'], ['=MOD(-7,3)', '2'], ['=MAX(3;9;4)', '9'], ['=2+', '…'], ['=SUM(1,', '…'], ['=2 3', '#VALUE!'], ['=PI()', '3.14159265'], ['=5−7', '−2'], ['=6×7÷2', '21'], ['=√(49)', '7'], ['=SQRT(-1)', '#NUM!'], ['=3)', '#VALUE!']];
+    for (const [f, w] of cases) { await inp.fill(f); const g = (await q.locator('.fxres').textContent()).trim(); if (g !== w) bad('formula ' + f, [g, w]); }
+    await inp.fill('12'); if (await q.locator('.fxres, .fxbar').count()) bad('a plain number shows the formula tools', '');
+    await inp.fill(''); await q.locator('[data-fxgo]').click(); await A.keyboard.type('7'); await q.locator('[data-fxk="×"]').click(); await A.keyboard.type('com');
+    if (!/^COMBIN$/.test(await q.locator('.fxbar .fxf').first().textContent())) bad('no function is offered while typing', await q.locator('.fxbar').textContent());
+    await q.locator('[data-fxk="COMBIN("]').click(); if (!/COMBIN\(n, k\)/.test(await q.locator('.fxhelp').textContent())) bad('no help for the arguments', '');
+    await A.keyboard.type('4,2)'); if ((await inp.inputValue()) !== '=7×COMBIN(4,2)' || (await q.locator('.fxres').textContent()).trim() !== '42') bad('keys and typing', [await inp.inputValue(), await q.locator('.fxres').textContent()]);
+    await q.screenshot({path: path.join(OUT, `${tag}-42-formula.png`)});
+    await inp.fill(`=(${key}+5)-5`); await q.locator('[data-conf="y"]').click();
+    const o = tu.locator('.wg.prac:not(.twin)'); const n = await o.count();
+    await tu.locator('[data-evalt]').click(); await tu.locator('[data-evalt]').click(); await wait(300);
+    if (!/Correct/.test(await q.locator('.qmsg').textContent())) bad('a right formula is not graded right', await q.locator('.qmsg').textContent());
+    const id = await q.getAttribute('id'), l = Object.values(db[CFG.cloud].attempts).filter(x => x.q === id);
+    if (l.length !== 1 || l[0].ok !== 1 || +l[0].val !== +key || l[0].conf !== 'y' || !l[0].c.startsWith('=')) bad('the formula in the log', l);
+    // graded: the dot cannot be changed; a problem that waits for its second try can
+    if (await q.locator('.conf button:not([disabled])').count()) bad('a dot can be changed after the evaluation', '');
+    if (n > 1 && await tu.locator('.wg.prac.waiting .conf button[disabled]').count()) bad('a waiting problem has fixed dots', '');
+    // the worked solution: steps on lines of their own
+    if ((await q.locator('.solrow').count()) < 3) bad('the solution has no steps', await q.locator('.solrow').count());
+    await q.screenshot({path: path.join(OUT, `${tag}-49-solution.png`)}); }
+  // no scrolling past an answer without a dot
+  { const tu = await open(sec(CFG.attempts.s), CFG.attempts.t), q = tu.locator('.wg.check:not(.twin)').first(); await q.scrollIntoViewIfNeeded(); await q.locator('.opt').first().click(); await wait(100);
+    const box = await q.boundingBox(); await A.mouse.move(box.x + 30, Math.min(box.y + 20, dev.viewport.height - 90));
+    const wheel = async (dy, k) => { for (let i = 0; i < k; i++) { await A.mouse.wheel(0, dy); await wait(40); } await wait(250); };
+    await wheel(300, 10); let t = await topIn(q); if (t < 20 || t > 330) bad('the page went past an answer without a dot', t);
+    if (!/How sure/.test(await A.evaluate(() => document.body.textContent))) bad('no word about the dot', '');
+    await wheel(-200, 3); if (await topIn(q) <= t) bad('scrolling back is blocked too', [t, await topIn(q)]);
+    await wheel(300, 6); await A.screenshot({path: path.join(OUT, `${tag}-44-gate.png`)});
+    await q.locator('[data-conf="r"]').click(); await wheel(300, 6); if (await topIn(q) > -300) bad('the page is still held after a dot', await topIn(q)); }
+  // a twin: choosing keeps the page still, with news from the cloud as well
+  { const tu = await open(sec(CFG.attempts.s), CFG.attempts.t), q = tu.locator('.wg.check:not(.twin)').first(), key = await q.getAttribute('data-key');
+    await q.locator(`.opt[data-o="${key === 'a' ? 'b' : 'a'}"]`).click(); await tu.locator('[data-evalt]').click(); await tu.locator('[data-evalt]').click(); await wait(900);
+    const tw = tu.locator('.wronglist .wg.twin').first(); await tw.evaluate(e => window.scrollTo(0, e.getBoundingClientRect().top + window.pageYOffset - 160)); await wait(400);
+    await tw.locator('[data-twingo]').click(); await wait(100); const y0 = await scrollY(), t0 = await topIn(tw);
+    for (const L of ['a', 'c', 'b']) { await tw.locator(`.opt[data-o="${L}"]`).click(); await wait(180); if (Math.abs(await topIn(tw) - t0) > 1 || Math.abs(await scrollY() - y0) > 1) bad('the page moved when a twin was answered', [L, t0, await topIn(tw), y0, await scrollY()]); }
+    await wait(900); const u = db[CFG.cloud].universal; if (!u) bad('nothing saved in the cloud', '');
+    else { db[CFG.cloud].universal = JSON.parse(JSON.stringify({...u, clientId: 'other', updatedAt: Date.now() + 1000, q: {...u.q, [sec(CFG.attempts.s) + '-0']: {c: 'x'}}}));
+      await A.evaluate(() => { window.dispatchEvent(new Event('focus')); document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('online')); }); await wait(900);
+      if (Math.abs(await topIn(tw) - t0) > 2) bad('news from the cloud moved the page', [t0, await topIn(tw)]);
+      report[tag + ' twin'] = {before: t0, after: await topIn(tw), sel: await tw.locator('.opt.sel').count()}; if (await tw.locator('.opt.sel').count() !== 1) bad('the choice on the twin was lost', ''); } }
+  // the note under a box: maths and height
+  { const tu = await open(CFG.part + '-' + CFG.tiles.s, CFG.tiles.t), look = tu.locator('.note.look').first(); await look.scrollIntoViewIfNeeded(); await look.locator('[data-unote]').click();
+    const ta = look.locator('.unote textarea'), h0 = (await ta.boundingBox()).height; await ta.fill('Why is $\\frac{n(n-1)}{2}$ half?\n1\n2\n3\n4\n5\n6\n7'); await A.waitForSelector('.unote .nprev svg', {timeout: 45000});
+    const g = await ta.evaluate(e => ({h: e.clientHeight, s: e.scrollHeight})); if (g.s > g.h + 1 || g.h < h0 + 60) bad('the note field scrolls inside', [h0, g]);
+    await look.locator('.unote').screenshot({path: path.join(OUT, `${tag}-43-note.png`)});
+    // tiles: a drag changes n, the read-out follows
+    const gr = tu.locator(`.note.look .igraph[data-g="${CFG.tiles.g}"]`); await gr.scrollIntoViewIfNeeded(); await wait(150); const b = await gr.locator('canvas').boundingBox();
+    const px = x => b.x + 44 + (x - 2) / 8 * (b.width - 56); await A.mouse.move(px(5), b.y + b.height / 2); await A.mouse.down(); await A.mouse.move(px(8), b.y + b.height / 2, {steps: 4}); await A.mouse.up(); await wait(80);
+    let rd = await gr.evaluate(e => e._st.read); if (!/^n = 8:.*= 28$/.test(rd)) bad('tiles', rd); await gr.locator('.ig-leg button').nth(1).click(); rd = await gr.evaluate(e => e._st.read);
+    await gr.screenshot({path: path.join(OUT, `${tag}-50-tiles.png`)}); }
+  // SQL in the page
+  { const tu = await open(sec(CFG.code.s), CFG.code.t), ex = tu.locator('.ex[data-db]'); await ex.scrollIntoViewIfNeeded(); await ex.locator('[data-run]').click(); await A.waitForSelector('.ex[data-db] .out.sqlout', {timeout: 30000});
+    const cells = await ex.locator('.out td').allTextContents(); if (JSON.stringify(cells) !== JSON.stringify(CFG.code.run)) bad('SQL result', cells);
+    await ex.locator('[data-pyedit]').click(); const v = await ex.locator('textarea').inputValue(); await ex.locator('textarea').fill(v.replace(CFG.code.from, CFG.code.to)); await ex.locator('[data-run]').click(); await wait(300);
+    if (!/^0 rows/.test(await ex.locator('.out .sqln').textContent())) bad('SQL after an edit', await ex.locator('.out').textContent());
+    await ex.locator('textarea').fill('SELEC 1'); await ex.locator('[data-run]').click(); await wait(200); if (!/syntax error/.test(await ex.locator('.out.err').textContent())) bad('SQL error text', '');
+    await ex.locator('textarea').fill('SELECT team, COUNT(*) AS n, AVG(points) FROM Player GROUP BY team ORDER BY n DESC;\nSELECT 1 WHERE NULL > 1'); await ex.locator('[data-run]').click(); await wait(200);
+    if ((await ex.locator('.out table').count()) !== 2) bad('two queries give two tables', ''); await ex.screenshot({path: path.join(OUT, `${tag}-41-sql.png`)}); await ex.locator('[data-pyreset]').click();
+    const w = await A.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); if (w > 2) bad('the page scrolls sideways', w); }
+  await c.close();
 }

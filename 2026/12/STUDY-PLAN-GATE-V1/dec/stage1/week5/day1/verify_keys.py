@@ -1,20 +1,19 @@
 """Work out every answer key of Week 5, Day 1 by code and compare it with the key printed in the readings.
 
 No printed key is trusted. For each check, twin and practice problem a rule below reads the option TEXTS
-and, where there is one, the printed table from the .md file, works out which options are right, and the result
-must be the printed letters. Tests are counted with exact fractions, games are played out, and digit questions
-are answered by going through all three-digit numbers. NAT answers are computed as numbers. A question without
-a rule, an option text that a rule does not know, or a different letter stops the build.
+from the .md file, works out which are right, and the result must be the printed letters. The SQL queries are
+run in SQLite on the printed tables, the functions are evaluated on their intervals, the systems are solved with
+a counter, and both sorts are run. NAT answers are computed as numbers. A question without a rule, an
+option text that a rule does not know, or a different letter stops the build.
 Run: python3 verify_keys.py     (build_reader.py calls check() before it builds)
 """
 from fractions import Fraction as F
-from itertools import permutations, product
 import re
-from math import prod
+import sqlite3
 from pathlib import Path
 
 DAY = Path(__file__).resolve().parent
-FILES = ("positive-test", "row-or-column", "worst-reply", "digit-product")
+FILES = ("one-number", "missing-end", "triangular", "sort-looks")
 
 
 # ------------------------------------------------------------------ read the questions
@@ -73,7 +72,7 @@ def tables(body):
     for line in body.split("\n"):
         line = line.strip()
         if line.startswith("|"):
-            cells = [c.strip().replace("$", "").replace("−", "-").replace("**", "") for c in line.strip("|").split("|")]
+            cells = [c.strip().replace("$", "") for c in line.strip("|").split("|")]
             if cur is None:
                 cur = (cap, cells, [])
                 out.append(cur)
@@ -86,465 +85,445 @@ def tables(body):
     return out
 
 
-def first_table(name):
-    """the first table of a reading; it stands in a box, so the quote marks go first"""
-    return tables(re.sub(r"^> ?", "", (DAY / f"{name}.md").read_text(), flags=re.M))[0]
-
-
 def same(want):
     """The option whose text is exactly this."""
     return lambda q: [l for l, t in q["opts"] if t == want]
 
-
-def near(want, places=2):
-    """The option that is the wanted number rounded to so many places (half goes up)."""
-    w = F(int(F(str(want)) * 10 ** places + F(1, 2)), 10 ** places)
-    return lambda q: [l for l, t in q["opts"] if num(t) == w]
+# ------------------------------------------------------------------ SQL, run in SQLite on the printed tables
+PLAYER = [("Abe", "Red", 40), ("Bea", "Blue", 55), ("Cid", "Red", 62), ("Dot", "Green", 30), ("Eli", "Blue", 70), ("Fay", "Red", 48)]
 
 
-def nums(s):
-    return [F(x) for x in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", s.replace("−", "-").replace("%", ""))]
+def db(q=None):
+    con = sqlite3.connect(":memory:")
+    con.execute("create table Player(name, team, points)")
+    con.executemany("insert into Player values (?,?,?)", PLAYER)
+    if q:
+        for _, head, rows in tables(q["body"]):
+            name = {"room": "Room", "flat": "Flat", "trip": "Trip", "id": "Score", "loan_number": "Loan"}[head[0]]
+            con.execute("create table %s(%s)" % (name, ",".join(head)))
+            con.executemany("insert into %s values (%s)" % (name, ",".join("?" * len(head))), [[int(c) if c.isdigit() else c for c in r] for r in rows])
+    return con
 
 
-def grid(q):
-    """the numbers of the (one) table of a question, without its head and its first column"""
-    (_, head, rows), = tables(q["body"])
-    return [[F(c) if re.fullmatch(r"-?\d+", c) else c for c in r[1:]] for r in rows]
+def player_table():
+    t = tables((DAY / "one-number.md").read_text())
+    rows = next(r for _, h, r in t if h == ["name", "team", "points"])
+    assert [(a, b, int(c)) for a, b, c in rows] == PLAYER
 
 
-# ------------------------------------------------------------------ a medical test
-def bayes(p, s, f):
-    """all shares of a test: base rate, sensitivity, false positive rate"""
-    p, s, f = (F(str(x)) for x in (p, s, f))
-    sp, hp = p * s, (1 - p) * f
-    return dict(sp=sp, hp=hp, pos=sp + hp, ppv=sp / (sp + hp), miss=p * (1 - s) / (1 - sp - hp), sn=p * (1 - s), hn=(1 - p) * (1 - f))
+def query(q):
+    m = re.search(r"```sql\n(.*?)```", q["body"], re.S) or re.search(r"`(SELECT .*?)`", q["body"], re.S)
+    return m[1]
 
 
-def given(q, n):
-    """the first n numbers of the question itself, in the order in which they are printed"""
-    got = nums(q["body"])
-    assert len(got) >= n, got
-    return got[:n]
+def rows_of(q):
+    player_table()
+    return db(q).execute(query(q)).fetchall()
 
 
-def b3(key, places=2):
-    return lambda q: near(bayes(*given(q, 3))[key], places)(q)
+def value(q):
+    r = rows_of(q)
+    assert len(r) == 1 and len(r[0]) == 1
+    return F(str(r[0][0]))
 
 
-def table_facts(table):
-    """statements about a printed sick/healthy table; the sums of the table are checked first"""
+def inner(q):
+    sub = re.search(r"\((SELECT.*)\)", query(q), re.S)[1]
+    return F(str(db(q).execute(sub).fetchone()[0]))
+
+
+def nrows(q):
+    return val(len(rows_of(q)))(q)
+
+
+def one(f):
+    return lambda q: val(f(q))(q)
+
+
+def facts(table):
+    """{option text: function of the question -> bool}"""
+    return lambda q: text({t: f(q) for t, f in table.items()})(q)
+
+
+def has(who):
+    return lambda q: who in [r[0] for r in rows_of(q)]
+
+
+def team_in(team):
+    return lambda q: any(t == team for n, t, _ in PLAYER if has(n)(q))
+
+
+def score_test(q):
+    """the statements 'The test ... keeps k rows' of the practice"""
+    con = db(q)
+    return [l for l, t in q["opts"] if (lambda m: len(con.execute("select id from Score where " + m[1]).fetchall()) == int(m[2]))(re.match(r"The test (.*) keeps (\d+) rows?$", t))]
+
+
+def score_queries(want):
+    """options that are queries: right when they give the wanted ids on many random tables (ALL is worked out by hand)"""
+    import random
     def rule(q):
-        g = grid(q)
-        for r in g:
-            assert r[0] + r[1] == r[2]
-        (a, b, c), (d, e, f) = g[:2]
-        return text({t: fn(a, b, c, d, e, f) for t, fn in table.items()})(q)
+        good = {l: True for l, _ in q["opts"]}
+        rnd = random.Random(5)
+        for _ in range(60):
+            rows = [(i, rnd.choice("XYZ"), rnd.randint(1, 6)) for i in range(1, 8)] + [(8, "X", rnd.randint(1, 6))]
+            con = sqlite3.connect(":memory:")
+            con.execute("create table Score(id,grp,v)")
+            con.executemany("insert into Score values (?,?,?)", rows)
+            for l, t in q["opts"]:
+                s = t.strip("`")
+                if "ALL" in s:
+                    got = {i for i, _, v in rows if all(v > w for _, _, w in rows)}
+                else:
+                    try:
+                        got = {r[0] for r in con.execute(s)}
+                    except sqlite3.OperationalError:
+                        got = None
+                good[l] = good[l] and got == want(rows)
+        return [l for l in good if good[l]]
     return rule
 
 
-def say(x, places=4):
-    return round(float(x), places)
+def some_all(op, quant):
+    """which comparison with MAX or MIN is the same as x op SOME/ALL (set)"""
+    import itertools
+    cmp = (lambda a, b: a > b) if op == ">" else (lambda a, b: a < b)
+    def truth(o, agg):
+        c = (lambda a, b: a > b) if o == ">" else (lambda a, b: a < b)
+        return all(quant(cmp(x, s) for s in S) == c(x, agg(S)) for S in itertools.combinations(range(1, 6), 3) for x in range(0, 8))
+    return text({"$x$ > the maximum": truth(">", max), "$x$ < the maximum": truth("<", max), "$x$ < the minimum": truth("<", min), "$x$ > the minimum": truth(">", min)})
 
 
-def trend(up):
-    v = [bayes(F(k, 100), .9, .15)["ppv"] for k in range(1, 100)]
-    v = v if up else v[::-1]
-    assert all((a < b) if up else (a > b) for a, b in zip(v, v[1:]))
-    return same("It rises." if up else "It falls.")
-
-
-BAR = {"Among the positive people, the share who are sick": ("sick", "+"), "Among all people, the share who are sick and positive": None,
-       "Among the sick people, the share who are positive": ("+", "sick"), "Among the healthy people, the share who are positive": ("+", "healthy")}
-T3, T3B = bayes(".05", ".96", ".08"), bayes(".5", ".7", ".1")
-
-
-def half(q):
-    s, f = given(q, 2)
-    ok = [l for l, t in q["opts"] if bayes(num(t), s, f)["ppv"] == F(1, 2)]
-    return ok
-
-
-PT = {
-    "c1": lambda q: val(given(q, 2)[0] / given(q, 2)[1])(q), "t1": lambda q: val(given(q, 2)[0] / given(q, 2)[1])(q),
-    "c2": lambda q: val(given(q, 2)[1] / given(q, 2)[0])(q), "t2": lambda q: val(given(q, 2)[1] / given(q, 2)[0])(q),
-    "c3": text({"0.07": 1 - F("0.93") == F("0.07"), "0.93": False, "0.7": False, "It depends on the base rate": False}),
-    "t3": lambda q: val(1 - given(q, 2)[1] / given(q, 2)[0])(q),
-    "c4": text({t: v == ("+", "sick") for t, v in BAR.items()}), "t4": text({t: v == ("sick", "+") for t, v in BAR.items()}),
-    "c5": lambda q: val(prod(given(q, 3)))(q), "t5": lambda q: val(prod(given(q, 3)))(q),
-    "c6": lambda q: (lambda n, p, f: val(n * (1 - p) * f)(q))(*given(q, 3)), "t6": lambda q: (lambda n, p, f: val(n * (1 - p) * f)(q))(*given(q, 3)),
-    "c7": lambda q: near(given(q, 1)[0] / sum(given(q, 2)))(q), "t7": lambda q: near(given(q, 1)[0] / sum(given(q, 2)))(q),
-    "c8": table_facts({"$P(+)=0.25$": lambda a, b, c, d, e, f: (a + d) / (c + f) == F("0.25"), "$P(\\text{sick}\\mid +)=0.7$": lambda a, b, c, d, e, f: a / (a + d) == F("0.7"),
-                       "The specificity is 0.8.": lambda a, b, c, d, e, f: e / f == F("0.8"), "$P(\\text{sick}\\mid -)=0.04$": lambda a, b, c, d, e, f: b / (b + e) == F("0.04")}),
-    "t8": table_facts({"$P(+)=0.21$": lambda a, b, c, d, e, f: (a + d) / (c + f) == F("0.21"), "$P(\\text{sick}\\mid +)=0.21$": lambda a, b, c, d, e, f: a / (a + d) == F("0.21"),
-                       "The sensitivity is 0.71.": lambda a, b, c, d, e, f: a / c == F("0.71"), "The specificity is 0.92.": lambda a, b, c, d, e, f: e / f == F("0.92")}),
-    "c9": trend(False), "t9": trend(True), "c10": b3("ppv"), "t10": b3("ppv"), "c11": b3("ppv"), "t11": b3("ppv"), "c12": b3("ppv"), "t12": b3("miss"),
-    "c13": b3("ppv"), "t13": b3("ppv"),
-    "p1": lambda q: (lambda a, da, b, db: round(b * db / (a * da + b * db), 2))(*given(q, 4)), "p1b": lambda q: (lambda a, da, b, db: round(b * db / (a * da + b * db), 2))(*given(q, 4)),
-    "p2": lambda q: (lambda p, s, c: round(bayes(p, s, 1 - c)["miss"], 2))(*given(q, 3)), "p2b": lambda q: (lambda p, s, c: round(bayes(p, s, 1 - c)["miss"], 2))(*given(q, 3)),
-    "p3": text({"Among the positive people, more are healthy than sick": T3["hp"] > T3["sp"], "$P(\\text{sick}\\mid +)=0.96$": T3["ppv"] == F("0.96"),
-                "$P(+)=0.124$": T3["pos"] == F("0.124"), "$P(\\text{sick}\\mid -)<0.01$": T3["miss"] < F("0.01")}),
-    "p3b": text({"$P(+)=0.4$": T3B["pos"] == F("0.4"), "$P(\\text{sick}\\mid +)=0.875$": T3B["ppv"] == F("0.875"),
-                 "$P(\\text{sick}\\mid -)=0.3$": T3B["miss"] == F("0.3"), "$P(\\text{healthy}\\mid +)=0.1$": 1 - T3B["ppv"] == F("0.1")}),
-    "p4": half, "p4b": half,
+ON = {
+    "c1": nrows, "t1": lambda q: val(len(db().execute("SELECT SUM(points) FROM Player").fetchall()))(q),
+    **{k: one(value) for k in ("c2", "t2", "c3", "t3", "c4", "t4")},
+    "c5": one(inner), "t5": one(inner), "c6": nrows, "t6": nrows,
+    "c7": val(len({max(5, 9) for _ in range(500)})), "t7": val(len({max(5, 9) for _ in range(80)})),
+    "c8": facts({"The inner query gives the number 70.": lambda q: inner(q) == 70, "The outer query tests only Blue rows.": lambda q: False,
+                 "The outer query tests all six rows.": lambda q: True, "The result holds the row of Eli.": has("Eli")}),
+    "t8": facts({"The result can hold a Blue row.": team_in("Blue"), "The inner query gives the number 55.": lambda q: inner(q) == 55,
+                 "The outer query tests only Blue rows.": lambda q: False, "The result holds a Red row.": team_in("Red")}),
+    "c9": val(sum(p >= max(x for _, t, x in PLAYER if t == "Red") for _, _, p in PLAYER)),
+    "t9": val(sum(p <= min(x for _, t, x in PLAYER if t == "Blue") for _, _, p in PLAYER)),
+    "c10": nrows, "t10": nrows, "c11": some_all(">", any), "t11": some_all("<", all), "c12": nrows, "t12": nrows, "c13": nrows, "t13": nrows,
+    "p1": lambda q: len(rows_of(q)), "p1b": lambda q: len(rows_of(q)), "p2": value, "p2b": value, "p3": score_test, "p3b": score_test,
+    "p4": score_queries(lambda rows: {i for i, _, v in rows if v == max(w for _, _, w in rows)}),
+    "p4b": score_queries(lambda rows: {i for i, _, v in rows if all(v > w for _, g, w in rows if g == "X")}),
 }
 
 
-# ------------------------------------------------------------------ confusion matrices (rows: true class)
-def row(M, i):
-    return M[i][i] / sum(M[i])
+# ------------------------------------------------------------------ functions on an interval
+def poly(cs):
+    return lambda x: sum(F(c) * F(x) ** (len(cs) - 1 - i) for i, c in enumerate(cs))
 
 
-def col(M, i):
-    return M[i][i] / sum(r[i] for r in M)
+def crit(cs):
+    """rational critical points of a cubic or a quadratic"""
+    d = [F(c) * (len(cs) - 1 - i) for i, c in enumerate(cs[:-1])]
+    if len(d) == 1:
+        return []
+    if len(d) == 2:
+        return [-d[1] / d[0]]
+    disc = d[1] ** 2 - 4 * d[0] * d[2]
+    r = F(round(float(disc) ** 0.5))
+    assert r * r == disc
+    return sorted({(-d[1] - r) / (2 * d[0]), (-d[1] + r) / (2 * d[0])})
 
 
-def acc(M):
-    return F(sum(M[i][i] for i in range(len(M)))) / sum(map(sum, M))
+def study(f, a, b, left, right, cps):
+    """ends a, b (left/right: True when the end belongs) -> dict with the extremes; checked against a fine grid"""
+    cand = ([F(a)] if left else []) + [c for c in cps if a < c < b] + ([F(b)] if right else [])
+    edge = ([] if left else [f(a)]) + ([] if right else [f(b)])
+    vals = {c: f(c) for c in cand}
+    hi, lo = max(vals.values(), default=None), min(vals.values(), default=None)
+    mx = None if hi is None or any(e > hi for e in edge) else hi
+    mn = None if lo is None or any(e < lo for e in edge) else lo
+    N = 1200
+    for i in range(1, N):
+        v = f(a + F(i, N) * (F(b) - a))
+        assert (mx is None or v <= mx) and (mn is None or v >= mn)
+    return dict(cand=cand, max=mx, min=mn, amax=[c for c in cand if vals[c] == mx], amin=[c for c in cand if vals[c] == mn])
 
 
-def f1(p, r):
-    return 2 * p * r / (p + r)
+def P(cs, a, b, br):
+    return study(poly(cs), a, b, br[0] == "[", br[1] == "]", crit(cs))
 
 
-def two(a, wrong_a, b, wrong_b):
-    """class totals and mistakes -> the table"""
-    return [[F(a - wrong_a), F(wrong_a)], [F(wrong_b), F(b - wrong_b)]]
+def edges(q, find):
+    """a table with 'edge v' under a missing end: the candidate values are the other columns"""
+    _, head, rows = tables(q["body"])[0]
+    xs, vs = [F(x) for x in head[1:]], rows[0][1:]
+    c = {x: F(v) for x, v in zip(xs, vs) if "edge" not in v}
+    e = [F(v.replace("edge", "").strip()) for v in vs if "edge" in v]
+    best = find(c.values())
+    if find(list(c.values()) + e) != best:
+        return None, []
+    return best, [x for x in c if c[x] == best]
 
 
-PETS = [[F(36), F(4)], [F(12), F(8)]]
+def where(xs):
+    return "nowhere" if not xs else "at %s only" % xs[0] if len(xs) == 1 else "at " + " and ".join(map(str, xs))
 
 
-def pets(i, j):
+def nroots(vals):
+    assert all(vals)
+    return sum((a > 0) != (b > 0) for a, b in zip(vals, vals[1:]))
+
+
+def roots_table(lo):
     def rule(q):
-        _, head, rows = first_table("row-or-column")
-        assert head[1:3] == ["cat", "dog"] and [[F(x) for x in r[1:3]] for r in rows[:2]] == PETS
-        assert [F(x) for x in rows[2][1:]] == [48, 12, 60]
-        return val(PETS[i][j])(q)
+        _, head, rows = tables(q["body"])[0]
+        m = re.search(r"f\(x\)=x\^3-12x\+(\d+)", q["body"])
+        f = poly([1, 0, -12, int(m[1])])
+        xs = [int(x) for x in head[1:]]
+        assert [int(v) for v in rows[0][1:]] == [f(x) for x in xs] and crit([1, 0, -12, 0]) == [-2, 2]
+        return val(nroots([f(x) for x in xs if x >= lo]))(q)
     return rule
 
 
-def cell(f, i):
-    return lambda q: near(f(grid(q), i))(q)
+def in_set(ok):
+    return lambda q: [l for l, t in q["opts"] if ok(num(t))]
 
 
-def matrix_facts(table):
-    return lambda q: text({t: fn(grid(q)) for t, fn in table.items()})(q)
+def root_opt(cs):
+    return lambda q: [l for l, t in q["opts"] if poly(cs)(num(t)) == 0]
 
 
-def with_threshold(which):
-    """take away (or add) the least sure B predictions of many small examples; which numbers can fall?"""
-    falls = set()
-    for truth in product("AB", repeat=6):                 # items in order of their score, highest first
-        if "B" not in truth or "A" not in truth:
-            continue
-        def m(k):
-            hit = truth[:k].count("B")
-            return dict(pb=F(hit, k) if k else None, rb=F(hit, truth.count("B")), acc=F(hit + truth[k:].count("A"), 6), pa=F(truth[k:].count("A"), 6 - k) if k < 6 else None)
-        for k in range(1, 5):
-            for k2 in range(k + 1, 6):
-                a, b = m(k), m(k2)
-                falls |= {n for n in a if b[n] < a[n]}
-    return falls
+def three_roots(cs):
+    """how many integers c give three different real roots of cs + c: counted by the signs at the critical points"""
+    f, (u, v) = poly(cs), crit(cs)
+    return sum(f(-200) + c < 0 < f(u) + c and f(v) + c < 0 < f(200) + c for c in range(-150, 151))
 
 
-def stricter():
-    """a clear class: B items have the higher scores more often. The precision then rises with the limit."""
-    pr = [F(sum(range(k, 11)), sum(range(k, 11)) + sum(10 - x for x in range(k, 11))) for k in range(0, 10)]
-    return all(a < b for a, b in zip(pr, pr[1:]))
+def only(xs, x):
+    return xs == [x]
 
 
-def acc_from(q):
-    """real A, real B, predicted as A, precision of A"""
-    a, b, called, p = given(q, 4)
-    right = p * called
-    return near((right + b - (called - right)) / (a + b))(q)
+SQ1, SQ2 = P([1, 0, 0], -3, 3, "(]"), P([1, 0, 0], -3, 3, "[)")
+A1, A2 = P([1, -6, 9, 1], 0, 4, "(]"), P([2, -9, 12, 0], 0, 2, "[)")
+RA1 = nroots([poly([1, -6, 9, 1])(x) for x in (F(1, 1000), 1, 3, 4)])
+G1 = study(lambda x: x + F(4) / x, 1, 5, True, False, [F(2)])
+G2 = study(lambda x: x + F(9) / x, 2, 9, False, True, [F(3)])
+E1, E2 = P([1, -3, -9, 5], -2, 4, "[)"), P([2, -3, -12, 1], -2, 3, "[)")
 
 
-def spam_f1(q):
-    called, hit, missed = given(q, 3)
-    return round(f1(hit / called, hit / (hit + missed)), 2)
-
-
-def spam_acc(q):
-    s, n, r, p = given(q, 4)
-    hit = r * s
-    return round(1 - (s - hit + hit / p - hit) / n, 2)
-
-
-def constant(q, share, says_positive):
-    a = share if says_positive else 1 - share
-    out = []
-    for l, t in q["opts"]:
-        m = re.match(r"The (accuracy|recall) is ([\d.]+) and the (recall|precision)(?: of the positive class)? is ([\d.]+)$", t)
-        true = dict(accuracy=a, recall=F(1 if says_positive else 0), precision=share if says_positive else None)
-        out += [l] if true[m[1]] == F(m[2]) and true[m[3]] == F(m[4]) else []
-    return out
-
-
-M1, M1B = two(40, 4, 20, 10), two(25, 10, 50, 5)
-RC = {
-    "c1": pets(1, 0), "t1": pets(0, 1), "c2": lambda q: val(given(q, 2)[0] - given(q, 2)[1])(q), "t2": lambda q: val(given(q, 2)[0] - given(q, 2)[1])(q),
-    "c3": lambda q: (lambda a, n, b, m: near((a + b) / (n + m))(q))(*given(q, 4)), "t3": lambda q: (lambda a, n, b, m: near((a + b) / (n + m))(q))(*given(q, 4)),
-    "c4": lambda q: near(max(given(q, 2)) / sum(given(q, 2)))(q), "t4": lambda q: near(max(given(q, 2)) / sum(given(q, 2)))(q),
-    "c5": cell(row, 0), "t5": cell(row, 1), "c6": cell(col, 0), "t6": cell(col, 1),
-    "c7": same("All items that were predicted as B"), "t7": same("All items that really are B"),
-    "c8": matrix_facts({"The recall of P is 0.9.": lambda M: row(M, 0) == F("0.9"), "The precision of P is 0.9.": lambda M: col(M, 0) == F("0.9"),
-                        "For N, the precision is higher than the recall.": lambda M: col(M, 1) > row(M, 1), "The accuracy is 0.9.": lambda M: acc(M) == F("0.9")}),
-    "t8": matrix_facts({"The recall of P is 0.875.": lambda M: row(M, 0) == F("0.875"), "The precision of P is 0.875.": lambda M: col(M, 0) == F("0.875"),
-                        "The recall of N is 0.9.": lambda M: row(M, 1) == F("0.9"), "The precision of N is 0.9.": lambda M: col(M, 1) == F("0.9")}),
-    "c9": text({"The precision of B": stricter(), "The recall of B": False, "The number of real B items": False, "The number of items called B": False}),
-    "t9": text({"The precision of B": "pb" not in with_threshold(0), "The accuracy": "acc" not in with_threshold(0), "The recall of B": "rb" not in with_threshold(0),
-                "The precision of A": "pa" not in with_threshold(0)}),
-    "c10": lambda q: near(f1(*given(q, 2)))(q), "t10": lambda q: near(f1(*given(q, 2)))(q),
-    "c11": lambda q: val(sum(given(q, 2)) / 2)(q), "t11": lambda q: val(sum(given(q, 2)) / 2)(q), "c12": acc_from, "t12": acc_from, "c13": cell(col, 1), "t13": cell(col, 2),
-    "p1": text({"The accuracy is $\\frac{23}{30}$": acc(M1) == F(23, 30), "The precision of B is higher than the precision of A": col(M1, 1) > col(M1, 0),
-                "The recall of A is higher than the recall of B": row(M1, 0) > row(M1, 1), "The error rate is $\\frac{7}{30}$": 1 - acc(M1) == F(7, 30)}),
-    "p1b": text({"The accuracy is $\\frac34$": acc(M1B) == F(3, 4), "The precision of B is higher than the precision of A": col(M1B, 1) > col(M1B, 0),
-                 "The recall of A is higher than the recall of B": row(M1B, 0) > row(M1B, 1), "More items were predicted as B than as A": M1B[0][1] + M1B[1][1] > M1B[0][0] + M1B[1][0]}),
-    "p2": spam_f1, "p2b": spam_f1, "p3": spam_acc, "p3b": spam_acc,
-    "p4": lambda q: constant(q, given(q, 1)[0] / 100, False), "p4b": lambda q: constant(q, given(q, 1)[0] / 100, True),
-}
-
-
-# ------------------------------------------------------------------ games, played out
-def lowest(r):
-    return min(range(len(r)), key=lambda j: r[j])
-
-
-def solve(G):
-    """-> best row (from 1), value, worst reply to it (from 1); the best row and the reply must be the only ones"""
-    mins = [min(r) for r in G]
-    v = max(mins)
-    assert mins.count(v) == 1
-    i = mins.index(v)
-    assert G[i].count(v) == 1
-    return i + 1, v, lowest(G[i]) + 1
-
-
-def best(q):
-    return val(solve(grid(q))[0])(q)
-
-
-def means(q):
-    m = [sum(r) / len(r) for r in grid(q)]
-    assert m.count(max(m)) == 1
-    return val(m.index(max(m)) + 1)([] or dict(q, opts=[(l, t) for l, t in q["opts"] if t.isdigit()]))
-
-
-def game_facts(table):
-    return lambda q: text({t: fn(grid(q)) for t, fn in table.items()})(q)
-
-
-def values_in(q):
-    return nums(q["body"].partition("values" if "values" in q["body"] else "results")[2])
-
-
-def move_table(i, j):
+def mm(g):
+    fmt = lambda v: "%g" % float(v)      # noqa: E731
     def rule(q):
-        rows = first_table("worst-reply")[2]
-        G = [[int(x) for x in r[1:]] for r in rows]
-        assert G == [[7, 2, 9], [8, -1, 3], [4, 6, 5]]
-        return val(G[i - 1][j - 1])(q)
+        out = []
+        for l, t in q["opts"]:
+            a = re.search(r"maximum is ([\d.]+)", t)
+            b = re.search(r"minimum is ([\d.]+)", t)
+            if (a[1] if a else None) == (None if g["max"] is None else fmt(g["max"])) and (b[1] if b else None) == (None if g["min"] is None else fmt(g["min"])):
+                out.append(l)
+        return out
     return rule
 
 
-def min_first(q):
-    m = [max(r) for r in grid(q)]
-    assert m.count(min(m)) == 1
-    return val(m.index(min(m)) + 1)(q)
-
-
-def dominated(q):
-    """the rows of the text: 'give 4, 6, 5 for move 1 and 3, 6, 2 for move 2'"""
-    rows = [[int(x) for x in s.split(",")] for s in re.findall(r"((?:\d+, )+\d+) for move", q["body"])]
-    a, b = rows
-    dom = lambda x, y: all(p <= r for p, r in zip(x, y)) and x != y      # noqa: E731
-    return text({"Move 1": dom(a, b), "Move 2": dom(b, a), "Both moves": dom(a, b) and dom(b, a), "Neither move": not dom(a, b) and not dom(b, a)})(q)
-
-
-GAMES = [[[r[0], r[1]], [r[2], r[3]], [r[4], r[5]]] for r in permutations((3, -2, 8, 5, 4, 11))]
-
-
-def change(f, value_text):
-    ok = all(solve([[f(x) for x in r] for r in G])[0] == solve(G)[0] and solve([[f(x) for x in r] for r in G])[2] == solve(G)[2]
-             and solve([[f(x) for x in r] for r in G])[1] == f(solve(G)[1]) for G in GAMES)
-    return lambda q: [l for l, t in q["opts"] if t == value_text and ok]
-
-
-def mistake(q):
-    """the best row, but any reply: the result against the value; and rows that are worse than the best one"""
-    ok = all(min(G[solve(G)[0] - 1]) == solve(G)[1] and max(G[solve(G)[0] - 1]) > solve(G)[1] for G in GAMES)
-    top = all(max(G[solve(G)[0] - 1]) == max(map(max, G)) for G in GAMES)
-    return text({"It is at least the value of the game.": ok, "It is below the value of the game.": False, "It is 0.": False, "It is always the largest number of the table.": top})(q)
-
-
-def worse_row(q):
-    ok = all(min(r) < solve(G)[1] for G in GAMES for i, r in enumerate(G) if i + 1 != solve(G)[0])
-    return text({"It is above the value of the game.": False, "It is equal to the value of the game.": False, "It is below the value of the game.": ok, "It is the mean of the row.": False})(q)
-
-
-def random_minus_min(q):
-    G = grid(q)
-    return max(sum(r) / len(r) for r in G) - solve(G)[1]
-
-
-def with_x(q, x):
-    return [[F(x) if c == "x" else c for c in r] for r in grid(q)]
-
-
-def rows_best(G):
-    mins = [min(r) for r in G]
-    return [i + 1 for i, m in enumerate(mins) if m == max(mins)]
-
-
-XS = range(-30, 31)
-
-
-def unknown(q):
-    out = []
-    for l, t in q["opts"]:
-        m = re.match(r"For \$x=(-?\d+)\$ the best strategy is (\d)$", t)
-        if m:
-            ok = rows_best(with_x(q, m[1])) == [int(m[2])]
-        elif re.match(r"For some \$x\$ the value of the game is (\d+)$", t):
-            ok = any(max(map(min, with_x(q, x))) == int(t.split()[-1]) for x in XS)
-        elif re.match(r"For every \$x\$ the value of the game is at least (\d+)$", t):
-            ok = all(max(map(min, with_x(q, x))) >= int(t.split()[-1]) for x in XS)
-        elif re.match(r"For no \$x\$ is (\d) the best strategy$", t):
-            ok = all(int(t.split()[4]) not in rows_best(with_x(q, x)) for x in XS)
-        else:
-            raise ValueError("unknown statement %r" % t)
-        out += [l] if ok else []
-    return out
-
-
-def three_moves(q):
-    G = [[max(nums(c)) for c in r] for r in grid(q)]
-    i, v, _ = solve(G)
-    return same("Move %d, value %d" % (i, v))(q)
-
-
-WR = {
-    "c1": lambda q: (lambda v: val(v.index(max(v)) + 1)(q))(values_in(q)), "t1": lambda q: (lambda v: val(v.index(max(v)) + 1)(q))(values_in(q)),
-    "c2": move_table(1, 3), "t2": move_table(3, 2),
-    "c3": lambda q: val(lowest(values_in(q)) + 1)(q), "t3": lambda q: val(lowest(values_in(q)) + 1)(q),
-    "c4": lambda q: val(min(values_in(q)))(q), "t4": lambda q: val(min(values_in(q)))(q), "c5": best, "t5": best,
-    "c6": lambda q: (lambda s: same("MAX %d, then MIN %d" % (s[0], s[2]))(q))(solve(grid(q))), "t6": lambda q: (lambda s: same("MAX %d, then MIN %d" % (s[0], s[2]))(q))(solve(grid(q))),
-    "c7": same("MIN chooses the reply."), "t7": same("MIN gives only one of the replies, the worst one."),
-    "c8": game_facts({"The best strategy is 2.": lambda G: solve(G)[0] == 2, "The best strategy is 3.": lambda G: solve(G)[0] == 3, "The value of the game is 4.": lambda G: solve(G)[1] == 4,
-                      "The worst reply to move 1 is reply 2.": lambda G: lowest(G[0]) == 1}),
-    "t8": game_facts({"The value of the game is 1.": lambda G: solve(G)[1] == 1, "The best strategy is 2.": lambda G: solve(G)[0] == 2, "The worst reply to move 3 is reply 1.": lambda G: lowest(G[2]) == 0,
-                      "The best strategy is 1.": lambda G: solve(G)[0] == 1}),
-    "c9": means, "t9": means, "c10": mistake, "t10": worse_row, "c11": min_first, "t11": min_first, "c12": dominated, "t12": dominated,
-    "c13": change(lambda x: x + 10, "The best strategy stays, and the value is 10 larger."), "t13": change(lambda x: 2 * x, "The best strategy stays, and the value is doubled."),
-    "p1": lambda q: solve(grid(q))[0], "p1b": lambda q: solve(grid(q))[0], "p2": random_minus_min, "p2b": random_minus_min, "p3": unknown, "p3b": unknown, "p4": three_moves, "p4b": three_moves,
+NO = {True: "there is none"}
+ME = {
+    "c1": in_set(lambda x: 2 < x <= 5), "t1": in_set(lambda x: -3 <= x < 1),
+    "c2": in_set(lambda y: not any(-2 < s * float(y) ** .5 <= 1 for s in (1, -1))), "t2": in_set(lambda y: not any(-1 <= s * float(y) ** .5 < 3 for s in (1, -1))),
+    "c3": lambda q: same("there is none" if P([2, 1], 0, 3, "(]")["min"] is None else "?")(q), "t3": lambda q: same("there is none" if P([2, 1], 0, 3, "[)")["max"] is None else "?")(q),
+    "c4": val(len(P([1, 0, 0], -2, 2, "[]")["amax"])), "t4": val(len(P([1, 0, 0], -2, 2, "(]")["amax"])),
+    "c5": text({"$f$ has its maximum at 3 only.": only(SQ1["amax"], 3), "$f$ has its maximum at −3 and 3.": SQ1["amax"] == [-3, 3],
+                "$f$ has its minimum at 0 only.": only(SQ1["amin"], 0), "$f$ has no absolute maximum.": SQ1["max"] is None}),
+    "t5": text({"$f$ has no absolute maximum.": SQ2["max"] is None, "$f$ has its maximum at −3 only.": only(SQ2["amax"], -3),
+                "$f$ has its maximum at 3 only.": only(SQ2["amax"], 3), "$f$ has its minimum at 0 only.": only(SQ2["amin"], 0)}),
+    "c6": same("only %s" % [x for x in (1, 4) if 1 < x < 6][0]), "t6": same("only −%d" % -[x for x in (-2, 3) if -4 < x < 3][0]),
+    "c7": val(len(P([1, 0, -12, 0], -3, 3, "(]")["cand"])), "t7": val(len(P([1, 0, -12, 0], -1, 6, "[)")["cand"])),
+    "c8": lambda q: same((lambda v: "there is none" if v is None else "it is %s" % v)(edges(q, max)[0]))(q),
+    "t8": lambda q: same((lambda v: "there is none" if v is None else "it is %s" % v)(edges(q, max)[0]))(q),
+    "c9": lambda q: same(where(edges(q, min)[1]))(q), "t9": lambda q: same(where(edges(q, max)[1]))(q),
+    "c10": root_opt([1, -4, 1, 6]), "t10": root_opt([1, 2, -5, -6]),
+    "c11": same({0: "none", 1: "exactly one"}[nroots([5, -3])]), "t11": same({0: "none", 1: "exactly one"}[nroots([2, 9])]),
+    "c12": roots_table(-2), "t12": roots_table(-5),
+    "c13": same(["never", "once", "twice"][nroots([80, -20, 50])]), "t13": same(["never", "once", "twice"][nroots([-4, 9, 3])]),
+    "p1": text({"$f$ has its maximum at 1 only": only(A1["amax"], 1), "$f$ has its minimum at 3 only": only(A1["amin"], 3), "$f$ has no root in $(0,4]$": A1["min"] > 0 and RA1 == 0,
+                "$f$ has exactly one critical point in $(0,4]$": len([c for c in crit([1, -6, 9, 1]) if 0 < c < 4]) == 1}),
+    "p1b": text({"$f$ has its minimum at 0 only": only(A2["amin"], 0), "$f$ has its minimum at 2 only": only(A2["amin"], 2), "$f$ has its maximum at 1 only": only(A2["amax"], 1),
+                 "$f$ has no root in $[0,2)$": poly([2, -9, 12, 0])(0) != 0}),
+    "p2": three_roots([1, 0, -12, 0]), "p2b": three_roots([1, 0, -3, 0]), "p3": mm(G1), "p3b": mm(G2), "p4": E1["max"] - E1["min"], "p4b": E2["max"] - E2["min"],
 }
 
 
-# ------------------------------------------------------------------ digits, by going through all numbers
-def digits(n):
-    return [int(c) for c in str(n)]
+# ------------------------------------------------------------------ triangular systems, solved with a counter
+def back(U, b):
+    n, x, c = len(U), [F(0)] * len(U), dict(mul=0, add=0, div=0, rows=[])
+    for i in range(n - 1, -1, -1):
+        t, m = F(b[i]), 0
+        for j in range(i + 1, n):
+            t -= U[i][j] * x[j]
+            m += 1
+        c["mul"] += m
+        c["add"] += m
+        c["rows"].append(m)
+        c["div"] += U[i][i] != 1
+        x[i] = t / U[i][i]
+    return x, c
 
 
-def with_product(p, places=3):
-    return [n for n in range(10 ** (places - 1), 10 ** places) if prod(digits(n)) == p]
+def work(n, d=2):
+    U = [[d if i == j else 3 if j > i else 0 for j in range(n)] for i in range(n)]
+    x, c = back(U, range(1, n + 1))
+    assert all(sum(U[i][j] * x[j] for j in range(n)) == i + 1 for i in range(n))
+    return c
 
 
-def splits_of(p, places=3):
-    return sorted({tuple(sorted(digits(n))) for n in with_product(p, places)})
-
-
-def sums(p, places=3):
-    return {sum(s) for s in splits_of(p, places)}
-
-
-def the(xs):
-    x, = xs
-    return x
-
-
-def last_num(q):
-    return int(re.findall(r"\d+", q["body"].replace("three-digit", "").replace("two-digit", ""))[-1])
-
-
-def zero_or_odd(find, table):
-    """statements about all numbers up to 9999 whose digit product passes the test"""
-    some = [digits(n) for n in range(1, 10000) if find(prod(digits(n)))]
-    return text({t: all(fn(d) for d in some) for t, fn in table.items()})
-
-
-def isprime(n):
-    return n > 1 and all(n % d for d in range(2, n))
-
-
-def factorization(q):
-    n = last_num(q)
+def upper(q):
     out = []
     for l, t in q["opts"]:
-        fs = []
-        for f in t.strip("$").split("\\cdot"):
-            b, _, e = f.partition("^")
-            fs += [int(b)] * int(e or 1)
-        assert prod(fs) == n
-        out += [l] if all(map(isprime, fs)) else []
+        a = [int(x) for x in re.findall(r"-?\d+", t)]
+        out += [l] if len(a) == 4 and a[2] == 0 else []
     return out
 
 
-def possible(q):
-    return [l for l, t in q["opts"] if any(with_product(int(t), k) for k in (1, 2, 3, 4))]
+def step(p, r, m):
+    new = [b - m * a for a, b in zip(p, r)]
+    assert new[0] == 0
+    return same("$[%s]$" % ",".join(map(str, new)))
 
 
-def digit_facts(p, table):
-    ns = with_product(p)
-    return text({t: bool(fn(ns)) for t, fn in table.items()})
+def order(count):
+    """the exponent k for which count(2n)/count(n) is close to 2^k for a large n"""
+    n = 10 ** 6
+    r = count(2 * n) / count(n)
+    k = min(range(6), key=lambda e: abs(float(r) - 2 ** e))
+    assert abs(float(r) / 2 ** k - 1) < 0.01
+    return same({0: "$O(1)$", 1: "$O(n)$"}.get(k, "$O(n^%d)$" % k))
 
 
-def uses(ds):
-    return val(len([n for n in range(100, 1000) if sorted(digits(n)) == sorted(ds)]))
+def matmul(n):
+    return sum(1 for i in range(n) for j in range(n) for k in range(n))
 
 
-def by_sum(q):
-    p, s = nums(q["body"].replace("three-digit", ""))[:2]
-    return same(", ".join(map(str, the([d for d in splits_of(p) if sum(d) == s]))))(q)
+W10, W12 = work(10), work(12)
+TR = {
+    "c1": val(sum(i == j for i in range(4) for j in range(4))), "t1": val(sum(i == j for i in range(6) for j in range(6))),
+    "c2": val(sum(i > j for i in range(4) for j in range(4))), "t2": val(sum(i > j for i in range(5) for j in range(5))), "c3": upper, "t3": upper,
+    "c4": val(F(6, 2)), "t4": lambda q: [l for l, t in q["opts"] if num(t.replace(r"\frac{1}{2}", "1/2")) == F(2, 4)],
+    "c5": step([2, 3, 1], [6, 1, 5], 3), "t5": step([1, 2, 4], [5, 3, 6], 5),
+    "c6": val(back([[2, 1], [0, 4]], [11, 12])[0][0]), "t6": val(back([[3, -1], [0, 5]], [4, 10])[0][0]),
+    "c7": val(back([[1, 2, -1], [0, 1, 0], [0, 0, 1]], [6, 4, 3])[0][0]), "t7": val(back([[1, -1, 2], [0, 1, 0], [0, 0, 1]], [9, 2, 2])[0][0]),
+    "c8": val(work(4)["rows"][-1]), "t8": val(work(6)["rows"][-1]), "c9": val(work(4)["mul"]), "t9": val(work(5)["mul"]),
+    "c10": val(sum(range(1, 21))), "t10": val(sum(range(1, 11))), "c11": val(F(200 ** 2, 100 ** 2)), "t11": val(F(200 ** 3, 100 ** 3)),
+    "c12": order(lambda n: F(n * n, 2) + 50 * n), "t12": order(lambda n: F(n ** 3, 3) + 9 * n * n),
+    "c13": val(F(30 ** 3, 3) / F(30 ** 2, 2)), "t13": val(F(60 ** 3, 3) / F(60 ** 2, 2)),
+    "c14": order(lambda n: F(n * (n - 1), 2)), "t14": order(lambda n: F(n)),
+    "p1": lambda q: work(50)["mul"] + work(50)["div"], "p1b": lambda q: work(40)["mul"] + work(40)["div"],
+    "p2": lambda q: order(lambda n: F(n * (n - 1)))(q) if 2 * work(9)["mul"] == 9 * 8 else [], "p2b": lambda q: order(lambda n: F(n ** 3))(q) if matmul(7) == 7 ** 3 else [],
+    "p3": text({"It uses 45 multiplications": W10["mul"] == 45, "It uses 45 additions or subtractions": W10["add"] == 45,
+                "It needs 10 divisions even when all diagonal entries are 1": work(10, 1)["div"] == 10, "With 20 unknowns it uses 90 multiplications": work(20)["mul"] == 90}),
+    "p3b": text({"It uses 72 multiplications": W12["mul"] == 72, "It uses at most 12 divisions": W12["div"] <= 12, "The last row needs no multiplication": W12["rows"][0] == 0,
+                 "With 24 unknowns it uses 132 multiplications": work(24)["mul"] == 132}),
+    "p4": back([[1, 1, -3, 2], [0, 1, 2, -1], [0, 0, 3, -1], [0, 0, 0, 2]], [10, 5, 3, 6])[0][0],
+    "p4b": back([[1, -2, 1, 1], [0, 2, -1, 1], [0, 0, 2, 1], [0, 0, 0, 3]], [1, 7, 8, 6])[0][0],
+}
 
 
-every = lambda f: lambda ns: ns and all(f(digits(n)) for n in ns)      # noqa: E731
-DP = {
-    "c1": lambda q: (lambda h, t, o: val(100 * h + 10 * t + o)(q))(*given(q, 3)), "t1": lambda q: (lambda h, t, o: val(100 * h + 10 * t + o)(q))(*given(q, 3)),
-    "c2": lambda q: val(sum(digits(last_num(q))))(q), "t2": lambda q: val(sum(digits(last_num(q))))(q),
-    "c3": lambda q: val(prod(digits(last_num(q))))(q), "t3": lambda q: val(prod(digits(last_num(q))))(q),
-    "c4": zero_or_odd(lambda p: p == 0, {"All digits are 0.": lambda d: not any(d), "At least one digit is 0.": lambda d: 0 in d, "The last digit is 0.": lambda d: d[-1] == 0, "The digit sum is 0.": lambda d: sum(d) == 0}),
-    "t4": zero_or_odd(lambda p: p % 2, {"Every digit is odd.": lambda d: all(x % 2 for x in d), "Only the last digit is odd.": lambda d: d[-1] % 2 and not any(x % 2 for x in d[:-1]),
-                                        "The digit sum is even.": lambda d: sum(d) % 2 == 0, "Exactly one digit is odd.": lambda d: sum(x % 2 for x in d) == 1}),
-    "c5": factorization, "t5": factorization, "c6": possible, "t6": possible,
-    "c7": lambda q: val(the(sums(last_num(q), 2)))(q), "t7": lambda q: val(the(sums(last_num(q), 2)))(q),
-    "c8": digit_facts(35, {"One of the digits is 1.": every(lambda d: 1 in d), "The digit sum is 12.": every(lambda d: sum(d) == 12), "One of the digits is 7.": every(lambda d: 7 in d),
-                           "There is no such number.": lambda ns: not ns}),
-    "t8": digit_facts(14, {"The digit sum is 9.": every(lambda d: sum(d) == 9), "The digit sum is 10.": every(lambda d: sum(d) == 10), "One of the digits is 1.": every(lambda d: 1 in d),
-                           "The number must be even.": every(lambda d: d[-1] % 2 == 0)}),
-    "c9": uses([2, 5, 9]), "t9": uses([3, 3, 8]), "c10": val(len(splits_of(12))), "t10": val(len(splits_of(20))), "c11": val(min(with_product(36))), "t11": val(max(with_product(36))),
-    "c12": uses([0, 1, 5]), "t12": uses([0, 0, 7]), "c13": by_sum, "t13": by_sum,
-    "p1": val(the(sums(105))), "p1b": val(the(sums(315))), "p2": len(with_product(30)), "p2b": len(with_product(45)),
-    "p3": digit_facts(16, {"The digit sum can be 9": lambda ns: 9 in sums(16), "The digit sum is the same for all such numbers": lambda ns: len(sums(16)) == 1, "There are 12 such numbers": lambda ns: len(ns) == 12,
-                           "Every such number is even": every(lambda d: d[-1] % 2 == 0)}),
-    "p3b": digit_facts(50, {"The digit sum is 12": every(lambda d: sum(d) == 12), "There are exactly 3 such numbers": lambda ns: len(ns) == 3, "One of the digits is 1": every(lambda d: 1 in d),
-                            "The largest such number is 552": lambda ns: max(ns) == 552}),
-    "p4": max(sums(48)), "p4b": min(sums(72)),
+# ------------------------------------------------------------------ both sorts, run with counters
+def ins(A):
+    """(comparisons of each insertion, swaps)"""
+    A, looks, swaps = list(A), [], 0
+    for i in range(1, len(A)):
+        j, c = i, 0
+        while j > 0:
+            c += 1
+            if A[j - 1] <= A[j]:
+                break
+            A[j - 1], A[j] = A[j], A[j - 1]
+            swaps, j = swaps + 1, j - 1
+        looks.append(c)
+    assert A == sorted(A)
+    return looks, swaps
+
+
+def bub(A, stop=False):
+    """(comparisons of each pass, swaps of each pass)"""
+    A, looks, swaps = list(A), [], []
+    for last in range(len(A) - 1, 0, -1):
+        s = 0
+        for j in range(last):
+            if A[j] > A[j + 1]:
+                A[j], A[j + 1] = A[j + 1], A[j]
+                s += 1
+        looks.append(last)
+        swaps.append(s)
+        if stop and not s:
+            break
+    assert A == sorted(A)
+    return looks, swaps
+
+
+def arr(q):
+    return [int(x) for x in re.search(r"\[([\d, ]+)\]", q["body"])[1].split(",")]
+
+
+def key_test(q):
+    return [l for l, t in q["opts"] if len(re.findall(r"A\[[^\]]+\]", t)) == 2 and re.search(r"[<>]", t)]
+
+
+def rising(q):
+    a = arr(q)
+    return val(sum(x < y for x, y in zip(a, a[1:])))(q)
+
+
+def total(q):
+    return val(sum(ins(arr(q))[0]))(q)
+
+
+def last(q):
+    return val(ins(arr(q))[0][-1])(q)
+
+
+def extreme(find):
+    def rule(q):
+        d = {l: sum(ins([int(x) for x in t.strip("[]").split(",")])[0]) for l, t in q["opts"]}
+        return [l for l in d if d[l] == find(d.values())]
+    return rule
+
+
+Q1, Q2, S6, R4 = [1, 2, 4, 3, 5, 6], [2, 1, 3, 4], [1, 2, 3, 4, 5, 6], [4, 3, 2, 1]
+SL = {
+    "c1": key_test, "t1": key_test, "c2": rising, "t2": rising, "c3": lambda q: val(ins(arr(q))[1])(q), "t3": lambda q: val(ins(arr(q))[1])(q),
+    "c4": val(bub(range(7))[0][0]), "t4": val(bub(range(9))[0][0]), "c5": val(sum(bub(range(6))[0])), "t5": val(sum(bub(range(7))[0])),
+    **{k: (lambda q: val(sum(bub(arr(q), True)[0]))(q)) for k in ("c6", "t6", "c7", "t7")}, "c8": last, "t8": last, "c9": last, "t9": last,
+    "c10": total, "t10": val(sum(ins(range(12))[0])), "c11": total, "t11": total, "c12": total, "t12": total,
+    "c13": text({"Insertion sort makes 5 key comparisons.": sum(ins(S6)[0]) == 5, "Bubble sort without a stop rule makes 15 key comparisons.": sum(bub(S6)[0]) == 15,
+                 "Bubble sort with the early stop makes 10 key comparisons.": sum(bub(S6, True)[0]) == 10, "Insertion sort makes at least one swap.": ins(S6)[1] >= 1}),
+    "t13": text({"Insertion sort makes only 3 swaps.": ins(R4)[1] == 3, "Insertion sort makes 6 key comparisons.": sum(ins(R4)[0]) == 6,
+                 "Bubble sort without a stop rule makes 6 swaps.": sum(bub(R4)[1]) == 6, "Bubble sort without a stop rule makes 4 key comparisons.": sum(bub(R4)[0]) == 4}),
+    "c14": val(sum(ins(list(range(18)) + [19, 18])[0])), "t14": val(sum(ins([1, 0] + list(range(2, 30)))[0])),
+    "p1": lambda q: sum(ins(arr(q))[0]), "p1b": lambda q: sum(ins(arr(q))[0]), "p2": lambda q: sum(bub(arr(q), True)[0]), "p2b": lambda q: sum(bub(arr(q), True)[0]),
+    "p3": text({"$N_1=15$ and $N_2=6$": (sum(bub(Q1)[0]), sum(ins(Q1)[0])) == (15, 6), "Insertion sort on Q performs exactly one swap": ins(Q1)[1] == 1,
+                "$N_1=N_2$": sum(bub(Q1)[0]) == sum(ins(Q1)[0]), "In insertion sort on Q every comparison is followed by a swap": sum(ins(Q1)[0]) == ins(Q1)[1]}),
+    "p3b": text({"$N_1=6$ and $N_2=4$": (sum(bub(Q2)[0]), sum(ins(Q2)[0])) == (6, 4), "$N_1=2N_2$": sum(bub(Q2)[0]) == 2 * sum(ins(Q2)[0]),
+                 "Insertion sort on Q performs exactly two swaps": ins(Q2)[1] == 2, "In bubble sort on Q the second pass makes no swap": bub(Q2)[1][1] == 0}),
+    "p4": extreme(max), "p4b": extreme(min),
 }
 
 
 def exam_keys():
-    """the four questions of the papers, statement by statement"""
-    q57 = "%.2f" % float(bayes(".3", ".8", ".1")["ppv"])
-    M = two(20, 6, 10, 2)
-    q47 = [acc(M) == F(11, 15), col(M, 0) > col(M, 1), row(M, 0) > row(M, 1), acc(M) == F(14, 15)]
-    q30 = solve([[8, 6, -1], [1, 5, 7], [-4, -3, -12]])[0]
-    q2 = [s in sums(70) for s in (12, 14, 16, 18)]
+    """2025 Q.33 is run on the printed table; 2026 Q.27 and 2026 Q.49 are worked out statement by statement"""
+    t = (DAY / "one-number.md").read_text().split("## Reading")[0]
+    q33 = len(db(dict(body=t)).execute(query(dict(body=t))).fetchall())
+    f = poly([1, -3, 0, 2])
+    s = P([1, -3, 0, 2], -1, 3, "(]")
+    q27 = [nroots([f(F(-9, 10)), f(0)]) == 2, only(s["amin"], 2), only(s["amax"], 0), f(1) == 0]
+    # the matrix is triangular already: no multiplier is different from 0; what is left is back substitution
+    q12 = order(lambda n: F(n * (n - 1), 2))(dict(opts=[("A", "$O(n)$"), ("B", "$O(n^2)$"), ("C", "$O(n^3)$"), ("D", "$O(n^4)$")]))
+    a = [1, 2, 3, 5, 4]
+    n2 = sum(ins(a)[0])
+    q49 = []
+    for stop in (False, True):         # the key must be the same with and without an early stop
+        n1 = sum(bub(a, stop)[0])
+        q49.append([(n1, n2) == (10, 4), n1 > n2, ins(a)[1] == 1, n1 > sum(bub(a, stop)[1]) and n2 > ins(a)[1]])
+    assert q49[0] == q49[1]
     L = lambda v: "".join(l for l, x in zip("ABCD", v) if x)      # noqa: E731
-    return [q57, L(q47), str(q30), L(q2)]
+    return [str(q33), L(q27), "".join(q12), L(q49[0])]
 
 
-RULES = dict(zip(FILES, (PT, RC, WR, DP)))
+RULES = dict(zip(FILES, (ON, ME, TR, SL)))
 
 
 def check(verbose=False):

@@ -23,28 +23,29 @@ DESIGNS = DAY / "textbook-designs"
 ASSETS = DAY / "assets"
 CUES = ASSETS / "term-cues"
 SANS = Path("/usr/share/texmf-dist/fonts/opentype/public/inter/Inter-SemiBold.otf")
-INK, TEAL, RASP = "#2E1D2C", "#8A4300", "#4B1A45"
+INK, TEAL, RASP = "#33261D", "#0B6F75", "#7A4A28"
 
 LABELS = {
-    "mean": "the point of balance", "deviation": "how far from the mean", "sum-of-squares": "add the squares", "square-shortcut": "the short way", "ordered-pair": "there and back: two pairs",
-    "double-sum": "all cells; the grey ones are 0", "pair-rule": "all pairs give one S", "variance": "one share of S", "sample-variance": "divide by one less", "half-sum": "each pair once",
-    "standard-deviation": "back to a length", "weight-vector": "one number per input", "prediction": "multiply, then add", "absolute-error": "the gap", "mean-absolute-error": "the mean of the gaps",
-    "squared-error": "large ones count more", "regularizer": "a price for the size", "squared-length": "a square on the vector", "penalty-weight": "how expensive?", "regularized-loss": "error plus price",
-    "shrinking": "closer and closer to 0", "ridge-formula": "one more part below", "pull": "back towards 0", "world": "four choices", "implication": "only one case is blocked",
-    "true-worlds": "true in three of four", "entailment": "wholly inside", "counterexample": "one is enough", "knowledge-base": "all of them are true", "valid-sentence": "true everywhere",
-    "contradiction": "true nowhere", "contrapositive": "turned and negated", "indirect-proof": "the opposite does not fit", "empty-premise": "nothing inside to fail", "base": "what is multiplied",
-    "exponent": "how many times", "product-rule": "add the exponents", "power-rule": "groups of equal size", "quotient-rule": "take away", "negative-exponent": "one divided by it",
-    "common-base": "the same small number", "equal-exponents": "equally high", "fractional-exponent": "the side of the square", "block": "keep it closed", "common-exponent": "equally many factors",
+    "outer-row": "this row is tested now", "outer-reference": "its value goes inside", "correlated-subquery": "one box for each row", "inner-count": "nothing fits: 0", "larger-count": "two are larger",
+    "rank": "larger count plus 1", "lower-half-test": "more on the larger side", "exists-test": "one is enough", "not-exists-test": "there is none", "group-size": "three of this kind",
+    "zero-over-zero": "both go to 0", "slope-rule": "compare the slopes", "second-round": "round it goes again", "splitting-the-logarithm": "a product becomes a sum", "small-model": "zoom in: nearly the same",
+    "substitution": "put a small thing in", "leading-term": "the smallest power counts", "power-comparison": "equally high?", "next-term": "what is left over", "log-trick": "bring the power down",
+    "length-preserving-matrix": "new direction, same length", "test-product": "columns times columns", "orthogonal-matrix": "length 1, right angle", "rotation-matrix": "against the clock", "reflection-matrix": "a mirror line",
+    "permutation-matrix": "same things, new order", "inverse": "flip over the diagonal", "full-rank": "none falls down", "determinant": "same size, maybe turned over", "unit-size-eigenvalue": "all on the circle",
+    "recursive-function": "itself, but smaller", "stopping-case": "here it ends", "call-chain": "one call after another", "waiting-work": "waits with its work", "halving-call": "half, half, half",
+    "trace-table": "fill it upwards", "call-stack": "the newest is on top", "closed-form": "without the stairs", "call-tree": "two calls each time", "whole-number-division": "the rest is dropped",
 }
 # slug -> (sheet, rows, cols, (row, col)) for cells that do not stand in the grid of the plan
-REDRAWN = {"mean": ("cues-fix", 2, 2, (0, 0)), "squared-length": ("cues-fix", 2, 2, (0, 1))}
-MIRRORED = set()
+REDRAWN = {}
+# the hand of this dial was drawn with the clock; its mirror picture turns against it, as the text says
+MIRRORED = {"rotation-matrix"}
 
 # teaching panels: name -> (sheet, rows, cols, (row, col), caption, colour)
 TEACH = {
-    "teach-two-towers": ("teach-A", 2, 2, (0, 1), "same error, smaller price", TEAL),
-    "teach-inside": ("teach-A", 2, 2, (1, 0), "X inside Y: Y follows from X", TEAL),
-    "teach-carry-block": ("teach-A", 2, 2, (1, 1), "carry the closed box over", TEAL),
+    "teach-two-sides": ("teach-A", 2, 2, (0, 0), "how many higher, how many lower?", TEAL),
+    "teach-add-pieces": ("teach-A", 2, 2, (0, 1), "one up, one down: this is left", TEAL),
+    "teach-same-stick": ("teach-A", 2, 2, (1, 0), "every direction, one length", TEAL),
+    "teach-down-up": ("teach-A", 2, 2, (1, 1), "down to the stop, then up", TEAL),
 }
 
 

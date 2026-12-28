@@ -1,17 +1,17 @@
 """Work out every answer key of Week 5, Day 4 by code and compare it with the key printed in the readings.
 
 No printed key is trusted. For each check, twin and practice problem a rule below reads the option TEXTS and the
-queries, numbers and vectors from the .md file, works out which options are right, and the result must be the printed
-letters. Queries run in SQLite, probabilities are areas (Simpson's rule), orthonormal vectors are exact fractions, and
-searches are run step by step with their comparisons and steps counted. A question without a rule, an option text that a
-rule does not know, or a different letter stops the build.
+numbers, vectors, sentences or powers from the .md file, works out which options are right, and the result must be the
+printed letters. Data sets and losses are counted with exact fractions, sentences are tested in all worlds, and power
+equations are solved with SymPy. A question without a rule, an option text that a rule does not know, or a different
+letter stops the build.
 Run: python3 verify_keys.py     (build_reader.py calls check() before it builds)
 """
 from fractions import Fraction as F
+from itertools import product
 import math
 import random
 import re
-import sqlite3
 import sys
 from pathlib import Path
 
@@ -19,7 +19,7 @@ sys.path.append(str(Path.home() / ".cache/review-html/py"))      # python3 -m pi
 import sympy as sp      # noqa: E402
 
 DAY = Path(__file__).resolve().parent
-FILES = ("size-of-group", "floor-pieces", "kept-directions", "reach-the-middle")
+FILES = ("all-pairs", "price-of-size", "must-follow", "same-base")
 
 
 # ------------------------------------------------------------------ read the questions
@@ -117,590 +117,568 @@ def grid(q):
     return [[F(c) if re.fullmatch(r"-?\d+", c) else c for c in r[1:]] for r in rows]
 
 
-# ------------------------------------------------------------------ SQL: every query runs in SQLite
-def db(name, head, rows):
-    con = sqlite3.connect(":memory:")
-    con.execute("CREATE TABLE %s(%s)" % (name, ",".join(head)))
-    con.executemany("INSERT INTO %s VALUES(%s)" % (name, ",".join("?" * len(head))),
-                    [[int(c) if re.fullmatch(r"-?\d+", str(c)) else c for c in r] for r in rows])
-    return con
-
-
-def first_named(name, cap):
-    return next(t for t in tables(re.sub(r"^> ?", "", (DAY / f"{name}.md").read_text(), flags=re.M)) if t[0] == cap)
-
-
-def sql_of(q):
-    m = re.search(r"```sql\n(.*?)```", q["body"], re.S) or re.search(r"`(SELECT [^`]*)`", q["body"])
-    return m[1]
-
-
-
-
-def rows_of(q, table=None):
-    sql = sql_of(q)
-    if table is None:
-        _, head, printed = first_named("size-of-group", "Song")
-        con = db("Song", head, printed)
-    else:
-        (_, head, printed), = tables(q["body"])
-        con = db(re.search(r"FROM (\w+)", sql)[1], head, printed)
-    return con.execute(sql).fetchall()
-
-
-def row_count(q):
-    return val(len(rows_of(q)))(q)
-
-
-def in_row(q):
-    """the second column in the row of this album, or of the song with this id"""
-    m = re.search(r"row of (Sun|Sea|Ice)", q["body"]) or re.search(r"song (?:with id )?(\d)", q["body"])
-    key = int(m[1]) if m[1].isdigit() else m[1]
-    return val(dict(rows_of(q))[key])(q)
-
-
-def visible(q):
-    def ok(sql):
-        cols, by = re.fullmatch(r"`SELECT (.*) FROM Song GROUP BY (\w+)`", sql).groups()
-        return all(c.strip() == by or re.fullmatch(r"(COUNT|MIN|MAX|SUM|AVG)\((\w+|\*)\)", c.strip()) for c in cols.split(","))
-    return [l for l, t in q["opts"] if ok(t)]
-
-
-def song_facts(q):
-    got = rows_of(q)
-    def ok(t):
-        if m := re.fullmatch(r"It returns (\d+) rows\.", t):
-            return len(got) == int(m[1])
-        if m := re.fullmatch(r"The song (\d) has n = (\d)\.", t):
-            return (int(m[1]), int(m[2])) in got
-        m = re.fullmatch(r"The song (\d) is missing\.", t)
-        return int(m[1]) not in dict(got)
-    return [l for l, t in q["opts"] if ok(t)]
-
-
-def outcome(q):
-    try:
-        n = len(rows_of(q))
-        want = "It returns %d rows." % n if n else "It returns no rows."
-    except sqlite3.OperationalError as e:
-        assert "no such column" in str(e), e
-        want = "It gives an error."
-    return same(want)(q)
-
-
-def key_counts(q):
-    ns = sorted((n for _, n in rows_of(q)), reverse=True)
-    return text({"4, 2 and 1": ns == [4, 2, 1], "Only the count 1": set(ns) == {1}, "Only the count 7": set(ns) == {7},
-                 "4 for four songs, 2 for two songs, 1 for one song": ns == [4] * 4 + [2, 2, 1]})(q)
-
-
-def tags(q):
-    vals = re.split(r", | and ", re.search(r"tags are (.*?)\. What", q["body"])[1])
-    con = db("Note", ["id", "tag"], [])
-    con.executemany("INSERT INTO Note VALUES(?,?)", [(i, None if v == "NULL" else v) for i, v in enumerate(vals)])
-    return same("%d and %d" % con.execute("SELECT COUNT(*), COUNT(tag) FROM Note").fetchone())(q)
-
-
-rnd = random.Random(4)
-
-
-def emp(f):
-    """the queries that give, on 40 random tables, every employee with f(pays of the own team)"""
-    def rule(q):
-        good = []
-        data = [[(i, rnd.choice("KLM"), rnd.randint(1, 9)) for i in range(1, rnd.randint(4, 9))] for _ in range(40)]
-        for l, sql in q["opts"]:
-            if all(sorted(db("Emp", ["id", "team", "pay"], d).execute(sql.strip("`")).fetchall()) == [(i, f([p for _, t2, p in d if t2 == t])) for i, t, _ in d] for d in data):
-                good.append(l)
-        return good
-    return rule
-
-
-SG = {"c1": row_count, "t1": row_count, "c2": in_row, "t2": in_row, "c3": in_row, "t3": in_row, "c4": visible, "t4": visible, "c5": row_count, "t5": row_count, "c6": in_row, "t6": in_row,
-      "c7": row_count, "t7": row_count, "c8": song_facts, "t8": song_facts, "c9": key_counts, "t9": row_count, "c10": row_count, "t10": row_count, "c11": tags, "t11": tags, "c12": in_row, "t12": in_row,
-      "c13": outcome, "t13": outcome, "p1": lambda q: len(rows_of(q, 1)), "p1b": lambda q: len(rows_of(q, 1)), "p2": lambda q: rows_of(q, 1)[0][0], "p2b": lambda q: rows_of(q, 1)[0][0],
-      "p3": emp(sum), "p3b": emp(max), "p4": lambda q: len(rows_of(q, 1)), "p4b": lambda q: len(rows_of(q, 1))}
-
-
-# ------------------------------------------------------------------ the floor and the exponential density
-def ev(s, L=None):
-    """the value of a printed expression; \\lambda gets the value L"""
-    s = s.strip().strip("$").replace("−", "-").replace(r"\left", "").replace(r"\right", "").replace(r"\cdot", "*")
-    while r"\frac" in s:
-        s, n = re.subn(r"\\frac\s*(\{[^{}]*\}|\d)\s*(\{[^{}]*\}|\d)", lambda m: "((%s)/(%s))" % (m[1].strip("{}"), m[2].strip("{}")), s)
-        assert n, s
-    s = re.sub(r"\\ln\s*(\d+)", r"log(\1)", s).replace(r"\ln", "log").replace(r"\lambda", "L")
-    s = re.sub(r"e\^\{([^{}]*)\}", r"exp(\1)", s).replace("^", "**").replace("{", "(").replace("}", ")")
-    s = re.sub(r"(?<=[\d)])\s*(?=[a-zA-Z(])", "*", s)
-    if not re.fullmatch(r"(?:log|exp|L|[\d.()*/+\- ])+", s):
-        raise ValueError("cannot read %r" % s)
-    return float(eval(s, dict(log=math.log, exp=math.exp, L=L)))
-
-
-def area(a, b, rate):
-    """the area below rate * e^(-rate x) from a to b, by Simpson's rule"""
-    a = max(a, 0)
-    b = min(b, a + 45 / rate)
-    if b <= a:
-        return 0.0
-    n = 4000
-    h = (b - a) / n
-    f = lambda x: rate * math.exp(-rate * x)
-    return h / 3 * (f(a) + f(b) + 4 * sum(f(a + h * i) for i in range(1, n, 2)) + 2 * sum(f(a + h * i) for i in range(2, n, 2)))
-
-
-INF = float("inf")
-
-
-def prob(cond, rate):
-    """P(condition on X or on Y = floor X)"""
-    cond = cond.replace(r"\lfloor X\rfloor", "Y").replace(" ", "")
-    if m := re.fullmatch(r"(\d+)\\leX<(\d+)", cond):
-        return area(int(m[1]), int(m[2]), rate)
-    v, op, k = re.fullmatch(r"([XY])(=|<|\\ge|\\le)(\d+)", cond).groups()
-    k = int(k)
-    if v == "Y":
-        return {"=": lambda: area(k, k + 1, rate), "<": lambda: area(0, k, rate), "\\ge": lambda: area(k, INF, rate), "\\le": lambda: area(0, k + 1, rate)}[op]()
-    return {"=": lambda: 0.0, "<": lambda: area(0, k, rate), "\\ge": lambda: area(k, INF, rate), "\\le": lambda: area(0, k, rate)}[op]()
-
-
-def isv(want, L=None):
-    return lambda q: [l for l, t in q["opts"] if abs(ev(t, L) - want) < 1e-7]
-
-
-def rate_of(b):
-    if m := re.search(r"mean \$(.*?)\$", b):
-        return 1 / ev(m[1])
-    return ev((re.search(r"rate \$(.*?)\$", b) or re.search(r"rate (\d+)", b))[1])
-
-
-def asked_p(q):
-    r = rate_of(q["body"])
-    return isv(prob(re.findall(r"What is \$P\((.*)\)\$\?", q["body"])[-1], r))(q)
-
-
-def piece(q):
-    k = int(re.search(r"rfloor=(-?\d+)", q["body"])[1])
-    pts = [F(i, 8) for i in range(-80, 80)]
-    def ok(t):
-        a, r1, r2, b = re.fullmatch(r"\$(-?\d+)(<|\\le) ?x(<|\\le) ?(-?\d+)\$", t).groups()
-        inside = lambda x: (int(a) < x or r1 != "<" and int(a) == x) and (x < int(b) or r2 != "<" and x == int(b))
-        return all(inside(x) == (math.floor(x) == k) for x in pts)
-    return [l for l, t in q["opts"] if ok(t)]
-
-
-def one_side(q):
-    k, s = re.search(r"to(\d+)\^([+-])", q["body"]).groups()
-    return val(math.floor(int(k) + (F(1, 1000) if s == "+" else F(-1, 1000))))(q)
-
-
-def cont(q):
-    def ok(t):
-        x, e = F(re.fullmatch(r"\$x=(-?[\d.]+)\$", t)[1]), F(1, 10 ** 6)
-        return math.floor(x - e) == math.floor(x) == math.floor(x + e)
-    return [l for l, t in q["opts"] if ok(t) != ("not continuous" in q["body"])]
-
-
-def claims(q):
-    r = rate_of(q["body"])
-    def ok(t):
-        s = re.sub(r"P\(([^()]*)\)", lambda m: "(%.12f)" % prob(m[1], r), t.strip("$"))
-        a, op, b = re.fullmatch(r"([^=<>]*)([=<>])([^=<>]*)", s).groups()
-        a, b = ev(a), ev(b)
-        return {"=": abs(a - b) < 1e-7, "<": a < b - 1e-7, ">": a > b + 1e-7}[op]
-    return [l for l, t in q["opts"] if ok(t)]
-
-
-def ratio(q):
-    a, b = map(int, re.search(r"\\frac\{P\(Y=(\d)\)\}\{P\(Y=(\d)\)\}", q["body"]).groups())
-    hits = [isv(area(a, a + 1, L) / area(b, b + 1, L), L)(q) for L in (0.4, 1.3, 2.1)]
-    assert hits[0] == hits[1] == hits[2]
-    return hits[0]
-
-
-def from_series(q):
-    r, c = re.search(r"\\left\((.*?)\\right\)\^k\\cdot(\\frac\d\d)", q["body"]).groups()
-    p = lambda k: ev(r) ** k * ev(c)
-    assert abs(sum(p(k) for k in range(200)) - 1) < 1e-9
-    return isv(sum(p(k) for k in range(int(re.search(r"ge(\d)\)\$\?", q["body"])[1]), 200)))(q)
-
-
-def rate_fits(q):
-    def ok(t):
-        L = ev(t)
-        if "is half of" in q["body"]:
-            return L > 0 and abs(area(1, 2, L) - area(0, 1, L) / 2) < 1e-7
-        return L > 0 and abs(area(0, 1, L) - ev(re.search(r"P\(Y=0\)=(.*?)\$", q["body"])[1])) < 1e-7
-    return [l for l, t in q["opts"] if ok(t)]
-
-
-def rounded(q):
-    k = int(re.search(r"Then \$P\(Y=(\d)\)", q["body"])[1])
-    return round(area(k, k + 1, rate_of(q["body"])), 3)
-
-
-def floor_int(q):
-    a, b = re.search(r"int_\{?(-?\d+)\}?\^\{?(\d+)\}?", q["body"]).groups()
-    n = 100
-    return sum(F(math.floor(int(a) + F(2 * i + 1, 2 * n)), n) for i in range((int(b) - int(a)) * n))
-
-
-def parity(q):
-    r, s = rate_of(q["body"]), 0 if "is even" in q["body"] else 1
-    return isv(sum(area(k, k + 1, r) for k in range(s, 60, 2)))(q)
-
-
-e_ = F(1, 10 ** 6)
-f_ = lambda x: F(x) - math.floor(F(x))
-g_ = lambda x: math.floor(F(x)) + math.floor(-F(x))
-XS = [F(i, 7) for i in range(-40, 40)]
-FP = {"c1": lambda q: val(math.floor(F(re.search(r"lfloor(-?[\d.]+)", q["body"])[1])))(q), "c2": piece, "t2": piece, "c3": one_side, "t3": one_side, "c4": cont, "t4": cont,
-      "c5": lambda q: isv(1 / F(re.search(r"mean (\d+)", q["body"])[1]))(q), "t5": lambda q: isv(1 / F(re.search(r"rate (\d+)", q["body"])[1]))(q), "c6": asked_p, "t6": asked_p, "c7": asked_p, "t7": asked_p,
-      "c8": claims, "t8": claims, "c9": lambda q: isv(math.exp(-ev(re.search(r"lambda=(.*?)\$", q["body"])[1])))(q), "c10": ratio, "t10": ratio, "c11": from_series, "t11": from_series,
-      "c12": asked_p, "t12": asked_p, "c13": rate_fits, "t13": rate_fits, "p1": rounded, "p1b": rounded, "p2": floor_int, "p2b": floor_int, "p3": parity, "p3b": parity,
-      "p4": text({"$f(x+1)=f(x)$ for every $x$": all(f_(x + 1) == f_(x) for x in XS), r"$0\le f(x)<1$ for every $x$": all(0 <= f_(x) < 1 for x in XS),
-                  "$f$ is continuous at $x=2$": abs(f_(2 - e_) - f_(2)) < F(1, 100), "$f(-0.25)=0.25$": f_("-0.25") == F("0.25")}),
-      "p4b": text({"$g(3)=0$": g_(3) == 0, "$g(2.5)=-1$": g_("2.5") == -1, "$g$ is continuous at $x=0$": g_(e_) == g_(0) == g_(-e_), r"$\lim_{x\to0}g(x)=-1$": g_(e_) == -1 == g_(-e_)})}
-FP["t1"], FP["t9"] = FP["c1"], FP["c9"]
-
-
-# ------------------------------------------------------------------ orthonormal vectors, with exact fractions
-def ortho(n):
-    """n orthonormal columns with fractions: I - 2 v v^T / v^T v"""
-    v = sp.Matrix([1, 2, -1, 3, 1, -2, 2, 1, -3, 1, 2, 1][:n])
-    H = sp.eye(n) - sp.Rational(2, (v.T * v)[0]) * v * v.T
-    assert H.T * H == sp.eye(n)
-    return [H[:, i] for i in range(n)]
-
-
-def psum(k, n):
-    us = ortho(n)
-    return us, sum((u * u.T for u in us[:k]), sp.zeros(n, n))
-
-
-def mats(s):
-    return [sp.Matrix([[sp.Rational(c.strip()) for c in r.split("&")] for r in m.split(r"\\")]) for m in re.findall(r"\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}", s.replace("−", "-"))]
-
-
-def ismat(want):
-    return lambda q: [l for l, t in q["opts"] if mats(t)[0] == want]
-
-
-def outer(q):
-    x = mats(q["body"])[0]
-    return ismat(x * x.T)(q)
+# ------------------------------------------------------------------ data sets, with exact fractions
+def stats(x):
+    x = [F(v) for v in x]
+    n, m = len(x), sum(x) / F(len(x))
+    S = sum((v - m) ** 2 for v in x)
+    return dict(n=n, mean=m, dev=[v - m for v in x], S=S, pairs=sum((a - b) ** 2 for a in x for b in x), half=sum((x[i] - x[j]) ** 2 for i in range(n) for j in range(i + 1, n)), s2=S / (n - 1), sq=sum(v * v for v in x))
+
+
+rnd = random.Random(3)
+SETS = [[rnd.randint(-6, 9) for _ in range(rnd.randint(2, 7))] for _ in range(60)]
+SETS = [x for x in SETS if len(set(x)) > 1]
+FLAT = [[5, 5, 5], [0, 0], [-2] * 4]
+for _x in SETS + FLAT:      # the rules of the reading hold on every sample
+    _d = stats(_x)
+    assert _d["pairs"] == 2 * _d["n"] * _d["S"] and _d["half"] == _d["n"] * _d["S"] and _d["S"] == _d["sq"] - _d["n"] * _d["mean"] ** 2 and sum(_d["dev"]) == 0
+WORDS = dict(two=2, three=3, four=4, five=5, six=6, seven=7, eleven=11, thirteen=13)
 
 
 def size(q):
-    n = int(re.search(r"mathbb R\^(\d+)", q["body"])[1])
-    x = sp.ones(n, 1)
-    m = x * x.T if "$xx^T$" in q["body"] else x.T * x
-    return same(r"$%d\times%d$" % m.shape)(q)
+    """the number of values: a word at the start, or n=..."""
+    m = re.search(r"\$n=(\d+)\$", q["body"])
+    return int(m[1]) if m else WORDS[re.search(r"\b(%s)\b" % "|".join(WORDS), q["body"], re.I)[1].lower()]
 
 
-def lin(s, V):
-    """7u_1-2u_2, 3u, v, 0: a vector; a bare number stays a number"""
-    if s == "The zero vector":
-        return 0 * next(iter(V.values()))
-    s = s.strip("$")
-    if re.fullmatch(r"-?\d+", s):
-        return sp.Integer(s)
-    out = 0 * next(iter(V.values()))
-    parts = re.findall(r"([+-]?)(\d*)(u_1|u_2|u|v|w)", s)
-    assert "".join("".join(p) for p in parts) == s, s
-    for sg, c, n in parts:
-        out += (-1 if sg == "-" else 1) * int(c or 1) * V[n]
+def given(q, name):
+    """the number after 'name=' in the question"""
+    return F(re.search(re.escape(name) + r"=\s*(-?[\d.]+)", q["body"])[1].rstrip("."))
+
+
+DATA = lambda q: [int(v) for v in re.findall(r"-?\d+", re.search(r"(?:data are|data|values) ((?:-?\d+(?:, | and )?)+)", q["body"])[1])]      # noqa: E731
+deviation = lambda q: val(int(re.search(r"the value (-?\d+)", q["body"])[1]) - stats(DATA(q))["mean"])(q)      # noqa: E731
+last_dev = lambda q: val(-sum(int(v) for v in re.findall(r"-?\d+", q["body"].replace("−", "-"))))(q)      # noqa: E731
+S_of = lambda q: val(stats(DATA(q))["S"])(q)      # noqa: E731
+shortcut = lambda q: given(q, r"\sum x_i^2") - given(q, r"\sum x_i") ** 2 / size(q)      # noqa: E731
+
+
+def moved(f, table):
+    """statements about data sets before (a) and after (b) the change f"""
+    pairs = [(stats(x), stats([f(v) for v in x])) for x in SETS]
+    return text({k: all(t(a, b) for a, b in pairs) for k, t in table.items()})
+
+
+def times(q):
+    """what happens to the sample variance"""
+    t = q["body"]
+    f = (lambda v: 3 * v) if "multiplied by 3" in t else (lambda v: v + 7) if "increased by 7" in t else None
+    pr = [(stats(x)["s2"], stats([f(v) for v in x])["s2"]) for x in SETS]
+
+    def fits(o):
+        if o == "It stays the same.":
+            return all(a == b for a, b in pr)
+        m = re.fullmatch(r"It (is multiplied|increases) by (\d+)\.", o)
+        return all(b == (a * int(m[2]) if m[1] == "is multiplied" else a + int(m[2])) for a, b in pr)
+    return [l for l, o in q["opts"] if fits(o)]
+
+
+def in_s2(name):
+    ev = {"$2ns^2$": lambda n, s: 2 * n * s, "$2n(n-1)s^2$": lambda n, s: 2 * n * (n - 1) * s, "$n(n-1)s^2$": lambda n, s: n * (n - 1) * s, "$2(n-1)s^2$": lambda n, s: 2 * (n - 1) * s,
+          "$(n-1)s^2$": lambda n, s: (n - 1) * s, "$n^2s^2$": lambda n, s: n * n * s}
+    return lambda q: [l for l, o in q["opts"] if all(ev[o](stats(x)["n"], stats(x)["s2"]) == stats(x)[name] for x in SETS)]
+
+
+def every(sets, table):
+    return text({k: all(t(stats(x)) for x in sets) for k, t in table.items()})
+
+
+def gate_like(q):
+    n, m = size(q), re.search(r"\\frac\{1\}\{(\d+)\}\\sum_i\\sum_j\(x_i-x_j\)\^2=(\d+)", q["body"])
+    k = int(re.search(r"\\frac\{1\}\{(\d+)\}\\sum_i\(x_i-\\bar x\)\^2", q["body"])[1])
+    return F(int(m[1]) * int(m[2]), 2 * n) / k
+
+
+PAIRS, HALF = r"\sum_i\sum_j(x_i-x_j)^2", r"\sum_{i<j}(x_i-x_j)^2"
+AP = {
+    "c1": deviation, "t1": deviation, "c2": last_dev, "t2": last_dev, "c3": S_of, "t3": S_of, "c4": lambda q: val(shortcut(q))(q), "t4": lambda q: val(shortcut(q))(q),
+    "c5": lambda q: val(size(q) ** 2)(q), "t5": lambda q: val(size(q) ** 2)(q), "c6": lambda q: val(stats(DATA(q))["pairs"])(q), "t6": lambda q: val(stats(DATA(q))["pairs"])(q),
+    "c7": lambda q: val(2 * size(q) * given(q, "S"))(q), "t7": lambda q: val(2 * size(q) * given(q, "S"))(q),
+    "c8": moved(lambda v: v + 5, {"The mean increases by 5.": lambda a, b: b["mean"] == a["mean"] + 5, "$S$ stays the same.": lambda a, b: a["S"] == b["S"], "$\\sum_i\\sum_j(x_i-x_j)^2$ stays the same.": lambda a, b: a["pairs"] == b["pairs"],
+                                  "Every deviation increases by 5.": lambda a, b: [d + 5 for d in a["dev"]] == b["dev"]}),
+    "t8": moved(lambda v: 2 * v, {"The deviations double.": lambda a, b: [2 * d for d in a["dev"]] == b["dev"], "$S$ doubles.": lambda a, b: 2 * a["S"] == b["S"],
+                                  "$\\sum_i\\sum_j(x_i-x_j)^2$ becomes 4 times as large.": lambda a, b: 4 * a["pairs"] == b["pairs"], "$S$ stays the same.": lambda a, b: a["S"] == b["S"]}),
+    "c9": lambda q: val(given(q, "S") / (size(q) - 1))(q), "t9": lambda q: val(given(q, "S") / size(q))(q),
+    "c10": lambda q: val(given(q, PAIRS) / (2 * size(q)) / (size(q) - 1))(q), "t10": lambda q: val(given(q, PAIRS) / (2 * size(q)) / (size(q) - 1))(q),
+    "c11": lambda q: val(given(q, HALF) / size(q))(q), "t11": lambda q: val(given(q, HALF) / size(q))(q),
+    "c12": lambda q: val(math.isqrt(int(given(q, "S") / (size(q) - 1))))(q), "t12": lambda q: val(math.isqrt(int(given(q, "S") / (size(q) - 1))))(q), "c13": times, "t13": times,
+    "p1": gate_like, "p1b": gate_like, "p2": lambda q: (given(q, r"\sum x_i^2") - given(q, r"\sum x_i") ** 2 / F(re.search(r"of (\d) values", q["body"])[1])) / (int(re.search(r"of (\d) values", q["body"])[1]) - 1),
+    "p3": every(SETS, {"$\\frac{S}{n-1}$ is larger than $\\frac Sn$": lambda d: d["s2"] > d["S"] / d["n"], "$\\sum_i\\sum_j(x_i-x_j)^2$ can be negative": lambda d: d["pairs"] < 0, "$\\sum_i(x_i-\\bar x)=0$": lambda d: sum(d["dev"]) == 0,
+                       "$\\sum_i\\sum_j(x_i-x_j)=0$": lambda d: sum(a - b for a in d["dev"] for b in d["dev"]) == 0}),
+    "p3b": every(FLAT, {"All values are equal": lambda d: set(d["dev"]) == {0}, "The mean is 0": lambda d: d["mean"] == 0, "$\\sum_i\\sum_j(x_i-x_j)^2=0$": lambda d: d["pairs"] == 0, "At least one value is 0": lambda d: d["mean"] == 0}),
+    "p4": in_s2("pairs"), "p4b": in_s2("half"),
+}
+AP["p2b"] = AP["p2"]
+
+
+# ------------------------------------------------------------------ error and price
+VEC = r"\[(-?[\d.]+),\\,\s*(-?[\d.]+)\]"
+vec = lambda s, name="": [F(v.rstrip(".")) for v in re.search(re.escape(name) + VEC, s).groups()]      # noqa: E731
+dot = lambda a, b: sum(x * y for x, y in zip(a, b))      # noqa: E731
+lam = lambda q: F(re.search(r"(?:\\lambda=|weight )(\d+(?:\.\d+)?)", q["body"])[1])      # noqa: E731
+
+
+def listed(q, what):
+    """'the predictions are 3, 5, 8' """
+    return [int(v) for v in re.search(what + r" are ((?:-?\d+(?:, )?)+)", q["body"])[1].split(", ")]
+
+
+def plain(q):
+    p, t = (int(v.replace("−", "-")) for v in re.search(r"prediction is (−?\d+) and the true value is (−?\d+)", q["body"]).groups())
+    return val(abs(p - t))(q)
+
+
+def ratio(q):
+    a, b = (F(v.replace("−", "-")) for v in re.search(r"error (−?\d+), another one has the error (−?\d+)", q["body"]).groups())
+    return val((a / b) ** 2 if "the squared error of" in q["body"] else abs(a / b))(q)
+
+
+def loss(q):
+    w, x = vec(q["body"], "w="), vec(q["body"], "x=")
+    y = re.search(r"y_\{true\}=(\d+)\$", q["body"])
+    y = F(y[1]) if y else {"x_1+x_2": x[0] + x[1], "2x_1-x_2": 2 * x[0] - x[1]}[re.search(r"y_\{true\}=(.*?)\$", q["body"])[1]]
+    return abs(dot(w, x) - y) + lam(q) * dot(w, w)
+
+
+def best(xy, xx, l):
+    """the smallest value of the loss is where its derivative is 0; compare with the ridge formula"""
+    w = sp.Symbol("w")
+    r, = sp.solve(sp.diff(-2 * w * xy + w * w * xx + l * w * w, w), w)
+    assert r == sp.Rational(xy) / (xx + l)
+    return F(str(r))
+
+
+def sums(q):
+    return int(given(q, r"\sum x_iy_i")), int(given(q, r"\sum x_i^2"))
+
+
+def points(q):
+    pts = [(int(a), int(b)) for a, b in re.findall(r"\((\d+),(\d+)\)", q["body"])]
+    return best(sum(a * b for a, b in pts), sum(a * a for a, _ in pts), int(lam(q)))
+
+
+def curve(q):
+    y, x = map(int, re.search(r"\((\d+)-(\d+)w\)\^2", q["body"]).groups())
+    b = lambda l: best(x * y, x * x, l)      # noqa: E731
+
+    def true(o):
+        m = re.fullmatch(r"For \$\\lambda=(\d+)\$ the best weight is ([\d.]+)", o)
+        if m:
+            return b(int(m[1])) == F(m[2])
+        many = [b(l) for l in range(0, 400)]
+        return {"The best weight is positive for every $\\lambda\\ge0$": min(many) > 0, "The best weight is at most 2 for every $\\lambda\\ge0$": max(many) <= 2}[o]
+    return [l for l, o in q["opts"] if true(o)]
+
+
+def smaller(q):
+    a, b = ((F(m[1]), F(m[2]), F(m[3])) for m in re.finditer(VEC + r"\^T\$ has the error (\d)", q["body"]))
+    la, lb = (e + lam(q) * (u * u + v * v) for u, v, e in (a, b))
+    pick = vec("[%s,\\,%s]" % ((a if la < lb else b)[:2]))
+    return [l for l, o in q["opts"] if "[" in o and vec(o) == pick and la != lb]
+
+
+def gradient(q):
+    g = [2 * lam(q) * v for v in vec(q["body"], "w=")]
+    return [l for l, o in q["opts"] if vec(o) == g]
+
+
+def cheapest(q):
+    x, y = vec(q["body"], "x="), F(re.search(r"y_\{true\}=(\d+)", q["body"])[1])
+    ws = {l: vec(o) for l, o in q["opts"]}
+    assert all(dot(w, x) == y for w in ws.values())
+    m = min(dot(w, w) for w in ws.values())
+    return [l for l, w in ws.items() if dot(w, w) == m]
+
+
+def halve(q):
+    xy, xx = sums(q)
+    want = best(xy, xx, 0) / 2 if "halves" in q["body"] else 1
+    return [l for l, o in q["opts"] if best(xy, xx, sp.Rational(num(o).numerator, num(o).denominator)) == want]
+
+
+limit0 = [best(20, 5, 10 ** k) for k in range(8)]
+PS = {
+    "c1": lambda q: val(dot(vec(q["body"], "w="), vec(q["body"], "x=")))(q), "t1": lambda q: val(dot(vec(q["body"], "w="), vec(q["body"], "x=")))(q), "c2": plain, "t2": plain,
+    "c3": lambda q: val(F(sum(abs(a - b) for a, b in zip(listed(q, "predictions"), listed(q, "true values"))), len(listed(q, "predictions"))))(q), "c4": ratio, "t4": ratio,
+    "c5": lambda q: val(dot(vec(q["body"], "w="), vec(q["body"], "w=")))(q), "c6": lambda q: val(lam(q) * dot(vec(q["body"], "w="), vec(q["body"], "w=")))(q), "c7": lambda q: val(loss(q))(q), "t7": lambda q: val(loss(q))(q),
+    "c8": text({"It is 2.5.": F("0.1") * dot((3, -4), (3, -4)) == F("2.5"), "$w=[-3,\\,4]^T$ has the same penalty.": dot((3, -4), (3, -4)) == dot((-3, 4), (-3, 4)), "It depends on the input $x$.": False,
+                "Doubling $w$ makes it 4 times as large.": dot((6, -8), (6, -8)) == 4 * dot((3, -4), (3, -4))}),
+    "t8": text({"The penalty is 0.": F(1, 2) * dot((0, 0), (0, 0)) == 0, "The loss is always 0.": all(abs(0 - y) == 0 for y in range(4)), "Every prediction is 0.": all(dot((0, 0), x) == 0 for x in product(range(-3, 4), repeat=2)),
+                "A larger $\\lambda$ gives a larger loss here.": 5 * dot((0, 0), (0, 0)) > 1 * dot((0, 0), (0, 0))}),
+    "c9": lambda q: val(best(*sums(q), int(lam(q))))(q), "t9": lambda q: val(best(*sums(q), int(lam(q))))(q),
+    "c10": text({"It grows without bound.": False, "It goes to 0.": limit0 == sorted(limit0, reverse=True) and limit0[-1] < F(1, 10 ** 5), "It does not change.": len(set(limit0)) == 1, "It goes to 1.": abs(limit0[-1] - 1) < F(1, 100)}),
+    "t10": text({"0": best(20, 5, 0) == 0, "There is none.": False, "The ordinary least-squares weight": best(20, 5, 0) == F(20, 5), "1": best(20, 5, 0) == 1}),
+    "c11": halve, "t11": halve, "c12": smaller, "t12": smaller, "c13": gradient, "t13": gradient, "p1": loss, "p1b": loss, "p2": points, "p2b": points, "p3": curve, "p3b": curve, "p4": cheapest, "p4b": cheapest,
+}
+for _k in ("t3", "t5", "t6"):
+    PS[_k] = PS["c" + _k[1]]
+
+
+# ------------------------------------------------------------------ sentences, tested in every world
+class Logic:
+    r"""reads \lnot, \land, \lor, \Rightarrow, brackets and one-letter symbols; the implication binds least"""
+    def __init__(self, s):
+        self.t, self.i = re.findall(r"\\[A-Za-z]+|[A-Z()]", s.replace("$", "")), 0
+
+    def peek(self):
+        return self.t[self.i] if self.i < len(self.t) else None
+
+    def next(self):
+        self.i += 1
+        return self.t[self.i - 1]
+
+    def imp(self):
+        a = self.junction()
+        if self.peek() == r"\Rightarrow":
+            self.next()
+            b = self.imp()
+            return lambda w: not a(w) or b(w)
+        return a
+
+    def junction(self):
+        parts, op = [self.atom()], None
+        while self.peek() in (r"\land", r"\lor"):
+            o = self.next()
+            assert op in (None, o), "mixed and/or without brackets"
+            op = o
+            parts.append(self.atom())
+        return (lambda w: all(p(w) for p in parts)) if op == r"\land" else (lambda w: any(p(w) for p in parts))
+
+    def atom(self):
+        t = self.next()
+        if t == r"\lnot":
+            a = self.atom()
+            return lambda w: not a(w)
+        if t == "(":
+            a = self.imp()
+            assert self.next() == ")"
+            return a
+        assert re.fullmatch("[A-Z]", t), t
+        return lambda w: w[t]
+
+
+def sentence(s):
+    p = Logic(s)
+    f = p.imp()
+    assert p.peek() is None, "rest not read in %r" % s
+    return f
+
+
+def worlds(names="PQR"):
+    return [dict(zip(names, v)) for v in product((True, False), repeat=len(names))]
+
+
+def true_in(f, names="PQR"):
+    return {tuple(w.values()) for w in worlds(names) if f(w)}
+
+
+BOX = lambda s: re.findall(r"\$([^$]*)\$", s)      # noqa: E731
+entails = lambda f, g: true_in(f) <= true_in(g)      # noqa: E731
+number = {"three": 3, "five": 5, "two": 2, "four": 4}
+
+
+def nworlds(q):
+    return val(2 ** number[re.search(r"for (?:the )?(\w+) symbols", q["body"])[1]])(q)
+
+
+def false_world(sf):
+    """the option that names a world with this property"""
+    def rule(q):
+        f, out = sf(q), []
+        for l, o in q["opts"]:
+            p, r = re.fullmatch(r"\$P\$ (true|false), \$Q\$ (true|false)", o).groups()
+            if f(dict(P=p == "true", Q=r == "true", R=False)):
+                out.append(l)
+        return out
+    return rule
+
+
+def not_first(q):
+    f = sentence(re.search(r"is \$(.*?)\$ false", q["body"])[1])
+    return lambda w: not f(w)
+
+
+def counter(q):
+    x, y = re.search(r"that \$(.*?)\$ does not entail \$(.*?)\$", q["body"]).groups()
+    x, y = sentence(x), sentence(y)
+    return lambda w: x(w) and not y(w)
+
+
+def ntrue(q):
+    names = "PQR"[:number[re.search(r"are (\w+) symbols", q["body"])[1]]]
+    return val(len(true_in(sentence(re.search(r"does \$(.*?)\$ have", q["body"])[1]), names)))(q)
+
+
+def base_of(s):
+    fs = [sentence(x) for x in BOX(s)]
+    return lambda w: all(f(w) for f in fs)
+
+
+def follows(pick):
+    return lambda q: [l for l, o in q["opts"] if entails(pick(q), sentence(o))]
+
+
+kb = follows(lambda q: base_of(re.search(r"(?:holds|follows from) (.*?)(?:\.| together)", q["body"])[1]))
+one = follows(lambda q: sentence(re.search(r"does \$(.*?)\$ entail", q["body"])[1]))
+P_AND_Q, P_OR_Q, JUST_P = (sentence(s) for s in (r"P\land Q", r"P\lor Q", "P"))
+two = lambda f: true_in(f, "PQ")      # noqa: E731
+
+
+def always(value):
+    return lambda q: [l for l, o in q["opts"] if len(true_in(sentence(o))) == (8 if value else 0)]
+
+
+def same_worlds(q):
+    f = sentence(re.search(r"worlds as \$(.*?)\$", q["body"])[1])
+    return [l for l, o in q["opts"] if true_in(sentence(o)) == true_in(f)]
+
+
+# all sentences over two symbols are the 16 sets of worlds
+ALL = [frozenset(w for k, w in enumerate(product((1, 0), repeat=2)) if n >> k & 1) for n in range(16)]
+FULL = ALL[15]
+
+
+def indirect(left):
+    """K has true worlds; K and not G has 'left' true worlds: which statement holds for every such K and G?"""
+    cases = [(k, g) for k in ALL if k for g in ALL if len(k - g) == left]
+    ev = {"$K$ entails $\\lnot G$.": lambda k, g: k <= FULL - g, "$K$ is a contradiction.": lambda k, g: not k, "$K$ entails $G$.": lambda k, g: k <= g, "$G$ is valid.": lambda k, g: g == FULL,
+          "$K$ does not entail $G$.": lambda k, g: not k <= g, "$G$ is a contradiction.": lambda k, g: not g}
+    return lambda q: [l for l, o in q["opts"] if all(ev[o](k, g) for k, g in cases)]
+
+
+def which(test):
+    got = [s for s in ALL if test(s)]
+    return text({"None": not got, "Every sentence": len(got) == 16, "Only valid sentences": got == [FULL], "Only contradictions": got == [ALL[0]]})
+
+
+def rain(q):
+    f = base_of("$P\\Rightarrow Q$" + ("$\\lnot Q$" if "is not wet" in q["body"] else "$Q$"))
+    r, n = entails(f, JUST_P), entails(f, sentence(r"\lnot P"))
+    return text({"Nothing": not r and not n, "It rains.": r, "It does not rain.": n, "It rained before.": False})(q)
+
+
+MF = {
+    "c1": nworlds, "t1": nworlds, "c2": false_world(not_first), "t2": false_world(not_first), "c3": ntrue, "t3": ntrue, "c4": ntrue, "t4": ntrue, "c5": one, "t5": one,
+    "c6": false_world(counter), "t6": false_world(counter), "c7": kb, "t7": kb,
+    "c8": text({"Every true world of $X$ is a true world of $Y$.": two(P_AND_Q) <= two(JUST_P), "$Y$ entails $X$.": two(JUST_P) <= two(P_AND_Q), "$Y$ has more true worlds than $X$.": len(two(JUST_P)) > len(two(P_AND_Q)),
+                'There is a counterexample to "$X$ entails $Y$".': bool(two(P_AND_Q) - two(JUST_P))}),
+    "t8": text({"$X$ entails $Y$.": two(P_OR_Q) <= two(P_AND_Q), "$Y$ entails $X$.": two(P_AND_Q) <= two(P_OR_Q), 'The world 10 is a counterexample to "$X$ entails $Y$".': (True, False) in two(P_OR_Q) - two(P_AND_Q),
+                "$X$ has fewer true worlds than $Y$.": len(two(P_OR_Q)) < len(two(P_AND_Q))}),
+    "c9": always(True), "t9": always(False), "c10": same_worlds, "t10": same_worlds, "c11": indirect(0), "t11": indirect(1), "c12": which(lambda s: ALL[0] <= s), "t12": which(lambda s: s <= FULL), "c13": rain, "t13": rain,
+    "p1": kb, "p1b": kb, "p2": lambda q: len(true_in(base_of(re.search(r"both (.*?) are true", q["body"])[1]))),
+    "p2b": len(true_in(lambda w: sentence(r"P\lor Q\lor R")(w) and not P_AND_Q(w))), "p3": kb, "p3b": kb,
+    # X is a fixed set of 5 of 16 worlds; Y is every set that contains it, so only the number of further worlds counts
+    "p4": max(5 + more for more in range(0, 12) if 5 + more < 16), "p4b": min(5 + more for more in range(0, 12) if more > 0),
+}
+
+
+# ------------------------------------------------------------------ powers: the printed formulas are read and given to SymPy
+X, AA, BB = sp.symbols("x a b", real=True)
+
+
+class Tex:
+    r"""a small reader for the formulas of this reading: + - * powers, \frac, \ln, \sin, \cos, e, x, a"""
+    FN = {r"\ln": sp.log, r"\sin": sp.sin, r"\cos": sp.cos}
+
+    def __init__(self, s):
+        for junk in (r"\displaystyle", r"\left", r"\right", r"\,", "$"):
+            s = s.replace(junk, "")
+        self.t = re.findall(r"\\[a-z]+|\d|[a-z]|\S", s.replace("−", "-").replace(r"\tfrac", r"\frac").replace(r"\cdot", "*"))
+        self.i = 0
+
+    def peek(self):
+        return self.t[self.i] if self.i < len(self.t) else None
+
+    def next(self):
+        self.i += 1
+        return self.t[self.i - 1]
+
+    def expr(self):
+        sign = -1 if self.peek() == "-" else 1
+        if self.peek() in ("-", "+"):
+            self.next()
+        out = sign * self.term()
+        while self.peek() in ("+", "-"):
+            out = out + self.term() if self.next() == "+" else out - self.term()
+        return out
+
+    def term(self):
+        out = self.power()
+        while self.peek() not in (None, "+", "-", ")", "}"):
+            if self.peek() == "*":
+                self.next()
+            if self.peek() == "/":
+                self.next()
+                out = out / self.power()
+            else:
+                out = out * self.power()
+        return out
+
+    def group(self, close):
+        out = self.expr()
+        assert self.next() == close
+        return out
+
+    def arg(self):
+        t = self.next()
+        return self.group("}") if t == "{" else sp.Integer(t) if t.isdigit() else {"x": X, "a": AA, "b": BB}[t]
+
+    def number(self):
+        d = self.next()
+        while self.peek() and self.peek().isdigit():
+            d += self.next()
+        return sp.Integer(d)
+
+    def power(self):
+        t = self.peek()
+        if t.isdigit():
+            base = self.number()
+        else:
+            self.next()
+            if t in "({":
+                base = self.group({"(": ")", "{": "}"}[t])
+            elif t == r"\frac":
+                top = self.arg()
+                base = top / self.arg()
+            elif t in self.FN:
+                k = 1
+                if self.peek() == "^":
+                    self.next()
+                    k = self.arg()
+                if self.peek() == "(":
+                    self.next()
+                    inside = self.group(")")
+                    if self.peek() == "^":      # \ln(1+x)^2 is the logarithm of the square
+                        self.next()
+                        inside = inside ** self.arg()
+                elif self.peek() == r"\frac":
+                    inside = self.power()
+                else:                         # \sin5x: digits and letters up to the next sign
+                    inside = sp.Integer(1)
+                    assert re.fullmatch(r"\d|x|a|b", self.peek() or ""), "nothing after %s" % t
+                    while self.peek() and re.fullmatch(r"\d|x|a|b", self.peek()):
+                        inside = inside * (self.number() if self.peek().isdigit() else {"x": X, "a": AA, "b": BB}[self.next()])
+                        if self.peek() == "^":
+                            self.next()
+                            inside = inside ** self.arg()
+                return self.FN[t](inside) ** k
+            else:
+                base = {"x": X, "a": AA, "b": BB}[t]
+        if self.peek() == "^":
+            self.next()
+            base = base ** self.arg()
+        return base
+
+
+def tex(s):
+    p = Tex(s)
+    out = p.expr()
+    assert p.peek() is None, "rest of the formula not read: %r in %r" % (p.t[p.i:], s)
     return out
 
 
-def onto_u(q):
-    u, w = ortho(3)[:2]
-    b = q["body"]
-    if m := re.search(r"u\^Tv=(\d+)", b):
-        v = int(m[1]) * u + 4 * w
-    elif m := re.search(r"v=(\d+)u", b):
-        v = int(m[1]) * u
-    else:
-        assert "$uu^Tu$" in b
-        v = u
-    V = dict(u=u, v=v)
-    return [l for l, t in q["opts"] if (lambda x: isinstance(x, sp.MatrixBase) and x == u * u.T * v)(lin(t, V))]
+def sides(q, letter="x"):
+    """the first printed equation of the question"""
+    m = next(m for m in BOX(q["body"]) if "=" in m)
+    a, b = m.split("=")
+    return tex(a), tex(b)
 
 
-def two_products(q):
-    u, w = ortho(4)[:2]
-    if "squared length of $u_1+u_2$" in q["body"]:
-        return val(F(int(((u + w).T * (u + w))[0])))(q)
-    assert "$u_1^T(u_1+u_2)$" in q["body"]
-    return val(F(int((u.T * (u + w))[0])))(q)
+def equal_value(q):
+    want = tex(BOX(q["body"])[0])
+    return [l for l, o in q["opts"] if tex(o) == want]
 
 
-def keeps(q):
-    u1, u2, w = ortho(4)[:3]
-    V = dict(u_1=u1, u_2=u2, w=w)
-    v = lin(re.search(r"\$v=(.*?)\$", q["body"])[1], V)
-    A = u1 * u1.T + u2 * u2.T
-    return [l for l, t in q["opts"] if lin(t, V) == A * v]
+def solves(q):
+    a, b = sides(q)
+    return [l for l, o in q["opts"] if abs(float(sp.N((a - b).subs(X, tex(o.replace("−", "-"))), 30))) < 1e-12]
 
 
-def axes(q):
-    idx = [int(i) for i in re.findall(r"e_(\d)e_\d\^T", q["body"])]
-    A = sum((sp.eye(3)[:, i - 1] * sp.eye(3)[:, i - 1].T for i in idx), sp.zeros(3, 3))
-    return ismat(A * mats(q["body"])[0])(q)
+def roots(q):
+    """all real solutions: the logarithms of both sides are polynomials in x times logarithms"""
+    a, b = sides(q)
+    d = sp.simplify(sp.expand_log(sp.log(a) - sp.log(b), force=True)) if a.has(sp.Pow) and any(p.exp.has(X) for p in a.atoms(sp.Pow)) else a - b
+    out = sp.solve(d, X)
+    assert all(abs(float(sp.N((a - b).subs(X, r), 30))) < 1e-9 for r in out)
+    return [r for r in out if r.is_real]
 
 
-def kn(q):
-    k, n = re.search(r"projection sum of (\d+) orthonormal vectors in \$\\mathbb R\^(\d+)", q["body"]).groups()
-    return psum(int(k), int(n))[1], int(n)
+def about_roots(q):
+    r = roots(q)
+
+    def true(o):
+        m = re.fullmatch(r"\$x=(-?\d+)\$ is a solution\.", o)
+        if m:
+            return sp.Integer(m[1]) in r
+        m = re.fullmatch(r"The (?:two )?solutions add to (\d+)\.", o)
+        return sum(r) == int(m[1]) and len(r) == 2 if m else {"There is exactly one solution.": len(r) == 1}[o]
+    return [l for l, o in q["opts"] if true(o)]
 
 
-def dims(n, null=None, rank=None):
-    return next(psum(k, n)[1] for k in range(1, n + 1) if null is None or n - psum(k, n)[1].rank() == null)
+def asked(q):
+    """the second formula of the question, worked out for every solution of the first one: always the same number"""
+    f = tex([m for m in BOX(q["body"]) if "^" in m][-1])
+    v = {F(str(sp.nsimplify(sp.N(f.subs(X, r), 30), rational=True, tolerance=1e-15))) for r in roots(q)}
+    got, = v
+    return got
 
 
-US2, A2 = psum(2, 5)
-US3, A3 = psum(3, 3)
-US8, A8 = psum(3, 8)
-B8 = sp.eye(8) - A8
-US6, A6 = psum(2, 6)
-C6 = sp.eye(6) - 2 * A6
+pick = lambda q: val(asked(q))(q)      # noqa: E731
 
 
-def scaled(q):
-    n = int(re.search(r"mathbb R\^(\d+)", q["body"])[1])
-    cs = [int(c) for c in re.findall(r"([+-]?\d+)u_\du_\d\^T", q["body"])]
-    assert len(cs) == 3
-    M = sum((c * u * u.T for c, u in zip(cs, ortho(n))), sp.zeros(n, n))
-    return int((M * M).trace())
+def compare(q):
+    a, b = (tex(s) for s in BOX(q["body"])[:2])
+    out = []
+    for l, o in q["opts"]:
+        m = BOX(o)
+        t = {"are equal": a == b, "is larger": bool(m) and tex(m[0]) == max(a, b) and a != b, "exactly half": len(m) == 2 and 2 * tex(m[0]) == tex(m[1]), "exactly double": len(m) == 2 and tex(m[0]) == 2 * tex(m[1])}
+        if [v for k, v in t.items() if k in o] == [True]:
+            out.append(l)
+    return out
 
 
-def lengths(q):
-    m = mats(q["body"])
-    u1, u2, v = m[0] / 3, m[1] / 3, m[2]
-    assert (u1.T * u2)[0] == 0 and (u1.T * u1)[0] == 1 == (u2.T * u2)[0]
-    p = u1 * (u1.T * v)[0] + u2 * (u2.T * v)[0]
-    p = v - p if "v-Av" in q["body"] else p
-    return int((p.T * p)[0])
+def power_facts(name):
+    def rule(q):
+        s = {"a": AA, "b": BB}[name]
+        base, v = re.search(r"\$(\d)\^%s=(\d)\$" % name, q["body"]).groups()
+        x = sp.log(int(v)) / sp.log(int(base))
+        return [l for l, o in q["opts"] if abs(float(sp.N((tex(o.split("=")[0]) - tex(o.split("=")[1])).subs(s, x), 30))) < 1e-12]
+    return rule
 
 
-def eigs(q):
-    vals = [F(x) for x in re.findall(r"-?\d+", re.search(r"eigenvalues (.*?)\.", q["body"].replace("−", "-"))[1])]
-    D = sp.diag(*[int(v) for v in vals])
-    sing = sorted(F(int(sp.sqrt(k))) for k, m in (D.T * D).eigenvals().items() for _ in range(m))
-    return [l for l, t in q["opts"] if sorted(F(x) for x in t.replace("−", "-").split(", ")) == sing]
+extreme = lambda f: lambda q: [l for l, o in q["opts"] if tex(o) == f(tex(p) for _, p in q["opts"])]      # noqa: E731
+nroots = lambda q: val(len(roots(q)))(q)      # noqa: E731
+root1 = lambda q: F(str(roots(q)[0])) if len(roots(q)) == 1 else None      # noqa: E731
+SB = {k: equal_value for k in "c1 t1 c2 t2 c3 t3 c4 t4".split()}
+SB.update({k: solves for k in "c5 t5 c6 t6 c7 t7".split()})
+SB.update({k: pick for k in "c9 t9 c10 t10 c11 t11".split()})
+SB.update({"c8": about_roots, "t8": about_roots, "c12": compare, "t12": compare, "c13": nroots, "t13": nroots, "p1": asked, "p1b": asked, "p2": root1, "p2b": root1,
+           "p3": power_facts("a"), "p3b": power_facts("b"), "p4": extreme(max), "p4b": extreme(min)})
 
 
-KD = {"c1": outer, "t1": outer, "c2": size, "t2": size, "c3": onto_u, "t3": onto_u, "c4": onto_u, "t4": onto_u, "c5": two_products, "t5": two_products, "c6": keeps, "t6": keeps, "c7": axes, "t7": axes,
-      "c8": text({"$A^T=A$": A2.T == A2, "$A^2=A$": A2 * A2 == A2, "$A=I$": A2 == sp.eye(5), "$Au_1=u_1$": A2 * US2[0] == US2[0]}),
-      "t8": text({"$A=I$": A3 == sp.eye(3), r"$Av=0$ for some $v\neq0$": A3.rank() < 3, "$A^2=A$": A3 * A3 == A3, "$A$ has an inverse": A3.det() != 0}),
-      "c9": lambda q: (lambda A, n: val(n - (A - sp.eye(n)).rank())(q))(*kn(q)), "t9": lambda q: (lambda A, n: val(n - A.rank())(q))(*kn(q)),
-      "c10": lambda q: val(int(kn(q)[0].trace()))(q), "t10": lambda q: val(int((mats(q["body"])[0] * mats(q["body"])[0].T).trace()))(q),
-      "c11": lambda q: val(kn(q)[0].rank())(q), "t11": lambda q: val((sp.Matrix([1, 2, 0, 3, 1, 1][:int(re.search(r"R\^(\d)", q["body"])[1])]) * sp.Matrix([1, 2, 0, 3, 1, 1]).T).rank())(q),
-      "c12": lambda q: val(int(kn(q)[0].det()))(q), "t12": lambda q: val(int(kn(q)[0].det()))(q), "c13": eigs, "t13": eigs,
-      "p1": text({"$B^2=B$": B8 * B8 == B8, "The rank of $B$ is 5": B8.rank() == 5, "$Bu_1=u_1$": B8 * US8[0] == US8[0], "$AB=0$": A8 * B8 == sp.zeros(8, 8)}),
-      "p1b": text({"$C^2=I$": C6 * C6 == sp.eye(6), "$C$ has an inverse": C6.rank() == 6, "$Cu_1=u_1$": C6 * US6[0] == US6[0], "The trace of $C$ is 4": C6.trace() == 4}),
-      "p2": lengths, "p2b": lengths, "p3": scaled, "p3b": scaled,
-      "p4": lambda q: val(int(dims(int(re.search(r"R\^\{(\d+)\}", q["body"])[1]), null=int(re.search(r"dimension (\d+)", q["body"])[1])).trace()))(q),
-      "p4b": lambda q: (lambda tr, nu: [l for l, t in q["opts"] if int(num(t)) >= tr and int(num(t)) <= 12 and int(num(t)) - psum(tr, int(num(t)))[1].rank() == nu])(*[int(x) for x in re.search(r"trace is (\d+), and its null space has the dimension (\d+)", q["body"]).groups()])}
-
-
-# ------------------------------------------------------------------ searches, step by step
-def search(a, y):
-    """binary search with the left middle: (found, comparisons with y, steps in a linked list)"""
-    lo, hi, here, comps, steps = 0, len(a) - 1, 0, 0, 0
-    while lo <= hi:
-        m = (lo + hi) // 2
-        steps += abs(m - here)
-        here = m
-        comps += 1
-        if a[m] == y:
-            return True, comps, steps
-        if y > a[m]:
-            lo = m + 1
-        else:
-            hi = m - 1
-    return False, comps, steps
-
-
-def worst(n):
-    """the largest number of comparisons over all keys, present or not"""
-    memo = {0: 0}
-    def w(k):
-        if k not in memo:
-            m = (k - 1) // 2
-            memo[k] = 1 + max(w(m), w(k - 1 - m))
-        return memo[k]
-    return w(n)
-
-
-for _n in range(1, 70):
-    assert worst(_n) == max(search(list(range(1, 2 * _n, 2)), y)[1] for y in range(0, 2 * _n + 1))
-
-
-def growth(f):
-    """the order of growth of a counted cost, from f(n), f(2n), f(4n)"""
-    n = 1 << 14
-    a, b, c = f(n), f(2 * n), f(4 * n)
-    if a == b == c:
-        return "$O(1)$"
-    if b - a == c - b and b - a <= 2:
-        return r"$O(\log n)$"
-    r = b / a
-    if abs(r - 2) < 0.01:
-        return "$O(n)$"
-    if 2.05 < r < 2.3:
-        return r"$O(n\log n)$"
-    assert abs(r - 4) < 0.05, (a, b, c)
-    return "$O(n^2)$"
-
-
-def grows(f):
-    return lambda q: [l for l, t in q["opts"] if t.replace(", not less", "") == growth(f)]
-
-
-walk_mid = lambda n: (n + 1) // 2 - 1
-linear = lambda n: n
-
-
-def address(q):
-    a, b, i = map(int, re.search(r"address (\d+), and each item needs (\d+) bytes.*index (\d+)", q["body"], re.S).groups())
-    return val(a + sum(b for _ in range(i)))(q)
-
-
-def away(q):
-    k = int(re.search(r"item (\d+)(?: away|\?)", q["body"])[1])
-    return val(len(range(1, k)) if "linked list" in q["body"] else 1)(q)
-
-
-def mid_away(q):
-    n = int(re.search(r"has (\d+) items", q["body"])[1])
-    a = list(range(1, n + 1))
-    return val(next(k for k in a if len(a[:k - 1]) == len(a[k:])) - 1)(q)
-
-
-def where(q):
-    """where can 40 be, when the middle is 55: tried with many lists"""
-    m, y = map(int, re.search(r"middle item is (\d+), and you look for (\d+)", q["body"]).groups())
-    sides = set()
-    for _ in range(400):
-        a = rnd.sample([v for v in range(1, 100) if v not in (m, y)], 5) + [m, y]
-        a = sorted(a) if "increasing" in q["body"] else rnd.sample(a, 7)
-        if a[3] == m:
-            sides.add("left" if a.index(y) < 3 else "right")
-    return same({"left": "Only left of the middle", "right": "Only right of the middle", "leftright": "On either side", "": "Nowhere"}["".join(sorted(sides))])(q)
-
-
-def result(q):
-    y, lst = re.search(r"looks for (\d+) in the list (.*?)\.", q["body"]).groups()
-    ok, c, _ = search([int(x) for x in lst.split(", ")], int(y))
-    return same("It finds the %s with %s." % (y, {1: "one comparison", 2: "two comparisons", 3: "three comparisons"}[c]) if ok else "It misses the %s." % y)(q)
-
-
-def rules_out(kind):
-    """for every middle value and every other y of that kind of array: is one side always impossible?"""
-    seen = {}
-    for _ in range(6000):
-        a = rnd.sample(range(1, 12), 7)
-        if kind == "In increasing order":
-            a.sort()
-        elif kind == "In decreasing order":
-            a.sort(reverse=True)
-        elif kind.startswith("First all even"):
-            a.sort(key=lambda x: x % 2)
-        else:
-            assert kind == "In any order", kind
-        for i, y in enumerate(a):
-            if i != 3:
-                seen.setdefault((a[3], y), set()).add(i < 3)
-    return all(len(s) == 1 for s in seen.values())
-
-
-def first_at_least(n):
-    """comparisons to find the first item >= 100 in an increasing array, worst case"""
-    best = 0
-    for p in (0, n // 3, n // 2, n - 1, n):
-        lo, hi, c = 0, n, 0
-        while lo < hi:
-            m = (lo + hi) // 2
-            c += 1
-            if m >= p:
-                hi = m
-            else:
-                lo = m + 1
-        best = max(best, c)
-    return best
-
-
-COST = {"Find a key in an array of $n$ integers in decreasing order": worst, "Find the largest item in an array of $n$ integers in any order": linear,
-        "Find the first item that is at least 100 in an array of $n$ integers in increasing order": first_at_least, "Reach the middle item of a linked list of $n$ integers in increasing order": walk_mid,
-        "Find the largest item in an array of $n$ integers in increasing order": lambda n: 1, "Find the smallest item in an array of $n$ integers in decreasing order": lambda n: 1,
-        "Read the first item of a linked list of $n$ integers in any order": lambda n: 1}
-
-
-def tasks(q):
-    lim = {r"O(\log n)": ("$O(1)$", r"$O(\log n)$"), "O(1)": ("$O(1)$",)}[re.search(r"time \$(.*?)\$", q["body"])[1]]
-    return [l for l, t in q["opts"] if growth(COST[t]) in lim]
-
-
-def hop(q):
-    n = int(re.search(r"has (\d+) items", q["body"])[1])
-    ok, c, s = search(list(range(n)), n + 5)
-    assert not ok
-    return s
-
-
-def pays(q):
-    s, e, n = map(int, re.search(r"costs (\d+) comparisons, and after that each search costs (\d+)\. Without sorting each search costs (\d+)", q["body"]).groups())
-    return next(m for m in range(1, 1000) if s + e * m < n * m)
-
-
-asum = lambda q: val(sum(int(x) for x in re.search(r"What is \$([\d+]+)\$", q["body"])[1].split("+")))(q)
-enough = lambda q: val(worst(int(re.search(r"has (\d+) items", q["body"])[1])))(q)
-RM = {"c1": address, "t1": address, "c2": away, "t2": lambda q: val(1)(q) if "start of an array" in q["body"] else [], "c3": mid_away, "t3": mid_away, "c4": grows(walk_mid), "t4": grows(lambda n: 1),
-      "c5": where, "t5": where, "c6": lambda q: val(int(re.search(r"with (\d+) items is in any order", q["body"])[1]))(q), "t6": lambda q: val((int(re.search(r"with (\d+) items is in inc", q["body"])[1]) - 1) // 2)(q),
-      "c7": result, "t7": result, "c8": lambda q: [l for l, t in q["opts"] if rules_out(t)],
-      "t8": text({"It works on an array in any order.": all(y in a for a in ([3, 1, 2], [9, 4]) for y in a), "It works on a linked list.": growth(linear) == "$O(n)$",
-                  r"Its worst case is $O(\log n)$.": growth(linear) == r"$O(\log n)$", "If $y$ is not in an unsorted array, it needs $n$ comparisons.": linear(9) == 9}),
-      "c9": enough, "t9": enough, "c10": asum, "t10": asum, "c11": grows(worst), "t11": grows(linear), "c12": lambda q: (lambda a, b: val(worst(b) - worst(a))(q))(*map(int, re.search(r"from (\d+) to (\d+)", q["body"]).groups())),
-      "t12": lambda q: (lambda a, b: val(linear(b) - linear(a))(q))(*map(int, re.search(r"from (\d+) to (\d+)", q["body"]).groups())), "c13": grows(linear), "t13": grows(lambda n: n * math.log2(n) + worst(n)),
-      "p1": tasks, "p1b": tasks, "p2": hop, "p2b": hop, "p3": lambda q: max(n for n in range(1, 600) if worst(n) <= int(re.search(r"which (\d+) comp", q["body"])[1])), "p4": pays, "p4b": pays}
-RM["p3b"] = RM["p3"]
-
-
-# ------------------------------------------------------------------ the four GATE questions
 def questions_text(name):
-    t = (DAY / f"{name}.md").read_text()
-    return t[t.index("## Previous-year question"):t.index("## Reading")]
+    return (DAY / f"{name}.md").read_text().split("## Reading")[0]
 
 
 def exam_keys():
-    t = questions_text("size-of-group")
-    good = []
-    printed = [(int(r[0]), int(r[1]), int(r[3])) for r in tables(t)[0][2]]
-    data = [[(i, k) for i, k, _ in printed]] + [[(i, rnd.randint(1, 4)) for i in range(1, rnd.randint(5, 10))] for _ in range(40)]
-    want = lambda d: [(i, sum(k2 == k for _, k2 in d)) for i, k in d]
-    assert want(data[0]) == [(i, s) for i, _, s in printed]
-    for l, sql in re.findall(r"- \(([A-D])\) `(.*?)`", t):
-        try:
-            if all(sorted(db("Employee", ["EmpID", "TeamID"], d).execute(sql).fetchall()) == want(d) for d in data):
-                good.append(l)
-        except sqlite3.OperationalError as e:
-            assert "no such column: B.TeamID" in str(e)
-    t = questions_text("floor-pieces")
-    L = 1 / ev(re.search(r"mean \$(.*?)\$", t)[1])
-    q41 = [l for l, o in re.findall(r"- \(([A-D])\) ([\d.]+)", t) if all(abs(float(o) ** k * (1 - float(o)) - area(k, k + 1, L)) < 1e-6 for k in (1, 2, 3))]
-    us, A = psum(5, 10)
-    ata = A.T * A                       # the squared singular values are the eigenvalues of this matrix
-    null = lambda M: 10 - M.rank()
-    sv = {0: null(ata), 1: null(ata - sp.eye(10))}
-    ev_ = {0: null(A), 1: null(A - sp.eye(10))}
-    q50 = [sv == ev_ and sum(sv.values()) == 10, sum(sv.values()) == 10, A.det() == 1, A.rank() == 10]
-    t = questions_text("reach-the-middle")
-    q27 = [l for l, o in re.findall(r"- \(([A-D])\) (.*)", t) if "increasing" in o and growth(worst if "An array" in o else lambda n: search(range(n), n)[2]) == r"$O(\log n)$"]
-    return ["".join(good), "".join(q41), "".join(l for l, y in zip("ABCD", q50) if y), "".join(q27)]
+    """the four questions of the papers, worked out from the printed text"""
+    t = questions_text("all-pairs")
+    k, v = map(int, re.search(r"\\frac\{1\}\{(\d+)\}\\sum.*?\)\^2=(\d+)", t).groups())
+    q62 = F(k * v, 2 * int(re.search(r"n=(\d+)", t)[1])) / int(re.search(r"\\frac\{1\}\{(\d+)\}\\sum_\{i=1\}\^\{n\}\(x_i-\\bar x\)", t)[1])
+    t = questions_text("price-of-size")
+    w, x = vec(t, "w="), vec(t, "x=")
+    q55 = abs(dot(w, x) - sum(x)) + F(re.search(r"weight of ([\d.]+)", t)[1]) * dot(w, w)
+    # X entails Y: every pair of sentences over two symbols with this property, in the worlds as they are
+    ent = [(a, b) for a in ALL for b in ALL if a <= b]
+    q24 = [all(w not in a or w in b for a, b in ent for w in FULL), all(not (w in a and w not in b) for a, b in ent for w in FULL), all(w in b for a, b in ent for w in a), all(b <= a for a, b in ent)]
+    t = questions_text("same-base")
+    eq, ask = re.search(r"\$(3\^.*?)\$", t)[1], re.search(r"\$\\displaystyle(.*?)\$", t)[1]
+    v = asked(dict(body="$%s$ $%s$" % (eq.replace(r"\times", r"\cdot"), ask)))
+    q9 = [l for l, o in re.findall(r"- \(([A-D])\) \$(.*?)\$", t) if F(str(tex(o))) == v]
+    return [str(q62), "%.2f" % float(q55), "".join(l for l, y in zip("ABCD", q24) if y), "".join(q9)]
 
 
-RULES = dict(zip(FILES, (SG, FP, KD, RM)))
+RULES = dict(zip(FILES, (AP, PS, MF, SB)))
 
 
 def check(verbose=False):

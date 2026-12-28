@@ -1,4 +1,4 @@
-/* ================= Week 5 Day 3 reader (inserted into the review page script by build_reader.py) =================
+/* ================= Week 5 Day 4 reader (inserted into the review page script by build_reader.py) =================
    Replaces pick(), restoreIn(), gradeMulti(), gradeNat(), fill(), paint(), openCalc() and closeCalc() of the review
    page, and adds: per-topic evaluation with an unanswered list and full wrong-answer cards, topic-level progress,
    smooth scrolling and "done -> next", titled pins (floating, or docked in the side view), the GATE virtual
@@ -8,10 +8,10 @@
    against time with a forecast, wrapping pins, and Python boxes that can be edited and reset.
    Day 3: a log of every graded answer, formulas in notes with a live preview, notes at full width with one line of
    small tools, a coloured code editor, and one study timer for all devices.
-   Week 4 Day 5: graphs with several named curves.
-   Week 5 Day 1: several named curves, their names in one line above the plot.
-   Week 5 Day 2: a curve has a gap where its function gives no number.
-   Week 5 Day 3: only the four graphs are new (squared distances from a point, error and price, the eight worlds of three
+   Week 5 Day 1: graphs with several named curves.
+   Week 5 Day 2: several named curves, their names in one line above the plot.
+   Week 5 Day 3: a curve has a gap where its function gives no number.
+   Week 5 Day 4: only the four graphs are new (squared distances from a point, error and price, the eight worlds of three
    symbols, the exponents of two sides); a dot graph can have named rows and columns (yname, tname) and big dots. */
 
 /* ---------- evaluate each topic ---------- */

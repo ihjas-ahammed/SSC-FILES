@@ -1,21 +1,22 @@
-# Week 5, Day 1: working plan (started 24 December 2026, while Week 4 Day 3 was still open)
+# Week 5, Day 1: working plan (started 24 December 2026, before Week 4 Day 3 was finished; made as Week 4 Day 5, moved to Week 5 Day 1 on 28 December)
 
-Precreated like Week 4 Day 4 and Day 5: build and test locally, **do not host**. Method and newest models: `../../week4/day5/`.
+Precreated like Week 4 Day 4: built and tested locally, **not hosted**. Method and models: `../../week4/day4/`.
 
-**Theme:** Which total do you divide by, which side do you look from? **Look:** plasticine relief (forest green, sage, cream, tomato red as the only accent). Used before: cut paper, gouache, riso, engraving, isometric, stained glass, sewn felt, glazed tile. Ids `w5d1`, `gate_w5d1_v1`, `gate_week5_day1`, `gate-today-w5d1-v1`.
+**Theme:** Settle one part first, then count the rest. **Look:** blue-and-white glazed tile (cobalt, sky blue, saffron only for the one thing that matters). Ids `w5d1`, `gate_w5d1_v2`, `gate_week5_day1_v2`, `gate-today-w5d1-v1`.
 
 | # | Reading file | Question | Key worked out | Why this one |
 | --- | --- | --- | --- | --- |
-| 1 | `positive-test.md` | 2026 Q.57 (p. 37), NAT | 0.77 (0.24 / 0.31) | P&S: list #12, Bayes (Ross 3.3) |
-| 2 | `row-or-column.md` | 2026 Q.47 (p. 31), MSQ | A, B | ML: confusion matrix, accuracy, precision, recall |
-| 3 | `worst-reply.md` | 2026 Q.30 (p. 20), NAT | 2 (row minima −1, 1, −12) | AI: Russell Ch. 5 |
-| 4 | `digit-product.md` | 2026 Q.2 (p. 1), MCQ | B, 14 (digits 2, 5, 7) | GA: Ch. 1, prime factors |
+| 1 | `one-number.md`, First the inner number, then the rows | 2025 Q.33 (p. 18) | 3 | DBMS: lowest chapter left (Silberschatz Ch. 4) |
+| 2 | `missing-end.md`, An end that is not there | 2026 Q.27 (p. 18) | B, D | Calculus: next after list #15 (Thomas 4.1) |
+| 3 | `triangular.md`, The zeros are there already | 2025 Q.12 (p. 10) | B | Linear Algebra: Strang Ch. 2 |
+| 4 | `sort-looks.md`, How often a sort looks | 2026 Q.49 (p. 32) | B, C, D | PDSA: list #10 (Cormen Ch. 2) |
 
-- 2026 Q.47: X 14 right, 6 as Y; Y 8 right, 2 as X. Accuracy 22/30 = 11/15. Precision X 14/16, Y 8/14. Recall X 14/20, Y 8/10, so (C) is false. The map describes this question wrongly (it says posterior probability); the paper page is right.
-- Two topics were touched before: Bayes in Week 2 Day 4 (`bayes-boxes.md`) and the values of a game tree in Week 4 Day 4 (`alpha-beta.md`). Look at both first and use other examples and terms.
+- 2025 Q.12: elimination itself has nothing to do on such a matrix; the order in the options is that of back substitution, n². No official key was found on the web.
+- 2026 Q.49: insertion sort makes 1+1+1+2 = 5 comparisons, so (A) is wrong. Bubble sort makes 10, or 7 with an early stop: (B) is true in both cases. No official key was found on the web.
+- 2026 Q.27: do not use x³ − 3x on (−2, 2] as an example, it is the same curve moved. Use x³ − 12x.
 
-Counts after this day: all eight courses 10, total 80.
+Counts after this day: DBMS, Calculus, Linear Algebra, PDSA 10; P&S, ML, AI, GA 9; total 76.
 
-## State
+**Next: Week 5, Day 2** takes P&S, ML, AI and GA (all at 9), lowest chapter first. Candidates: P&S 2026 Q.57 (Bayes, list #12); ML 2026 Q.47 or 2026 Q.23 (Bishop Ch. 1); AI 2024 Q.25 is used (Week 2, Day 5), so 2026 Q.30 (Russell Ch. 5); GA 2026 Q.2, Q.1 or Q.5 (Ch. 1). The four questions of Week 2, Day 5 (2024 Q.25, 2026 Q.36, 2025 Q.35, 2024 Q.39) count as used: that day is only in the git history.
 
-**Finished locally on 24 December 2026, not hosted.** 20 of 20 test parts, 140 keys. What is left to do when Week 4 is finished stands in `task.md`.
+**State (24 December 2026):** finished locally. 20 of 20 test parts, 140 keys, 140 planted wrong keys found, phone screenshots looked at. Not hosted; the steps that are left are in `task.md`. Week 5 Day 2 is in work: `../day2/PLAN.md`.

@@ -1,5 +1,5 @@
 /* GATE Today app shell service worker (scoped to /gate/today/) */
-var VERSION = 'gate-today-w5d1-v1';
+var VERSION = 'gate-today-w5d1-v2';
 var SHELL = [
   './',
   './index.html',
@@ -61,7 +61,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  var isShell = rel === 'tex-svg.js' || SHELL.some(function (s) { return s.replace('./', '') === rel; });
+  var isShell = rel === 'tex-svg.js' || rel === 'sql-asm.js' || SHELL.some(function (s) { return s.replace('./', '') === rel; });
   if (isShell) {
     event.respondWith(
       caches.match(req).then(function (hit) {

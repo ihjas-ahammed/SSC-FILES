@@ -1,4 +1,4 @@
-"""Crop the GPT Image sheets and draw the exact diagrams for Week 5, Day 3.
+"""Crop the GPT Image sheets and draw the exact diagrams for Week 5, Day 4.
 
 Run: python3 make_assets.py
 Sheets come from textbook-designs/ (Codex GPT Image, prompts in p_*.txt; cue cell order in cue_plan.json).

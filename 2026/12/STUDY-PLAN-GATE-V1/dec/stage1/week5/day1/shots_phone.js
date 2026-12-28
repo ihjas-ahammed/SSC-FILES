@@ -2,7 +2,7 @@
 const {chromium} = require('playwright-core'), path = require('path'), fs = require('fs');
 const OUT = process.argv[2] || path.join(__dirname, 'build', 'phone-shots'); fs.mkdirSync(OUT, {recursive: true});
 (async () => {
-  const b = await chromium.launch({executablePath: '/usr/bin/google-chrome-stable', args: ['--no-sandbox', '--host-resolver-rules=MAP *.firebaseio.com 127.0.0.1']});
+  const b = await chromium.launch({executablePath: '/usr/bin/google-chrome-stable', args: ['--no-sandbox', '--host-resolver-rules=MAP *.firebaseio.com 127.0.0.1', ...(process.env.HTTPS_PROXY ? ['--proxy-server=' + process.env.HTTPS_PROXY, '--proxy-bypass-list=*.firebaseio.com'] : [])]});
   await Promise.all(['light', 'dark'].map(async scheme => {
     const c = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: scheme});
     const p = await c.newPage(); await p.goto(process.argv[3] || 'file://' + path.join(__dirname, 'reader', 'index.html')); await p.waitForSelector('.mod');

@@ -31,18 +31,18 @@ fs.mkdirSync(OUT, {recursive: true});
 // ---- everything that belongs to this day only: a new day changes this block and nothing below it ----
 const CFG = {
   part: 'w5d3', label: 'W5D3', store: 'gate_w5d3_v1', cloud: 'gate_week5_day3', otherDay: 'W5D2',
-  exam: {1: '10', 2: '7.00', 3: ['A', 'B', 'C'], 4: ['C']},          // letters, or the number as text
+  exam: {1: '3', 2: '0.5', 3: ['A', 'D'], 4: '160'},          // letters, or the number as text
   // screenshots of the boxes: section, topic, selector, name
-  shots: [[1, 0, '.cue', '05-cue'], [1, 1, '.note.see', '06-see'], [1, 1, '.note.look', '07-look-pairs'], [2, 1, '.note.look', '08-look-loss'], [1, 2, '.igraph', '09-graph'],
-          [2, 2, '.igraph', '09-ridge'], [3, 2, '.igraph', '09-worlds'], [4, 2, '.igraph', '09-exponents'], [1, 2, '.ex', '10-code'], [2, 1, '.note.see', '12-see-price'], [3, 3, '.wg.prac', '13-practice'],
-          [3, 1, '.note.look', '08b-look-worlds'], [4, 1, '.note.look', '08c-look-block'], [3, 0, '.note.see', '12b-see-worlds'], [4, 1, '.note.see', '12c-see-powers']],
-  graph: {s: 1, t: 2, legend: /^\d, \d, \d$/, third: /^0, 0, 9$/},      // three legend buttons; a tap on the third one
-  cues3: [1, 1],                                                        // a topic with three cue pictures or more
-  seePin: {s: 1, t: 1, title: /^Table/},                                // a table in a [see] box, pinned by a long press
-  term: {s: 1, t: 2, word: 'half sum', def: /^Each pair taken once/, tex: '$i<j$', formulas: 2},      // from FULL_DEF
-  draft: {title: 'All pairs together know the spread', topic: 'Compare every value with every value'},           // desktop: the topic of seePin, where the note is written
-  attempts: {s: 1, t: 1, topic: 'Compare every value with every value'},              // single-answer checks and MSQs, no NAT
-  code: {s: 1, t: 2, head: /^# two ways to the same number/, from: '[1, 3, 8]', to: '[1, 4, 8]'},      // a script with a keyword, a string and a number
+  shots: [[1, 0, '.cue', '05-cue'], [1, 2, '.note.see', '06-see'], [1, 1, '.note.look', '07-look-counts'], [2, 1, '.note.look', '08-look-log'], [1, 2, '.igraph', '09-graph'],
+          [2, 2, '.igraph', '09-nearzero'], [3, 2, '.igraph', '09-turn'], [4, 2, '.igraph', '09-calls'], [4, 2, '.ex', '10-code'], [1, 0, '.wg.check:has(.ex,pre)', '11-check-sql'], [3, 1, '.note.see', '12-see-moves'], [3, 3, '.wg.prac', '13-practice'],
+          [3, 1, '.note.look', '08b-look-columns'], [4, 1, '.note.look', '08c-look-chain'], [4, 1, '.note.see', '12b-see-trace']],
+  graph: {s: 1, t: 2, legend: /^(Runner|many equal|far apart)$/, third: /^far apart$/},      // three legend buttons; a tap on the third one
+  cues3: [1, 0],                                                        // a topic with three cue pictures or more
+  seePin: {s: 1, t: 2, title: /^Table/},                                // a table in a [see] box, pinned by a long press
+  term: {s: 2, t: 2, word: 'next term', def: /^The term that is left/, tex: '$\\frac{x^3}{6}$', formulas: 2},      // from FULL_DEF
+  draft: {title: 'Every row asks its own question', topic: 'Is there one at all?'},           // desktop: the topic of seePin, where the note is written
+  attempts: {s: 1, t: 1, topic: 'Count the larger ones'},              // single-answer checks and MSQs, no NAT
+  code: {s: 4, t: 2, head: /^# the calls and the values of m/, from: 'm(5, 4)', to: 'm(6, 4)'},      // a script with a keyword, a string and a number
   look: {boxes: 4, pictures: 4},
 };
 const sec = k => `${CFG.part}-${k}`;

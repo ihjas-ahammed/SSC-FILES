@@ -31,18 +31,18 @@ fs.mkdirSync(OUT, {recursive: true});
 // ---- everything that belongs to this day only: a new day changes this block and nothing below it ----
 const CFG = {
   part: 'w5d2', label: 'W5D2', store: 'gate_w5d2_v1', cloud: 'gate_week5_day2', otherDay: 'W5D1',
-  exam: {1: '3', 2: '0.5', 3: ['A', 'D'], 4: '160'},          // letters, or the number as text
+  exam: {1: '0.77', 2: ['A', 'B'], 3: '2', 4: ['B']},          // letters, or the number as text
   // screenshots of the boxes: section, topic, selector, name
-  shots: [[1, 0, '.cue', '05-cue'], [1, 2, '.note.see', '06-see'], [1, 1, '.note.look', '07-look-counts'], [2, 1, '.note.look', '08-look-log'], [1, 2, '.igraph', '09-graph'],
-          [2, 2, '.igraph', '09-nearzero'], [3, 2, '.igraph', '09-turn'], [4, 2, '.igraph', '09-calls'], [4, 2, '.ex', '10-code'], [1, 0, '.wg.check:has(.ex,pre)', '11-check-sql'], [3, 1, '.note.see', '12-see-moves'], [3, 3, '.wg.prac', '13-practice'],
-          [3, 1, '.note.look', '08b-look-columns'], [4, 1, '.note.look', '08c-look-chain'], [4, 1, '.note.see', '12b-see-trace']],
-  graph: {s: 1, t: 2, legend: /^(Runner|many equal|far apart)$/, third: /^far apart$/},      // three legend buttons; a tap on the third one
+  shots: [[1, 0, '.cue', '05-cue'], [1, 1, '.note.see', '06-see'], [1, 2, '.note.look', '07-look-tree'], [2, 1, '.note.look', '08-look-cell'], [1, 2, '.igraph', '09-graph'],
+          [2, 2, '.igraph', '09-limit'], [3, 2, '.igraph', '09-opponent'], [4, 2, '.igraph', '09-splits'], [1, 2, '.ex', '10-code'], [2, 1, '.wg.check:has(table)', '11-check-table'], [3, 0, '.note.see', '12-see-moves'], [3, 3, '.wg.prac', '13-practice'],
+          [3, 1, '.note.look', '08b-look-minima'], [4, 1, '.note.look', '08c-look-split'], [4, 2, '.note.see', '12b-see-splits']],
+  graph: {s: 1, t: 2, legend: /^false alarms \d+%$/, third: /^false alarms 30%$/},      // three legend buttons; a tap on the third one
   cues3: [1, 0],                                                        // a topic with three cue pictures or more
-  seePin: {s: 1, t: 2, title: /^Table/},                                // a table in a [see] box, pinned by a long press
-  term: {s: 2, t: 2, word: 'next term', def: /^The term that is left/, tex: '$\\frac{x^3}{6}$', formulas: 2},      // from FULL_DEF
-  draft: {title: 'Every row asks its own question', topic: 'Is there one at all?'},           // desktop: the topic of seePin, where the note is written
-  attempts: {s: 1, t: 1, topic: 'Count the larger ones'},              // single-answer checks and MSQs, no NAT
-  code: {s: 4, t: 2, head: /^# the calls and the values of m/, from: 'm(5, 4)', to: 'm(6, 4)'},      // a script with a keyword, a string and a number
+  seePin: {s: 1, t: 1, title: /^Table/},                                // a table in a [see] box, pinned by a long press
+  term: {s: 1, t: 1, word: 'positive predictive value', def: /^The share of the positive people/, tex: '$P(\\text{sick}', formulas: 1},      // from FULL_DEF
+  draft: {title: 'A positive test is not yet the disease', topic: 'Count 1000 people'},           // desktop: the topic of seePin, where the note is written
+  attempts: {s: 1, t: 1, topic: 'Count 1000 people'},              // single-answer checks and MSQs, no NAT
+  code: {s: 4, t: 2, head: /^# all three-digit numbers/, from: 'target = 24', to: 'target = 36'},      // a script with a keyword, a string and a number
   look: {boxes: 4, pictures: 4},
 };
 const sec = k => `${CFG.part}-${k}`;

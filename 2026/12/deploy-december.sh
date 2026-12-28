@@ -23,15 +23,17 @@
 #                                             papers quiz game, single static HTML file).
 #   /miles/                                   the Miles web app: build/web of the miles repo
 #                                             (build it there with tool/build_web.sh, base href /miles/)
-#   /review/gate/                             the current weekly review app: STUDY-PLAN-GATE-V1/dec/stage1/week3-review/app/
+#   /review/gate/                             the current weekly review app: STUDY-PLAN-GATE-V1/dec/stage1/week4-review/app/
 #                                             (build it with build_review_app.py there; PWA manifest, service worker, icons)
+#   /review/gate-3/                           the Week 3 review app: STUDY-PLAN-GATE-V1/dec/stage1/week3-review/app/, moved off
+#                                             /review/gate/ on 28 December 2026; saved answers stay (it has its own keys).
 #   /review/gate-2/                           the Week 2 review book (week2-review/review_material.html), moved off
 #                                             /review/gate/; also still at /week/review/. Each copy has its own manifest
 #                                             scope and cache prefix, so the apps do not clear each other's caches.
 #   /gate/today/                              the current GATE day's interactive reader: <day>/reader/ (build it with
 #                                             build_reader.py in that day's folder) + any PDFs it links.
-#                                             GATE_TODAY names the day folder (now week4/day4); change it for a new day.
-#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2 to week4/day3). Each copy
+#                                             GATE_TODAY names the day folder (now week5/day1); change it for a new day.
+#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2 to week4/day4). Each copy
 #                                             gets its own manifest scope and service-worker cache name, so it does
 #                                             not clash with /gate/today/; saved answers stay (each day has its own key).
 #                                             From Week 3, Day 3 the reader is the book: textbook PDFs only on request.
@@ -125,18 +127,32 @@ MILES_WEB="${MILES_WEB:-$HOME/Documents/GitHub/miles/build/web}"
 grep -q '<base href="/miles/"' "$MILES_WEB/index.html" || { echo "$MILES_WEB was not built with --base-href /miles/" >&2; exit 1; }
 cp -r "$MILES_WEB" "$PUB/miles"
 
-# Week 3 Review app (installable PWA) at /review/gate/: built by week3-review/build_review_app.py into week3-review/app/.
+# Week 4 Review app (installable PWA) at /review/gate/: built by week4-review/build_review_app.py into week4-review/app/.
+REVIEW4_DIR="$HERE/STUDY-PLAN-GATE-V1/dec/stage1/week4-review/app"
+[ -f "$REVIEW4_DIR/index.html" ] || { echo "missing $REVIEW4_DIR/index.html (run build_review_app.py)" >&2; exit 1; }
+mkdir -p "$PUB/review/gate"
+for f in index.html manifest.webmanifest sw.js tex-svg.js sql-asm.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
+  [ -f "$REVIEW4_DIR/$f" ] || { echo "missing $REVIEW4_DIR/$f" >&2; exit 1; }
+  cp "$REVIEW4_DIR/$f" "$PUB/review/gate/$f"
+done
+grep -q "'w4rev-gate-" "$PUB/review/gate/sw.js" || { echo "/review/gate/sw.js is not the Week 4 review worker" >&2; exit 1; }
+
+# Week 3 Review app, moved to /review/gate-3/ with its own manifest scope and cache prefix ('w3rev-gate3-'):
+# the Week 4 worker clears the old 'w3rev-gate-' caches.
 REVIEW3_DIR="$HERE/STUDY-PLAN-GATE-V1/dec/stage1/week3-review/app"
 [ -f "$REVIEW3_DIR/index.html" ] || { echo "missing $REVIEW3_DIR/index.html (run build_review_app.py)" >&2; exit 1; }
-mkdir -p "$PUB/review/gate"
+mkdir -p "$PUB/review/gate-3"
 for f in index.html manifest.webmanifest sw.js tex-svg.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
   [ -f "$REVIEW3_DIR/$f" ] || { echo "missing $REVIEW3_DIR/$f" >&2; exit 1; }
-  cp "$REVIEW3_DIR/$f" "$PUB/review/gate/$f"
+  cp "$REVIEW3_DIR/$f" "$PUB/review/gate-3/$f"
 done
-grep -q "'w3rev-gate-" "$PUB/review/gate/sw.js" || { echo "/review/gate/sw.js is not the Week 3 review worker" >&2; exit 1; }
+sed -i 's|/review/gate/|/review/gate-3/|g; s|"short_name": "GATE Review"|"short_name": "GATE Review 3"|' "$PUB/review/gate-3/manifest.webmanifest"
+sed -i "s/ || k.indexOf('w2rev-gate-') === 0//; s|'w3rev-gate-|'w3rev-gate3-|g; s|scoped to /review/gate/|scoped to /review/gate-3/|" "$PUB/review/gate-3/sw.js"
+grep -q "/review/gate/" "$PUB/review/gate-3/manifest.webmanifest" "$PUB/review/gate-3/sw.js" && { echo "the Week 3 copy still names /review/gate/" >&2; exit 1; }
+grep -qE "'w[23]rev-gate-" "$PUB/review/gate-3/sw.js" && { echo "the Week 3 copy still uses the old cache prefix" >&2; exit 1; }
 
 # Week 2 Review book, moved to /review/gate-2/ (and still at /week/review/). The copies get their own manifest
-# scope and cache prefix ('w2rev-gate2-', 'w2rev-week-'): the Week 3 worker clears the old 'w2rev-gate-' caches.
+# scope and cache prefix ('w2rev-gate2-', 'w2rev-week-'): the worker at /review/gate/ clears the old 'w2rev-gate-' caches.
 REVIEW_DIR="$HERE/STUDY-PLAN-GATE-V1/dec/stage1/week2-review"
 [ -f "$REVIEW_DIR/review_material.html" ] || { echo "missing $REVIEW_DIR/review_material.html (run build_review_html.py)" >&2; exit 1; }
 for dest in "$PUB/review/gate-2" "$PUB/week/review"; do
@@ -156,8 +172,8 @@ grep -q "'w2rev-gate-" "$PUB/review/gate-2/sw.js" "$PUB/week/review/sw.js" && { 
 
 # GATE today: the current day's interactive reader (same app family as /review/gate/) and any PDFs it links.
 GATE_DAYS="$HERE/STUDY-PLAN-GATE-V1/dec/stage1"
-GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week4/day4}"
-GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2 week3/day3 week3/day4 week4/day1 week4/day2 week4/day3}"
+GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week5/day1}"
+GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2 week3/day3 week3/day4 week4/day1 week4/day2 week4/day3 week4/day4}"
 [ -f "$GATE_TODAY/reader/index.html" ] || { echo "missing $GATE_TODAY/reader/index.html (run build_reader.py there)" >&2; exit 1; }
 mkdir -p "$PUB/gate/today"
 for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do
@@ -166,6 +182,8 @@ for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.pn
 done
 # from Week 4, Day 3 the page draws the formulas of the notes with its own copy of MathJax
 if grep -q "tex-svg.js" "$GATE_TODAY/reader/index.html"; then cp "$GATE_TODAY/reader/tex-svg.js" "$PUB/gate/today/tex-svg.js"; fi
+# from Week 5, Day 1 a page with an SQL box brings its own copy of SQLite
+if grep -q "sql-asm.js" "$GATE_TODAY/reader/index.html"; then cp "$GATE_TODAY/reader/sql-asm.js" "$PUB/gate/today/sql-asm.js"; fi
 # the reader links to the day's PDFs by file name (e.g. day2_textbook.pdf)
 # (inside the page's JSON data, so the quotes are escaped: href=\"day2_textbook.pdf\")
 stage_pdfs() {  # stage_pdfs DAYDIR DEST: copy the PDFs the reader links (none on a web-only day)
@@ -189,6 +207,7 @@ for DAYREL in $GATE_ARCHIVE; do
     cp "$SRC/reader/$f" "$DEST/$f"
   done
   if grep -q "tex-svg.js" "$SRC/reader/index.html"; then cp "$SRC/reader/tex-svg.js" "$DEST/tex-svg.js"; fi
+  if grep -q "sql-asm.js" "$SRC/reader/index.html"; then cp "$SRC/reader/sql-asm.js" "$DEST/sql-asm.js"; fi
   stage_pdfs "$SRC" "$DEST"
   sed -i "s|/gate/today/|/gate/$DAYREL/|g; s|\"name\": \"GATE Today · |\"name\": \"GATE · |; s|\"short_name\": \"GATE Today\"|\"short_name\": \"GATE ${W#week}.${N#day}\"|" "$DEST/manifest.webmanifest"
   sed -i "s|'gate-today-|'$TAG|g; s|scoped to /gate/today/|scoped to /gate/$DAYREL/|" "$DEST/sw.js"
@@ -221,6 +240,8 @@ cat > "$TMP/firebase.json" <<'JSON'
     { "source": "/miles/**/*.@(js|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/review/gate/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/review/gate/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },
+    { "source": "/review/gate-3/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/review/gate-3/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },
     { "source": "/review/gate-2/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/review/gate-2/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }] },
     { "source": "/week/review/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
@@ -268,7 +289,8 @@ echo "Thermodynamics M1:  https://$PROJECT.web.app/physics/thermodynamics/module
 echo "Thermo Rush:        https://$PROJECT.web.app/physics/thermodynamics-1/"
 echo "Nano assignment 1:  https://$PROJECT.web.app/nanoscience/assignment-1/"
 echo "Miles (web app):     https://$PROJECT.web.app/miles/"
-echo "Week 3 Review (app): https://$PROJECT.web.app/review/gate/"
+echo "Week 4 Review (app): https://$PROJECT.web.app/review/gate/"
+echo "Week 3 Review (app): https://$PROJECT.web.app/review/gate-3/"
 echo "Week 2 Review (app): https://$PROJECT.web.app/review/gate-2/ (and /week/review/)"
 echo "GATE today (app):    https://$PROJECT.web.app/gate/today/"
 for DAYREL in $GATE_ARCHIVE; do echo "GATE $DAYREL:      https://$PROJECT.web.app/gate/$DAYREL/"; done

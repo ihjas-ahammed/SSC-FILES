@@ -2,9 +2,9 @@
 import json
 from pathlib import Path
 D = Path(__file__).resolve().parent
-STYLE = ("Style: wood inlay (marquetry): every object is cut from thin flat pieces of real wood veneer and laid flush, seen straight from the front, with crisp cut edges, a fine quiet wood grain inside each piece and no shadow. "
-         "Only these materials: dark walnut, light maple, grey oak, and one turquoise-stained veneer that is used only for the one thing the picture is about. "
-         "The object lies alone on a plain, even, almost white background; the background has no wood grain, no texture, no vignette and no pattern. "
+STYLE = ("Style: plasticine relief: every object is modelled from smooth coloured modelling clay and pressed flat on a plain sheet, seen straight from above, with soft rounded edges, a few faint finger marks and one very short soft shadow. "
+         "Only these colours: deep forest green, sage green, warm cream white, light grey, and one tomato red that is used only for the one thing the picture is about. "
+         "The object lies alone on the plain, even, almost white background; the background has no texture, no vignette and no pattern. "
          "Simple geometric shapes, very few big objects, plenty of empty background, so each picture reads clearly at about 35 mm wide on a phone. No flowers, no ornament, no faces, no frame, no border. "
          "ABSOLUTELY NO text, letters, numerals, symbols or labels anywhere.")
 HEAD = ("Use your built-in image generation tool to create ONE %s and save it exactly as %s (about %s). Use only your own new image for this file, never another "
@@ -15,75 +15,68 @@ GRID = ("Layout, to be cropped by machine: %s EQUAL square cells in an exact %s 
         "Each scene shows its idea with objects, not words. Cells in reading order (left to right, top to bottom):\n")
 CUES = [
  ("cues-1", [
-  ("outer-row", "Exactly five equal long horizontal bars, one under another; the second bar is turquoise and is pulled out a little to the right."),
-  ("outer-reference", "One turquoise horizontal bar at the top; one thin line leads from it down into a small empty square box."),
-  ("correlated-subquery", "Exactly three horizontal bars one under another; to the right of each bar stands its own small square box; the three boxes are turquoise."),
-  ("inner-count", "One wide shallow tray, seen from the front, completely empty; beside it one turquoise ring, also empty inside."),
-  ("larger-count", "Exactly five upright bars of rising height on one ground line; the third bar is walnut, the two higher bars at the right are turquoise, the two lower ones are maple."),
-  ("rank", "A winners' stand of exactly three joined blocks of different heights, the highest in the middle; the highest block is turquoise."),
-  ("lower-half-test", "One level balance beam on one triangular support, tilted down to the left; exactly three turquoise cubes at the left end, exactly one maple cube at the right end."),
-  ("exists-test", "One box seen from the front with its lid open a little; exactly one turquoise ball lies inside."),
-  ("not-exists-test", "One open box seen from the front, completely empty; its empty inside is turquoise."),
+  ("base-rate", "Exactly ten simple standing pegs with round heads in two rows of five; exactly two of them are tomato red, the other eight are sage green."),
+  ("sensitivity", "A flat round net; exactly four tomato red balls lie inside it and exactly one tomato red ball lies outside at the right."),
+  ("specificity", "An open gate of two posts; exactly four sage green balls in one row pass through it; no red ball."),
+  ("false-positive-rate", "One tomato red alarm bell beside exactly one sage green ball."),
+  ("count-table", "One big tray at the top; two lines lead down to two smaller trays; two lines lead from each of them down to two small cups, four cups in total; the first cup is tomato red."),
+  ("total-positive-share", "Two streams of balls, a short one of tomato red balls from the left and a longer one of sage green balls from the right, run down into one wide bowl."),
+  ("positive-predictive-value", "One wide bowl seen from the front that holds exactly five balls in one row: three are tomato red and two are sage green."),
+  ("bayes-formula", "Two separate paths start at two different points at the left and end at one flag at the right; one path is tomato red, the other is sage green."),
+  ("updated-base-rate", "Two steps going down to the right; one tomato red ball lies on the lower step, and one curved dashed line shows that it came from the upper step."),
  ]),
  ("cues-2", [
-  ("group-size", "Exactly six shapes in two rows of three: three turquoise triangles, two walnut circles and one maple square."),
-  ("zero-over-zero", "Two sloping ramps, one from the left and one from the right, run down to the same point on one ground line; the point is one turquoise dot."),
-  ("slope-rule", "Two triangular ramps side by side on one ground line, one steep and one flat; only their sloping top edges are thick turquoise strips."),
-  ("second-round", "One round track shaped as a spiral with exactly two turns, with one arrow head at its end; the inner turn is turquoise."),
-  ("splitting-the-logarithm", "One long plank sawn into exactly two pieces that lie a little apart; one piece is turquoise; one hand saw stands above the gap."),
-  ("small-model", "One big curved strip; one round lens with a handle lies over a small part of it, and inside the lens the strip looks straight and turquoise."),
-  ("substitution", "One walnut board with one square hole; one turquoise square block beside it is about to be put into the hole, shown by one short arrow."),
-  ("leading-term", "Exactly three cubes in one row on one ground line: one very big turquoise cube, one small maple cube, one tiny walnut cube."),
-  ("power-comparison", "Two stacks of flat plates side by side on one ground line, both exactly four plates high; the top plate of each stack is turquoise."),
+  ("confusion-matrix", "One square tray with two rows and two columns of round cups; the cups hold different numbers of small balls: many, few, few, many."),
+  ("correct-cell", "One square board of two by two tiles; the upper left tile and the lower right tile are tomato red, the other two are cream."),
+  ("accuracy", "One round target of two rings; exactly four darts stand inside the inner ring and exactly one dart stands outside the target; the inner ring is tomato red."),
+  ("majority-baseline", "One row of exactly five balls, four sage green and the last one cream; one tomato red rubber stamp above has put the same square mark under every ball."),
+  ("recall", "One row of exactly five tomato red balls; a loop of string lies around the first four, the fifth is outside."),
+  ("precision", "One basket seen from the front with exactly five balls: four are tomato red and one is sage green."),
+  ("decision-threshold", "Five upright bars of different height on one ground line; one level tomato red bar crosses at a middle height; exactly two bars rise above it."),
+  ("f1-score", "One level balance beam on one support; a big weight hangs at the left, a small weight at the right; one tomato red ball sits on the beam near the small weight."),
+  ("macro-average", "Three bowls of clearly different size in one row; in each stands one tomato red flag, and all three flags have exactly the same size."),
  ]),
  ("cues-3", [
-  ("next-term", "Two equal large walnut squares, one at the left and one at the right, both crossed out by one thin diagonal strip; between them below lies one small turquoise square."),
-  ("log-trick", "A high shelf at the left and a low bench at the right; one curved arrow goes from the shelf down to the bench; one heavy turquoise block stands on the bench."),
-  ("length-preserving-matrix", "Exactly two sticks of the same length that start at one common point and point in different directions; one is walnut, the other is turquoise."),
-  ("test-product", "Two square boards of two by two tiles that overlap at one corner; the tile in the overlap is turquoise."),
-  ("orthogonal-matrix", "Exactly two sticks of equal length that meet at a right angle in the lower left corner; a small turquoise square marks the right angle."),
-  ("rotation-matrix", "One round dial with one walnut hand pointing right and one turquoise hand pointing up; one curved arrow between them."),
-  ("reflection-matrix", "One vertical thin line; at the left one walnut right-angled triangle, at the right its exact mirror picture in turquoise."),
-  ("permutation-matrix", "Exactly three shapes in an upper row, circle, square, triangle, and the same three shapes in a lower row in another order, square, triangle, circle; the circle is turquoise in both rows."),
-  ("inverse", "One square board of three by three tiles; the tiles on the diagonal from the upper left to the lower right are turquoise; one curved double arrow crosses the diagonal."),
+  ("strategy", "One signpost with exactly three blank arms that point in three directions; one arm is tomato red."),
+  ("move-table", "One board of three rows and three columns of equal blank tiles; the middle row is tomato red."),
+  ("worst-reply", "One row of three upright bars: tall, very short, middle; one hand points at the very short bar, which is tomato red."),
+  ("guaranteed-value", "Three posts of different height on one ground line; one level tomato red net is stretched exactly at the height of the shortest post."),
+  ("best-strategy", "Three level strips one under another; at the right end of each strip stands one peg, the pegs have three different heights; the strip with the tallest peg is tomato red."),
+  ("value-of-the-game", "One small cup on a stand that holds exactly one tomato red ball."),
+  ("line-of-best-play", "A small tree: one node at the top, three nodes below it, two small nodes below each of the three; one path from the top through the middle node to one small node is tomato red."),
+  ("random-opponent", "One tomato red cube with blank faces rolls beside a row of three blank square tiles."),
+  ("dominated-move", "Two rows of three upright bars, one row above the other; every bar of the lower row is a little shorter than the bar above it; the lower row is crossed out by one tomato red strip."),
  ]),
  ("cues-4", [
-  ("full-rank", "Exactly five upright posts of equal height in one row on one ground line, none is lying; all five have a turquoise cap."),
-  ("determinant", "Two squares of exactly the same size side by side; the left one is walnut with one small notch at its left edge; the right one is turquoise with the same notch at its right edge."),
-  ("unit-size-eigenvalue", "One big thin ring; exactly four small turquoise balls lie exactly on the ring, at the top, bottom, left and right."),
-  ("recursive-function", "Exactly four square frames, one inside another, each smaller than the one around it; the smallest one in the middle is a solid turquoise square."),
-  ("stopping-case", "Exactly four steps that go down from left to right and end at one solid turquoise block on the ground."),
-  ("call-chain", "One chain of exactly five links from left to right, each link a little smaller than the one before; the last link is turquoise."),
-  ("waiting-work", "One simple person figure without a face stands on a step and holds one turquoise cube in both hands."),
-  ("halving-call", "Exactly four horizontal bars one under another, starting at the same left edge; each is half as long as the one above; the shortest is turquoise."),
-  ("trace-table", "One board with exactly five equal rows and two columns of tiles; the right tile of the lowest row is turquoise, and one arrow at the right side points upwards."),
- ]),
- ("cues-5", [
-  ("call-stack", "One stack of exactly five flat trays seen from the front; the top tray is turquoise."),
-  ("closed-form", "At the left a long stair of many steps going up to a platform; at the right a lift cabin on one vertical rope beside the same platform; the cabin is turquoise."),
-  ("call-tree", "One tree diagram of balls and sticks: one ball at the top, two balls below it, four balls below these; the top ball is turquoise."),
-  ("whole-number-division", "Two bowls side by side seen from the front, each with exactly three walnut balls inside; one single turquoise ball lies alone between them on the ground."),
+  ("place-value", "From left to right: one big square plate, one long thin rod, one small cube; the small cube is tomato red."),
+  ("digit-sum", "Three blank square tiles in one row are pushed together by two short arrows from the left and from the right into one tomato red bar below them."),
+  ("digit-product", "Three toothed wheels in one row that grip each other; the middle one is tomato red."),
+  ("prime-number", "One single solid tomato red hexagonal block; beside it lies one knife that has not cut it."),
+  ("prime-factorization", "At the left one big block; at the right the four small blocks it was made of, lying apart; one arrow goes from left to right; the small blocks are tomato red."),
+  ("digit-split", "Exactly three cups in one row; the first holds one small block, the second holds two small blocks, the third holds one small block; the two blocks in the second cup are tomato red."),
+  ("arrangement", "Two rows of the same three shapes, a circle, a square and a triangle, in a different order in each row; the triangle is tomato red in both rows."),
+  ("leading-digit", "Three blank square tiles in one row on three steps that go down from left to right; the tile on the highest step at the left is tomato red."),
+  ("zero-digit", "One row of three square places; the first place is an empty tomato red outline, the other two hold solid sage green tiles."),
  ]),
 ]
 TEACH = {
- "teach-A": ("Top left: exactly five upright bars of rising height on one ground line; the third bar is turquoise; one arrow goes from it to the right to the two higher bars, one arrow goes from it to the left to the two lower bars.\n"
-             "Top right: one level ground line; one walnut arrow goes up from it, one shorter maple arrow goes down from the tip of the walnut arrow; the distance that is left between the ground line and the end is one short turquoise bar.\n"
-             "Bottom left: one ring; exactly three sticks of the same length start at its centre and end exactly on the ring in three different directions; one stick is turquoise.\n"
-             "Bottom right: a stair that goes down from the left in four steps to one solid turquoise block at the lowest point and goes up again to the right in four steps; on each step at the right lies one small cube.\n"),
+ "teach-A": ("Top left: a small group of exactly two tomato red pegs at the left and a large group of exactly ten sage green pegs at the right; one short stream of tomato red balls and one longer stream of sage green balls run from the groups down into one shared bowl.\n"
+             "Top right: one square tray of two by two cups; the upper left cup is tomato red; one arrow runs from it to the right along its row and one arrow runs from it down its column.\n"
+             "Bottom left: exactly three open doors side by side; in front of each door stands one upright bar, the three bars have different heights, and behind it stands one taller bar; the tallest of the three front bars is tomato red.\n"
+             "Bottom right: exactly three cups in one row; two small blocks lie together in the first cup, one block lies in the second cup, one plain cream ball lies in the third cup; the two blocks in the first cup are tomato red.\n"),
 }
 (D / "style.txt").write_text(STYLE + "\n")
 def w(name, kind, size, body):
     (D / f"p_{name}.txt").write_text(HEAD % (kind, D / f"{name}.png", size) + body)
 for name, cells in CUES:
-    n, words, g = (3, "nine", "3 by 3") if len(cells) == 9 else (2, "four", "2 by 2")
-    w(name, f"square {n}x{n} illustration contact sheet", "1536x1536", STYLE + "\n" + GRID % (words, g) +
+    w(name, "square 3x3 illustration contact sheet", "1536x1536", STYLE + "\n" + GRID % ("nine", "3 by 3") +
       "\n".join("%d. %s" % (i, t) for i, (_, t) in enumerate(cells, 1)) + "\n")
 for name, body in TEACH.items():
     w(name, "square 2x2 teaching illustration sheet", "1536x1536", STYLE + "\n" + (GRID % ("four", "2 by 2")).replace("Cells in reading order (left to right, top to bottom):\n", "\n") + body)
-w("cover", "wide hero illustration", "1536x1024, landscape", STYLE + "\nTheme: take one step, and see what stays. One calm composition, read left to right with large empty areas, everything on one level line: "
-  "five upright bars of rising height with the middle one turquoise; then a round lens over a curved strip; then a ring with two sticks of equal length at a right angle; on the far right a stair that goes down to one solid turquoise block.\n")
+w("cover", "wide hero illustration", "1536x1024, landscape", STYLE + "\nTheme: which total do you divide by, which side do you look from? One calm composition, read left to right with large empty areas, everything on one level line: "
+  "a wide bowl with three tomato red and two sage green balls; then a square tray of two by two cups with one tomato red cup; then a small tree with one node, three nodes below it and one tomato red path; on the far right three cups with small blocks.\n")
 w("web-phone", "portrait phone-screen web page design mock-up", "1024x1536, one tall phone screen filling the image, no device frame",
-  "A compact mobile web reading page for an interactive study book with a wood inlay identity. Very light warm grey page, white cards with a thin grey-brown line, dark walnut headings and bands, turquoise only for progress and the main button, square corners. "
-  "Show the composition only, with grey placeholder bars instead of readable text (no real words, letters or numerals): a slim top bar with a small square logo, three icons and a thin progress line; a walnut title band; a section header row; "
-  "a solid walnut question card with a small white table and four white option rows; a small inlay picture at the left of a paragraph; a check card with four option rows; a pale maple 'just look' card with three aligned coloured lines and a small picture; a code card; a main button; a bottom navigation bar with four icons.\n")
+  "A compact mobile web reading page for an interactive study book with a modelling-clay identity. Warm cream page, white cards with a thin sage line, forest green headings and bands, tomato red only for progress and the main button, square corners. "
+  "Show the composition only, with grey placeholder bars instead of readable text (no real words, letters or numerals): a slim top bar with a small square logo, three icons and a thin progress line; a forest green title band; a section header row; "
+  "a solid forest green question card with a small white table and four white option rows; a small clay picture at the left of a paragraph; a check card with four option rows; a pale sage 'just look' card with three aligned coloured lines and a small picture; a code card; a main button; a bottom navigation bar with four icons.\n")
 (D / "cue_plan.json").write_text(json.dumps([[n, [s for s, _ in c]] for n, c in CUES], indent=1))

@@ -1,11 +1,11 @@
 """Build reader/index.html: Week 5, Day 3 as an interactive web reader (served at /gate/today/).
 
-The web page is the book (the PDFs are built only on request). The four readings (all-pairs.md,
-price-of-size.md, must-follow.md, same-base.md) and index.md are translated into the Week 2 review dialect and rendered by
+The web page is the book (the PDFs are built only on request). The four readings (each-row-asks.md,
+zoom-in.md, same-length.md, call-chain.md) and index.md are translated into the Week 2 review dialect and rendered by
 ../../week2-review/build_review_html.py. That shared renderer is only patched from here, so /review/gate/
 does not change.
 
-New on top of the Week 4, Day 2 reader (from day3_review.md, now web rules 29-35 of task_createday.md):
+New on top of the Week 4, Day 2 reader (from day2_review.md, now web rules 29-35 of task_createday.md):
   * every graded answer is an entry in the attempt log (<CLOUD_PATH>/attempts); a retry adds one;
   * the formulas of a note are drawn (tex-svg.js, loaded only when a note holds a formula), with a live preview;
   * a note has its full width: tag, time, reset and delete stand in one line under it; its place can be hidden;
@@ -54,10 +54,10 @@ import build_review_html as BRH    # noqa: E402
 
 # (file, course, GATE question, paper page) in reading order, as in index.md
 LESSONS = (
-    ("all-pairs", "Probability & Statistics", "GATE DA 2026 · Q.62", 39),
-    ("price-of-size", "Machine Learning", "GATE DA 2026 · Q.55", 36),
-    ("must-follow", "Artificial Intelligence", "GATE DA 2026 · Q.24", 16),
-    ("same-base", "General Aptitude", "GATE DA 2025 · Q.9", 8),
+    ("each-row-asks", "Database Management & Warehousing", "GATE DA 2026 · Q.60", 38),
+    ("zoom-in", "Calculus & Optimization", "GATE DA 2024 · Q.60", 38),
+    ("same-length", "Linear Algebra", "GATE DA 2025 · Q.52", 28),
+    ("call-chain", "Programming, DS & Algorithms", "GATE DA 2025 · Q.63", 33),
 )
 DAYNAME = "day3"
 BRAND = "Week 5 · Day 3"
@@ -343,51 +343,46 @@ def note_text(t):
 
 # a definition must stand on its own in the notes; these replace a clause that needs its paragraph
 FULL_DEF = {
-    "mean": r"The sum of all values divided by their number: $\bar x=\frac1n\sum x_i$",
-    "deviation": r"A value minus the mean: $d_i=x_i-\bar x$. All deviations together add to 0",
-    "sum of squares": r"All squared deviations added: $S=\sum(x_i-\bar x)^2$",
-    "square shortcut": r"$S=\sum x_i^2-n\,\bar x^2$: no single deviation is needed",
-    "ordered pair": "A first and a second place. (1, 2) and (2, 1) are two pairs, and (1, 1) counts too: n values give n² pairs",
-    "double sum": "A sum with one term for every ordered pair, like all cells of a square table",
-    "pair rule": r"$\sum_i\sum_j(x_i-x_j)^2=2nS$: the double sum of all squared differences is $2n$ times the sum of squares",
-    "variance": r"The mean of the squared deviations: $\frac Sn$",
-    "sample variance": r"$s^2=\frac{S}{n-1}$, used when the data are only a sample",
-    "half sum": r"Each pair taken once, with $i<j$. It is half of the double sum: $nS$",
-    "standard deviation": "The square root of the variance. It has the same unit as the values",
-    "weight vector": "The list of the weights of a linear model, one number for each input",
-    "prediction": r"$w^Tx$: each input times its weight, then all added",
-    "absolute error": r"The distance between the prediction and the true value: $|y_{pred}-y_{true}|$",
-    "mean absolute error": "The mean of the absolute errors of all items. For one item it is just its absolute error",
-    "squared error": r"$(y_{pred}-y_{true})^2$. Large errors count much more than small ones",
-    "regularizer": "A second part of the loss that depends only on the weights, not on the data. Large weights make it large",
-    "squared length": r"$\lVert w\rVert^2$: the sum of the squared weights, without a root",
-    "penalty weight": r"The number $\lambda$ in front of the regularizer. It says how expensive large weights are",
-    "regularized loss": r"The prediction error plus $\lambda\lVert w\rVert^2$. The training makes this sum small",
-    "shrinking": r"The larger $\lambda$ is, the closer the best weights come to 0",
-    "ridge formula": r"The best single weight for the squared error with a penalty: $w=\frac{\sum x_iy_i}{\sum x_i^2+\lambda}$",
-    "pull": r"The gradient $2\lambda w$ of the penalty. A training step goes against it, towards 0",
-    "world": r"One choice of true or false for every symbol. $n$ symbols give $2^n$ worlds",
-    "implication": r"$P\Rightarrow Q$: false only when $P$ is true and $Q$ is false",
-    "true worlds": "All worlds in which a sentence is true. A sentence that says more has fewer of them",
-    "entailment": r"$X\models Y$: every true world of $X$ is also a true world of $Y$",
-    "counterexample": r"A world in which $X$ is true and $Y$ is false. One is enough: then $X$ does not entail $Y$",
-    "knowledge base": "A list of sentences that are all taken as true, like one long and",
-    "valid sentence": "A sentence that is true in every world. Everything entails it",
-    "contradiction": "A sentence that is false in every world",
-    "contrapositive": r"$\lnot Q\Rightarrow\lnot P$ for $P\Rightarrow Q$: turned round, and both parts negated. True in the same worlds",
-    "indirect proof": "Add the opposite of the goal and show that no world is left. Then the goal must follow",
-    "empty premise": "A contradiction in the place of X. It has no true world, so it entails every sentence",
-    "base": r"The number that is multiplied: 2 in $2^5$",
-    "exponent": r"The small number at the top. It counts how many times the base is a factor: 5 in $2^5$",
-    "product rule": r"Same base, multiply: add the exponents, $a^m\cdot a^n=a^{m+n}$",
-    "power rule": r"A power of a power: multiply the exponents, $(a^m)^n=a^{mn}$",
-    "quotient rule": r"Same base, divide: subtract the exponents, $\frac{a^m}{a^n}=a^{m-n}$",
-    "negative exponent": r"One divided by the power: $a^{-n}=\frac{1}{a^n}$",
-    "common base": "Every number of the equation written as a power of the same small number",
-    "equal exponents": r"From $a^m=a^n$ follows $m=n$, for a base $a>0$ that is not 1",
-    "fractional exponent": r"A root: $a^{1/2}=\sqrt a$",
-    "block": r"A whole expression that is treated as one number, for example $x^2-x$",
-    "common exponent": "Two powers written with the same exponent. Then the larger base wins",
+    "outer row": "The one row of the outer table that is tested at this moment. The outer query tests its rows one after another",
+    "outer reference": "A name such as A.km inside the inner query. It stands for the value in the outer row",
+    "correlated subquery": "An inner query with an outer reference: it has to be worked out again for every outer row",
+    "inner count": "The result of COUNT(*) in the inner query for one outer row. When no row fits, it is 0, not NULL",
+    "larger count": "The number of rows whose value is larger than that of the row itself. Equal values are not counted",
+    "rank": "The larger count of a row plus 1. The largest value has rank 1, and equal values share a rank",
+    "lower half test": "Keeps a row when at least as many values are larger than its own as are smaller: the small values stay, and the middle one when the two counts are equal",
+    "exists test": "EXISTS (inner query) is true when the inner query gives at least one row. What the row holds plays no part",
+    "not exists test": "NOT EXISTS (inner query) is true when the inner query gives no row at all: there is no better one",
+    "group size": "The number of rows that agree with the outer row in one column. The row counts itself, so it is at least 1",
+    "0/0 form": "A quotient whose top and bottom both go to 0. It does not tell you the limit: more work is needed",
+    "slope rule": "L'Hôpital's rule for the 0/0 form: replace the top by its derivative and the bottom by its derivative, each on its own, and take the limit again",
+    "second round": "The slope rule used once more, when the new quotient has the 0/0 form again",
+    "splitting the logarithm": r"A product inside becomes a sum outside: $\ln(ab)=\ln a+\ln b$",
+    "small model": r"The first term of a function that is not 0 when $x$ is close to 0, for example $x$ for $\sin x$ and $\frac{x^2}{2}$ for $1-\cos x$",
+    "substitution": r"Put a small expression in the place of $x$ on both sides of a model: $\ln(1+x)$ has the model $x$, so $\ln(1+3x^2)$ has the model $3x^2$",
+    "leading term": r"The term with the smallest power of $x$. Close to 0 the higher powers can be dropped",
+    "power comparison": "Put the leading power of the top beside that of the bottom. Equal: the limit is the quotient of the numbers in front. Higher at the top: 0. Higher at the bottom: no finite limit",
+    "next term": r"The term that is left after the first ones have cancelled, for example $\frac{x^3}{6}$ in $x-\sin x$",
+    "log trick": r"For a power whose base goes to 1: take the logarithm, find its limit $L$, and give back $e^L$",
+    "length-preserving matrix": r"A matrix that never changes the length of a vector: $\lVert Ax\rVert=\lVert x\rVert$ for every $x$",
+    "test product": r"The matrix $A^TA$. Its entries are the dot products of the columns of $A$: lengths on the diagonal, right angles beside it",
+    "orthogonal matrix": r"A square matrix with $A^TA=I$: every column has length 1, and any two columns are perpendicular",
+    "rotation matrix": r"Turns every vector by the same angle $\theta$, against the clock. Its first column is $(\cos\theta,\sin\theta)^T$",
+    "reflection matrix": "Mirrors every vector in a line through 0. Mirrored twice, everything is back",
+    "permutation matrix": "Has one 1 in each row and in each column and only zeros elsewhere: it changes the order of the entries",
+    "inverse": r"The matrix that undoes the step. For an orthogonal matrix it is the transpose: $A^{-1}=A^T$",
+    "full rank": r"Only $x=0$ gives $Ax=0$: the columns are independent, and $A$ has an inverse",
+    "determinant": r"For an orthogonal matrix it is $1$ or $-1$: a turn has 1, a mirror in the plane has $-1$",
+    "unit-size eigenvalue": r"An eigenvalue with $|\lambda|=1$. It can be 1, −1, or a complex number such as $i$",
+    "recursive function": "A function that calls itself with another input, usually a smaller one",
+    "stopping case": "The input for which the function gives back a value without a new call. Every chain of calls must reach it",
+    "call chain": "The list of inputs, from the first call down to the stopping case",
+    "waiting work": "What a call still has to do when the inner call comes back, for example add 2",
+    "halving call": "A call that goes from an even input to half of it. The chain becomes short: about one step for each doubling",
+    "trace table": "One line for each call: write the inputs downwards, then fill in the values from the last line upwards",
+    "call stack": "Holds all calls that have started and are not finished yet. The newest one is on top and finishes first",
+    "closed form": "A formula that gives the value of the function without any call. Test it on the stopping case and on one step",
+    "call tree": "Every call is a node, and the calls that it makes stand below it. The number of nodes is the number of calls",
+    "whole-number division": "In Python // gives a whole number and drops the rest, while / always gives a decimal number: 7//2 is 3, 7/2 is 3.5",
 }
 
 
@@ -785,46 +780,46 @@ BRH.code_html = code_html
 
 
 # ------------------------------------------------------------------ theme: Week 5, Day 3 identity
-# From textbook-designs/web-phone.png: cloisonne enamel. A pearl page, white cards with a thin edge and a row of small
-# enamel cells between gold wires along the top, a small enamel tile at each head, a plum title band and GATE panel, a pale
-# rose Just look box, saffron only for the inlay, progress and the main button, square corners. Right is green, wrong
-# is a clear red. Lora headings, Work Sans body, DM Mono labels.
-FONTS = ("https://fonts.googleapis.com/css2?family=Lora:wght@600;700"
-         "&family=Work+Sans:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap")
-LIGHT_BAR, DARK_BAR = "#EDEAEF", "#160F17"
+# From textbook-designs/web-phone.png: wood inlay. A light warm grey page, white cards with a thin edge and a strip of
+# veneer pieces along the top, a small inlaid square at each head, a walnut title band and GATE panel, a maple Just look
+# box, turquoise only for the inlay, progress and the main button, square corners. Right is green, wrong is a red
+# brown that is far from the walnut. Zilla Slab headings, Mulish body, Red Hat Mono labels.
+FONTS = ("https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700"
+         "&family=Mulish:ital,wght@0,400;0,700;1,400&family=Red+Hat+Mono:wght@400;700&display=swap")
+LIGHT_BAR, DARK_BAR = "#ECE8E2", "#17120E"
 
 LIGHT = """
-  --red-rgb:180,22,34; --blue-rgb:86,30,79; --green-rgb:26,104,60; --amber-rgb:26,104,60;
-  --teal-rgb:26,104,60; --coral-rgb:196,32,44; --mustard-rgb:154,75,0; --navy-rgb:75,26,69;
-  --navy:#4B1A45; --on-navy:#FEFBFE; --navy-hi:#FFD08A;
-  --exam-bg:#4B1A45; --exam-ink:#FEFBFE; --exam-rule:rgba(255,208,138,.5);
-  --ink-rgb:46,29,44;
-  --void:#EDEAEF; --paper:#F8F6F9; --bench:#FFFEFF; --panel:#E9E1EA; --panel2:#D9CDDB;
-  --rule:#AC9DB0; --rule-soft:#E3DCE5;
-  --ink:#2E1D2C; --dim:#5C4A5A; --faint:#6F5E6D;
-  --code-bg:#F5F1F6; --code-line:#E8E0EA; --plate:#FDFDFD; --lead:#C0B0C2; --stitch:#D8CCDA;
-  --tealbg:#E4F0E7; --mustbg:#FBEEF0; --coralbg:#FBE0E1; --navybg:#EBDDE9;
-  --pv:#4B1A45; --pm:#D592A4; --pa:#E98A0C;
-  --qa:#9A4B00; --qb:#A3265C; --qc:#2B5FA3; --qd:#5B3FA0;
+  --red-rgb:172,32,36; --blue-rgb:88,56,34; --green-rgb:32,104,56; --amber-rgb:32,104,56;
+  --teal-rgb:146,92,46; --coral-rgb:184,40,44; --mustard-rgb:10,112,118; --navy-rgb:74,51,36;
+  --navy:#4A3324; --on-navy:#FDFAF5; --navy-hi:#A6E7E8;
+  --exam-bg:#4A3324; --exam-ink:#FDFAF5; --exam-rule:rgba(166,231,232,.5);
+  --ink-rgb:51,38,29;
+  --void:#ECE8E2; --paper:#F8F6F2; --bench:#FFFEFC; --panel:#E8DFD2; --panel2:#DACDBB;
+  --rule:#B0A08D; --rule-soft:#E4DCD1;
+  --ink:#33261D; --dim:#5F5046; --faint:#73655A;
+  --code-bg:#F6F1E9; --code-line:#E9E0D3; --plate:#FDFDFD; --lead:#BFAE98; --stitch:#D8CCBC;
+  --tealbg:#F0E6D8; --mustbg:#F7ECD9; --coralbg:#F9E1DE; --navybg:#EADFD0;
+  --pv:#4A3324; --pm:#C3A27C; --pa:#0E8C90;
+  --qa:#0B6F75; --qb:#A8431B; --qc:#2F5DA8; --qd:#7A2E8E;
   --shadow:none;
   --on-accent:#FFFFFF;
   color-scheme:light;
 """
 DARK = """
-  --red-rgb:255,158,158; --blue-rgb:236,198,230; --green-rgb:146,214,166; --amber-rgb:146,214,166;
-  --teal-rgb:146,214,166; --coral-rgb:255,124,128; --mustard-rgb:255,176,84; --navy-rgb:236,198,230;
-  --navy:#5E2757; --on-navy:#FEF8FD; --navy-hi:#FFD08A;
-  --exam-bg:#4A2145; --exam-ink:#FBF3FA; --exam-rule:rgba(255,208,138,.42);
-  --ink-rgb:240,230,240;
-  --void:#160F17; --paper:#1E1520; --bench:#261B28; --panel:#39293B; --panel2:#47344A;
-  --rule:#7C667F; --rule-soft:#392B3B;
-  --ink:#F0E6F0; --dim:#CBB8CB; --faint:#A793A8;
-  --code-bg:#1A121C; --code-line:#2C202E; --plate:#FDFDFD; --lead:#6A536D; --stitch:#533F56;
-  --tealbg:#213A2A; --mustbg:#37222E; --coralbg:#4E1F28; --navybg:#472F49;
-  --pv:#E3B4DB; --pm:#B07A92; --pa:#FFAE4A;
-  --qa:#FFC27A; --qb:#FF9DC4; --qc:#A5C5FF; --qd:#C9B5FF;
+  --red-rgb:255,158,148; --blue-rgb:232,200,164; --green-rgb:146,214,166; --amber-rgb:146,214,166;
+  --teal-rgb:212,160,108; --coral-rgb:244,128,118; --mustard-rgb:92,208,210; --navy-rgb:232,200,164;
+  --navy:#64462F; --on-navy:#FDF8F1; --navy-hi:#A6E7E8;
+  --exam-bg:#523A28; --exam-ink:#FBF5EC; --exam-rule:rgba(166,231,232,.42);
+  --ink-rgb:240,231,220;
+  --void:#17120E; --paper:#1F1813; --bench:#261E18; --panel:#3A2E25; --panel2:#483A2F;
+  --rule:#7E6A59; --rule-soft:#3A2F27;
+  --ink:#F0E7DC; --dim:#CBBCAC; --faint:#A89888;
+  --code-bg:#1B1511; --code-line:#2D251E; --plate:#FDFDFD; --lead:#6B5644; --stitch:#54443A;
+  --tealbg:#382B20; --mustbg:#33281C; --coralbg:#4B2320; --navybg:#483626;
+  --pv:#E0BC92; --pm:#A88560; --pa:#5CD0D2;
+  --qa:#84DFE0; --qb:#FFB08C; --qc:#A5C5FF; --qd:#E3B0F2;
   --shadow:none;
-  --on-accent:#2B1400;
+  --on-accent:#06262A;
   color-scheme:dark;
 """
 THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){%s}}\n"
@@ -832,9 +827,9 @@ THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-them
 :root{
   --teal:rgb(var(--teal-rgb)); --coral:rgb(var(--coral-rgb)); --mustard:rgb(var(--mustard-rgb));
   --accent-rgb:var(--blue-rgb); --accent:var(--blue);
-  --f-d:'Lora',Georgia,'Times New Roman',serif;
-  --f-b:'Work Sans','Segoe UI',Verdana,Arial,sans-serif;
-  --f-m:'DM Mono',Consolas,'SF Mono',Menlo,monospace;
+  --f-d:'Zilla Slab',Rockwell,Georgia,serif;
+  --f-b:'Mulish','Segoe UI',Verdana,Arial,sans-serif;
+  --f-m:'Red Hat Mono',Consolas,'SF Mono',Menlo,monospace;
 }
 /* square corners everywhere; a round dot only for a single-choice option */
 *,*::before,*::after{border-radius:0!important}
@@ -863,7 +858,7 @@ body{font-size:calc(1.06rem*var(--fs))}
 .th h4{font-family:var(--f-d);font-weight:700;color:var(--blue)}
 h5{display:inline-block;font-family:var(--f-d);font-weight:700;font-size:.98rem;background:var(--navy);color:var(--on-navy);padding:.2rem .65rem;border-bottom:1px solid var(--navy-hi)}
 b.term{color:rgb(var(--green-rgb))} b.lab{color:var(--blue)} b.warnm{color:rgb(var(--red-rgb))}
-/* the GATE question: a plum panel with white cards inside */
+/* the GATE question: a walnut panel with white cards inside */
 .wg.exam{border:1px solid var(--exam-rule);outline:3px solid var(--exam-bg);background:var(--exam-bg);color:var(--exam-ink);box-shadow:none}
 .wg.exam .wh{background:transparent;border-bottom:1px solid var(--exam-rule)}
 .wg.exam .wh .tag,.wg.exam .wh .ttl{color:var(--navy-hi)}
@@ -1237,16 +1232,16 @@ body.strip #pins{top:calc(var(--toph) + 12.5vh + .5rem)}
 /* >= stays two signs in SQL and Python: the code font would join them to one */
 :root{font-variant-ligatures:common-ligatures} code,pre,textarea,.ex,.ex *,.edhl,.edhl *{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 .wg.exam .wb>p code{color:var(--exam-ink);background:rgba(255,255,255,.16)}
-/* enamel: a thin edge, a row of enamel cells between gold wires along the top, and a small tile at the left of each head */
+/* inlay: a thin edge, a strip of veneer pieces along the top, and a small inlaid square at the left of each head */
 .wg.check,.wg.prac,.note.see,.note.look,.note.card,.igraph,.ex,.wg.exam,.evalbar,.sd-sec,.set-card{border:1.5px solid var(--lead)}
-.wg.check,.wg.prac,.note.see,.note.look,.igraph,.ex{border-top:5px solid transparent;background-image:repeating-linear-gradient(90deg,var(--pm) 0 30px,#D8B66A 30px 32px,var(--pv) 32px 48px,#D8B66A 48px 50px,var(--lead) 50px 80px,#D8B66A 80px 82px)!important;
+.wg.check,.wg.prac,.note.see,.note.look,.igraph,.ex{border-top:5px solid transparent;background-image:repeating-linear-gradient(90deg,var(--pm) 0 34px,var(--pv) 34px 52px,var(--lead) 52px 86px)!important;
   background-size:100% 5px!important;background-repeat:no-repeat!important;background-position:0 0!important;background-origin:border-box!important;background-clip:border-box!important}
 .wg.exam{border-color:var(--exam-bg);outline:0}
 .wg .wh::before,.note .nh::before,.igraph .ig-h::before,.ex .exh::before,.sd-h::before{content:'';display:inline-block;flex:none;width:.95rem;height:.95rem;vertical-align:-.16rem;margin-right:.5rem;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%234B1A45'/%3E%3Ccircle cx='8' cy='8' r='5.6' fill='%23D27A92' stroke='%23D8B66A' stroke-width='1.2'/%3E%3Ccircle cx='6.6' cy='8.6' r='2.4' fill='%23F29A1F' stroke='%23D8B66A' stroke-width='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.wg.exam .wh::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%23F6E9F1'/%3E%3Ccircle cx='8' cy='8' r='5.6' fill='%23D27A92' stroke='%23B98F3A' stroke-width='1.2'/%3E%3Ccircle cx='6.6' cy='8.6' r='2.4' fill='%23F29A1F' stroke='%23B98F3A' stroke-width='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%234A3324'/%3E%3Cpath d='M8 0l8 8-8 8-8-8z' fill='%23D9BC94'/%3E%3Cpath d='M8 4l4 4-4 4-4-4z' fill='%2312989C'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.wg.exam .wh::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%23D9BC94'/%3E%3Cpath d='M8 0l8 8-8 8-8-8z' fill='%234A3324'/%3E%3Cpath d='M8 4l4 4-4 4-4-4z' fill='%237FE0E0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .masthead h1{border:0;margin-bottom:0;padding-bottom:1.15rem}
-.masthead h1::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.45rem;height:5px;background:repeating-linear-gradient(90deg,var(--pm) 0 30px,#D8B66A 30px 32px,var(--pa) 32px 44px,#D8B66A 44px 46px,var(--panel2) 46px 76px,#D8B66A 76px 78px)}
+.masthead h1::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.45rem;height:5px;background:repeating-linear-gradient(90deg,var(--pm) 0 34px,var(--mustard) 34px 44px,var(--panel2) 44px 78px)}
 .masthead{padding-bottom:1.1rem}
 .hero{aspect-ratio:auto;background:#FDFDFD;border:1.5px solid var(--lead);box-shadow:none} .hero img{height:auto}
 .wg .wh,.ex .exh{border-bottom:1px solid var(--stitch)}
@@ -1323,7 +1318,7 @@ table.ref.cards td::before{font-family:var(--f-b);font-size:.74rem;letter-spacin
 .prog-leg i.f{border-top:2px dashed var(--mustard)}
 #progcard details{margin-top:.5rem} #progcard summary{cursor:pointer;color:var(--dim);font-size:.85rem}
 #progcard .tblwrap{max-height:14rem;overflow:auto}
-/* ===== Week 4, Day 4 and 5; Week 5, Day 1 to 3 ===== */
+/* ===== Week 4, Day 4 and 5; Week 5, Day 2 and 2 ===== */
 /* one colour for one quantity, in formulas and in words */
 .qa{color:var(--qa);fill:var(--qa)} .qb{color:var(--qb);fill:var(--qb)} .qc{color:var(--qc);fill:var(--qc)} .qd{color:var(--qd);fill:var(--qd)}
 span.qa,span.qb,span.qc,span.qd{font-weight:700}
@@ -1367,11 +1362,11 @@ code{font-family:var(--f-m);font-size:.84em}
 """
 
 # ------------------------------------------------------------------ the logo (an icon of the day's theme)
-# An enamel tile: a small saffron field wholly inside a rose one, each in its gold wire. Inside means: it follows.
+# An inlaid square: walnut, a maple square on its corner, a turquoise heart. Turn it by 90 degrees and it is the same.
 ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" fill="#4B1A45"/><rect x="5" y="5" width="54" height="54" fill="none" stroke="#D8B66A" stroke-width="2"/>
-<circle cx="32" cy="32" r="21" fill="#D27A92" stroke="#D8B66A" stroke-width="3"/>
-<circle cx="26" cy="35" r="9" fill="#F29A1F" stroke="#F3DCA4" stroke-width="2.500"/>
+<rect width="64" height="64" fill="#4A3324"/><path d="M32 6L58 32 32 58 6 32z" fill="#E3C79F"/>
+<path d="M32 6L58 32H32z" fill="#CFAE82"/><path d="M32 58L6 32H32z" fill="#CFAE82"/>
+<path d="M32 19L45 32 32 45 19 32z" fill="#12989C"/>
 </svg>"""
 
 
@@ -1381,7 +1376,7 @@ def write_icons():
                             (192, "icon-maskable-192.png", 1), (512, "icon-maskable-512.png", 1)):
         out = OUTDIR / name
         if pad:
-            subprocess.run(["magick", "-background", "#4B1A45", "-density", "600", str(OUTDIR / "icon.svg"),
+            subprocess.run(["magick", "-background", "#4A3324", "-density", "600", str(OUTDIR / "icon.svg"),
                             "-resize", "%dx%d" % (int(size * .8), int(size * .8)), "-gravity", "center",
                             "-extent", "%dx%d" % (size, size), str(out)], check=True)
         else:
@@ -1473,12 +1468,12 @@ MANIFEST = """{
   "id": "%(scope)s",
   "name": "GATE Today · Week 5 Day 3",
   "short_name": "GATE Today",
-  "description": "Interactive GATE DA reading for Week 5, Day 3: the variance from all pairs, the price of large weights, what a sentence entails, and powers with one base.",
+  "description": "Interactive GATE DA reading for Week 5, Day 3: a query inside a query, limits of the form 0/0, matrices that keep every length, and functions that call themselves.",
   "start_url": "%(scope)s",
   "scope": "%(scope)s",
   "display": "standalone",
-  "background_color": "#EDEAEF",
-  "theme_color": "#4B1A45",
+  "background_color": "#ECE8E2",
+  "theme_color": "#4A3324",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -1559,6 +1554,12 @@ def main():
     old_webp = BRH.webp_data
     BRH.webp_data = lambda path, kind: old_webp("assets/cover-band.png" if kind == "cover" else path, kind)
     BRH.main()
+    page = BRH.OUT.read_text()          # the head of a code box says what it holds, not "text"
+    old_head = r'data-lang=\"text\"><div class=\"exh\"><span class=\"lbl\">text<'
+    if old_head not in page:
+        sys.exit("the heads of the code boxes look different: change old_head")
+    page = page.replace(old_head, old_head[:-5] + "Code<")
+    BRH.OUT.write_text(page)
     write_shell()
     if errs:
         sys.exit("%d formulas failed to render (see TeX errors above)" % len(errs))

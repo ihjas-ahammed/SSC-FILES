@@ -1,4 +1,4 @@
-// Test of the Week 5 Day 3 reader (reader/index.html, or the live /gate/today/ page) in headless Chrome, at phone
+// Test of the Week 5 Day 4 reader (reader/index.html, or the live /gate/today/ page) in headless Chrome, at phone
 // and desktop size, in light and dark. Answers every check and practice question with its key (MSQ: every right
 // option; NAT: the number), with one check wrong, one check blank and one practice MSQ half-right on purpose.
 // Checks: the unanswered list and its go-to links before evaluation, scores, full wrong cards with solutions (and
@@ -30,7 +30,7 @@ const OUT = process.argv[3] || path.join(__dirname, 'build', 'reader-shots');
 fs.mkdirSync(OUT, {recursive: true});
 // ---- everything that belongs to this day only: a new day changes this block and nothing below it ----
 const CFG = {
-  part: 'w5d3', label: 'W5D3', store: 'gate_w5d3_v1', cloud: 'gate_week5_day3', otherDay: 'W5D2',
+  part: 'w5d4', label: 'W5D4', store: 'gate_w5d4_v1', cloud: 'gate_week5_day4', otherDay: 'W5D3',
   exam: {1: '10', 2: '7.00', 3: ['A', 'B', 'C'], 4: ['C']},          // letters, or the number as text
   // screenshots of the boxes: section, topic, selector, name
   shots: [[1, 0, '.cue', '05-cue'], [1, 1, '.note.see', '06-see'], [1, 1, '.note.look', '07-look-pairs'], [2, 1, '.note.look', '08-look-loss'], [1, 2, '.igraph', '09-graph'],

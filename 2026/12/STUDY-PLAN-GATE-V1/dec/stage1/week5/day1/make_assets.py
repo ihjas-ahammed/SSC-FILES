@@ -23,30 +23,32 @@ DESIGNS = DAY / "textbook-designs"
 ASSETS = DAY / "assets"
 CUES = ASSETS / "term-cues"
 SANS = Path("/usr/share/texmf-dist/fonts/opentype/public/inter/Inter-SemiBold.otf")
-INK, TEAL, RASP = "#1D3127", "#1F6B45", "#C0341D"
+INK, TEAL, RASP = "#13294B", "#1746A2", "#B45309"
 
 LABELS = {
-    "base-rate": "two of ten", "sensitivity": "sick and found", "specificity": "healthy and let through", "false-positive-rate": "a wrong alarm", "count-table": "split, then split again",
-    "total-positive-share": "both groups together", "positive-predictive-value": "three of five", "bayes-formula": "one path of two", "updated-base-rate": "start from here again",
-    "confusion-matrix": "count the pairs", "correct-cell": "right on the diagonal", "accuracy": "how many hits", "majority-baseline": "always the same answer", "recall": "four of five found",
-    "precision": "one wrong one inside", "decision-threshold": "only above the limit", "f1-score": "near the smaller one", "macro-average": "every class counts once",
-    "strategy": "which way to go", "move-table": "choose the row", "worst-reply": "MIN takes this one", "guaranteed-value": "never below this", "best-strategy": "the highest minimum",
-    "value-of-the-game": "the result, not the move", "line-of-best-play": "the moves really played", "random-opponent": "chance chooses", "dominated-move": "never better",
-    "place-value": "hundreds, tens, ones", "digit-sum": "add the digits", "digit-product": "multiply the digits", "prime-number": "cannot be split", "prime-factorization": "into its primes",
-    "digit-split": "share out the primes", "arrangement": "another order", "leading-digit": "counts the most", "zero-digit": "0 cannot be first",
+    "aggregate-function": "many in, one out", "maximum": "the largest value", "where-clause": "only these rows stay", "count-of-rows": "how many rows", "subquery": "a query inside a query",
+    "scalar-subquery": "one single value", "table-alias": "one table, two names", "strict-comparison": "equal is not enough", "null-value": "no value known",
+    "half-open-interval": "left end out, right end in", "missing-end": "close, but not reached", "absolute-maximum": "the largest value taken", "tie": "the same height twice",
+    "critical-point": "the slope is 0", "candidate-list": "a missing end is not here", "root": "f(x) = 0", "sign-change": "from + to −", "monotone-piece": "this piece only falls",
+    "main-diagonal": "row number = column number", "upper-triangular-matrix": "zeros below the diagonal", "pivot": "the row turns on it", "multiplier": "m = 2: twice the row", "elimination-step": "a zero is made",
+    "back-substitution": "from the last to the first", "operation-count": "count every operation", "triangular-sum": "1 + 2 + 3 + 4", "order-of-growth": "how fast it grows",
+    "key-comparison": "which one is larger?", "swap": "change places", "needless-comparison": "already in order", "bubble-pass": "pair after pair", "shrinking-pass": "one look less each time",
+    "early-stop": "no swap: stop", "insertion-by-swaps": "two swaps to the left", "stopping-comparison": "not larger: stop here", "nearly-sorted": "one wrong pair",
 }
-# slug -> (sheet, rows, cols, (row, col)) for cells that do not stand in the 3 by 3 grid of the plan.
-# cues-4 came out in four rows: the three blocks of the first scene fill the first row, the last row starts with an empty cell.
-REDRAWN = {"digit-sum": ("cues-4", 4, 3, (1, 0)), "digit-product": ("cues-4", 4, 3, (1, 1)), "prime-number": ("cues-4", 4, 3, (1, 2)),
-           "prime-factorization": ("cues-4", 4, 3, (2, 0)), "digit-split": ("cues-4", 4, 3, (2, 1)), "arrangement": ("cues-4", 4, 3, (2, 2)),
-           "leading-digit": ("cues-4", 4, 3, (3, 1)), "zero-digit": ("cues-4", 4, 3, (3, 2))}
+# drawn again: sheet 1 had flower ornament; single cells of the other sheets showed the wrong thing
+_S1 = ("aggregate-function", "where-clause", "maximum", "count-of-rows", "subquery", "scalar-subquery", "table-alias", "strict-comparison", "null-value")
+REDRAWN = {s: ("cues-5", 3, 3, divmod(k, 3)) for k, s in enumerate(_S1)}
+REDRAWN.update({"half-open-interval": ("cues-6", 3, 3, (0, 0)), "missing-end": ("cues-6", 3, 3, (0, 1)), "multiplier": ("cues-6", 3, 3, (0, 2)),
+                "insertion-by-swaps": ("cues-6", 3, 3, (1, 0)), "stopping-comparison": ("cues-6", 3, 3, (1, 1))})
 
 # teaching panels: name -> (sheet, rows, cols, (row, col), caption, colour)
 TEACH = {
-    "teach-streams": ("teach-A", 2, 2, (0, 0), "few sick, many healthy: one bowl", RASP),
-    "teach-row-column": ("teach-A", 2, 2, (0, 1), "one cell, two totals", TEAL),
-    "teach-doors": ("teach-A", 2, 2, (1, 0), "you get the one in front", RASP),
-    "teach-cups": ("teach-A", 2, 2, (1, 1), "two join, one alone, one filler", TEAL),
+    "teach-inner": ("cues-6", 3, 3, (2, 1), "the inner query gives the bar to beat", RASP),
+    "teach-bar": ("cues-6", 3, 3, (1, 2), "two are above, one is only equal", RASP),
+    "teach-ring": ("teach-A", 2, 2, (1, 0), "open ring: this end is missing", TEAL),
+    "teach-broom": ("teach-B", 2, 2, (0, 0), "nothing to sweep away here", TEAL),
+    "teach-rows": ("teach-B", 2, 2, (0, 1), "1 + 2 + 3 + 4 = 10", RASP),
+    "teach-stop": ("cues-6", 3, 3, (2, 0), "past the tall one, then stop", RASP),
 }
 
 
@@ -174,18 +176,6 @@ def redrawn(slug):
     return cell_art(sheet, xs, ys, r, c)
 
 
-def joined(sheet, xs, y0, y1, gap=46):
-    """The drawings of one sheet row put close together, at their own sizes (the first scene of cues-4 lies wide apart)."""
-    arts = [trim(sheet.crop((a, y0, b, y1)), pad=0.03) for a, b in zip(xs, xs[1:])]
-    h = max(a.height for a in arts)
-    out = Image.new("RGB", (sum(a.width for a in arts) + gap * (len(arts) - 1), h + 20), corner_color(arts[0]))
-    x = 0
-    for a in arts:
-        out.paste(a, (x, (h + 20 - a.height) // 2))
-        x += a.width + gap
-    return out
-
-
 def make_cues(shots):
     plan = json.loads((DESIGNS / "cue_plan.json").read_text())
     for name, slugs in plan:
@@ -193,11 +183,7 @@ def make_cues(shots):
         xs, ys = grid(sheet, 3, 3)
         print(name, "cuts x", xs, "y", ys)
         for i, slug in enumerate(slugs):
-            if slug == "place-value":
-                gx, gy = grid(sheet, 4, 3)
-                art = joined(sheet, gx, gy[0], gy[1], gap=0)
-            else:
-                art = redrawn(slug) if slug in REDRAWN else cell_art(sheet, xs, ys, i // 3, i % 3)
+            art = redrawn(slug) if slug in REDRAWN else cell_art(sheet, xs, ys, i // 3, i % 3)
             out = labelled(art, LABELS.get(slug, slug.replace("-", " ")), INK)
             out.save(CUES / f"{slug}.jpg", quality=86, optimize=True)
             shots.append(out)

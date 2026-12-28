@@ -159,6 +159,8 @@ A book can also be published as an interactive web reader on flow-research-26 (f
 
 *(From GATE Week 4, Day 3.)* **Write a Just look box as a textbook proof:** *Proof.*, short sentences that lead into one displayed equation each, one column, the end mark ∎, then a figure and an example with numbers used nowhere else. **Explain every new phrase** where it first stands. In a web reader also: a hint and a second try before a practice solution opens; three confidence dots on every question, green locks the answer; a note button under each problem and statement box (not under checks); the page never scrolls by itself when an answer is chosen; runnable code for every language the day teaches (SQL too).
 
+*(From GATE Week 4, Day 4.)* **A worked solution looks like a Just look box:** one labelled step on one line, a displayed equation for the main step, and an exact figure where the idea has a shape. **No program code at the end of a reading** unless the exam question itself used code. In a web edition: a number field calculates when the answer starts with `=` (like Excel), the page does not scroll past an answer without a confidence dot, dots are fixed after the final evaluation, a backup question never moves the page, notes under a box draw their maths and grow with the text, and a graph in a Just look box can be dragged. The reader of GATE Week 5, Day 1 has all of this.
+
 ## Solution format
 
 For any written solution (kept outside the student PDFs), first write down the theorems used, then build the solution from them step by step. Prove a theorem when it is important for understanding.

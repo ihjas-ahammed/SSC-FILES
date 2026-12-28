@@ -1,25 +1,20 @@
 """Work out every answer key of Week 5, Day 2 by code and compare it with the key printed in the readings.
 
-No printed key is trusted. For each check, twin and practice problem a rule below reads the option TEXTS and, where
-there is one, the query, table, matrix or limit from the .md file, works out which options are right, and the result
-must be the printed letters. Queries run in SQLite, limits are found with SymPy from the printed formula, matrices are
-tested with exact fractions on many samples, and recursive functions are run and their calls counted. A question
-without a rule, an option text that a rule does not know, or a different letter stops the build.
+No printed key is trusted. For each check, twin and practice problem a rule below reads the option TEXTS
+and, where there is one, the printed table from the .md file, works out which options are right, and the result
+must be the printed letters. Tests are counted with exact fractions, games are played out, and digit questions
+are answered by going through all three-digit numbers. NAT answers are computed as numbers. A question without
+a rule, an option text that a rule does not know, or a different letter stops the build.
 Run: python3 verify_keys.py     (build_reader.py calls check() before it builds)
 """
 from fractions import Fraction as F
-from itertools import product
-import random
+from itertools import permutations, product
 import re
-import sqlite3
-import sys
+from math import prod
 from pathlib import Path
 
-sys.path.append(str(Path.home() / ".cache/review-html/py"))      # python3 -m pip install --target ~/.cache/review-html/py sympy
-import sympy as sp      # noqa: E402
-
 DAY = Path(__file__).resolve().parent
-FILES = ("each-row-asks", "zoom-in", "same-length", "call-chain")
+FILES = ("positive-test", "row-or-column", "worst-reply", "digit-product")
 
 
 # ------------------------------------------------------------------ read the questions
@@ -117,600 +112,439 @@ def grid(q):
     return [[F(c) if re.fullmatch(r"-?\d+", c) else c for c in r[1:]] for r in rows]
 
 
-# ------------------------------------------------------------------ SQL: every query runs in SQLite
-def db(name, head, rows):
-    con = sqlite3.connect(":memory:")
-    con.execute("CREATE TABLE %s(%s)" % (name, ",".join(head)))
-    con.executemany("INSERT INTO %s VALUES(%s)" % (name, ",".join("?" * len(head))),
-                    [[int(c) if re.fullmatch(r"-?\d+", str(c)) else c for c in r] for r in rows])
-    return con
+# ------------------------------------------------------------------ a medical test
+def bayes(p, s, f):
+    """all shares of a test: base rate, sensitivity, false positive rate"""
+    p, s, f = (F(str(x)) for x in (p, s, f))
+    sp, hp = p * s, (1 - p) * f
+    return dict(sp=sp, hp=hp, pos=sp + hp, ppv=sp / (sp + hp), miss=p * (1 - s) / (1 - sp - hp), sn=p * (1 - s), hn=(1 - p) * (1 - f))
 
 
-def runner(rows=None):
-    _, head, printed = first_named("each-row-asks", "Runner")
-    return db("Runner", head, rows or printed)
+def given(q, n):
+    """the first n numbers of the question itself, in the order in which they are printed"""
+    got = nums(q["body"])
+    assert len(got) >= n, got
+    return got[:n]
 
 
-def first_named(name, cap):
-    return next(t for t in tables(re.sub(r"^> ?", "", (DAY / f"{name}.md").read_text(), flags=re.M)) if t[0] == cap)
+def b3(key, places=2):
+    return lambda q: near(bayes(*given(q, 3))[key], places)(q)
 
 
-def sql_of(q):
-    m = re.search(r"```sql\n(.*?)```", q["body"], re.S) or re.search(r"`(SELECT [^`]*)`", q["body"])
-    return m[1]
-
-
-def col0(con, sql):
-    return [r[0] for r in con.execute(sql)]
-
-
-def outer(name):
-    """the inner query of a check, worked out for one outer row; NULL is written as text"""
+def table_facts(table):
+    """statements about a printed sick/healthy table; the sums of the table are checked first"""
     def rule(q):
-        inner = re.search(r"`(SELECT [^`]*)`|```sql\n(.*?)```", q["body"], re.S)
-        got = col0(runner(), "SELECT (%s) FROM Runner AS A WHERE A.name='%s'" % (inner[1] or inner[2], name))[0]
-        return [l for l, t in q["opts"] if t == ("NULL" if got is None else str(got))]
+        g = grid(q)
+        for r in g:
+            assert r[0] + r[1] == r[2]
+        (a, b, c), (d, e, f) = g[:2]
+        return text({t: fn(a, b, c, d, e, f) for t, fn in table.items()})(q)
     return rule
 
 
-def correlated(q):
-    """an inner query that cannot run alone, because it asks for a value of A"""
-    out = []
-    for l, t in q["opts"]:
-        try:
-            runner().execute(t.strip("`")).fetchall()
-        except sqlite3.OperationalError as e:
-            assert "no such column: A." in str(e), e
-            out.append(l)
-    return out
+def say(x, places=4):
+    return round(float(x), places)
 
 
-def one_name(q):
-    n, = col0(runner(), sql_of(q))
-    return same(n)(q)
+def trend(up):
+    v = [bayes(F(k, 100), .9, .15)["ppv"] for k in range(1, 100)]
+    v = v if up else v[::-1]
+    assert all((a < b) if up else (a > b) for a, b in zip(v, v[1:]))
+    return same("It rises." if up else "It falls.")
 
 
-rows_back = lambda q: val(len(col0(runner(), sql_of(q))))(q)      # noqa: E731
+BAR = {"Among the positive people, the share who are sick": ("sick", "+"), "Among all people, the share who are sick and positive": None,
+       "Among the sick people, the share who are positive": ("+", "sick"), "Among the healthy people, the share who are positive": ("+", "healthy")}
+T3, T3B = bayes(".05", ".96", ".08"), bayes(".5", ".7", ".1")
 
 
-def facts(table):
-    """statements about the result list of the printed query"""
-    return lambda q: text({k: f(col0(runner(), sql_of(q))) for k, f in table.items()})(q)
+def half(q):
+    s, f = given(q, 2)
+    ok = [l for l, t in q["opts"] if bayes(num(t), s, f)["ppv"] == F(1, 2)]
+    return ok
 
 
-def rank_of(name):
-    d = {r[0]: int(r[2]) for r in first_named("each-row-asks", "Runner")[2]}
-    return val(sum(v > d[name] for v in d.values()) + 1)
-
-
-def star_or_one(q):
-    base = sql_of(questions("each-row-asks")["c9"])
-    a, b = (col0(runner(), base.replace("SELECT *", s)) for s in ("SELECT *", "SELECT 1"))
-    assert "SELECT *" in base and 0 < len(a) < 6
-    return text({"Nothing changes.": a == b, "Only one row is returned.": len(b) == 1, "The test is always true.": len(b) == 6, "The test is always false.": not b})(q)
-
-
-def meaning(q):
-    """the description that fits the query on many small random tables"""
-    rnd, sql = random.Random(5), sql_of(q)
-    fit = dict.fromkeys(("best", "rest", "alone", "clubbest"), True)
-    for _ in range(60):
-        rows = [("n%d" % i, rnd.choice("UVW"), rnd.randint(1, 5)) for i in range(rnd.randint(2, 6))]
-        got, top = set(col0(runner(rows), sql)), max(r[2] for r in rows)
-        want = dict(best={r[0] for r in rows if r[2] == top}, rest={r[0] for r in rows if r[2] < top}, alone={r[0] for r in rows if sum(s[1] == r[1] for s in rows) == 1},
-                    clubbest={r[0] for r in rows if r[2] == max(s[2] for s in rows if s[1] == r[1])})
-        for k in fit:
-            fit[k] &= got == want[k]
-    return text({"All runners except the best one": fit["rest"], "The runners who are alone in their club": fit["alone"], "The best runner of each club": fit["clubbest"],
-                 "The runner or runners with the largest value": fit["best"]})(q)
-
-
-def own_table(q):
-    """practice: the printed table and the printed query"""
-    (_, head, rows), = tables(q["body"])
-    sql = sql_of(q)
-    return len(col0(db(re.search(r"FROM (\w+) AS", sql)[1], head, rows), sql))
-
-
-def emp(wanted):
-    def rule(q):
-        rnd, ok = random.Random(7), {l: True for l, _ in q["opts"]}
-        for _ in range(80):
-            rows = [(i, rnd.choice("UVW"), rnd.randint(1, 4)) for i in range(rnd.randint(1, 7))]
-            con = db("Emp", ["id", "team", "pay"], rows)
-            for l, t in q["opts"]:
-                ok[l] &= set(col0(con, "SELECT A.id FROM Emp AS A WHERE " + t.strip("`"))) == {r[0] for r in rows if wanted(r, rows)}
-        return [l for l in ok if ok[l]]
-    return rule
-
-
-def customers(q):
-    rnd, sql = random.Random(9), sql_of(q)
-    D = {"The customers without any order": lambda o: not o, "The customers with at least one order of at most 100": lambda o: any(a <= 100 for a in o),
-         "The customers without an order above 100": lambda o: all(a <= 100 for a in o), "The customers whose orders are all above 100": lambda o: all(a > 100 for a in o),
-         "The customers with at least one order above 100": lambda o: any(a > 100 for a in o), "The customers with exactly one order above 100": lambda o: sum(a > 100 for a in o) == 1,
-         "The customers with at least one order": lambda o: bool(o)}
-    ok = {l: True for l, _ in q["opts"]}
-    for _ in range(60):
-        con = db("Customer", ["cid"], [(c,) for c in range(6)])
-        con.execute("CREATE TABLE Orders(cid, amount)")
-        orders = [(rnd.randrange(6), rnd.choice([50, 100, 150])) for _ in range(rnd.randint(0, 8))]
-        con.executemany("INSERT INTO Orders VALUES(?,?)", orders)
-        got = set(col0(con, sql))
-        for l, t in q["opts"]:
-            ok[l] &= got == {c for c in range(6) if D[t]([a for d, a in orders if d == c])}
-    return [l for l in ok if ok[l]]
-
-
-ER = {
-    "c1": lambda q: val(len(col0(runner(), "SELECT name FROM Runner")))(q), "t1": val(1), "c2": outer("Ana"), "t2": outer("Fay"), "c3": correlated, "t3": correlated, "c4": outer("Edo"), "t4": outer("Edo"),
-    "c5": one_name, "t5": one_name, "c6": rank_of("Cem"), "t6": rank_of("Fay"), "c7": rows_back, "t7": rows_back,
-    "c8": facts({"Fay is in the result.": lambda r: "Fay" in r, "Ana is in the result.": lambda r: "Ana" in r, "The result has 3 rows.": lambda r: len(r) == 3,
-                 "Only the rows with the smallest value are in the result.": lambda r: set(r) == {"Ben", "Cem"}}),
-    "t8": facts({"Fay is in the result.": lambda r: "Fay" in r, "Ana is in the result.": lambda r: "Ana" in r, "The result has 3 rows.": lambda r: len(r) == 3, "Ben is in the result.": lambda r: "Ben" in r}),
-    "c9": rows_back, "t9": rows_back, "c10": star_or_one, "t10": lambda q: same({1: "True", 0: "False", None: "NULL"}[col0(runner(), "SELECT EXISTS (SELECT NULL)")[0]])(q),
-    "c11": meaning, "t11": meaning, "c12": rows_back, "t12": rows_back, "c13": rows_back, "t13": rows_back,
-    "p1": own_table, "p1b": own_table, "p2": own_table, "p2b": own_table,
-    "p3": emp(lambda r, all_: r[2] == max(s[2] for s in all_ if s[1] == r[1])), "p3b": emp(lambda r, all_: sum(s[1] == r[1] for s in all_) > 1),
-    "p4": customers, "p4b": customers,
+PT = {
+    "c1": lambda q: val(given(q, 2)[0] / given(q, 2)[1])(q), "t1": lambda q: val(given(q, 2)[0] / given(q, 2)[1])(q),
+    "c2": lambda q: val(given(q, 2)[1] / given(q, 2)[0])(q), "t2": lambda q: val(given(q, 2)[1] / given(q, 2)[0])(q),
+    "c3": text({"0.07": 1 - F("0.93") == F("0.07"), "0.93": False, "0.7": False, "It depends on the base rate": False}),
+    "t3": lambda q: val(1 - given(q, 2)[1] / given(q, 2)[0])(q),
+    "c4": text({t: v == ("+", "sick") for t, v in BAR.items()}), "t4": text({t: v == ("sick", "+") for t, v in BAR.items()}),
+    "c5": lambda q: val(prod(given(q, 3)))(q), "t5": lambda q: val(prod(given(q, 3)))(q),
+    "c6": lambda q: (lambda n, p, f: val(n * (1 - p) * f)(q))(*given(q, 3)), "t6": lambda q: (lambda n, p, f: val(n * (1 - p) * f)(q))(*given(q, 3)),
+    "c7": lambda q: near(given(q, 1)[0] / sum(given(q, 2)))(q), "t7": lambda q: near(given(q, 1)[0] / sum(given(q, 2)))(q),
+    "c8": table_facts({"$P(+)=0.25$": lambda a, b, c, d, e, f: (a + d) / (c + f) == F("0.25"), "$P(\\text{sick}\\mid +)=0.7$": lambda a, b, c, d, e, f: a / (a + d) == F("0.7"),
+                       "The specificity is 0.8.": lambda a, b, c, d, e, f: e / f == F("0.8"), "$P(\\text{sick}\\mid -)=0.04$": lambda a, b, c, d, e, f: b / (b + e) == F("0.04")}),
+    "t8": table_facts({"$P(+)=0.21$": lambda a, b, c, d, e, f: (a + d) / (c + f) == F("0.21"), "$P(\\text{sick}\\mid +)=0.21$": lambda a, b, c, d, e, f: a / (a + d) == F("0.21"),
+                       "The sensitivity is 0.71.": lambda a, b, c, d, e, f: a / c == F("0.71"), "The specificity is 0.92.": lambda a, b, c, d, e, f: e / f == F("0.92")}),
+    "c9": trend(False), "t9": trend(True), "c10": b3("ppv"), "t10": b3("ppv"), "c11": b3("ppv"), "t11": b3("ppv"), "c12": b3("ppv"), "t12": b3("miss"),
+    "c13": b3("ppv"), "t13": b3("ppv"),
+    "p1": lambda q: (lambda a, da, b, db: round(b * db / (a * da + b * db), 2))(*given(q, 4)), "p1b": lambda q: (lambda a, da, b, db: round(b * db / (a * da + b * db), 2))(*given(q, 4)),
+    "p2": lambda q: (lambda p, s, c: round(bayes(p, s, 1 - c)["miss"], 2))(*given(q, 3)), "p2b": lambda q: (lambda p, s, c: round(bayes(p, s, 1 - c)["miss"], 2))(*given(q, 3)),
+    "p3": text({"Among the positive people, more are healthy than sick": T3["hp"] > T3["sp"], "$P(\\text{sick}\\mid +)=0.96$": T3["ppv"] == F("0.96"),
+                "$P(+)=0.124$": T3["pos"] == F("0.124"), "$P(\\text{sick}\\mid -)<0.01$": T3["miss"] < F("0.01")}),
+    "p3b": text({"$P(+)=0.4$": T3B["pos"] == F("0.4"), "$P(\\text{sick}\\mid +)=0.875$": T3B["ppv"] == F("0.875"),
+                 "$P(\\text{sick}\\mid -)=0.3$": T3B["miss"] == F("0.3"), "$P(\\text{healthy}\\mid +)=0.1$": 1 - T3B["ppv"] == F("0.1")}),
+    "p4": half, "p4b": half,
 }
 
 
-# ------------------------------------------------------------------ limits: the printed formula is read and given to SymPy
-X, AA = sp.symbols("x a", real=True)
+# ------------------------------------------------------------------ confusion matrices (rows: true class)
+def row(M, i):
+    return M[i][i] / sum(M[i])
 
 
-class Tex:
-    r"""a small reader for the formulas of this reading: + - * powers, \frac, \ln, \sin, \cos, e, x, a"""
-    FN = {r"\ln": sp.log, r"\sin": sp.sin, r"\cos": sp.cos}
+def col(M, i):
+    return M[i][i] / sum(r[i] for r in M)
 
-    def __init__(self, s):
-        for junk in (r"\displaystyle", r"\left", r"\right", r"\,", "$"):
-            s = s.replace(junk, "")
-        self.t = re.findall(r"\\[a-z]+|\d|[a-z]|\S", s.replace("−", "-").replace(r"\tfrac", r"\frac").replace(r"\cdot", "*"))
-        self.i = 0
 
-    def peek(self):
-        return self.t[self.i] if self.i < len(self.t) else None
+def acc(M):
+    return F(sum(M[i][i] for i in range(len(M)))) / sum(map(sum, M))
 
-    def next(self):
-        self.i += 1
-        return self.t[self.i - 1]
 
-    def expr(self):
-        sign = -1 if self.peek() == "-" else 1
-        if self.peek() in ("-", "+"):
-            self.next()
-        out = sign * self.term()
-        while self.peek() in ("+", "-"):
-            out = out + self.term() if self.next() == "+" else out - self.term()
-        return out
+def f1(p, r):
+    return 2 * p * r / (p + r)
 
-    def term(self):
-        out = self.power()
-        while self.peek() not in (None, "+", "-", ")", "}"):
-            if self.peek() == "*":
-                self.next()
-            if self.peek() == "/":
-                self.next()
-                out = out / self.power()
-            else:
-                out = out * self.power()
-        return out
 
-    def group(self, close):
-        out = self.expr()
-        assert self.next() == close
-        return out
+def two(a, wrong_a, b, wrong_b):
+    """class totals and mistakes -> the table"""
+    return [[F(a - wrong_a), F(wrong_a)], [F(wrong_b), F(b - wrong_b)]]
 
-    def arg(self):
-        t = self.next()
-        return self.group("}") if t == "{" else sp.Integer(t) if t.isdigit() else {"x": X, "a": AA}[t]
 
-    def number(self):
-        d = self.next()
-        while self.peek() and self.peek().isdigit():
-            d += self.next()
-        return sp.Integer(d)
+PETS = [[F(36), F(4)], [F(12), F(8)]]
 
-    def power(self):
-        t = self.peek()
-        if t.isdigit():
-            base = self.number()
+
+def pets(i, j):
+    def rule(q):
+        _, head, rows = first_table("row-or-column")
+        assert head[1:3] == ["cat", "dog"] and [[F(x) for x in r[1:3]] for r in rows[:2]] == PETS
+        assert [F(x) for x in rows[2][1:]] == [48, 12, 60]
+        return val(PETS[i][j])(q)
+    return rule
+
+
+def cell(f, i):
+    return lambda q: near(f(grid(q), i))(q)
+
+
+def matrix_facts(table):
+    return lambda q: text({t: fn(grid(q)) for t, fn in table.items()})(q)
+
+
+def with_threshold(which):
+    """take away (or add) the least sure B predictions of many small examples; which numbers can fall?"""
+    falls = set()
+    for truth in product("AB", repeat=6):                 # items in order of their score, highest first
+        if "B" not in truth or "A" not in truth:
+            continue
+        def m(k):
+            hit = truth[:k].count("B")
+            return dict(pb=F(hit, k) if k else None, rb=F(hit, truth.count("B")), acc=F(hit + truth[k:].count("A"), 6), pa=F(truth[k:].count("A"), 6 - k) if k < 6 else None)
+        for k in range(1, 5):
+            for k2 in range(k + 1, 6):
+                a, b = m(k), m(k2)
+                falls |= {n for n in a if b[n] < a[n]}
+    return falls
+
+
+def stricter():
+    """a clear class: B items have the higher scores more often. The precision then rises with the limit."""
+    pr = [F(sum(range(k, 11)), sum(range(k, 11)) + sum(10 - x for x in range(k, 11))) for k in range(0, 10)]
+    return all(a < b for a, b in zip(pr, pr[1:]))
+
+
+def acc_from(q):
+    """real A, real B, predicted as A, precision of A"""
+    a, b, called, p = given(q, 4)
+    right = p * called
+    return near((right + b - (called - right)) / (a + b))(q)
+
+
+def spam_f1(q):
+    called, hit, missed = given(q, 3)
+    return round(f1(hit / called, hit / (hit + missed)), 2)
+
+
+def spam_acc(q):
+    s, n, r, p = given(q, 4)
+    hit = r * s
+    return round(1 - (s - hit + hit / p - hit) / n, 2)
+
+
+def constant(q, share, says_positive):
+    a = share if says_positive else 1 - share
+    out = []
+    for l, t in q["opts"]:
+        m = re.match(r"The (accuracy|recall) is ([\d.]+) and the (recall|precision)(?: of the positive class)? is ([\d.]+)$", t)
+        true = dict(accuracy=a, recall=F(1 if says_positive else 0), precision=share if says_positive else None)
+        out += [l] if true[m[1]] == F(m[2]) and true[m[3]] == F(m[4]) else []
+    return out
+
+
+M1, M1B = two(40, 4, 20, 10), two(25, 10, 50, 5)
+RC = {
+    "c1": pets(1, 0), "t1": pets(0, 1), "c2": lambda q: val(given(q, 2)[0] - given(q, 2)[1])(q), "t2": lambda q: val(given(q, 2)[0] - given(q, 2)[1])(q),
+    "c3": lambda q: (lambda a, n, b, m: near((a + b) / (n + m))(q))(*given(q, 4)), "t3": lambda q: (lambda a, n, b, m: near((a + b) / (n + m))(q))(*given(q, 4)),
+    "c4": lambda q: near(max(given(q, 2)) / sum(given(q, 2)))(q), "t4": lambda q: near(max(given(q, 2)) / sum(given(q, 2)))(q),
+    "c5": cell(row, 0), "t5": cell(row, 1), "c6": cell(col, 0), "t6": cell(col, 1),
+    "c7": same("All items that were predicted as B"), "t7": same("All items that really are B"),
+    "c8": matrix_facts({"The recall of P is 0.9.": lambda M: row(M, 0) == F("0.9"), "The precision of P is 0.9.": lambda M: col(M, 0) == F("0.9"),
+                        "For N, the precision is higher than the recall.": lambda M: col(M, 1) > row(M, 1), "The accuracy is 0.9.": lambda M: acc(M) == F("0.9")}),
+    "t8": matrix_facts({"The recall of P is 0.875.": lambda M: row(M, 0) == F("0.875"), "The precision of P is 0.875.": lambda M: col(M, 0) == F("0.875"),
+                        "The recall of N is 0.9.": lambda M: row(M, 1) == F("0.9"), "The precision of N is 0.9.": lambda M: col(M, 1) == F("0.9")}),
+    "c9": text({"The precision of B": stricter(), "The recall of B": False, "The number of real B items": False, "The number of items called B": False}),
+    "t9": text({"The precision of B": "pb" not in with_threshold(0), "The accuracy": "acc" not in with_threshold(0), "The recall of B": "rb" not in with_threshold(0),
+                "The precision of A": "pa" not in with_threshold(0)}),
+    "c10": lambda q: near(f1(*given(q, 2)))(q), "t10": lambda q: near(f1(*given(q, 2)))(q),
+    "c11": lambda q: val(sum(given(q, 2)) / 2)(q), "t11": lambda q: val(sum(given(q, 2)) / 2)(q), "c12": acc_from, "t12": acc_from, "c13": cell(col, 1), "t13": cell(col, 2),
+    "p1": text({"The accuracy is $\\frac{23}{30}$": acc(M1) == F(23, 30), "The precision of B is higher than the precision of A": col(M1, 1) > col(M1, 0),
+                "The recall of A is higher than the recall of B": row(M1, 0) > row(M1, 1), "The error rate is $\\frac{7}{30}$": 1 - acc(M1) == F(7, 30)}),
+    "p1b": text({"The accuracy is $\\frac34$": acc(M1B) == F(3, 4), "The precision of B is higher than the precision of A": col(M1B, 1) > col(M1B, 0),
+                 "The recall of A is higher than the recall of B": row(M1B, 0) > row(M1B, 1), "More items were predicted as B than as A": M1B[0][1] + M1B[1][1] > M1B[0][0] + M1B[1][0]}),
+    "p2": spam_f1, "p2b": spam_f1, "p3": spam_acc, "p3b": spam_acc,
+    "p4": lambda q: constant(q, given(q, 1)[0] / 100, False), "p4b": lambda q: constant(q, given(q, 1)[0] / 100, True),
+}
+
+
+# ------------------------------------------------------------------ games, played out
+def lowest(r):
+    return min(range(len(r)), key=lambda j: r[j])
+
+
+def solve(G):
+    """-> best row (from 1), value, worst reply to it (from 1); the best row and the reply must be the only ones"""
+    mins = [min(r) for r in G]
+    v = max(mins)
+    assert mins.count(v) == 1
+    i = mins.index(v)
+    assert G[i].count(v) == 1
+    return i + 1, v, lowest(G[i]) + 1
+
+
+def best(q):
+    return val(solve(grid(q))[0])(q)
+
+
+def means(q):
+    m = [sum(r) / len(r) for r in grid(q)]
+    assert m.count(max(m)) == 1
+    return val(m.index(max(m)) + 1)([] or dict(q, opts=[(l, t) for l, t in q["opts"] if t.isdigit()]))
+
+
+def game_facts(table):
+    return lambda q: text({t: fn(grid(q)) for t, fn in table.items()})(q)
+
+
+def values_in(q):
+    return nums(q["body"].partition("values" if "values" in q["body"] else "results")[2])
+
+
+def move_table(i, j):
+    def rule(q):
+        rows = first_table("worst-reply")[2]
+        G = [[int(x) for x in r[1:]] for r in rows]
+        assert G == [[7, 2, 9], [8, -1, 3], [4, 6, 5]]
+        return val(G[i - 1][j - 1])(q)
+    return rule
+
+
+def min_first(q):
+    m = [max(r) for r in grid(q)]
+    assert m.count(min(m)) == 1
+    return val(m.index(min(m)) + 1)(q)
+
+
+def dominated(q):
+    """the rows of the text: 'give 4, 6, 5 for move 1 and 3, 6, 2 for move 2'"""
+    rows = [[int(x) for x in s.split(",")] for s in re.findall(r"((?:\d+, )+\d+) for move", q["body"])]
+    a, b = rows
+    dom = lambda x, y: all(p <= r for p, r in zip(x, y)) and x != y      # noqa: E731
+    return text({"Move 1": dom(a, b), "Move 2": dom(b, a), "Both moves": dom(a, b) and dom(b, a), "Neither move": not dom(a, b) and not dom(b, a)})(q)
+
+
+GAMES = [[[r[0], r[1]], [r[2], r[3]], [r[4], r[5]]] for r in permutations((3, -2, 8, 5, 4, 11))]
+
+
+def change(f, value_text):
+    ok = all(solve([[f(x) for x in r] for r in G])[0] == solve(G)[0] and solve([[f(x) for x in r] for r in G])[2] == solve(G)[2]
+             and solve([[f(x) for x in r] for r in G])[1] == f(solve(G)[1]) for G in GAMES)
+    return lambda q: [l for l, t in q["opts"] if t == value_text and ok]
+
+
+def mistake(q):
+    """the best row, but any reply: the result against the value; and rows that are worse than the best one"""
+    ok = all(min(G[solve(G)[0] - 1]) == solve(G)[1] and max(G[solve(G)[0] - 1]) > solve(G)[1] for G in GAMES)
+    top = all(max(G[solve(G)[0] - 1]) == max(map(max, G)) for G in GAMES)
+    return text({"It is at least the value of the game.": ok, "It is below the value of the game.": False, "It is 0.": False, "It is always the largest number of the table.": top})(q)
+
+
+def worse_row(q):
+    ok = all(min(r) < solve(G)[1] for G in GAMES for i, r in enumerate(G) if i + 1 != solve(G)[0])
+    return text({"It is above the value of the game.": False, "It is equal to the value of the game.": False, "It is below the value of the game.": ok, "It is the mean of the row.": False})(q)
+
+
+def random_minus_min(q):
+    G = grid(q)
+    return max(sum(r) / len(r) for r in G) - solve(G)[1]
+
+
+def with_x(q, x):
+    return [[F(x) if c == "x" else c for c in r] for r in grid(q)]
+
+
+def rows_best(G):
+    mins = [min(r) for r in G]
+    return [i + 1 for i, m in enumerate(mins) if m == max(mins)]
+
+
+XS = range(-30, 31)
+
+
+def unknown(q):
+    out = []
+    for l, t in q["opts"]:
+        m = re.match(r"For \$x=(-?\d+)\$ the best strategy is (\d)$", t)
+        if m:
+            ok = rows_best(with_x(q, m[1])) == [int(m[2])]
+        elif re.match(r"For some \$x\$ the value of the game is (\d+)$", t):
+            ok = any(max(map(min, with_x(q, x))) == int(t.split()[-1]) for x in XS)
+        elif re.match(r"For every \$x\$ the value of the game is at least (\d+)$", t):
+            ok = all(max(map(min, with_x(q, x))) >= int(t.split()[-1]) for x in XS)
+        elif re.match(r"For no \$x\$ is (\d) the best strategy$", t):
+            ok = all(int(t.split()[4]) not in rows_best(with_x(q, x)) for x in XS)
         else:
-            self.next()
-            if t in "({":
-                base = self.group({"(": ")", "{": "}"}[t])
-            elif t == r"\frac":
-                top = self.arg()
-                base = top / self.arg()
-            elif t in self.FN:
-                k = 1
-                if self.peek() == "^":
-                    self.next()
-                    k = self.arg()
-                if self.peek() == "(":
-                    self.next()
-                    inside = self.group(")")
-                    if self.peek() == "^":      # \ln(1+x)^2 is the logarithm of the square
-                        self.next()
-                        inside = inside ** self.arg()
-                elif self.peek() == r"\frac":
-                    inside = self.power()
-                else:                         # \sin5x: digits and letters up to the next sign
-                    inside = sp.Integer(1)
-                    assert re.fullmatch(r"\d|x|a", self.peek() or ""), "nothing after %s" % t
-                    while self.peek() and re.fullmatch(r"\d|x|a", self.peek()):
-                        inside = inside * (self.number() if self.peek().isdigit() else {"x": X, "a": AA}[self.next()])
-                        if self.peek() == "^":
-                            self.next()
-                            inside = inside ** self.arg()
-                return self.FN[t](inside) ** k
-            else:
-                base = {"x": X, "a": AA, "e": sp.E}[t]
-        if self.peek() == "^":
-            self.next()
-            base = base ** self.arg()
-        return base
-
-
-def tex(s):
-    p = Tex(s)
-    out = p.expr()
-    assert p.peek() is None, "rest of the formula not read: %r in %r" % (p.t[p.i:], s)
+            raise ValueError("unknown statement %r" % t)
+        out += [l] if ok else []
     return out
 
 
-def printed_limit(q):
-    m = re.search(r"\\lim_\{x\\to(\d)\}(.*?)(=\d+)?\$", q["body"])
-    return tex(m[2]), sp.Integer(m[1]), m[3] and sp.Integer(m[3][1:])
+def three_moves(q):
+    G = [[max(nums(c)) for c in r] for r in grid(q)]
+    i, v, _ = solve(G)
+    return same("Move %d, value %d" % (i, v))(q)
 
 
-def lim(q):
-    f, p, _ = printed_limit(q)
-    v, w = sp.limit(f, X, p, "+"), sp.limit(f, X, p, "-")
-    return v if v == w and v.is_finite else None
-
-
-def limit(q):
-    v = lim(q)
-    return [l for l, t in q["opts"] if (v is None if t == "There is no limit" else v is not None and sp.simplify(tex(t) - v) == 0)]
-
-
-def zero_zero(q):
-    p = int(re.search(r"x\\to(\d)", q["body"])[1])
-    out = []
-    for l, t in q["opts"]:
-        r = Tex(t)
-        assert r.next() == r"\frac"
-        if r.arg().subs(X, p) == 0 and r.arg().subs(X, p) == 0:
-            out.append(l)
-    return out
-
-
-def equal(q):
-    want = tex(re.search(r"\$(.*?)\$", q["body"])[1])
-    return [l for l, t in q["opts"] if all(abs(float((tex(t) - want).subs(X, v))) < 1e-9 for v in (0.3, -0.2, 0.11))]
-
-
-def models(q):
-    out = []
-    for l, t in q["opts"]:
-        f, m = re.fullmatch(r"\$(.*?)\$ has the model \$(.*?)\$\.", t).groups()
-        if sp.limit(tex(f) / tex(m), X, 0) == 1:
-            out.append(l)
-    return out
-
-
-def grows(q):
-    v = sp.limit(tex(re.search(r"\$(\\frac.*?)\$", q["body"])[1]), X, 0, "+")
-    return text({"It grows without bound.": v == sp.oo, "It goes to 0.": v == 0, "It goes to 2.": v == 2, "It goes to 1.": v == 1})(q)
-
-
-def find_a(q):
-    f, p, want = printed_limit(q)
-    # the limit is linear in a: work it out for two values
-    l0, l1 = (sp.limit(f.subs(AA, k), X, p) for k in (0, 1))
-    a = (want - l0) / (l1 - l0)
-    assert sp.limit(f.subs(AA, a), X, p) == want
-    return [l for l, t in q["opts"] if tex(t) == a]
-
-
-def q_of(q):
-    return tex(re.search(r"\$q\(x\)=(.*?)\$", q["body"])[1])
-
-
-def p3_zoom(q):
-    f = q_of(q)
-    top, bottom = sp.log(1 + X**2), 1 - sp.cos(X)
-    assert sp.simplify(f - top / bottom) == 0
-    v, zz = sp.limit(f, X, 0), lambda a, b: a.subs(X, 0) == 0 and b.subs(X, 0) == 0
-    return text({"$q$ has the 0/0 form at $x\\to0$": zz(top, bottom), "$q(x)\\to2$ when $x\\to0$": v == 2, "$q(x)\\to\\frac12$ when $x\\to0$": v == sp.Rational(1, 2),
-                 "After one round of the slope rule the new quotient has the 0/0 form again": zz(sp.diff(top), sp.diff(bottom))})(q)
-
-
-def p3b_zoom(q):
-    f = q_of(q)
-    top, bottom = X - sp.sin(X), X * (1 - sp.cos(X))
-    assert sp.simplify(f - top / bottom) == 0
-    v = sp.limit(f, X, 0)
-    cube = lambda g: sp.limit(g / X**3, X, 0) not in (0, sp.oo, -sp.oo)      # noqa: E731
-    return text({"$q(x)\\to\\frac13$ when $x\\to0$": v == sp.Rational(1, 3), "$q(x)\\to0$ when $x\\to0$": v == 0, "The top and the bottom both start with a multiple of $x^3$": cube(top) and cube(bottom),
-                 "$q(x)\\to\\frac16$ when $x\\to0$": v == sp.Rational(1, 6)})(q)
-
-
-ZI = {k: limit for k in "c2 t2 c3 t3 c4 t4 c6 t6 c7 t7 c9 t9 c10 t10 c11 c12 t12 p4 p4b".split()}
-ZI.update({k: lambda q: F(str(lim(q))) for k in "p1 p1b p2 p2b".split()})
-ZI.update({"c1": zero_zero, "t1": zero_zero, "c5": equal, "t5": equal, "c8": models, "t8": models, "t11": grows, "c13": find_a, "t13": find_a, "p3": p3_zoom, "p3b": p3b_zoom})
-
-
-# ------------------------------------------------------------------ matrices with exact fractions
-def mat(s):
-    """the first printed matrix (or column vector) in s"""
-    m = re.search(r"\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}", s)
-    return sp.Matrix([[sp.Rational(c) if re.fullmatch(r"-?[\d.]+", c.strip()) else sp.Symbol(c.strip()) for c in r.split("&")] for r in m[1].split(r"\\")])
-
-
-def mats(s):
-    return [mat(m[0]) for m in re.finditer(r"\\begin\{pmatrix\}.*?\\end\{pmatrix\}", s)]
-
-
-def vec(s):
-    m = re.search(r"\(([-\d., ]+)\)\^T", s)
-    return sp.Matrix([sp.Rational(x.strip()) for x in m[1].split(",")])
-
-
-orth = lambda A: A.T * A == sp.eye(A.cols)      # noqa: E731
-C35, C45, I2 = sp.Rational(3, 5), sp.Rational(4, 5), sp.eye(2)
-TURN = lambda c, s: sp.Matrix([[c, -s], [s, c]])      # noqa: E731
-FLIP = lambda c, s: sp.Matrix([[c, s], [s, -c]])      # noqa: E731
-CS = [(1, 0), (0, 1), (-1, 0), (0, -1), (C35, C45), (C45, -C35), (sp.Rational(5, 13), sp.Rational(12, 13))]
-ORTH = [f(c, s) for c, s in CS for f in (TURN, FLIP)]      # samples: turns and mirrors
-assert all(orth(A) for A in ORTH)
-
-
-def length_after(q):
-    A, x = mats(q["body"])
-    return val(F(str((A * x).norm())))(q)
-
-
-orth_opts = lambda q: [l for l, t in q["opts"] if orth(mat(t))]      # noqa: E731
-
-
-def test_product(k):
-    def rule(q):
-        ev = lambda t, A: {"A": A, "0": 0 * A, "A^2": A * A, "I": I2, "3I": 3 * I2, "9I": 9 * I2, "3A": 3 * A}[t.strip("$")]      # noqa: E731
-        return [l for l, t in q["opts"] if all((k * A).T * (k * A) == ev(t, k * A) for A in ORTH)]
-    return rule
-
-
-PERP = lambda A: (A[:, 0].T * A[:, 1])[0] == 0      # noqa: E731
-UNIT = lambda A: all((A[:, j].T * A[:, j])[0] == 1 for j in (0, 1))      # noqa: E731
-SOME = [sp.Matrix(2, 2, e) for e in product((-C45, 0, C35, C45, 1, 2), repeat=4)]
-
-
-def also(start, table):
-    """which extra condition makes every sample with the first condition orthogonal?"""
-    pool = [A for A in SOME if start(A)]
-    return text({k: all(orth(A) for A in pool if f(A)) and any(f(A) for A in pool) for k, f in table.items()})
-
-
-SYM = lambda A: A == A.T      # noqa: E731
-c4 = also(UNIT, {"Nothing": lambda A: True, "The matrix must be symmetric": SYM, "The two columns must be perpendicular": PERP, "All entries must be positive": lambda A: min(A) > 0})
-t4 = also(PERP, {"Nothing": lambda A: True, "Both columns must have length 1": UNIT, "The matrix must be symmetric": SYM, "The first column must be $(1,0)^T$": lambda A: A[:, 0] == sp.Matrix([1, 0])})
-quarter = lambda q: [l for l, t in q["opts"] if vec(t) == TURN(0, 1) * vec(q["body"])]      # noqa: E731
-
-
-def missing(name, extra=lambda s: True):
-    """the value of a letter in the printed matrix that makes it orthogonal"""
-    def rule(q):
-        A = mat(q["body"])
-        sols = [s for s in sp.solve(list(A.T * A - I2), list(A.free_symbols), dict=True) if extra(s)]
-        got, = {s[sp.Symbol(name)] for s in sols}
-        return val(F(str(got)))(q)
-    return rule
-
-
-def a_plus_b(q):
-    A, (a, b) = mat(q["body"]), sp.symbols("a b")
-    got, = {s[a] + s[b] for s in sp.solve(list(A.T * A - I2), [a, b], dict=True) if s[a] > 0}
-    return F(str(got))
-
-
-inv_entry = lambda r, c: lambda q: val(F(str(mat(q["body"]).inv()[r, c])))(q)      # noqa: E731
-DETS = {A.det() for A in ORTH}
-
-
-def eigen(q):
-    got = sorted(map(str, mat(q["body"]).eigenvals(multiple=True)))
-    sets = {"$1$ and $-1$": ["-1", "1"], "$i$ and $-i$": ["-I", "I"], "$0$ and $1$": ["0", "1"], "$1$ and $1$": ["1", "1"]}
-    return text({k: v == got for k, v in sets.items()})(q)
-
-
-def big(n):
-    """an n by n orthogonal matrix without zeros: a mirror I - 2vv^T/(v^Tv)"""
-    v = sp.Matrix(range(1, n + 1))
-    A = sp.eye(n) - 2 * v * v.T / (v.T * v)[0]
-    assert orth(A)
-    return A
-
-
-def trace_turn(q):
-    d = int(re.search(r"by (\d+)°", q["body"])[1])
-    t = d * sp.pi / 180
-    return val(F(str(sp.simplify(sum(TURN(sp.cos(t), sp.sin(t)).eigenvals(multiple=True))))))(q)
-
-
-def always(q):
-    ev = {"$A+B$": lambda A, B: A + B, "$2A$": lambda A, B: 2 * A, "$AB$": lambda A, B: A * B, "$A-B$": lambda A, B: A - B, "$A+I$": lambda A, B: A + I2, "$\\frac12A$": lambda A, B: A / 2,
-          "$A-A^T$": lambda A, B: A - A.T, "$A^T$": lambda A, B: A.T}
-    return [l for l, t in q["opts"] if all(orth(ev[t](A, B)) for A in ORTH for B in ORTH)]
-
-
-p1_same = text({"The columns of $A$ have length 1 and are perpendicular to each other": all(PERP(A) and UNIT(A) for A in ORTH), "$A$ is symmetric": all(SYM(A) for A in ORTH),
-                "$Ax=b$ has exactly one solution for every $b$": all(A.rank() == 2 for A in ORTH) and big(5).rank() == 5, "The trace of $A$ is $n$": all(A.trace() == 2 for A in ORTH)})
-p1b_same = text({"$A^TA=4I$": all((2 * A).T * (2 * A) == 4 * I2 for A in ORTH), "$A$ has full rank": all((2 * A).rank() == 2 for A in ORTH),
-                 "Every real eigenvalue of $A$ is $2$ or $-2$": all(e in (2, -2) for A in ORTH for e in (2 * A).eigenvals() if e.is_real), "$\\det A=2^n$": all((2 * A).det() == 4 for A in ORTH)})
-
-
-def squared(sign):
-    def rule(q):
-        x, y, d = (int(re.search(p, q["body"])[1]) for p in (r"\\lVert x\\rVert=(\d+)", r"\\lVert y\\rVert=(\d+)", r"x\^Ty=(\d+)"))
-        # real vectors with these lengths and this product, sent through a mirror
-        u = sp.Matrix([x, 0, 0])
-        v = sp.Matrix([sp.Rational(d, x), sp.sqrt(y * y - sp.Rational(d, x) ** 2), 0])
-        w = big(3) * (u + sign * v)
-        return F(str(sp.simplify((w.T * w)[0])))
-    return rule
-
-
-SL = {
-    "c1": length_after, "t1": length_after, "c2": orth_opts, "t2": orth_opts, "c3": test_product(1), "t3": test_product(3), "c4": c4, "t4": t4, "c5": quarter, "t5": quarter,
-    "c6": missing("b"), "t6": missing("c"), "c7": inv_entry(0, 1), "t7": inv_entry(1, 0), "c8": orth_opts, "t8": orth_opts,
-    "c9": text({"Only 1": DETS == {1}, "Every number except 0": len(DETS) > 2, "1 and −1": DETS == {1, -1}, "Only 0": DETS == {0}}),
-    "t9": text({"0": False, "−1": {(A * A).det() for A in ORTH} == {-1}, "1 or −1": {(A * A).det() for A in ORTH} == {1, -1}, "1": {(A * A).det() for A in ORTH} == {1}}),
-    "c10": eigen, "t10": eigen, "c11": text({"1": False, "4": big(5).rank() == 4, "It depends on the matrix": big(5).rank() != sp.eye(5).rank(), "5": big(5).rank() == 5}),
-    "t11": text({"Exactly one": big(5).nullspace() == [], "None": False, "Five": False, "Infinitely many": big(5).nullspace() != []}), "c12": trace_turn, "t12": trace_turn, "c13": always, "t13": always,
-    "p1": p1_same, "p1b": p1b_same, "p2": a_plus_b, "p2b": a_plus_b, "p3": squared(1), "p3b": squared(-1),
-    "p4": val(sum(orth(sp.Matrix(2, 2, e)) for e in product(range(-2, 3), repeat=4))),
-    "p4b": lambda q: [l for l, t in q["opts"] if t == str(sum(orth(sp.diag(*e)) for e in product((-1, 0, 1, 2), repeat=4)))],
+WR = {
+    "c1": lambda q: (lambda v: val(v.index(max(v)) + 1)(q))(values_in(q)), "t1": lambda q: (lambda v: val(v.index(max(v)) + 1)(q))(values_in(q)),
+    "c2": move_table(1, 3), "t2": move_table(3, 2),
+    "c3": lambda q: val(lowest(values_in(q)) + 1)(q), "t3": lambda q: val(lowest(values_in(q)) + 1)(q),
+    "c4": lambda q: val(min(values_in(q)))(q), "t4": lambda q: val(min(values_in(q)))(q), "c5": best, "t5": best,
+    "c6": lambda q: (lambda s: same("MAX %d, then MIN %d" % (s[0], s[2]))(q))(solve(grid(q))), "t6": lambda q: (lambda s: same("MAX %d, then MIN %d" % (s[0], s[2]))(q))(solve(grid(q))),
+    "c7": same("MIN chooses the reply."), "t7": same("MIN gives only one of the replies, the worst one."),
+    "c8": game_facts({"The best strategy is 2.": lambda G: solve(G)[0] == 2, "The best strategy is 3.": lambda G: solve(G)[0] == 3, "The value of the game is 4.": lambda G: solve(G)[1] == 4,
+                      "The worst reply to move 1 is reply 2.": lambda G: lowest(G[0]) == 1}),
+    "t8": game_facts({"The value of the game is 1.": lambda G: solve(G)[1] == 1, "The best strategy is 2.": lambda G: solve(G)[0] == 2, "The worst reply to move 3 is reply 1.": lambda G: lowest(G[2]) == 0,
+                      "The best strategy is 1.": lambda G: solve(G)[0] == 1}),
+    "c9": means, "t9": means, "c10": mistake, "t10": worse_row, "c11": min_first, "t11": min_first, "c12": dominated, "t12": dominated,
+    "c13": change(lambda x: x + 10, "The best strategy stays, and the value is 10 larger."), "t13": change(lambda x: 2 * x, "The best strategy stays, and the value is doubled."),
+    "p1": lambda q: solve(grid(q))[0], "p1b": lambda q: solve(grid(q))[0], "p2": random_minus_min, "p2b": random_minus_min, "p3": unknown, "p3b": unknown, "p4": three_moves, "p4b": three_moves,
 }
 
 
-# ------------------------------------------------------------------ recursion: run it and count the calls
-class Calls:
-    """run a function that calls itself; self.log holds the inputs of the calls"""
-    def __init__(self, body, limit=5000):
-        self.body, self.log, self.limit = body, [], limit
-
-    def __call__(self, *a):
-        self.log.append(a[0])
-        if len(self.log) > self.limit:
-            raise OverflowError
-        return self.body(self, *a)
+# ------------------------------------------------------------------ digits, by going through all numbers
+def digits(n):
+    return [int(c) for c in str(n)]
 
 
-def run(body, *a):
-    f = Calls(body)
-    return f(*a), f.log
+def with_product(p, places=3):
+    return [n for n in range(10 ** (places - 1), 10 ** places) if prod(digits(n)) == p]
 
 
-def from_text(src):
-    """turn a printed function into a body for Calls"""
-    env = {}
-    name = re.search(r"def (\w+)\(", src)[1]
-    exec(re.sub(r"\b%s\(" % name, "SELF(", src).replace("def SELF(", "def body(SELF, "), env)
-    return env["body"]
+def splits_of(p, places=3):
+    return sorted({tuple(sorted(digits(n))) for n in with_product(p, places)})
 
 
-BLOCKS = re.findall(r"^def .*?(?=\n\ndef |\Z)", "\n\n".join(re.findall(r"```text\n(.*?)```", (DAY / "call-chain.md").read_text(), re.S)), re.M | re.S)
-FN = {re.match(r"def (\w+)", b)[1]: from_text(b.split("\nprint(")[0]) for b in BLOCKS}
-FN.update({
-    "k": lambda f, n: 1 if n == 0 else f(n - 2), "p": lambda f, n: 1 if n == 0 else f(n - 1) + 2 * n + 1, "q": lambda f, n: 0 if n == 0 else f(n - 1) + n,
-    "t": lambda f, n: 1 if n <= 1 else f(n - 1) + f(n - 2), "d": lambda f, n: 1 if n == 0 else f(n - 1) + f(n - 1), "s": lambda f, n: 0 if n == 0 else 1 + f(n // 2),
-    "shalf": lambda f, n: 0 if n == 0 else 1 + f(n / 2), "r": lambda f, a, b: b if a == 0 else 3 * f((a - 1) // 2, b) if a % 2 == 1 else b + f(a - 1, b),
-    "w": lambda f, s: "" if not s else f(s[1:]) + s[0], "v": lambda f, s: True if len(s) < 2 else s[0] == s[-1] and f(s[1:-1]), "z": lambda f, n: n if n < 3 else f(n - 1) + f(n - 3),
-})
-CALL = r"`(\w)\((-?\d+)(?:, (\d+))?\)`"
+def sums(p, places=3):
+    return {sum(s) for s in splits_of(p, places)}
 
 
-def printed_call(q, last=False):
-    m = list(re.finditer(CALL, q["body"]))[-1 if last else 0]
-    return run(FN[m[1]], *[int(x) for x in m.groups()[1:] if x is not None])
+def the(xs):
+    x, = xs
+    return x
 
 
-value = lambda q: val(printed_call(q, True)[0])(q)      # noqa: E731
-ncalls = lambda q: val(len(printed_call(q, True)[1]))(q)      # noqa: E731
+def last_num(q):
+    return int(re.findall(r"\d+", q["body"].replace("three-digit", "").replace("two-digit", ""))[-1])
 
 
-def never(q):
+def zero_or_odd(find, table):
+    """statements about all numbers up to 9999 whose digit product passes the test"""
+    some = [digits(n) for n in range(1, 10000) if find(prod(digits(n)))]
+    return text({t: all(fn(d) for d in some) for t, fn in table.items()})
+
+
+def isprime(n):
+    return n > 1 and all(n % d for d in range(2, n))
+
+
+def factorization(q):
+    n = last_num(q)
     out = []
     for l, t in q["opts"]:
-        m = re.fullmatch(CALL, t)
-        try:
-            run(FN[m[1]], int(m[2]))
-        except (OverflowError, RecursionError):
-            out.append(l)
+        fs = []
+        for f in t.strip("$").split("\\cdot"):
+            b, _, e = f.partition("^")
+            fs += [int(b)] * int(e or 1)
+        assert prod(fs) == n
+        out += [l] if all(map(isprime, fs)) else []
     return out
 
 
-def chain(q):
-    log = printed_call(q)[1]
-    return [l for l, t in q["opts"] if [int(x) for x in t.split(", ")] == log]
+def possible(q):
+    return [l for l, t in q["opts"] if any(with_product(int(t), k) for k in (1, 2, 3, 4))]
 
 
-def waiting(name, table):
-    """what the call with input 2 does with the value of the call with input 1"""
-    one, two = run(FN[name], 1)[0], run(FN[name], 2)[0]
-    return text({k: (f is not None and f(one) == two) for k, f in table.items()})
+def digit_facts(p, table):
+    ns = with_product(p)
+    return text({t: bool(fn(ns)) for t, fn in table.items()})
 
 
-def m_facts(a, table):
-    ok = {k: True for k in table}
-    for b in (3, 4, 7):
-        v, log = run(FN["m"], a, b)
-        for k, f in table.items():
-            ok[k] &= bool(f(v, log, b))
-    return text(ok)
+def uses(ds):
+    return val(len([n for n in range(100, 1000) if sorted(digits(n)) == sorted(ds)]))
 
 
-def closed(name):
-    ev = {"$(n+1)^2$": lambda n: (n + 1) ** 2, "$n^2+1$": lambda n: n * n + 1, "$2n+1$": lambda n: 2 * n + 1, "$2^n$": lambda n: 2 ** n, "$n^2$": lambda n: n * n, "$2n$": lambda n: 2 * n,
-          "$2^n-1$": lambda n: 2 ** n - 1, "$\\frac{n(n+1)}{2}$": lambda n: n * (n + 1) // 2}
-    return lambda q: [l for l, t in q["opts"] if all(ev[t](n) == run(FN[name], n)[0] for n in range(12))]
+def by_sum(q):
+    p, s = nums(q["body"].replace("three-digit", ""))[:2]
+    return same(", ".join(map(str, the([d for d in splits_of(p) if sum(d) == s]))))(q)
 
 
-def half_float():
-    """n/2 in place of n//2: the inputs after 1 are 0.5, 0.25, ...; the 0 comes only after more than 1000 calls"""
-    f = Calls(FN["shalf"], 1000)
-    try:
-        f(4)
-        late = False
-    except (OverflowError, RecursionError):
-        late = f.log[2:5] == [1, 0.5, 0.25]
-    return text({"Python cannot divide 4 by 2.": False, "The result is 0.": False, "After 1 come 0.5, 0.25 and so on: the 0 is not reached in time.": late, "Nothing, the result is the same.": not late})
-
-
-words = ["".join(w) for n in range(5) for w in product("abc", repeat=n)]
-W, V_ = (lambda s: run(FN["w"], s)), (lambda s: run(FN["v"], s))
-CC = {
-    "c1": value, "t1": value, "c2": never, "t2": never, "c3": ncalls, "t3": ncalls,
-    "c4": waiting("g", {"It gives the value back unchanged.": lambda v: v, "It calls `g(0)`.": None, "It adds 2 to the value.": lambda v: v + 2, "It adds 3 to the value.": lambda v: v + 3}),
-    "t4": waiting("h", {"It multiplies the value by 2.": lambda v: 2 * v, "It multiplies the value by 3.": lambda v: 3 * v, "It adds 3 to the value.": lambda v: v + 3, "It calls `h(0)`.": None}),
-    "c5": value, "t5": value, "c6": chain, "t6": chain, "c7": ncalls, "t7": ncalls,
-    "c8": m_facts(12, {"It makes 6 calls.": lambda v, g, b: len(g) == 6, "It doubles 3 times.": lambda v, g, b: sum(x and x % 2 == 0 for x in g) == 3, "The stopping case gives back `b`.": lambda v, g, b: run(FN["m"], 0, b)[0] == b,
-                       "The result is $12b$.": lambda v, g, b: v == 12 * b}),
-    "t8": m_facts(10, {"It makes 5 calls.": lambda v, g, b: len(g) == 5, "It adds `b` two times.": lambda v, g, b: sum(x % 2 for x in g) == 2, "The result is $10b$.": lambda v, g, b: v == 10 * b,
-                       "The last call has the input `a` = 1.": lambda v, g, b: g[-1] == 1}),
-    "c9": closed("p"), "t9": closed("q"), "c10": ncalls, "t10": ncalls, "c11": ncalls, "t11": ncalls, "c12": value, "t12": value, "c13": half_float(), "t13": same(repr((7 - 1) / 2)),
-    "p1": lambda q: printed_call(q)[0], "p1b": lambda q: printed_call(q)[0], "p2": lambda q: len(printed_call(q, True)[1]), "p2b": lambda q: len(printed_call(q, True)[1]),
-    "p3": text({'`w("abc")` gives back `"cba"`': W("abc")[0] == "cba", '`w("abc")` makes 4 calls, the first one included': len(W("abc")[1]) == 4,
-                "`w(w(s))` is equal to `s` for every string `s`": all(W(W(s)[0])[0] == s for s in words), "`w(s)` is equal to `s` for every string `s`": all(W(s)[0] == s for s in words)}),
-    "p3b": text({'`v("abba")` gives back `True`': V_("abba")[0] is True, '`v("abca")` makes 2 calls, the first one included': len(V_("abca")[1]) == 2, '`v("")` gives back `False`': V_("")[0] is False,
-                 '`v("abcde")` makes 3 calls, the first one included': len(V_("abcde")[1]) == 3}),
-    "p4": value, "p4b": value,
+every = lambda f: lambda ns: ns and all(f(digits(n)) for n in ns)      # noqa: E731
+DP = {
+    "c1": lambda q: (lambda h, t, o: val(100 * h + 10 * t + o)(q))(*given(q, 3)), "t1": lambda q: (lambda h, t, o: val(100 * h + 10 * t + o)(q))(*given(q, 3)),
+    "c2": lambda q: val(sum(digits(last_num(q))))(q), "t2": lambda q: val(sum(digits(last_num(q))))(q),
+    "c3": lambda q: val(prod(digits(last_num(q))))(q), "t3": lambda q: val(prod(digits(last_num(q))))(q),
+    "c4": zero_or_odd(lambda p: p == 0, {"All digits are 0.": lambda d: not any(d), "At least one digit is 0.": lambda d: 0 in d, "The last digit is 0.": lambda d: d[-1] == 0, "The digit sum is 0.": lambda d: sum(d) == 0}),
+    "t4": zero_or_odd(lambda p: p % 2, {"Every digit is odd.": lambda d: all(x % 2 for x in d), "Only the last digit is odd.": lambda d: d[-1] % 2 and not any(x % 2 for x in d[:-1]),
+                                        "The digit sum is even.": lambda d: sum(d) % 2 == 0, "Exactly one digit is odd.": lambda d: sum(x % 2 for x in d) == 1}),
+    "c5": factorization, "t5": factorization, "c6": possible, "t6": possible,
+    "c7": lambda q: val(the(sums(last_num(q), 2)))(q), "t7": lambda q: val(the(sums(last_num(q), 2)))(q),
+    "c8": digit_facts(35, {"One of the digits is 1.": every(lambda d: 1 in d), "The digit sum is 12.": every(lambda d: sum(d) == 12), "One of the digits is 7.": every(lambda d: 7 in d),
+                           "There is no such number.": lambda ns: not ns}),
+    "t8": digit_facts(14, {"The digit sum is 9.": every(lambda d: sum(d) == 9), "The digit sum is 10.": every(lambda d: sum(d) == 10), "One of the digits is 1.": every(lambda d: 1 in d),
+                           "The number must be even.": every(lambda d: d[-1] % 2 == 0)}),
+    "c9": uses([2, 5, 9]), "t9": uses([3, 3, 8]), "c10": val(len(splits_of(12))), "t10": val(len(splits_of(20))), "c11": val(min(with_product(36))), "t11": val(max(with_product(36))),
+    "c12": uses([0, 1, 5]), "t12": uses([0, 0, 7]), "c13": by_sum, "t13": by_sum,
+    "p1": val(the(sums(105))), "p1b": val(the(sums(315))), "p2": len(with_product(30)), "p2b": len(with_product(45)),
+    "p3": digit_facts(16, {"The digit sum can be 9": lambda ns: 9 in sums(16), "The digit sum is the same for all such numbers": lambda ns: len(sums(16)) == 1, "There are 12 such numbers": lambda ns: len(ns) == 12,
+                           "Every such number is even": every(lambda d: d[-1] % 2 == 0)}),
+    "p3b": digit_facts(50, {"The digit sum is 12": every(lambda d: sum(d) == 12), "There are exactly 3 such numbers": lambda ns: len(ns) == 3, "One of the digits is 1": every(lambda d: 1 in d),
+                            "The largest such number is 552": lambda ns: max(ns) == 552}),
+    "p4": max(sums(48)), "p4b": min(sums(72)),
 }
 
 
 def exam_keys():
-    """the four questions of the papers, worked out from the printed text"""
-    t = questions_text("each-row-asks")
-    (_, head, rows), = tables(t)
-    n = len(col0(db("Account", head, rows), re.search(r"```sql\n(.*?)```", t, re.S)[1]))
-    lt = sp.limit(tex(re.search(r"\\lim_\{x\\to0\}(.*?)=\$", questions_text("zoom-in"))[1]), X, 0)
-    odd = [e for A in ORTH for e in A.eigenvals()]
-    q52 = [all(orth(A) for A in ORTH), len({str(A) for A in ORTH}) == 1, all(e in (1, -1) for e in odd), all(A.rank() == 2 for A in ORTH)]
-    code = re.search(r"```text\n(.*?)```", questions_text("call-chain"), re.S)[1]
-    out = []
-    exec(code, {"print": out.append})
-    return [str(n), str(float(lt)), "".join(l for l, x in zip("ABCD", q52) if x), "%g" % out[0]]
+    """the four questions of the papers, statement by statement"""
+    q57 = "%.2f" % float(bayes(".3", ".8", ".1")["ppv"])
+    M = two(20, 6, 10, 2)
+    q47 = [acc(M) == F(11, 15), col(M, 0) > col(M, 1), row(M, 0) > row(M, 1), acc(M) == F(14, 15)]
+    q30 = solve([[8, 6, -1], [1, 5, 7], [-4, -3, -12]])[0]
+    q2 = [s in sums(70) for s in (12, 14, 16, 18)]
+    L = lambda v: "".join(l for l, x in zip("ABCD", v) if x)      # noqa: E731
+    return [q57, L(q47), str(q30), L(q2)]
 
 
-def questions_text(name):
-    return (DAY / f"{name}.md").read_text().split("## Reading")[0]
-
-
-RULES = dict(zip(FILES, (ER, ZI, SL, CC)))
+RULES = dict(zip(FILES, (PT, RC, WR, DP)))
 
 
 def check(verbose=False):

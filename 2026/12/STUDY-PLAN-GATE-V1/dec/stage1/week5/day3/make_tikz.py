@@ -7,9 +7,9 @@ HEAD = r"""\documentclass[tikz,border=6pt]{standalone}
 \setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
 \setsansfont{Inter}[Extension=.otf,UprightFont=*-Medium,BoldFont=*-SemiBold,ItalicFont=*-MediumItalic,Scale=0.92]
 \setmathfont{LibertinusMath-Regular.otf}
-\definecolor{ink}{HTML}{2E1D2C}\definecolor{qa}{HTML}{9A4B00}\definecolor{qb}{HTML}{A3265C}
-\definecolor{qc}{HTML}{2B5FA3}\definecolor{qd}{HTML}{5B3FA0}\definecolor{grey}{HTML}{756B78}
-\definecolor{sea}{HTML}{F3E3E8}\definecolor{straw}{HTML}{FBE3C2}\definecolor{rasp}{HTML}{D97E0C}\definecolor{stone}{HTML}{DAD5DE}\definecolor{sky}{HTML}{D3E3F5}
+\definecolor{ink}{HTML}{33261D}\definecolor{qa}{HTML}{0B6F75}\definecolor{qb}{HTML}{A8431B}
+\definecolor{qc}{HTML}{2F5DA8}\definecolor{qd}{HTML}{7A2E8E}\definecolor{grey}{HTML}{776E66}
+\definecolor{sea}{HTML}{EFE3D0}\definecolor{straw}{HTML}{CFEAEA}\definecolor{rasp}{HTML}{0E8C90}\definecolor{stone}{HTML}{D9D4CC}\definecolor{sky}{HTML}{D3E3F5}
 \usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
 \begin{document}\begin{tikzpicture}[color=ink,>={Stealth[length=2.6mm]},lab/.style={font=\sffamily\small},
  tile/.style={draw=ink,line width=0.9pt},
@@ -20,54 +20,50 @@ HEAD = r"""\documentclass[tikz,border=6pt]{standalone}
 TAIL = "\n\\end{tikzpicture}\\end{document}\n"
 FIGS = {}
 
-# the values 1, 3, 8 with the mean 4: the difference 8 - 1 is d_i - d_j
-FIGS["setup-pairs"] = r"""
-\draw[->,line width=1pt] (-0.2,0)--(7.6,0);
-\foreach \v/\x in {1/0.8,3/2.4,8/6.4} {\fill (\x,0) circle (0.11);\node[anchor=north] at (\x,-0.18) {$\v$};}
-\draw[line width=1.3pt] (3.2,-0.16)--(3.2,1.0);\node[anchor=north] at (3.2,-0.18) {$\bar x=4$};
-\draw[->,qa,line width=1.8pt] (3.2,0.5)--(6.4,0.5);\node[text=qa,anchor=south] at (4.8,0.52) {$d_i=4$};
-\draw[->,qb,line width=1.8pt] (3.2,0.5)--(0.8,0.5);\node[text=qb,anchor=south] at (2.0,0.52) {$d_j=-3$};
-\draw[<->,line width=1.2pt] (0.8,1.45)--(6.4,1.45);\node[anchor=south] at (4.6,1.47) {$x_i-x_j=4-(-3)=7$};
-\draw[grey,line width=0.7pt,dash pattern=on 2pt off 2pt] (0.8,0.1)--(0.8,1.55) (6.4,0.1)--(6.4,1.55);
+# six values; the outer row is 7, larger ones at the right, smaller ones at the left
+FIGS["setup-counts"] = r"""
+\draw[->,line width=1pt] (-0.4,0)--(8.6,0);
+\foreach \v/\x in {3/0.6,7/2.6,9/3.9,11/5.2,14/7.2} {\draw (\x,-0.1)--(\x,0.1);\node[anchor=north] at (\x,-0.18) {$\v$};}
+\foreach \x/\y/\c in {0.6/0.32/qc,0.6/0.78/qc,2.6/0.32/qa,3.9/0.32/qb,5.2/0.32/qb,7.2/0.32/qb} {\fill[\c] (\x,\y) circle (0.17);}
+\draw[qc,line width=1.3pt,rounded corners=3pt] (0.15,0.06) rectangle (1.05,1.08);\node[text=qc,anchor=south] at (0.6,1.12) {$S=2$};
+\draw[qb,line width=1.3pt,rounded corners=3pt] (3.45,0.06) rectangle (7.65,1.08);\node[text=qb,anchor=south] at (5.55,1.12) {$L=3$};
+\draw[->,qa,line width=1.2pt] (2.6,1.35)--(2.6,0.62);\node[text=qa,anchor=south,lab] at (2.6,1.38) {outer row};
 """
 
-# five values: every two joined, and the same five joined only to their mean
-FIGS["setup-threads"] = r"""
-\foreach \i in {0,...,4} {\coordinate (a\i) at ({90+72*\i}:1.6);\coordinate (b\i) at ($(5.2,0)+({90+72*\i}:1.6)$);}
-\foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4,3/4} {\draw[qb,line width=1.2pt] (a\i)--(a\j);}
-\foreach \i in {0,...,4} {\draw[rasp,line width=1.6pt] (b\i)--(5.2,0);\fill (a\i) circle (0.17);\fill (b\i) circle (0.17);}
-\fill[rasp] (5.2,0) circle (0.23);
-\node[lab,anchor=north,text=qb] at (0,-1.85) {every two of them};\node[lab,anchor=north,text=qa] at (5.2,-1.85) {each one to the mean};
-"""
-
-# the weight vector (2, -1) and circles of equal squared length
-FIGS["setup-weights"] = r"""
-\begin{scope}[scale=0.95]
-\foreach \r in {1,5,9} {\draw[qc,line width=1pt] (0,0) circle ({sqrt(\r)});}
-\draw[->,line width=0.9pt] (-3.4,0)--(3.7,0) node[anchor=west] {$w_1$};\draw[->,line width=0.9pt] (0,-3.4)--(0,3.6) node[anchor=south] {$w_2$};
-\draw[->,qb,line width=2pt] (0,0)--(2,-1);\node[text=qb,anchor=north west] at (1.98,-0.98) {$w$};
-\node[text=qc,fill=white,inner sep=1.5pt] at (-0.707,0.707) {$1$};\node[text=qc,fill=white,inner sep=1.5pt] at (-1.581,1.581) {$5$};\node[text=qc,fill=white,inner sep=1.5pt] at (-2.121,2.121) {$9$};
-\draw (2,-0.07)--(2,0.07);\node[anchor=south,fill=white,inner sep=1pt] at (1.95,0.1) {$2$};
-\draw[grey,line width=0.7pt,dash pattern=on 2pt off 2pt] (0,-1)--(2,-1)--(2,0);\node[anchor=north east,fill=white,inner sep=1pt] at (-0.08,-1.08) {$-1$};
+# y = ln((1+3x^2) cos 2x) and its small model y = x^2, both computed
+FIGS["setup-zoom"] = r"""
+\begin{scope}[x=5.2cm,y=8.5cm]
+\draw[->,line width=0.9pt] (-0.68,0)--(0.7,0) node[anchor=north] {$x$};\draw[->,line width=0.9pt] (0,-0.03)--(0,0.37) node[anchor=south] {$y$};
+\draw[qc,line width=1.5pt,dash pattern=on 4pt off 3pt] plot[domain=-0.57:0.57,samples=60] (\x,{\x*\x});
+\draw[qb,line width=1.7pt] plot[domain=-0.62:0.62,samples=90] (\x,{ln((1+3*\x*\x)*cos(deg(2*\x)))});
+\foreach \v in {-0.3,0.3} {\draw (\v,-0.008)--(\v,0.008);\node[anchor=north] at (\v,-0.012) {$\v$};}
+\draw[qa,line width=1.1pt] (0,0) circle [radius=0.75cm];
+\node[text=qc,anchor=west] at (0.58,0.32) {$x^2$};
+\node[text=qb,anchor=east] at (0.53,-0.2) {$\ln\left((1+3x^2)\cos 2x\right)$};
+\node[text=qa,lab,anchor=north] at (0,-0.1) {here they agree};
 \end{scope}
 """
 
-# four worlds; the true worlds of X lie inside those of Y
-FIGS["setup-worlds"] = r"""
-\foreach \x/\y/\w in {0/0/11,0/-1.7/10,2.1/0/01,2.1/-1.7/00} {\node[draw=ink,line width=1pt,minimum size=10mm,fill=white,font=\large] at (\x,\y) {$\w$};}
-\draw[qa,line width=1.7pt,rounded corners=5pt] (-0.75,0.75) rectangle (0.75,-2.45);
-\draw[qb,line width=1.7pt,rounded corners=7pt] (-1.0,1.0)--(3.0,1.0)--(3.0,-0.8)--(1.05,-0.8)--(1.05,-2.7)--(-1.0,-2.7)--cycle;
-\node[text=qa,anchor=east] at (-1.15,-0.85) {$X=P$};\node[text=qb,anchor=west] at (3.1,0.1) {$Y=P\lor Q$};
+# the two columns of a turn are two unit arrows at a right angle
+FIGS["setup-columns"] = r"""
+\begin{scope}[scale=2.1]
+\draw[grey,line width=0.8pt] (0,0) circle (1);\draw[->,line width=0.8pt] (-1.3,0)--(1.4,0);\draw[->,line width=0.8pt] (0,-1.2)--(0,1.3);
+\draw[qd,line width=1.1pt] (0.096,0.128)--(-0.032,0.224)--(-0.128,0.096);
+\draw[->,qa,line width=2pt] (0,0)--(0.6,0.8);\draw[->,qb,line width=2pt] (0,0)--(-0.8,0.6);
+\node[text=qa,anchor=south west] at (0.6,0.8) {$(0.6,\,0.8)$};\node[text=qb,anchor=south east] at (-0.8,0.6) {$(-0.8,\,0.6)$};
+\node[anchor=north west] at (1,0) {$1$};
+\end{scope}
 """
 
-# the exponents x^2 and x + 2 of the look box meet at -1 and 2
-FIGS["setup-exponents"] = r"""
-\begin{scope}[x=1.15cm,y=0.78cm]
-\draw[->,line width=0.9pt] (-2.6,0)--(3.3,0) node[anchor=west] {$x$};\draw[->,line width=0.9pt] (0,-0.5)--(0,6.2);
-\draw[qb,line width=1.7pt] plot[domain=-2.35:2.42,samples=60] (\x,{\x*\x});\draw[qc,line width=1.7pt] (-2.4,-0.4)--(3.1,5.1);
-\foreach \x/\y in {-1/1,2/4} {\fill (\x,\y) circle (0.09cm);\draw[dash pattern=on 2pt off 2pt] (\x,\y)--(\x,0);\node[anchor=north] at (\x,-0.08) {$\x$};}
-\node[text=qb,anchor=east] at (-2.3,5) {$x^2$};\node[text=qc,anchor=west] at (2.75,4.45) {$x+2$};
-\end{scope}
+# the call chain of m(5, 4): inputs down, values up
+FIGS["setup-chain"] = r"""
+\foreach \i/\a/\v/\w in {0/5/20/{$4+16$},1/4/16/{$2\cdot8$},2/2/8/{$2\cdot4$},3/1/4/{$4+0$},4/0/0/{stop}} {
+  \node[draw=qa,line width=1.3pt,minimum size=8mm,inner sep=0pt,text=qa,fill=sea!45] (d\i) at (0,-\i*1.12) {$\a$};
+  \node[draw=qb,line width=1.3pt,minimum width=10mm,minimum height=8mm,inner sep=0pt,text=qb,fill=white] (u\i) at (3.1,-\i*1.12) {$\v$};
+  \node[anchor=west] at (3.8,-\i*1.12) {\w};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4} {\draw[->,qa,line width=1.2pt] (d\i)--(d\j);\draw[->,qb,line width=1.2pt] (u\j)--(u\i);}
+\draw[->,line width=1.2pt] (d4)--(u4);
+\node[lab,text=qa,anchor=south] at (0,0.5) {inputs, down};\node[lab,text=qb,anchor=south] at (3.1,0.5) {values, up};
 """
 
 

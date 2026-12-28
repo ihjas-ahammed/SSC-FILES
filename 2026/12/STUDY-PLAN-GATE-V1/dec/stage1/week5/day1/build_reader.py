@@ -1,7 +1,7 @@
 """Build reader/index.html: Week 5, Day 1 as an interactive web reader (served at /gate/today/).
 
-The web page is the book (the PDFs are built only on request). The four readings (positive-test.md,
-row-or-column.md, worst-reply.md, digit-product.md) and index.md are translated into the Week 2 review dialect and rendered by
+The web page is the book (the PDFs are built only on request). The four readings (one-number.md, missing-end.md,
+triangular.md, sort-looks.md) and index.md are translated into the Week 2 review dialect and rendered by
 ../../week2-review/build_review_html.py. That shared renderer is only patched from here, so /review/gate/
 does not change.
 
@@ -36,6 +36,7 @@ Run: python3 build_reader.py      (writes reader/index.html, manifest, service w
 import json
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -54,18 +55,18 @@ import build_review_html as BRH    # noqa: E402
 
 # (file, course, GATE question, paper page) in reading order, as in index.md
 LESSONS = (
-    ("positive-test", "Probability & Statistics", "GATE DA 2026 · Q.57", 37),
-    ("row-or-column", "Machine Learning", "GATE DA 2026 · Q.47", 31),
-    ("worst-reply", "Artificial Intelligence", "GATE DA 2026 · Q.30", 20),
-    ("digit-product", "General Aptitude", "GATE DA 2026 · Q.2", 1),
+    ("one-number", "Database Management", "GATE DA 2025 · Q.33", 18),
+    ("missing-end", "Calculus & Optimization", "GATE DA 2026 · Q.27", 18),
+    ("triangular", "Linear Algebra", "GATE DA 2025 · Q.12", 10),
+    ("sort-looks", "Programming & Data Structures", "GATE DA 2026 · Q.49", 32),
 )
 DAYNAME = "day1"
 BRAND = "Week 5 · Day 1"
 DAYLABEL = "W5D1"
-STORE_KEY = "gate_w5d1_v1"
-CLOUD_PATH = "gate_week5_day1"
+STORE_KEY = "gate_w5d1_v2"
+CLOUD_PATH = "gate_week5_day1_v2"
 SCOPE = "/gate/today/"
-SW_VERSION = "gate-today-w5d1-v1"
+SW_VERSION = "gate-today-w5d1-v2"
 KEY_SHARE_MAX = 0.40
 # Every id and key names the week and the day, so no two days share one: the section and question ids
 # (w5d1-1, w5d1-1-3, ...), the local progress key, the notes key, the cloud path and the cache name.
@@ -193,13 +194,36 @@ def quote_box(body, answers, seen):
     out = [":::%s %s" % (kind, tag[4].strip())]
     for line in rest:
         pic = re.match(r"!\[(.*?)\]\((.*?)\)\s*$", line.strip())
-        if line.strip() in ("<->", "<==>", "<#>"):
+        gr = re.match(r"\[graph\] (\w+) (.+)$", line.strip())
+        if gr:      # a graph to drag, in the place of the picture
+            out += ["", ":::graph %s|%s" % (gr[1], gr[2]), "graph", ":::", ""]
+        elif line.strip() in ("<->", "<==>", "<#>"):
             out += ["", line.strip(), ""]
         elif pic:
             out += ["", "![%s](%s)" % (pic[1], figure_path(pic[2])), ""]
         else:
             out.append(line)
     return out + [":::"]
+
+
+def solution_rows(lines):
+    """A worked solution: each labelled step on its own line, displayed equations and a figure between them."""
+    out, text = [], []
+
+    def flush():
+        for row in re.split(r"\s+(?=\*\*(?:[^*]*[^*\s])?[.:?]\*\*|\*\*\([A-D]\)\*\*\s|Answer \*\*)", " ".join(text).strip()):
+            if row:
+                out.extend([":::srow" + (" fin" if row.startswith("Answer **") else ""), row, ":::"])
+        text.clear()
+    for ln in lines:
+        pic = re.match(r"!\[(.*?)\]\((.*?)\)\s*$", ln)
+        if pic or (ln.startswith("$$") and ln.endswith("$$")):
+            flush()
+            out.extend([":::lkfig", "![%s](%s)" % (pic[1], figure_path(pic[2])), ":::"] if pic else ["", ln, ""])
+        else:
+            text.append(ln)
+    flush()
+    return out
 
 
 def practice(lines):
@@ -209,7 +233,7 @@ def practice(lines):
     for line in lines:
         m = re.match(r"(\d+)(b?)\.\s+\[(MCQ|MSQ|NAT)\]\s+(.*)$", line)
         if m:
-            probs.append(dict(id=m[1] + m[2], kind=m[3], stem=[m[4]], opts=[], key=None, sol=[], where="stem"))
+            probs.append(dict(id=m[1] + m[2], kind=m[3], stem=[m[4]], opts=[], key=None, sol=[], hint="", where="stem"))
             continue
         if not probs or not line.strip():
             continue
@@ -220,6 +244,8 @@ def practice(lines):
         elif st.startswith("Answer:"):
             p["key"] = st[7:].strip()
             p["where"] = "answer"
+        elif st.startswith("Hint:"):
+            p["hint"] = st[5:].strip()
         elif st.startswith("Solution:"):
             p["sol"].append(st[9:].strip())
             p["where"] = "sol"
@@ -259,7 +285,11 @@ def practice(lines):
         out.append(":::%s %s|%s|%s|%s" % ("twinpq" if twin else "pq", p["kind"], key, "Practice %s" % k, ordered))
         for part in p["stem"]:
             out += part.split("\n") + [""]
-        out += p["opts"] + [":::", "", ":::ans Solution", " ".join(p["sol"]), ":::", ""]
+        out += p["opts"] + [":::", "", ":::ans Solution"] + solution_rows(p["sol"]) + [":::", ""]
+        if not twin:        # shown after a first wrong try, before the answer
+            if not p["hint"]:
+                sys.exit("practice %s needs a Hint: line" % p["id"])
+            out += [":::hint", p["hint"], ":::", ""]
     return out
 
 
@@ -343,42 +373,42 @@ def note_text(t):
 
 # a definition must stand on its own in the notes; these replace a clause that needs its paragraph
 FULL_DEF = {
-    "base rate": r"The share of all people who have the disease, before any test is done: $P(\text{sick})$",
-    "sensitivity": r"The share of the sick people who get a positive result: $P(+\mid\text{sick})$",
-    "specificity": r"The share of the healthy people who get a negative result: $P(-\mid\text{healthy})$",
-    "false positive rate": r"The share of the healthy people who get a positive result: 1 minus the specificity",
-    "count table": "A table that splits a round number of people, say 1000, first by the disease and then by the result. Every probability is then one count divided by another",
-    "total positive share": r"The share of all people who get a positive result, sick and healthy together: $P(+)$",
-    "positive predictive value": r"The share of the positive people who are really sick: $P(\text{sick}\mid +)$",
-    "bayes' formula": r"$P(\text{sick}\mid +)$ is the path sick and positive, divided by the sum of all paths that end in a positive result",
-    "updated base rate": "The probability after the first result, used as the base rate for the next test. This is right when the two results are independent inside each group",
-    "confusion matrix": "A table that counts the items by true class (here the row) and by predicted class (here the column)",
-    "correct cell": "The count of the items of a class that were predicted right: the class total minus its mistakes. It stands on the main diagonal",
-    "accuracy": "The number of right predictions divided by the number of all items",
-    "majority baseline": "The accuracy you get when you always say the largest class. A useful classifier must be better",
-    "recall": "Correct cell divided by the row total: how many of the items that really are in this class were found",
-    "precision": "Correct cell divided by the column total: how often the program is right when it names this class",
-    "decision threshold": "The limit for the score above which an item gets the label. A higher limit gives this label to fewer items",
-    "f1 score": r"One number made of precision $P$ and recall $R$: $F_1=\frac{2PR}{P+R}$",
-    "macro average": "The plain mean of a number over the classes: every class counts the same, large or small",
-    "strategy": "In this reading: the number of the move at the root, not the number at the end of the game",
-    "move table": "One row for each move of MAX and one column for each reply of MIN. The cell holds the result of the game",
-    "worst reply": "The reply of MIN that gives the smallest result in the row of this move",
-    "guaranteed value": "The smallest number in the row of a move: MAX gets at least this much, whatever MIN does",
-    "best strategy": "The row with the largest guaranteed value. The answer is the row number",
-    "value of the game": "The result when both players play as well as they can: the largest guaranteed value",
-    "line of best play": "The moves that are really played when both players play as well as they can: the best strategy, then the worst reply to it",
-    "random opponent": "A player who takes every reply with the same probability, without looking at the result. Then compare the means of the rows",
-    "dominated move": "A move whose result is never better than that of another move, and worse for at least one reply",
-    "place value": r"What a digit is worth at its place: ones, tens, hundreds. For example $472=4\cdot100+7\cdot10+2$",
-    "digit sum": "All digits of a number added",
-    "digit product": "All digits of a number multiplied",
-    "prime number": "A whole number larger than 1 that only 1 and itself divide without a rest",
-    "prime factorization": r"A number written as a product of prime numbers only, for example $56=2^3\cdot7$",
-    "digit split": "A way to put all prime factors of the product into the digits, so that each digit is at most 9. An empty place gets a 1",
-    "arrangement": "One order of the chosen digits. Three different digits have 6 arrangements, two equal ones and a third have 3",
-    "leading digit": "The digit at the left end of a number. It has the largest place value",
-    "zero digit": "A digit 0. It makes the whole digit product 0, and it cannot be the leading digit",
+    "aggregate function": "A function that takes the values of one column in many rows and gives back one value: MAX, MIN, SUM, AVG or COUNT",
+    "maximum": "The largest value of a column: one number, even when several rows hold it",
+    "where clause": "The condition of a query. It tests every row and keeps only the rows for which it is true. It works before the aggregate function",
+    "row count": "COUNT(*): the number of rows that are left after WHERE",
+    "subquery": "A complete query in brackets that stands inside another query",
+    "scalar subquery": "A subquery that gives back one row with one column: a single value. It can stand where a number can stand",
+    "table alias": "A second, short name for a table in one query, for example A in FROM Player A",
+    "strict comparison": r"A comparison with $>$ or $<$. It is false when the two values are equal",
+    "null value": "A mark that says: no value is known here. It is not 0, and no comparison with it is true",
+    "half-open interval": r"An interval with one end that belongs to it and one end that does not, for example $(-1,3]$",
+    "missing end": "An end that does not belong to the interval, so the function has no value there. Near it the values come close to the edge value",
+    "absolute maximum": "The largest value that the function really takes on its interval",
+    "tie": "The function takes its largest (or smallest) value at two or more points",
+    "critical point": r"A point inside the interval where $f'$ is 0 or does not exist",
+    "candidate list": "The ends that belong to the interval and all critical points. An absolute maximum or minimum can stand only there",
+    "root": r"A number $x$ with $f(x)=0$: there the curve meets the $x$-axis",
+    "sign change": r"One of the values $f(a)$ and $f(b)$ is positive and the other is negative. For a function without jumps there is at least one root between $a$ and $b$",
+    "monotone piece": "A part of the interval on which the function only rises or only falls. It has at most one root",
+    "main diagonal": "The entries of a square matrix from the upper left corner to the lower right corner: row number = column number",
+    "upper triangular matrix": "A square matrix with only zeros below its main diagonal",
+    "pivot": "The diagonal entry, not 0, that is used to make the zeros below it",
+    "multiplier": r"$m=\frac{\text{entry to remove}}{\text{pivot}}$: so many times the pivot row is subtracted",
+    "elimination step": r"Replace a row by this row minus $m$ times the pivot row. The entry below the pivot becomes 0",
+    "back substitution": "Find the unknowns of an upper triangular system from the last equation up to the first one",
+    "operation count": "The number of additions, subtractions, multiplications and divisions that a method does",
+    "triangular sum": r"The sum $1+2+3+\dots+m=\frac{m(m+1)}{2}$",
+    "order of growth": r"The fastest-growing term of a count without its constant, for example $\frac{n^2}{2}-\frac n2=O(n^2)$",
+    "key comparison": "Two keys of the array are put beside each other: which one is larger?",
+    "swap": "Two keys that stand side by side change places",
+    "needless comparison": "A comparison of two keys that are already in the right order, so no swap follows",
+    "nearly sorted": "Only a few pairs of keys are in the wrong order",
+    "bubble pass": "Go from left to right, compare each pair of neighbours, and swap the pair when its left key is larger. Then the largest key is at the right end",
+    "shrinking pass": r"Each new pass of bubble sort has one comparison less: $(n-1)+(n-2)+\dots+1=\frac{n(n-1)}{2}$",
+    "early stop": "When a whole pass of bubble sort makes no swap, the array is sorted, so stop",
+    "insertion by swaps": "Take the next key and swap it to the left as long as the key on its left is larger",
+    "stopping comparison": "The comparison that finds a key on the left that is not larger. It ends the insertion of this key",
 }
 
 
@@ -708,9 +738,16 @@ class DayBook(BRH.Book):
             if not parts["steps"] or len(parts["num"]) < 2:
                 sys.exit("%s: a Just look box needs steps, a line with numbers and a closing sentence (%s)" % (self.sec_title, args))
             pic = '<div class="lkp">%s</div>' % self.render(parts["pic"]) if parts["pic"] else ""
-            return ('<div class="note look"><div class="nh">Just look · %s</div><div class="lookrow"><div class="lks">%s</div>%s</div>'
-                    '<div class="lookex"><b class="lkl">With numbers</b>%s</div><div class="lkend">%s</div></div>'
+            return ('<div class="note look"><div class="nh">Just look · %s</div>'
+                    '<div class="lks"><b class="lkpr">Proof.</b>%s<span class="qed" aria-label="end of proof">∎</span></div>%s'
+                    '<div class="lookex"><b class="lkl">Example</b>%s</div><div class="lkend">%s</div></div>'
                     % (self.inline(args), self.render(parts["steps"]), pic, self.render(parts["num"][:-1]), self.render(parts["num"][-1:])))
+        if kind == "hint":
+            return '<div class="phint" hidden><b>Hint</b>%s</div>' % self.render(items)
+        if kind == "srow":
+            return '<div class="solrow%s">%s</div>' % (" fin" if args == "fin" else "", self.render(items))
+        if kind == "lkfig":
+            return '<div class="lkp">%s</div>' % self.render(items)
         if kind in ("wdm", "ndm"):
             return '<div class="%s">%s</div>' % (kind, self.render(items))
         if kind == "card":
@@ -744,8 +781,37 @@ class DayBook(BRH.Book):
         return out
 
     def code(self, lang, body):
+        if lang == "sql" and "--!" in body:
+            return self.sqlbox(body)
         out = super().code(lang, body)
         return out.replace('<span class="lbl">text</span>', '<span class="lbl">SQL</span>', 1) if lang == "sql" else out
+
+    def sqlbox(self, body):
+        """```sql with lines '--! Table(col, col): v, v; v, v' -> a query that runs in the page on these tables."""
+        tabs, sql = [], []
+        for ln in body.split("\n"):
+            m = re.match(r"--!\s*(\w+)\(([^)]*)\):\s*(.*)$", ln)
+            if not m:
+                sql.append(ln)
+                continue
+            cols = [c.strip() for c in m[2].split(",")]
+            rows = [[None if v == "null" else int(v) if re.fullmatch(r"-?\d+", v) else float(v) if re.fullmatch(r"-?\d+\.\d+", v) else v
+                     for v in (x.strip() for x in r.split(","))] for r in m[3].strip().rstrip(";").split(";")]
+            if any(len(r) != len(cols) for r in rows):
+                sys.exit("SQL box: a row of %s does not have %d values" % (m[1], len(cols)))
+            tabs.append(dict(name=m[1], cols=cols, rows=rows))
+        sql = "\n".join(sql).strip()
+        db = sqlite3.connect(":memory:")            # the printed query must run
+        for t in tabs:
+            db.execute("CREATE TABLE %s (%s)" % (t["name"], ",".join(t["cols"])))
+            db.executemany("INSERT INTO %s VALUES (%s)" % (t["name"], ",".join("?" * len(t["cols"]))), t["rows"])
+        db.executescript(sql)
+        shown = "".join('<figure class="tcap in"><figcaption>%s</figcaption>%s</figure>' % (t["name"], self.table(
+            [t["cols"]] + [["null" if v is None else str(v) for v in r] for r in t["rows"]])) for t in tabs)
+        return ('<div class="ex sqlbox" data-lang="sql" data-db="%s"><div class="exh"><span class="lbl">SQL</span>'
+                '<button type="button" class="minibtn go" data-run>▶ Run</button></div><div class="tblrow">%s</div>'
+                '<pre class="hl"><code>%s</code></pre><script type="text/plain" class="src">%s</script><div class="out" hidden></div></div>'
+                % (BRH.html.escape(json.dumps(tabs, ensure_ascii=False), quote=True), shown, code_html("sql", sql), sql.replace("</", "<\\/")))
 
     def olist(self, data, plain):
         """Rules-card items: '**Name.** text. Example: ...' -> the example on its own line."""
@@ -776,46 +842,46 @@ BRH.code_html = code_html
 
 
 # ------------------------------------------------------------------ theme: Week 5, Day 1 identity
-# From textbook-designs/web-phone.png: modelling clay pressed on a sheet. Cream page with a breath of green, white cards that
-# stand on a thicker sage edge like a flat slab, a small clay ball at each head, a deep forest title band and GATE panel, a
-# pale sage Just look box, tomato red only for the ball, progress and the main button, square corners. A wrong answer is
-# plum, so it is never taken for the tomato accent. Fredoka headings, Figtree body, Fira Code labels.
-FONTS = ("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600"
-         "&family=Figtree:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;700&display=swap")
-LIGHT_BAR, DARK_BAR = "#ECEFE2", "#111B15"
+# From textbook-designs/web-phone.png: a wall of plain glazed tiles. Pale blue-grey page (the joints), white cards with one
+# thin cobalt line just inside the edge, a saffron quarter circle at each head, a deep cobalt title band and GATE panel, a
+# sky-blue Just look box with the picture at the right, saffron only for the quarter circle, progress and the main button,
+# square corners. Alegreya headings, Nunito Sans body, JetBrains Mono labels.
+FONTS = ("https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800"
+         "&family=Nunito+Sans:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap")
+LIGHT_BAR, DARK_BAR = "#E6ECF4", "#0D1524"
 
 LIGHT = """
-  --red-rgb:150,26,82; --blue-rgb:29,82,55; --green-rgb:22,96,60; --amber-rgb:22,96,60;
-  --teal-rgb:52,124,82; --coral-rgb:166,34,92; --mustard-rgb:196,52,30; --navy-rgb:29,74,51;
-  --navy:#1D4A33; --on-navy:#FBFCF6; --navy-hi:#FFD3B5;
-  --exam-bg:#1D4A33; --exam-ink:#FBFCF6; --exam-rule:rgba(255,211,181,.5);
-  --ink-rgb:29,49,39;
-  --void:#ECEFE2; --paper:#F8F9F2; --bench:#FFFFFC; --panel:#DDE6D6; --panel2:#CCDAC6;
-  --rule:#9DB09F; --rule-soft:#DCE4D8;
-  --ink:#1D3127; --dim:#4A6153; --faint:#617568;
-  --code-bg:#F3F6EC; --code-line:#E2E9DB; --plate:#FDFDFD; --lead:#A9BFAA; --stitch:#C5D5C3;
-  --tealbg:#E1EDDF; --mustbg:#E3EEDF; --coralbg:#F8E0EA; --navybg:#DCE9DA;
-  --pv:#1D4A33; --pm:#8DB597; --pa:#D9432A;
-  --qa:#1F6B45; --qb:#C0341D; --qc:#1F5FA8; --qd:#7A2E8E;
+  --red-rgb:164,32,32; --blue-rgb:23,63,140; --green-rgb:12,96,88; --amber-rgb:120,64,4;
+  --teal-rgb:46,104,190; --coral-rgb:192,54,40; --mustard-rgb:180,83,9; --navy-rgb:21,54,122;
+  --navy:#15367A; --on-navy:#F7FAFF; --navy-hi:#FFC869;
+  --exam-bg:#15367A; --exam-ink:#F7FAFF; --exam-rule:rgba(255,200,105,.5);
+  --ink-rgb:19,41,75;
+  --void:#E6ECF4; --paper:#F6F9FD; --bench:#FFFFFF; --panel:#D8E1EE; --panel2:#C8D4E6;
+  --rule:#9AAAC2; --rule-soft:#D9E1ED;
+  --ink:#13294B; --dim:#465A78; --faint:#60728F;
+  --code-bg:#F2F6FC; --code-line:#E1E9F5; --plate:#FDFDFD; --lead:#9DB0CE; --stitch:#A9C0E6;
+  --tealbg:#E2ECFA; --mustbg:#E4F1FB; --coralbg:#FBE3DF; --navybg:#DCE7F8;
+  --pv:#15367A; --pm:#8FB4EA; --pa:#F2A32C;
+  --qa:#1746A2; --qb:#A8410A; --qc:#0B6B62; --qd:#7A2E8E;
   --shadow:none;
   --on-accent:#FFFFFF;
   color-scheme:light;
 """
 DARK = """
-  --red-rgb:246,160,200; --blue-rgb:160,216,180; --green-rgb:146,214,172; --amber-rgb:146,214,172;
-  --teal-rgb:98,178,130; --coral-rgb:234,120,170; --mustard-rgb:246,124,98; --navy-rgb:160,216,180;
-  --navy:#2A6446; --on-navy:#F7FBF4; --navy-hi:#FFCDAE;
-  --exam-bg:#21523A; --exam-ink:#F5FAF2; --exam-rule:rgba(255,205,174,.42);
-  --ink-rgb:228,239,230;
-  --void:#111B15; --paper:#17231C; --bench:#1C2A22; --panel:#28392F; --panel2:#33483B;
-  --rule:#5E7A69; --rule-soft:#2B3D32;
-  --ink:#E4EFE6; --dim:#B2C5B7; --faint:#8FA596;
-  --code-bg:#142019; --code-line:#213028; --plate:#FDFDFD; --lead:#4B6857; --stitch:#3A5445;
-  --tealbg:#21382B; --mustbg:#1F3529; --coralbg:#43202F; --navybg:#294535;
-  --pv:#8CCBA3; --pm:#6FA886; --pa:#F67C62;
-  --qa:#93DDB0; --qb:#FFAA94; --qc:#A3CBFF; --qd:#E3B0F2;
+  --red-rgb:250,152,138; --blue-rgb:158,194,255; --green-rgb:134,220,208; --amber-rgb:250,204,128;
+  --teal-rgb:104,156,236; --coral-rgb:240,130,108; --mustard-rgb:246,170,66; --navy-rgb:158,194,255;
+  --navy:#23509F; --on-navy:#F5F9FF; --navy-hi:#FFD084;
+  --exam-bg:#1B3F86; --exam-ink:#F3F7FF; --exam-rule:rgba(255,208,132,.42);
+  --ink-rgb:228,236,248;
+  --void:#0D1524; --paper:#131D30; --bench:#18243A; --panel:#22314D; --panel2:#2D3F60;
+  --rule:#566B8F; --rule-soft:#283853;
+  --ink:#E4ECF8; --dim:#AEBDD5; --faint:#8B9CB8;
+  --code-bg:#111A2B; --code-line:#1D2A42; --plate:#FDFDFD; --lead:#4C628A; --stitch:#3D5686;
+  --tealbg:#1C3054; --mustbg:#17304A; --coralbg:#432621; --navybg:#223B69;
+  --pv:#7FA8F0; --pm:#7F9FD6; --pa:#F2B048;
+  --qa:#A9CBFF; --qb:#FFBE85; --qc:#86DDD2; --qd:#E3B0F2;
   --shadow:none;
-  --on-accent:#2A0A03;
+  --on-accent:#241300;
   color-scheme:dark;
 """
 THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){%s}}\n"
@@ -823,9 +889,9 @@ THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-them
 :root{
   --teal:rgb(var(--teal-rgb)); --coral:rgb(var(--coral-rgb)); --mustard:rgb(var(--mustard-rgb));
   --accent-rgb:var(--blue-rgb); --accent:var(--blue);
-  --f-d:'Fredoka','Trebuchet MS',Verdana,sans-serif;
-  --f-b:'Figtree','Segoe UI',Verdana,Arial,sans-serif;
-  --f-m:'Fira Code',Consolas,'SF Mono',Menlo,monospace;
+  --f-d:'Alegreya',Georgia,'Times New Roman',serif;
+  --f-b:'Nunito Sans','Segoe UI',Verdana,Arial,sans-serif;
+  --f-m:'JetBrains Mono',Consolas,'SF Mono',Menlo,monospace;
 }
 /* square corners everywhere; a round dot only for a single-choice option */
 *,*::before,*::after{border-radius:0!important}
@@ -839,7 +905,7 @@ body{font-size:calc(1.06rem*var(--fs))}
 #ringp{stroke:var(--mustard)}
 .masthead .kick{display:inline-block;background:var(--exam-bg);color:var(--exam-ink);padding:.26rem .65rem;
   font-family:var(--f-m);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 .55rem}
-.masthead h1{position:relative;background:var(--navy);color:var(--on-navy);font-family:var(--f-d);font-weight:600;letter-spacing:0;
+.masthead h1{position:relative;background:var(--navy);color:var(--on-navy);font-family:var(--f-d);font-weight:800;letter-spacing:0;
   padding:.7rem .9rem .75rem;margin:0 0 1.1rem;font-size:clamp(1.45rem,5.6vw,2.4rem);border:0;border-bottom:5px solid var(--mustard)}
 .masthead h1 em{font-style:normal;color:var(--navy-hi)}
 .mh .mt b{font-family:var(--f-d);font-weight:700;color:var(--blue)}
@@ -854,7 +920,7 @@ body{font-size:calc(1.06rem*var(--fs))}
 .th h4{font-family:var(--f-d);font-weight:700;color:var(--blue)}
 h5{display:inline-block;font-family:var(--f-d);font-weight:700;font-size:.98rem;background:var(--navy);color:var(--on-navy);padding:.2rem .65rem;border-bottom:1px solid var(--navy-hi)}
 b.term{color:rgb(var(--green-rgb))} b.lab{color:var(--blue)} b.warnm{color:rgb(var(--red-rgb))}
-/* the GATE question: a deep forest panel with white cards inside */
+/* the GATE question: a deep bottle-teal panel with white cards inside */
 .wg.exam{border:1px solid var(--exam-rule);outline:3px solid var(--exam-bg);background:var(--exam-bg);color:var(--exam-ink);box-shadow:none}
 .wg.exam .wh{background:transparent;border-bottom:1px solid var(--exam-rule)}
 .wg.exam .wh .tag,.wg.exam .wh .ttl{color:var(--navy-hi)}
@@ -1228,14 +1294,16 @@ body.strip #pins{top:calc(var(--toph) + 12.5vh + .5rem)}
 /* >= stays two signs in SQL and Python: the code font would join them to one */
 :root{font-variant-ligatures:common-ligatures} code,pre,textarea,.ex,.ex *,.edhl,.edhl *{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 .wg.exam .wb>p code{color:var(--exam-ink);background:rgba(255,255,255,.16)}
-/* a slab of clay: a thin edge that is thicker at the foot, and a small ball at the left of each head */
-.wg.check,.wg.prac,.note.see,.note.look,.note.card,.igraph,.ex,.wg.exam,.evalbar,.sd-sec,.set-card{border:1.5px solid var(--lead);border-bottom-width:5px}
-.wg.exam{border-color:var(--exam-bg);border-bottom-color:var(--pm);outline:0}
-.wg .wh::before,.note .nh::before,.igraph .ig-h::before,.ex .exh::before,.sd-h::before{content:'';display:inline-block;flex:none;width:.95rem;height:.95rem;vertical-align:-.16rem;margin-right:.5rem;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23D9432A'/%3E%3Cellipse cx='5.8' cy='5' rx='2.6' ry='1.5' transform='rotate(-35 5.8 5)' fill='%23F08C74'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.wg.exam .wh::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23FFB48F'/%3E%3Cellipse cx='5.8' cy='5' rx='2.6' ry='1.5' transform='rotate(-35 5.8 5)' fill='%23FFE3D2'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* glazed tiles: a thin edge, one fine cobalt line just inside it, and a saffron quarter circle at the left of each head */
+.wg.check,.wg.prac,.note.see,.note.look,.note.card,.igraph,.ex,.wg.exam,.evalbar,.sd-sec,.set-card{border:1.5px solid var(--lead)}
+.wg.check,.wg.prac,.note.see,.note.look,.note.card,.igraph,.wg.exam,.evalbar,.set-card{outline:1px solid var(--stitch);outline-offset:-5px}
+.wg.exam{border-color:var(--exam-bg);outline-color:rgba(247,250,255,.4)}
+.note.look{outline-color:rgba(var(--amber-rgb),.4)}
+.wg .wh::before,.note .nh::before,.igraph .ig-h::before,.ex .exh::before,.sd-h::before{content:'';display:inline-block;flex:none;width:1rem;height:1rem;vertical-align:-.16rem;margin-right:.5rem;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1H15A14 14 0 0 1 1 15Z' fill='%23F2A32C'/%3E%3C/svg%3E") center/100% 100%}
+.wg.exam .wh::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1H15A14 14 0 0 1 1 15Z' fill='%23FFC869'/%3E%3C/svg%3E") center/100% 100%}
 .masthead h1{border:0;margin-bottom:0;padding-bottom:1.15rem}
-.masthead h1::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.45rem;border-bottom:4px dotted var(--pm)}
+.masthead h1::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.45rem;border-bottom:1px solid rgba(255,200,105,.8)}
 .masthead{padding-bottom:1.1rem}
 .hero{aspect-ratio:auto;background:#FDFDFD;border:1.5px solid var(--lead);box-shadow:none} .hero img{height:auto}
 .wg .wh,.ex .exh{border-bottom:1px solid var(--stitch)}
@@ -1246,7 +1314,7 @@ table.ref th{font-family:var(--f-b);font-size:.86rem} table.wraph th{max-width:7
 .ua span svg{max-height:1.5em;width:auto;vertical-align:middle}
 .wg.check .wh .tag,.wg.prac .wh .tag,.wg.check.msq .wh .tag{background:none;color:rgb(var(--blue-rgb));padding:0}
 .note.see{background:var(--bench)} .note.look{background:var(--mustbg)}
-.note.look .nh,.note.see .nh{color:rgb(var(--green-rgb));display:flex;align-items:center} .note.look .nh{color:rgb(var(--amber-rgb))}
+.note.look .nh,.note.see .nh{color:rgb(var(--green-rgb));display:block;padding-left:1.5rem;text-indent:-1.5rem} .note.look .nh{color:rgb(var(--amber-rgb))}
 .note.look table.ref th,.note.see table.ref th,table.ref th{background:var(--navybg);color:var(--ink)}
 .wg.exam table.ref th{background:var(--navybg);color:var(--ink)}
 .igraph .ig-h{display:flex;align-items:center}
@@ -1260,13 +1328,14 @@ table.ref th{font-family:var(--f-b);font-size:.86rem} table.wraph th{max-width:7
 .btn.primary{background:rgb(var(--mustard-rgb));color:var(--on-accent);border-color:transparent}
 .wg.twin .wh::before,.pin .igraph .ig-h::before,.wrong .ex .exh::before{display:none}
 .wg .wh{align-items:center} .wg .wh::before{margin-right:0}
+.pin .igraph,.pin .note,.pin .wg,.wrong>.wg.twin{outline:0}   /* no stitch line over the buttons of a small box */
 /* a term with a definition: tap it to put it into the notes */
 b.term.tt{cursor:pointer;text-decoration:underline dotted 1.5px;text-underline-offset:3px;touch-action:manipulation}
 b.term.tt.in{text-decoration-style:solid}
 /* twins: hidden at home, shown inside a wrong-answer card */
 .twinhome{display:none}
-.wrong>.wg.twin{margin:.7rem 0 .1rem;border:1.5px solid var(--teal);background:var(--bench)}
-.wrong>.wg.twin .wh .tag{background:var(--navy);color:var(--on-navy);padding:.12rem .5rem}
+.wrong>.wg.twin{margin:.7rem 0 .1rem;border:1.5px solid var(--mustard);background:var(--bench)}
+.wrong>.wg.twin .wh .tag{background:rgb(var(--mustard-rgb));color:var(--on-accent);padding:.12rem .5rem}
 .wg.twin:not(.graded) details.reveal{display:none!important}
 .wg.twin.graded details.reveal{display:block!important}
 .twinbar{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
@@ -1312,23 +1381,62 @@ table.ref.cards td::before{font-family:var(--f-b);font-size:.74rem;letter-spacin
 .prog-leg i.f{border-top:2px dashed var(--mustard)}
 #progcard details{margin-top:.5rem} #progcard summary{cursor:pointer;color:var(--dim);font-size:.85rem}
 #progcard .tblwrap{max-height:14rem;overflow:auto}
-/* ===== Week 4, Day 4 and 5; Week 5, Day 1 ===== */
+/* ===== Week 4, Day 4 and 5 ===== */
 /* one colour for one quantity, in formulas and in words */
 .qa{color:var(--qa);fill:var(--qa)} .qb{color:var(--qb);fill:var(--qb)} .qc{color:var(--qc);fill:var(--qc)} .qd{color:var(--qd);fill:var(--qd)}
 span.qa,span.qb,span.qc,span.qd{font-weight:700}
 /* Just look: the steps, the picture, a line with numbers, the closing sentence */
-.lookrow{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
-.lks{flex:1 1 21rem;min-width:0} .lkp{flex:0 1 15rem;min-width:0;margin:0 auto}
-.lkp .fig{margin:.2rem auto}
+.lks{font-family:var(--f-b);line-height:1.65}
+.lks .lkpr{font-style:italic;margin-right:.35rem} .lks .lkpr+p{display:inline}
+.lks .dm{margin:.45rem 0;text-align:center}
+.lks .qed{display:block;text-align:right;line-height:1}
+.lkp{max-width:22rem;margin:.3rem auto} .lkp .fig{margin:.2rem auto}
 .lookex{margin:.55rem 0 0;padding:.45rem .7rem;background:var(--bench);border:1.5px solid var(--lead)}
 .lookex .lkl{display:block;font-family:var(--f-m);font-size:.66rem;letter-spacing:.03em;color:rgb(var(--amber-rgb))}
 .lookex p{margin:.2rem 0} .lkend{margin:.5rem 0 0;font-weight:700} .lkend p{margin:0}
 @media (max-width:640px){.lks{flex-basis:100%}.lkp{flex-basis:15rem}}
+.phint{margin:.55rem 0 0;padding:.5rem .7rem;border:1.5px dashed rgb(var(--amber-rgb));background:var(--mustbg)}
+.phint[hidden]{display:none} .phint>b{display:block;color:rgb(var(--amber-rgb));font-size:.8rem} .phint p{margin:.2rem 0}
+.wg.waiting details.reveal,.wg.waiting [data-tosol]{display:none}
+.again{margin:.5rem 0 0}
+.conf{display:inline-flex;gap:2px;margin-left:auto;align-self:center}
+.conf button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;display:grid;place-items:center}
+.conf i{width:16px;height:16px;background:radial-gradient(circle,transparent 4.5px,var(--c) 5px 7px,transparent 7.5px);opacity:.6}
+.conf button.on i{background:radial-gradient(circle,var(--c) 7px,transparent 7.5px);opacity:1}
+.conf [data-conf="r"]{--c:#d3362d} .conf [data-conf="y"]{--c:#d99a00} .conf [data-conf="g"]{--c:#1f9d55}
+.wg.locked .opt,.wg.locked .nat input{cursor:default}
+.wg.locked .nat input{opacity:.8}
+.unote{margin:.5rem 0 0}
+.unote>button{font:inherit;font-size:.78rem;border:1px solid var(--rule);background:none;color:var(--dim);padding:.25rem .55rem;cursor:pointer;touch-action:manipulation}
+.unote textarea{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;font:inherit;font-size:16px;min-height:3.6rem;padding:.45rem;border:1px solid var(--lead);background:var(--paper);color:var(--ink)}
 .ex[data-lang="sql"] pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .wg.exam .ex{color:var(--ink);margin:.6rem 0}
 code{font-family:var(--f-m);font-size:.84em}
 .wg .opt .ot code,.wg p code{overflow-wrap:anywhere}
 .nb:has(code){white-space:normal}
+.unote textarea{min-height:0;resize:none;overflow:hidden}
+.unote .nprev{margin:.3rem 0 0}
+/* a number field that calculates */
+.fxgo{font-family:var(--f-m);font-weight:700;min-width:2.4rem}
+.fxres{flex:none;max-width:45%;overflow:auto;align-self:center;font-family:var(--f-m);font-weight:700;color:rgb(var(--green-rgb));white-space:nowrap}
+.fxres::before{content:"= ";color:var(--dim);font-weight:400}
+.fxres.bad{color:rgb(var(--red-rgb))} .fxres.bad::before{content:""}
+.wg.exam .fxres,.wg.exam .fxres::before{color:var(--navy-hi)}
+.fxbar{display:flex;flex-wrap:wrap;gap:5px;margin:.35rem 0 .1rem;align-items:center}
+.fxbar button{min-width:2.35rem;min-height:2.35rem;padding:0 .45rem;font-family:var(--f-m);font-size:.95rem;border:1px solid var(--rule);background:var(--bench);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.fxbar .fxf{font-size:.72rem} .fxhelp{font-family:var(--f-m);font-size:.74rem;color:var(--dim)}
+.wg.exam .fxhelp{color:var(--exam-ink)}
+.conf.ask{animation:askdot .5s 2} @keyframes askdot{50%{background:rgba(var(--mustard-rgb),.45)}}
+.conf.fixed button{cursor:default} .conf.fixed button:not(.on){opacity:.35}
+/* SQL that runs: the tables, the query, the result */
+.sqlbox .tblrow{padding:.5rem .7rem .1rem} .sqlbox .tcap{margin:.2rem 0}
+.sqlbox table.ref{font-size:.82em} .sqlbox table.ref td,.sqlbox table.ref th{padding:.2rem .5rem}
+.sqlbox .edwrap textarea,.sqlbox .edhl{white-space:pre-wrap;overflow-wrap:anywhere} .sqlbox .edwrap .edhl code{white-space:pre-wrap;overflow-wrap:anywhere}
+.out.sqlout{white-space:normal} .sqln{margin:.25rem 0 0;font-size:.8rem;color:var(--dim)}
+.lkp .igraph{margin:0} .lkp:has(.igraph){max-width:30rem;width:100%}
+/* a worked solution: one step on one line, its figure beside it */
+.solrow{margin:.4rem 0;padding-left:.7rem;border-left:3px solid rgba(var(--teal-rgb),.5)}
+.solrow.fin{border-left-color:rgb(var(--mustard-rgb))}
 /* a note: the text has the full width; tag, time, place and icons stand in one line under it */
 .nitem{display:block}
 .nitem .nx{display:block}
@@ -1356,11 +1464,12 @@ code{font-family:var(--f-m);font-size:.84em}
 """
 
 # ------------------------------------------------------------------ the logo (an icon of the day's theme)
-# A forest tray with four round cups; one of them holds the tomato ball: which total, which side?
+# A white tile: the upper triangle of a board in cobalt, one saffron tile at the end of the diagonal.
 ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" fill="#1D4A33"/><rect x="5" y="5" width="54" height="54" fill="#F8F9F2"/>
-<g fill="#A9C9AF"><circle cx="20.500" cy="20.500" r="10.500"/><circle cx="43.500" cy="20.500" r="10.500"/><circle cx="20.500" cy="43.500" r="10.500"/><circle cx="43.500" cy="43.500" r="10.500"/></g>
-<circle cx="20.500" cy="20.500" r="8" fill="#D9432A"/><ellipse cx="17.800" cy="17" rx="3" ry="1.700" transform="rotate(-35 17.800 17)" fill="#F08C74"/>
+<rect width="64" height="64" fill="#15367A"/><rect x="5" y="5" width="54" height="54" fill="#F7FAFF"/>
+<g fill="#8FB4EA"><rect x="11" y="11" width="13" height="13"/><rect x="25.500" y="11" width="13" height="13"/><rect x="40" y="11" width="13" height="13"/><rect x="25.500" y="25.500" width="13" height="13"/><rect x="40" y="25.500" width="13" height="13"/></g>
+<rect x="40" y="40" width="13" height="13" fill="#F2A32C"/>
+<g fill="none" stroke="#8FB4EA" stroke-width="1.6"><rect x="11.800" y="26.300" width="11.400" height="11.400"/><rect x="11.800" y="40.800" width="11.400" height="11.400"/><rect x="26.300" y="40.800" width="11.400" height="11.400"/></g>
 </svg>"""
 
 
@@ -1370,7 +1479,7 @@ def write_icons():
                             (192, "icon-maskable-192.png", 1), (512, "icon-maskable-512.png", 1)):
         out = OUTDIR / name
         if pad:
-            subprocess.run(["magick", "-background", "#1D4A33", "-density", "600", str(OUTDIR / "icon.svg"),
+            subprocess.run(["magick", "-background", "#15367A", "-density", "600", str(OUTDIR / "icon.svg"),
                             "-resize", "%dx%d" % (int(size * .8), int(size * .8)), "-gravity", "center",
                             "-extent", "%dx%d" % (size, size), str(out)], check=True)
         else:
@@ -1443,6 +1552,8 @@ def patch_page():
             ("var KEY='w2rev_v1';", "var KEY='%s';" % STORE_KEY),
             ("/gate_week2_review/universal.json", "/%s/universal.json" % CLOUD_PATH),
             ("dark?'#111013':'#F3EEE5'", "dark?'%s':'%s'" % (DARK_BAR, LIGHT_BAR)),
+            # the page's own save, come back from the cloud, is no news (it used to draw the page again and pull it up)
+            ("(remote.updatedAt||0)<=lastPushedAt)", "(remote.updatedAt||0)<=Math.max(lastPushedAt,S.updatedAt||0))"),
             ("/* ---------------- cue cards (Leitner", day_js() + "/* ---------------- cue cards (Leitner"),
         ]),
     ]
@@ -1462,12 +1573,12 @@ MANIFEST = """{
   "id": "%(scope)s",
   "name": "GATE Today · Week 5 Day 1",
   "short_name": "GATE Today",
-  "description": "Interactive GATE DA reading for Week 5, Day 1: what a positive test means, precision and recall, the best move against the worst reply, and the digits behind a product.",
+  "description": "Interactive GATE DA reading for Week 5, Day 1: a query inside a query, extreme values when one end is missing, back substitution, and the comparisons of two sorts.",
   "start_url": "%(scope)s",
   "scope": "%(scope)s",
   "display": "standalone",
-  "background_color": "#ECEFE2",
-  "theme_color": "#1D4A33",
+  "background_color": "#E6ECF4",
+  "theme_color": "#15367A",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -1485,6 +1596,7 @@ MANIFEST = """{
 
 
 TEX_JS = Path.home() / ".cache/review-html/node_modules/mathjax-full/es5/tex-svg.js"
+SQL_JS = Path.home() / ".cache/review-html/node_modules/sql.js/dist/sql-asm.js"      # npm i sql.js@1.13.0
 
 
 def cover_band():
@@ -1513,9 +1625,10 @@ def write_shell():
     a = "var isShell = SHELL.some("
     if sw.count(a) != 1:
         sys.exit("sw.js: expected one '%s'" % a)
-    sw = sw.replace(a, "var isShell = rel === 'tex-svg.js' || SHELL.some(")      # 2 MB: kept after its first use only
+    sw = sw.replace(a, "var isShell = rel === 'tex-svg.js' || rel === 'sql-asm.js' || SHELL.some(")      # 2 MB: kept after its first use only
     (OUTDIR / "sw.js").write_text(sw)
     shutil.copyfile(TEX_JS, OUTDIR / "tex-svg.js")
+    shutil.copyfile(SQL_JS, OUTDIR / "sql-asm.js")
     write_icons()
 
 

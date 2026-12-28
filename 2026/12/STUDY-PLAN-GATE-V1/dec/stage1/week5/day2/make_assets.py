@@ -16,36 +16,37 @@ from pathlib import Path
 import json
 import subprocess
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 DAY = Path(__file__).resolve().parent
 DESIGNS = DAY / "textbook-designs"
 ASSETS = DAY / "assets"
 CUES = ASSETS / "term-cues"
 SANS = Path("/usr/share/texmf-dist/fonts/opentype/public/inter/Inter-SemiBold.otf")
-INK, TEAL, RASP = "#33261D", "#0B6F75", "#7A4A28"
+INK, TEAL, RASP = "#1D3127", "#1F6B45", "#C0341D"
 
 LABELS = {
-    "outer-row": "this row is tested now", "outer-reference": "its value goes inside", "correlated-subquery": "one box for each row", "inner-count": "nothing fits: 0", "larger-count": "two are larger",
-    "rank": "larger count plus 1", "lower-half-test": "more on the larger side", "exists-test": "one is enough", "not-exists-test": "there is none", "group-size": "three of this kind",
-    "zero-over-zero": "both go to 0", "slope-rule": "compare the slopes", "second-round": "round it goes again", "splitting-the-logarithm": "a product becomes a sum", "small-model": "zoom in: nearly the same",
-    "substitution": "put a small thing in", "leading-term": "the smallest power counts", "power-comparison": "equally high?", "next-term": "what is left over", "log-trick": "bring the power down",
-    "length-preserving-matrix": "new direction, same length", "test-product": "columns times columns", "orthogonal-matrix": "length 1, right angle", "rotation-matrix": "against the clock", "reflection-matrix": "a mirror line",
-    "permutation-matrix": "same things, new order", "inverse": "flip over the diagonal", "full-rank": "none falls down", "determinant": "same size, maybe turned over", "unit-size-eigenvalue": "all on the circle",
-    "recursive-function": "itself, but smaller", "stopping-case": "here it ends", "call-chain": "one call after another", "waiting-work": "waits with its work", "halving-call": "half, half, half",
-    "trace-table": "fill it upwards", "call-stack": "the newest is on top", "closed-form": "without the stairs", "call-tree": "two calls each time", "whole-number-division": "the rest is dropped",
+    "base-rate": "two of ten", "sensitivity": "sick and found", "specificity": "healthy and let through", "false-positive-rate": "a wrong alarm", "count-table": "split, then split again",
+    "total-positive-share": "both groups together", "positive-predictive-value": "three of five", "bayes-formula": "one path of two", "updated-base-rate": "start from here again",
+    "confusion-matrix": "count the pairs", "correct-cell": "right on the diagonal", "accuracy": "how many hits", "majority-baseline": "always the same answer", "recall": "four of five found",
+    "precision": "one wrong one inside", "decision-threshold": "only above the limit", "f1-score": "near the smaller one", "macro-average": "every class counts once",
+    "strategy": "which way to go", "move-table": "choose the row", "worst-reply": "MIN takes this one", "guaranteed-value": "never below this", "best-strategy": "the highest minimum",
+    "value-of-the-game": "the result, not the move", "line-of-best-play": "the moves really played", "random-opponent": "chance chooses", "dominated-move": "never better",
+    "place-value": "hundreds, tens, ones", "digit-sum": "add the digits", "digit-product": "multiply the digits", "prime-number": "cannot be split", "prime-factorization": "into its primes",
+    "digit-split": "share out the primes", "arrangement": "another order", "leading-digit": "counts the most", "zero-digit": "0 cannot be first",
 }
-# slug -> (sheet, rows, cols, (row, col)) for cells that do not stand in the grid of the plan
-REDRAWN = {}
-# the hand of this dial was drawn with the clock; its mirror picture turns against it, as the text says
-MIRRORED = {"rotation-matrix"}
+# slug -> (sheet, rows, cols, (row, col)) for cells that do not stand in the 3 by 3 grid of the plan.
+# cues-4 came out in four rows: the three blocks of the first scene fill the first row, the last row starts with an empty cell.
+REDRAWN = {"digit-sum": ("cues-4", 4, 3, (1, 0)), "digit-product": ("cues-4", 4, 3, (1, 1)), "prime-number": ("cues-4", 4, 3, (1, 2)),
+           "prime-factorization": ("cues-4", 4, 3, (2, 0)), "digit-split": ("cues-4", 4, 3, (2, 1)), "arrangement": ("cues-4", 4, 3, (2, 2)),
+           "leading-digit": ("cues-4", 4, 3, (3, 1)), "zero-digit": ("cues-4", 4, 3, (3, 2))}
 
 # teaching panels: name -> (sheet, rows, cols, (row, col), caption, colour)
 TEACH = {
-    "teach-two-sides": ("teach-A", 2, 2, (0, 0), "how many higher, how many lower?", TEAL),
-    "teach-add-pieces": ("teach-A", 2, 2, (0, 1), "one up, one down: this is left", TEAL),
-    "teach-same-stick": ("teach-A", 2, 2, (1, 0), "every direction, one length", TEAL),
-    "teach-down-up": ("teach-A", 2, 2, (1, 1), "down to the stop, then up", TEAL),
+    "teach-streams": ("teach-A", 2, 2, (0, 0), "few sick, many healthy: one bowl", RASP),
+    "teach-row-column": ("teach-A", 2, 2, (0, 1), "one cell, two totals", TEAL),
+    "teach-doors": ("teach-A", 2, 2, (1, 0), "you get the one in front", RASP),
+    "teach-cups": ("teach-A", 2, 2, (1, 1), "two join, one alone, one filler", TEAL),
 }
 
 
@@ -173,17 +174,30 @@ def redrawn(slug):
     return cell_art(sheet, xs, ys, r, c)
 
 
+def joined(sheet, xs, y0, y1, gap=46):
+    """The drawings of one sheet row put close together, at their own sizes (the first scene of cues-4 lies wide apart)."""
+    arts = [trim(sheet.crop((a, y0, b, y1)), pad=0.03) for a, b in zip(xs, xs[1:])]
+    h = max(a.height for a in arts)
+    out = Image.new("RGB", (sum(a.width for a in arts) + gap * (len(arts) - 1), h + 20), corner_color(arts[0]))
+    x = 0
+    for a in arts:
+        out.paste(a, (x, (h + 20 - a.height) // 2))
+        x += a.width + gap
+    return out
+
+
 def make_cues(shots):
     plan = json.loads((DESIGNS / "cue_plan.json").read_text())
     for name, slugs in plan:
         sheet = Image.open(DESIGNS / f"{name}.png").convert("RGB")
-        n = 3 if len(slugs) == 9 else 2
-        xs, ys = grid(sheet, n, n)
+        xs, ys = grid(sheet, 3, 3)
         print(name, "cuts x", xs, "y", ys)
         for i, slug in enumerate(slugs):
-            art = redrawn(slug) if slug in REDRAWN else cell_art(sheet, xs, ys, i // n, i % n)
-            if slug in MIRRORED:
-                art = ImageOps.mirror(art)
+            if slug == "place-value":
+                gx, gy = grid(sheet, 4, 3)
+                art = joined(sheet, gx, gy[0], gy[1], gap=0)
+            else:
+                art = redrawn(slug) if slug in REDRAWN else cell_art(sheet, xs, ys, i // 3, i % 3)
             out = labelled(art, LABELS.get(slug, slug.replace("-", " ")), INK)
             out.save(CUES / f"{slug}.jpg", quality=86, optimize=True)
             shots.append(out)

@@ -8,11 +8,10 @@
    against time with a forecast, wrapping pins, and Python boxes that can be edited and reset.
    Day 3: a log of every graded answer, formulas in notes with a live preview, notes at full width with one line of
    small tools, a coloured code editor, and one study timer for all devices.
-   Week 4 Day 5: graphs with several named curves.
-   Week 5 Day 1: several named curves, their names in one line above the plot.
-   Week 5 Day 2: a curve has a gap where its function gives no number.
-   Week 5 Day 3: only the four graphs are new (squared distances from a point, error and price, the eight worlds of three
-   symbols, the exponents of two sides); a dot graph can have named rows and columns (yname, tname) and big dots. */
+   Week 5 Day 1: graphs with several named curves.
+   Week 5 Day 2: several named curves, their names in one line above the plot.
+   Week 5 Day 3: only the four graphs are new (larger and smaller values, a quotient close to 0, the length of Ax on the
+   unit circle, the number of calls); a curve has a gap where its function gives no number. */
 
 /* ---------- evaluate each topic ---------- */
 function lastTopic(unit){var ts=$$('.tunit',unit);return ts.length?ts[ts.length-1]:null;}
@@ -634,31 +633,30 @@ document.addEventListener('keydown',function(e){
 /* ---------- graphs: only the graph and its legend (drag on the graph, tap the legend) ---------- */
 /* several named curves over one axis: curves [name, function, colour name]; x moves in steps; read(x) is the bold line */
 function lineg(o){o.kind='lines';return o;}
-/* the sum of the squared distances of the data from a point c, and its smallest value S */
-function spreadg(a,x0,top,ylab){var m=a.reduce(function(s,v){return s+v;},0)/a.length,T=function(c){return a.reduce(function(s,v){return s+(v-c)*(v-c);},0);},S=T(m);
-  function clip(c){var v=T(c);return v>top?NaN:v;}
-  return lineg({curves:[['squared distances',clip,'must'],['S = '+fmt4(S),function(){return S;},'dim']],xr:[0,10],yr:[0,top],x0:x0,step:0.1,ticks:[0,2,4,6,8,10],ylab:ylab,
-    read:function(c){return 'c = '+fmt4(c)+':  sum '+fmt4(T(c))+(Math.abs(c-m)<1e-9?'  (the mean)':'');}});}
-/* one weight w: the error (3-w)^2, the price l w^2 and their sum */
-function ridgeg(l){var E=function(w){return (3-w)*(3-w);},P=function(w){return l*w*w;};function clip(f){return function(w){var v=f(w);return v>12?NaN:v;};}
-  return lineg({curves:[['error',clip(E),'teal'],['price',clip(P),'dim'],['sum',clip(function(w){return E(w)+P(w);}),'must']],xr:[0,4],yr:[0,12],x0:3,step:0.05,ticks:[0,1,2,3,4],ylab:[0,3,6,9,12],
-    read:function(w){return 'w = '+fmt4(w)+':  '+fmt4(E(w))+' + '+fmt4(P(w))+' = '+fmt4(E(w)+P(w));}});}
-/* two sentences in the eight worlds PQR = 111 ... 000 */
-function worldg(X,Y){var W=[111,110,101,100,11,10,1,0].map(function(n){return ('00'+n).slice(-3);}),pts=[];
-  function at(f,i){var w=W[i-1];return !!f(w[0]==='1',w[1]==='1',w[2]==='1');}
-  for(var i=1;i<9;i++){pts.push([i,2,at(X,i)?'must':'off']);pts.push([i,1,at(Y,i)?'must':'off']);}
-  return {kind:'dots',big:8,names:[['true','must'],['false','off']],pts:pts,xr:[0,9],yr:[0.3,2.7],x0:1,step:1,ticks:[1,2,3,4,5,6,7,8],tname:function(i){return W[i-1];},ylab:[1,2],yname:{1:'Y',2:'X'},
-    read:function(i){var a=at(X,i),b=at(Y,i);return 'world '+W[i-1]+':  X '+(a?'true':'false')+',  Y '+(b?'true':'false')+(a&&!b?':  counterexample':'');}};}
-/* both sides as powers of one base: the exponent x^2 and the exponent m x + b */
-function expog(m,b,x0){function clip(f){return function(x){var v=f(x);return v>10||v<-2?NaN:v;};}var R=function(x){return m*x+b;};
-  return lineg({curves:[['left: x²',clip(function(x){return x*x;}),'must'],['right: '+(m===1?'x':fmt4(m)+'x')+(b<0?' − '+(-b):' + '+b),clip(R),'teal']],xr:[-4,4],yr:[-2,10],x0:x0,step:0.1,ticks:[-4,-2,0,2,4],ylab:[-2,0,2,4,6,8,10],
-    read:function(x){var p=x*x,q=R(x);return 'x = '+fmt4(x)+':  '+fmt4(p)+' and '+fmt4(q)+(Math.abs(p-q)<1e-9?'  equal':'');}});}
+/* values of a table: how many are larger and how many are smaller than the place v */
+function countg(a,top,x0,ticks){var L=function(v){return a.filter(function(b){return b>v;}).length;},S=function(v){return a.filter(function(b){return b<v;}).length;};
+  return lineg({curves:[['larger',L,'must'],['smaller',S,'teal']],xr:[0,top],yr:[0,a.length+0.35],x0:x0,step:1,ticks:ticks,ylab:[0,2,4,6],n:top*12,
+    read:function(v){var l=L(v),s=S(v),e=a.length-l-s;return 'value '+v+':  '+l+' larger,  '+s+' smaller,  '+e+' equal';}});}
+/* a quotient with the 0/0 form at 0 and the level it runs to */
+function nearg(q,lim,yr,ylab){return lineg({curves:[['quotient',q,'must'],['limit '+fmt4(lim),function(){return lim;},'dim']],xr:[-0.5,0.5],yr:yr,x0:0.4,step:0.01,ticks:[-0.5,-0.25,0,0.25,0.5],ylab:ylab,
+  read:function(x){return Math.abs(x)<1e-9?'x = 0:  0/0, no value':'x = '+fmt4(x)+':  quotient '+(+q(x).toFixed(3)).toString().replace('-','−');}});}
+/* x = (cos t, sin t) goes round the unit circle; the length of Ax */
+function turng(a,b,c,d){var f=function(t){var r=t*Math.PI/180,x=Math.cos(r),y=Math.sin(r);return Math.hypot(a*x+b*y,c*x+d*y);};
+  return lineg({curves:[['length of Ax',f,'must'],['length of x',function(){return 1;},'dim']],xr:[0,360],yr:[0,2.2],x0:30,step:1,ticks:[0,90,180,270,360],ylab:[0,1,2],
+    read:function(t){return 'x at '+t+'°:  length of Ax = '+fmt4(f(t));}});}
+/* the number of calls of three functions; above the top of the plot the curve stops */
+var CT={};function treeCalls(n){return n<3?1:CT[n]||(CT[n]=1+treeCalls(n-1)+treeCalls(n-3));}
+function callsg(top,high,x0,ticks,ylab){var A=function(n){return Math.floor(n)+1;},B=function(n){n=Math.floor(n);var k=1;while(n>0){n=Math.floor(n/2);k++;}return k;},C=function(n){return treeCalls(Math.floor(n));};
+  function clip(f){return function(n){var v=f(n);return v>high?NaN:v;};}
+  return lineg({curves:[['n−1',clip(A),'teal'],['n//2',clip(B),'must'],['n−1 and n−3',clip(C),'vio']],xr:[0,top],yr:[0,high],x0:x0,step:1,ticks:ticks,ylab:ylab,n:top*12,
+    read:function(n){return 'n = '+n+':  '+A(n)+',  '+B(n)+',  '+C(n)+' calls';}});}
 var GRAPHS={
-  spread:{head:'move c: where is the sum smallest?',fns:{'1, 3, 8':spreadg([1,3,8],7,110,[0,25,50,75,100]),'4, 5, 6':spreadg([4,5,6],7,110,[0,25,50,75,100]),'0, 0, 9':spreadg([0,0,9],7,190,[0,50,100,150])}},
-  ridge:{head:'move w: where is the sum of error and price smallest?',fns:{'λ = 0.2':ridgeg(0.2),'λ = 1':ridgeg(1),'λ = 2':ridgeg(2)}},
-  worlds:{head:'each column is one world; the digits are P, Q, R',fns:{'X: P and Q,  Y: P or R':worldg(function(p,q){return p&&q;},function(p,q,r){return p||r;}),
-    'X: P or Q,  Y: Q':worldg(function(p,q){return p||q;},function(p,q){return q;}),'X: P and R,  Y: if Q then R':worldg(function(p,q,r){return p&&r;},function(p,q,r){return !q||r;})}},
-  exponents:{head:'the two sides are equal where the curves meet',fns:{'5^(x²) = 25 · 5^x':expog(1,2,1),'2^(x²) = 8 · 2^(−2x)':expog(-2,3,0),'3^(x²) = 3^(x − 2)':expog(1,-2,1)}}
+  counts:{head:'six values; count from every place on the line',fns:{'Runner':countg([12,8,8,15,20,10],24,12,[0,4,8,12,16,20,24]),'many equal':countg([6,6,6,6,14,18],24,6,[0,4,8,12,16,20,24]),'far apart':countg([1,3,5,9,17,23],24,9,[0,4,8,12,16,20,24])}},
+  nearzero:{head:'drag to 0: where does the quotient go?',fns:{'sin 5x / x':nearg(function(x){return Math.sin(5*x)/x;},5,[0,5.6],[0,1,2,3,4,5]),
+    '(1 − cos 3x) / x²':nearg(function(x){return (1-Math.cos(3*x))/(x*x);},4.5,[0,5.2],[0,1,2,3,4,5]),
+    'ln((1 + 3x²) cos 2x) / x²':nearg(function(x){return Math.log((1+3*x*x)*Math.cos(2*x))/(x*x);},1,[-0.6,1.3],[-0.5,0,0.5,1])}},
+  turn:{head:'x has the length 1 and goes once round the circle',fns:{'turn by 90°':turng(0,-1,1,0),'stretch':turng(2,0,0,0.5),'crush':turng(1,1,1,1)}},
+  calls:{head:'one new call or two: how many calls in all?',fns:{'n to 8':callsg(8,20,6,[0,2,4,6,8],[0,5,10,15,20]),'n to 16':callsg(16,60,9,[0,4,8,12,16],[0,20,40,60]),'n to 100':callsg(100,110,100,[0,25,50,75,100],[0,50,100])}}
 };
 var GPAD={l:36,r:12,t:62,b:24};
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';}
@@ -691,7 +689,7 @@ function drawGraph(g){
   var dpr=window.devicePixelRatio||1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
   var ink=cssv('--ink'),dim=cssv('--dim'),hair=cssv('--rule'),line='rgb('+cssv('--teal-rgb')+')',cop='rgb('+cssv('--mustard-rgb')+')',paper=cssv('--paper');
-  var F=spec.fns[g._st.fn],pad=GPAD,face=cssv('--f-b')||'sans-serif',COL={teal:line,must:cop,dim:dim,vio:cssv('--qd'),off:cssv('--panel2')},st=F.step;
+  var F=spec.fns[g._st.fn],pad=GPAD,face=cssv('--f-b')||'sans-serif',COL={teal:line,must:cop,dim:dim,vio:cssv('--qd')},st=F.step;
   var x0=g._st.x=+Math.max(F.xr[0],Math.min(F.xr[1],Math.round(g._st.x/st)*st)).toFixed(4);
   if(F.kind==='dots')x0=g._st.x=Math.max(F.xr[0]+1,Math.min(F.xr[1]-1,x0));
   var X=function(x){return pad.l+(x-F.xr[0])/(F.xr[1]-F.xr[0])*(W-pad.l-pad.r);},Y=function(y){return H-pad.b-(y-F.yr[0])/(F.yr[1]-F.yr[0])*(H-pad.t-pad.b);};
@@ -703,15 +701,15 @@ function drawGraph(g){
     F.curves.forEach(function(q){c.strokeStyle=COL[q[2]];c.lineWidth=q[2]==='dim'?2:3;c.lineCap='round';c.lineJoin='round';c.setLineDash(q[2]==='dim'?[5,5]:[]);c.beginPath();
       for(var i=0,N=F.n||240,pen=false;i<=N;i++){var x=F.xr[0]+i/N*(F.xr[1]-F.xr[0]),y=q[1](x);if(y!==y){pen=pen&&F.xr[0]<0;continue;}if(pen)c.lineTo(X(x),Y(y));else c.moveTo(X(x),Y(y));pen=true;}c.stroke();c.setLineDash([]);});
     F.curves.forEach(function(q){if(q[1](x0)!==q[1](x0))return;c.fillStyle=COL[q[2]];c.strokeStyle=paper;c.lineWidth=2;c.beginPath();c.arc(X(x0),Y(q[1](x0)),5,0,7);c.fill();c.stroke();});
-  }else F.pts.forEach(function(p){var on=p[0]===x0;c.fillStyle=COL[p[2]];c.beginPath();c.arc(X(p[0]),Y(p[1]),F.big?F.big+(on?1.5:0):on?4.5:F.xr[1]-F.xr[0]>120?2.2:3,0,7);c.fill();if(on){c.strokeStyle=ink;c.lineWidth=2;c.stroke();}});
+  }else F.pts.forEach(function(p){var on=p[0]===x0;c.fillStyle=COL[p[2]];c.beginPath();c.arc(X(p[0]),Y(p[1]),on?4.5:F.xr[1]-F.xr[0]>120?2.2:3,0,7);c.fill();if(on){c.strokeStyle=ink;c.lineWidth=2;c.stroke();}});
   /* what the axes show, the bold read-out, the names of the curves in one line, the ticks */
   c.textAlign='left';put(spec.head,8,15,['',12],dim);
   g._st.read=F.read(x0);put(g._st.read,8,33,['bold ',13],ink);
   var fs=12.5,gap=16,wide;do{fs-=0.5;c.font='bold '+fs+'px '+face;wide=names.reduce(function(s,n){return s+c.measureText(n[0]).width+12+gap;},-gap);}while(wide>W-16&&fs>9);
-  var lx=8;names.forEach(function(n){c.fillStyle=COL[n[1]];c.fillRect(lx,42,8,8);if(n[1]==='off')c.fillStyle=dim;c.fillText(n[0],lx+12,50);lx+=c.measureText(n[0]).width+12+gap;});
+  var lx=8;names.forEach(function(n){c.fillStyle=COL[n[1]];c.fillRect(lx,42,8,8);c.fillText(n[0],lx+12,50);lx+=c.measureText(n[0]).width+12+gap;});
   c.font='11px '+face;c.fillStyle=dim;c.textAlign='center';
-  F.ticks.forEach(function(t){c.fillText(F.tname?F.tname(t):fmt4(t),Math.min(X(t),W-12),H-8);});
-  c.textAlign='right';F.ylab.forEach(function(v){c.fillText(F.yname?F.yname[v]:fmt4(v),pad.l-5,Y(v)+4);});c.textAlign='left';
+  F.ticks.forEach(function(t){c.fillText(fmt4(t),Math.min(X(t),W-12),H-8);});
+  c.textAlign='right';F.ylab.forEach(function(v){c.fillText(fmt4(v),pad.l-5,Y(v)+4);});c.textAlign='left';
 }
 new MutationObserver(function(){redrawGraphs(document);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){redrawGraphs(document);});

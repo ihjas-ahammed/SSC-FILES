@@ -1,0 +1,25 @@
+"""Definitions of the terms that the page shows in bold: a tap on the term puts the definition into the notes."""
+TERMS_ = {
+    "witness": r"A row that makes an $\exists$ clause true. One is enough",
+    "insertion sort": r"Takes the next key and slides it left past the larger keys. After $k$ passes the first $k+1$ keys are in order among themselves",
+    "selection sort": r"Finds the smallest key that is left and swaps it to the next place. After $k$ passes the first $k$ places are final",
+    "bubble sort": r"Goes along the list and swaps neighbours in the wrong order. After $k$ passes from the left the last $k$ places are final",
+    "concave up": r"$f''>0$: the slope grows and the curve bends like a bowl",
+    "concave down": r"$f''<0$: the slope shrinks and the curve bends like a hill",
+    "projection": r"A matrix with $P^2=P$: the shadow of a shadow is the shadow. A symmetric one drops a vector at a right angle",
+    "reflection": r"$A=2P-I$ mirrors a vector at the space of $P$. $A^2=I$, so $A$ is its own inverse",
+    "outer product": r"$uv^T$: the matrix with the entries $u_iv_j$. Its rank is 1",
+    "inversion": r"A pair in the wrong order: a larger key stands somewhere to the left of a smaller key",
+    "validation": r"To test a model on samples it did not see while it was trained",
+    "independent columns": r"$Xz=0$ only for $z=0$: no column is a mixture of the others",
+    "dependent columns": r"Some $z\ne0$ gives $Xz=0$: one column is a mixture of the others",
+    "pruned": r"Not looked at, because its value cannot change the root any more",
+    "primary key": r"The columns that name a row: no two rows agree on them",
+    "local minimum": r"A point $c$ with $f(c)\le f(x)$ for every $x$ near $c$",
+    "simple": r"An attribute with one value that is not split into parts",
+    "composite": r"An attribute with one value that has parts, such as street, city and PIN of an address",
+    "multivalued": r"An attribute that can have several values at the same time, such as phone numbers",
+    "derived": r"An attribute that is computed from another one, such as the age from the date of birth",
+    "iterative deepening": r"Depth-first search with the limits $0,1,2,\dots$ until the goal is found. It uses little memory and finds the shallowest goal",
+}
+TERM_NAMES = {}
