@@ -27,7 +27,7 @@ Temporary section. Remove it when Week 5 Day 5 is finished.
 
 All paths are in `2026/12/STUDY-PLAN-GATE-V1/dec/stage1/`.
 
-**Finished, not hosted:** Week 5 Days 2, 3 and 4 (each has a `task.md`; before hosting, bring the day to the rules of the last review and copy the mechanics of the hosted day). Hosted: Week 5 Day 1 at `/gate/today/`.
+**Finished, not hosted:** Week 5 Days 3 and 4 (each has a `task.md`; before hosting, bring the day to the rules of the last review and copy the mechanics of the hosted day). Hosted since 29 December: Week 5 Day 2 at `/gate/today/`, Day 1 at `/gate/week5/day1/`.
 
 **Week 5 Day 5 (`week5/day5/`), theme "Cut it into pieces", plan in its `PLAN.md`:**
 

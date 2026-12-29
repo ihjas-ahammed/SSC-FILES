@@ -36,6 +36,7 @@ Run: python3 build_reader.py      (writes reader/index.html, manifest, service w
 import json
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -193,13 +194,36 @@ def quote_box(body, answers, seen):
     out = [":::%s %s" % (kind, tag[4].strip())]
     for line in rest:
         pic = re.match(r"!\[(.*?)\]\((.*?)\)\s*$", line.strip())
-        if line.strip() in ("<->", "<==>", "<#>"):
+        gr = re.match(r"\[graph\] (\w+) (.+)$", line.strip())
+        if gr:      # a graph to drag, in the place of the picture
+            out += ["", ":::graph %s|%s" % (gr[1], gr[2]), "graph", ":::", ""]
+        elif line.strip() in ("<->", "<==>", "<#>"):
             out += ["", line.strip(), ""]
         elif pic:
             out += ["", "![%s](%s)" % (pic[1], figure_path(pic[2])), ""]
         else:
             out.append(line)
     return out + [":::"]
+
+
+def solution_rows(lines):
+    """A worked solution: each labelled step on its own line, displayed equations and a figure between them."""
+    out, text = [], []
+
+    def flush():
+        for row in re.split(r"\s+(?=\*\*(?:[^*]*[^*\s])?[.:?]\*\*|\*\*\([A-D]\)\*\*\s|Answer \*\*)", " ".join(text).strip()):
+            if row:
+                out.extend([":::srow" + (" fin" if row.startswith("Answer **") else ""), row, ":::"])
+        text.clear()
+    for ln in lines:
+        pic = re.match(r"!\[(.*?)\]\((.*?)\)\s*$", ln)
+        if pic or (ln.startswith("$$") and ln.endswith("$$")):
+            flush()
+            out.extend([":::lkfig", "![%s](%s)" % (pic[1], figure_path(pic[2])), ":::"] if pic else ["", ln, ""])
+        else:
+            text.append(ln)
+    flush()
+    return out
 
 
 def practice(lines):
@@ -209,7 +233,7 @@ def practice(lines):
     for line in lines:
         m = re.match(r"(\d+)(b?)\.\s+\[(MCQ|MSQ|NAT)\]\s+(.*)$", line)
         if m:
-            probs.append(dict(id=m[1] + m[2], kind=m[3], stem=[m[4]], opts=[], key=None, sol=[], where="stem"))
+            probs.append(dict(id=m[1] + m[2], kind=m[3], stem=[m[4]], opts=[], key=None, sol=[], hint="", where="stem"))
             continue
         if not probs or not line.strip():
             continue
@@ -220,6 +244,8 @@ def practice(lines):
         elif st.startswith("Answer:"):
             p["key"] = st[7:].strip()
             p["where"] = "answer"
+        elif st.startswith("Hint:"):
+            p["hint"] = st[5:].strip()
         elif st.startswith("Solution:"):
             p["sol"].append(st[9:].strip())
             p["where"] = "sol"
@@ -259,7 +285,11 @@ def practice(lines):
         out.append(":::%s %s|%s|%s|%s" % ("twinpq" if twin else "pq", p["kind"], key, "Practice %s" % k, ordered))
         for part in p["stem"]:
             out += part.split("\n") + [""]
-        out += p["opts"] + [":::", "", ":::ans Solution", " ".join(p["sol"]), ":::", ""]
+        out += p["opts"] + [":::", "", ":::ans Solution"] + solution_rows(p["sol"]) + [":::", ""]
+        if not twin:        # shown after a first wrong try, before the answer
+            if not p["hint"]:
+                sys.exit("practice %s needs a Hint: line" % p["id"])
+            out += [":::hint", p["hint"], ":::", ""]
     return out
 
 
@@ -708,9 +738,16 @@ class DayBook(BRH.Book):
             if not parts["steps"] or len(parts["num"]) < 2:
                 sys.exit("%s: a Just look box needs steps, a line with numbers and a closing sentence (%s)" % (self.sec_title, args))
             pic = '<div class="lkp">%s</div>' % self.render(parts["pic"]) if parts["pic"] else ""
-            return ('<div class="note look"><div class="nh">Just look · %s</div><div class="lookrow"><div class="lks">%s</div>%s</div>'
-                    '<div class="lookex"><b class="lkl">With numbers</b>%s</div><div class="lkend">%s</div></div>'
+            return ('<div class="note look"><div class="nh">Just look · %s</div>'
+                    '<div class="lks"><b class="lkpr">Proof.</b>%s<span class="qed" aria-label="end of proof">∎</span></div>%s'
+                    '<div class="lookex"><b class="lkl">Example</b>%s</div><div class="lkend">%s</div></div>'
                     % (self.inline(args), self.render(parts["steps"]), pic, self.render(parts["num"][:-1]), self.render(parts["num"][-1:])))
+        if kind == "hint":
+            return '<div class="phint" hidden><b>Hint</b>%s</div>' % self.render(items)
+        if kind == "srow":
+            return '<div class="solrow%s">%s</div>' % (" fin" if args == "fin" else "", self.render(items))
+        if kind == "lkfig":
+            return '<div class="lkp">%s</div>' % self.render(items)
         if kind in ("wdm", "ndm"):
             return '<div class="%s">%s</div>' % (kind, self.render(items))
         if kind == "card":
@@ -744,8 +781,37 @@ class DayBook(BRH.Book):
         return out
 
     def code(self, lang, body):
+        if lang == "sql" and "--!" in body:
+            return self.sqlbox(body)
         out = super().code(lang, body)
         return out.replace('<span class="lbl">text</span>', '<span class="lbl">SQL</span>', 1) if lang == "sql" else out
+
+    def sqlbox(self, body):
+        """```sql with lines '--! Table(col, col): v, v; v, v' -> a query that runs in the page on these tables."""
+        tabs, sql = [], []
+        for ln in body.split("\n"):
+            m = re.match(r"--!\s*(\w+)\(([^)]*)\):\s*(.*)$", ln)
+            if not m:
+                sql.append(ln)
+                continue
+            cols = [c.strip() for c in m[2].split(",")]
+            rows = [[None if v == "null" else int(v) if re.fullmatch(r"-?\d+", v) else float(v) if re.fullmatch(r"-?\d+\.\d+", v) else v
+                     for v in (x.strip() for x in r.split(","))] for r in m[3].strip().rstrip(";").split(";")]
+            if any(len(r) != len(cols) for r in rows):
+                sys.exit("SQL box: a row of %s does not have %d values" % (m[1], len(cols)))
+            tabs.append(dict(name=m[1], cols=cols, rows=rows))
+        sql = "\n".join(sql).strip()
+        db = sqlite3.connect(":memory:")            # the printed query must run
+        for t in tabs:
+            db.execute("CREATE TABLE %s (%s)" % (t["name"], ",".join(t["cols"])))
+            db.executemany("INSERT INTO %s VALUES (%s)" % (t["name"], ",".join("?" * len(t["cols"]))), t["rows"])
+        db.executescript(sql)
+        shown = "".join('<figure class="tcap in"><figcaption>%s</figcaption>%s</figure>' % (t["name"], self.table(
+            [t["cols"]] + [["null" if v is None else str(v) for v in r] for r in t["rows"]])) for t in tabs)
+        return ('<div class="ex sqlbox" data-lang="sql" data-db="%s"><div class="exh"><span class="lbl">SQL</span>'
+                '<button type="button" class="minibtn go" data-run>▶ Run</button></div><div class="tblrow">%s</div>'
+                '<pre class="hl"><code>%s</code></pre><script type="text/plain" class="src">%s</script><div class="out" hidden></div></div>'
+                % (BRH.html.escape(json.dumps(tabs, ensure_ascii=False), quote=True), shown, code_html("sql", sql), sql.replace("</", "<\\/")))
 
     def olist(self, data, plain):
         """Rules-card items: '**Name.** text. Example: ...' -> the example on its own line."""
@@ -1012,6 +1078,9 @@ img,svg{-webkit-touch-callout:none}
 /* interactive graphs: only the graph and its legend */
 .igraph{margin:.9rem 0;border:1px solid var(--rule);border-top:4px solid var(--teal);background:var(--bench);padding:.5rem .65rem .6rem;max-width:34rem}
 .igraph .ig-h b{font-family:var(--f-d);font-weight:700;color:var(--blue);font-size:1rem}
+.igraph .ig-tex{margin:.45rem 0 0;font-size:.86rem;line-height:1.5}
+.igraph .ig-hd{color:var(--dim)} .igraph .ig-rd{font-weight:700;min-height:1.5em}
+.igraph .ig-nm{display:flex;flex-wrap:wrap;gap:.1rem .9rem} .igraph .ig-nm i{display:inline-block;width:.55rem;height:.55rem;margin-right:.3rem}
 .igraph .ig-leg{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 0}
 .pin .igraph .ig-h{display:none}
 .igraph .ig-leg button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-family:var(--f-m);font-size:.78rem;padding:.22rem .55rem;cursor:pointer;min-height:2rem;touch-action:manipulation}
@@ -1246,7 +1315,7 @@ table.ref th{font-family:var(--f-b);font-size:.86rem} table.wraph th{max-width:7
 .ua span svg{max-height:1.5em;width:auto;vertical-align:middle}
 .wg.check .wh .tag,.wg.prac .wh .tag,.wg.check.msq .wh .tag{background:none;color:rgb(var(--blue-rgb));padding:0}
 .note.see{background:var(--bench)} .note.look{background:var(--mustbg)}
-.note.look .nh,.note.see .nh{color:rgb(var(--green-rgb));display:flex;align-items:center} .note.look .nh{color:rgb(var(--amber-rgb))}
+.note.look .nh,.note.see .nh{color:rgb(var(--green-rgb));display:block;padding-left:1.5rem;text-indent:-1.5rem} .note.look .nh{color:rgb(var(--amber-rgb))}
 .note.look table.ref th,.note.see table.ref th,table.ref th{background:var(--navybg);color:var(--ink)}
 .wg.exam table.ref th{background:var(--navybg);color:var(--ink)}
 .igraph .ig-h{display:flex;align-items:center}
@@ -1317,18 +1386,57 @@ table.ref.cards td::before{font-family:var(--f-b);font-size:.74rem;letter-spacin
 .qa{color:var(--qa);fill:var(--qa)} .qb{color:var(--qb);fill:var(--qb)} .qc{color:var(--qc);fill:var(--qc)} .qd{color:var(--qd);fill:var(--qd)}
 span.qa,span.qb,span.qc,span.qd{font-weight:700}
 /* Just look: the steps, the picture, a line with numbers, the closing sentence */
-.lookrow{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
-.lks{flex:1 1 21rem;min-width:0} .lkp{flex:0 1 15rem;min-width:0;margin:0 auto}
-.lkp .fig{margin:.2rem auto}
+.lks{font-family:var(--f-b);line-height:1.65}
+.lks .lkpr{font-style:italic;margin-right:.35rem} .lks .lkpr+p{display:inline}
+.lks .dm{margin:.45rem 0;text-align:center}
+.lks .qed{display:block;text-align:right;line-height:1}
+.lkp{max-width:22rem;margin:.3rem auto} .lkp .fig{margin:.2rem auto}
 .lookex{margin:.55rem 0 0;padding:.45rem .7rem;background:var(--bench);border:1.5px solid var(--lead)}
 .lookex .lkl{display:block;font-family:var(--f-m);font-size:.66rem;letter-spacing:.03em;color:rgb(var(--amber-rgb))}
 .lookex p{margin:.2rem 0} .lkend{margin:.5rem 0 0;font-weight:700} .lkend p{margin:0}
 @media (max-width:640px){.lks{flex-basis:100%}.lkp{flex-basis:15rem}}
+.phint{margin:.55rem 0 0;padding:.5rem .7rem;border:1.5px dashed rgb(var(--amber-rgb));background:var(--mustbg)}
+.phint[hidden]{display:none} .phint>b{display:block;color:rgb(var(--amber-rgb));font-size:.8rem} .phint p{margin:.2rem 0}
+.wg.waiting details.reveal,.wg.waiting [data-tosol]{display:none}
+.again{margin:.5rem 0 0}
+.conf{display:inline-flex;gap:2px;margin-left:auto;align-self:center}
+.conf button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;display:grid;place-items:center}
+.conf i{width:16px;height:16px;background:radial-gradient(circle,transparent 4.5px,var(--c) 5px 7px,transparent 7.5px);opacity:.6}
+.conf button.on i{background:radial-gradient(circle,var(--c) 7px,transparent 7.5px);opacity:1}
+.conf [data-conf="r"]{--c:#d3362d} .conf [data-conf="y"]{--c:#d99a00} .conf [data-conf="g"]{--c:#1f9d55}
+.wg.locked .opt,.wg.locked .nat input{cursor:default}
+.wg.locked .nat input{opacity:.8}
+.unote{margin:.5rem 0 0}
+.unote>button{font:inherit;font-size:.78rem;border:1px solid var(--rule);background:none;color:var(--dim);padding:.25rem .55rem;cursor:pointer;touch-action:manipulation}
+.unote textarea{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;font:inherit;font-size:16px;min-height:3.6rem;padding:.45rem;border:1px solid var(--lead);background:var(--paper);color:var(--ink)}
 .ex[data-lang="sql"] pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .wg.exam .ex{color:var(--ink);margin:.6rem 0}
 code{font-family:var(--f-m);font-size:.84em}
 .wg .opt .ot code,.wg p code{overflow-wrap:anywhere}
 .nb:has(code){white-space:normal}
+.unote textarea{min-height:0;resize:none;overflow:hidden}
+.unote .nprev{margin:.3rem 0 0}
+/* a number field that calculates */
+.fxgo{font-family:var(--f-m);font-weight:700;min-width:2.4rem}
+.fxres{flex:none;max-width:45%;overflow:auto;align-self:center;font-family:var(--f-m);font-weight:700;color:rgb(var(--green-rgb));white-space:nowrap}
+.fxres::before{content:"= ";color:var(--dim);font-weight:400}
+.fxres.bad{color:rgb(var(--red-rgb))} .fxres.bad::before{content:""}
+.wg.exam .fxres,.wg.exam .fxres::before{color:var(--navy-hi)}
+.fxbar{display:flex;flex-wrap:wrap;gap:5px;margin:.35rem 0 .1rem;align-items:center}
+.fxbar button{min-width:2.35rem;min-height:2.35rem;padding:0 .45rem;font-family:var(--f-m);font-size:.95rem;border:1px solid var(--rule);background:var(--bench);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.fxbar .fxf{font-size:.72rem} .fxhelp{font-family:var(--f-m);font-size:.74rem;color:var(--dim)}
+.wg.exam .fxhelp{color:var(--exam-ink)}
+.conf.ask{animation:askdot .5s 2} @keyframes askdot{50%{background:rgba(var(--mustard-rgb),.45)}}
+.conf.fixed button{cursor:default} .conf.fixed button:not(.on){opacity:.35}
+/* SQL that runs: the tables, the query, the result */
+.sqlbox .tblrow{padding:.5rem .7rem .1rem} .sqlbox .tcap{margin:.2rem 0}
+.sqlbox table.ref{font-size:.82em} .sqlbox table.ref td,.sqlbox table.ref th{padding:.2rem .5rem}
+.sqlbox .edwrap textarea,.sqlbox .edhl{white-space:pre-wrap;overflow-wrap:anywhere} .sqlbox .edwrap .edhl code{white-space:pre-wrap;overflow-wrap:anywhere}
+.out.sqlout{white-space:normal} .sqln{margin:.25rem 0 0;font-size:.8rem;color:var(--dim)}
+.lkp .igraph{margin:0} .lkp:has(.igraph){max-width:30rem;width:100%}
+/* a worked solution: one step on one line, its figure beside it */
+.solrow{margin:.4rem 0;padding-left:.7rem;border-left:3px solid rgba(var(--teal-rgb),.5)}
+.solrow.fin{border-left-color:rgb(var(--mustard-rgb))}
 /* a note: the text has the full width; tag, time, place and icons stand in one line under it */
 .nitem{display:block}
 .nitem .nx{display:block}
@@ -1443,6 +1551,8 @@ def patch_page():
             ("var KEY='w2rev_v1';", "var KEY='%s';" % STORE_KEY),
             ("/gate_week2_review/universal.json", "/%s/universal.json" % CLOUD_PATH),
             ("dark?'#111013':'#F3EEE5'", "dark?'%s':'%s'" % (DARK_BAR, LIGHT_BAR)),
+            # the page's own save, come back from the cloud, is no news (it used to draw the page again and pull it up)
+            ("(remote.updatedAt||0)<=lastPushedAt)", "(remote.updatedAt||0)<=Math.max(lastPushedAt,S.updatedAt||0))"),
             ("/* ---------------- cue cards (Leitner", day_js() + "/* ---------------- cue cards (Leitner"),
         ]),
     ]
@@ -1485,6 +1595,7 @@ MANIFEST = """{
 
 
 TEX_JS = Path.home() / ".cache/review-html/node_modules/mathjax-full/es5/tex-svg.js"
+SQL_JS = Path.home() / ".cache/review-html/node_modules/sql.js/dist/sql-asm.js"      # npm i sql.js@1.13.0
 
 
 def cover_band():
@@ -1513,9 +1624,10 @@ def write_shell():
     a = "var isShell = SHELL.some("
     if sw.count(a) != 1:
         sys.exit("sw.js: expected one '%s'" % a)
-    sw = sw.replace(a, "var isShell = rel === 'tex-svg.js' || SHELL.some(")      # 2 MB: kept after its first use only
+    sw = sw.replace(a, "var isShell = rel === 'tex-svg.js' || rel === 'sql-asm.js' || SHELL.some(")      # 2 MB: kept after its first use only
     (OUTDIR / "sw.js").write_text(sw)
     shutil.copyfile(TEX_JS, OUTDIR / "tex-svg.js")
+    shutil.copyfile(SQL_JS, OUTDIR / "sql-asm.js")
     write_icons()
 
 

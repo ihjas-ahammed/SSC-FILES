@@ -92,13 +92,16 @@ The **value of the game** is ==the result when both players play as well as they
 ![A small cup on a stand holds one ball.](assets/term-cues/value-of-the-game.jpg)
 
 > [look] Row minima, then the largest one
-> $$\begin{aligned}&\text{row }1:\ \min(7,2,9)=\qa{2} &&\text{worst reply 2}\\ &\text{row }2:\ \min(8,-1,3)=\qb{-1} &&\text{worst reply 2}\\ &\text{row }3:\ \min(4,6,5)=\qc{4} &&\text{worst reply 1}\\ &\max(\qa{2},\qb{-1},\qc{4})=\qc{4} &&\text{the value of the game}\\ &\text{best strategy: }\qd{3} &&\text{the row of this 4}\end{aligned}$$
+> Let MAX choose row $i$, and let $\qa{m_i}$ be the smallest number of this row. MIN chooses the cell, and MIN takes the smallest one. So row $i$ is worth exactly
+> $$\qa{m_i}=\min_j u_{ij}.$$
+> MAX knows this before the move, and picks the row where this number is largest:
+> $$\qd{v}=\max_i\,\qa{m_i}=\max_i\,\min_j u_{ij}.$$
 > <->
 > ![The move table with the smallest number of each row framed and written at the right.](assets/setup-minima.png)
 > <#>
-> Row 1 holds the 9, but MIN will not give it: MAX gets only [[a:2]] there.
+> The rows 16, 12, 14 and 22, 9, 15 and 13, 11, 18 have the minima [[a:12]], [[b:9]] and [[c:11]]. The value is [[a:12]] and the strategy is [[d:1]]. The 22 stands in row 2, but MIN does not give it.
 >
-> The **value** is [[c:4]], the **strategy** is [[d:3]]. Read once more which of them the question wants.
+> Read once more whether the question wants the **value** or the **strategy**.
 
 ![Three doors; behind each door stands the smallest prize in front.](assets/teach-doors.jpg)
 
@@ -278,18 +281,6 @@ Some moves need no calculation. A **dominated move** is ==a move whose result is
 > (a) The value of the game stays the same.  (b) The best strategy stays, and the value is doubled.  (c) The best strategy changes.  (d) MIN gets a new worst reply.
 > Answer: **(b)** The order of the numbers does not change, so the same cells are chosen.
 
-```python
-# one row for each move of MAX, one number for each reply of MIN
-rows = [[7, 2, 9], [8, -1, 3], [4, 6, 5]]
-worst = [min(row) for row in rows]
-value = max(worst)
-print("row minima:", worst)
-print("value of the game:", value)
-print("best strategy:", worst.index(value) + 1)
-means = [sum(row) / len(row) for row in rows]
-print("against a random opponent:", means.index(max(means)) + 1)
-```
-
 #### Check answers · First the rows, then the column of minima
 
 5. **(c)** The row minima are 5, 6 and 3. The largest is 6, in row 2.
@@ -309,6 +300,7 @@ print("against a random opponent:", means.index(max(means)) + 1)
    | 4 | 8 | −5 | 7 |
 
    Answer: 3
+   Hint: MIN chooses the cell after MAX chose the row. Write one number beside each row.
    Solution: **Row minima.** −3, −6, −2, −5. **Largest one.** −2, in row 3. The best strategy is $\mathbf{3}$. The value of the game is −2.
 1b. [NAT] MAX moves first and has the strategies 1 to 4. MIN then replies with 1, 2 or 3, and the game ends. The results are given. The best strategy for MAX is ______ .
 
@@ -330,6 +322,7 @@ print("against a random opponent:", means.index(max(means)) + 1)
    | 3 | 3 | 8 |
 
    Answer: 1.5
+   Hint: Work out the two numbers separately: one uses the mean of each row, the other the smallest number of each row.
    Solution: **Means.** 5, 4.5, 5.5, so $a=5.5$. **Minima.** 0, 4, 3, so $b=4$. **Difference.** $5.5-4=\mathbf{1.5}$.
 2b. [NAT] MAX plays as well as possible in both cases. Let $a$ be the largest mean result against a random opponent who takes both replies with the same probability, and let $b$ be the value of the game against MIN. Then $a-b$ is ______ .
 
@@ -354,6 +347,7 @@ print("against a random opponent:", means.index(max(means)) + 1)
    (C) For some $x$ the value of the game is 7
    (D) For no $x$ is 3 the best strategy
    Answer: A, B, D
+   Hint: Write the smallest number of each row. Row 2 depends on $x$: what is the largest value that its minimum can take?
    Solution: **Row minima.** 5, $\min(x,6)$, 4. **(A)** $\min(7,6)=6>5$: true. **(B)** 5, 3, 4: row 1, true. **(C)** $\min(x,6)$ is at most 6: false. **(D)** Row 1 always gives 5, and row 3 only 4: true. Answer **(A), (B), (D)**.
 3b. [MSQ] MAX moves first, MIN replies. One result is the unknown integer $x$. Which of the following statements is/are correct?
 
@@ -381,7 +375,9 @@ print("against a random opponent:", means.index(max(means)) + 1)
    (C) Move 2, value 6
    (D) Move 1, value 4
    Answer: C
+   Hint: Start at the last move and go up: at each level ask who chooses there.
    Solution: **Last move, MAX.** Row 1: 7 and 4. Row 2: 6 and 9. **Reply, MIN.** Row 1: 4. Row 2: 6. **First move, MAX.** Move 2 with the value 6. Answer **(C)**.
+   ![The three levels of the game with the value of each position.](assets/sol-levels.png)
 4b. [MCQ] MAX moves, then MIN replies, then MAX moves once more. The last results are given. What does MAX play first, and what is the value of the game?
 
    | first move | reply 1 | reply 2 |

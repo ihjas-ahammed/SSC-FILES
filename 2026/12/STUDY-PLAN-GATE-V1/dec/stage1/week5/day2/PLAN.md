@@ -18,4 +18,4 @@ Counts after this day: all eight courses 10, total 80.
 
 ## State
 
-**Finished locally on 24 December 2026, not hosted.** 20 of 20 test parts, 140 keys. What is left to do when Week 4 is finished stands in `task.md`.
+**Hosted at `/gate/today/` on 29 December 2026** after the Day 1 review. See `task.md`.

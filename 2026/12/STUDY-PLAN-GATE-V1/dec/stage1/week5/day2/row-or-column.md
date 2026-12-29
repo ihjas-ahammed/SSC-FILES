@@ -95,11 +95,15 @@ The **precision** of a class is ==its correct cell divided by its column total, 
 ![One cup of a tray; an arrow runs along its row and another one down its column.](assets/teach-row-column.jpg)
 
 > [look] One cell, two totals
-> $$\begin{aligned}&\qa{36} &&\text{cats called cat}\\ &\qb{36+4}=\qb{40} &&\text{the row: real cats}\\ &\qc{36+12}=\qc{48} &&\text{the column: called cat}\\ &\text{recall}=\frac{\qa{36}}{\qb{40}}=0.9 &&\text{along the row}\\ &\text{precision}=\frac{\qa{36}}{\qc{48}}=0.75 &&\text{down the column}\end{aligned}$$
+> Call the correct cell of a class $\qa{c}$, the other items of its row $m$ and the other items of its column $w$. The row holds all items that really are in the class, so
+> $$\text{recall}=\frac{\qa{c}}{\qb{c+m}}.$$
+> The column holds all items that were said to be in the class, so
+> $$\text{precision}=\frac{\qa{c}}{\qc{c+w}}.$$
+> Both have the same top. So the precision is the larger one exactly when $w<m$.
 > <->
-> ![The table of the 60 pictures; the first row and the first column are framed.](assets/setup-row-column.png)
+> ![A table of spam and normal emails; the first row and the first column are framed.](assets/setup-row-column.png)
 > <#>
-> For dogs: recall [[a:8]] / [[b:20]] = 0.4, precision [[a:8]] / [[c:12]] ≈ 0.67.
+> Spam: [[a:21]] found, 7 missed, 3 normal emails marked. Recall [[a:21]] / [[b:28]] = 0.75, precision [[a:21]] / [[c:24]] = 0.875.
 >
 > **Recall** divides by what is **true**, **precision** divides by what was **said**.
 
@@ -188,7 +192,7 @@ A classifier often gives a score and says "B" when the score is above a limit. T
 
 ![A bar across a row of posts; only the tall ones reach it.](assets/term-cues/decision-threshold.jpg)
 
-> [graph] threshold Move the limit
+> [graph] threshold The limit, precision and recall
 
 > [check 9]
 > A program now says B only when it is very sure. Which number usually rises?
@@ -259,19 +263,6 @@ With three classes nothing changes: recall uses the row, precision the column.
 > (a) 0.50  (b) 0.60  (c) 0.63  (d) 0.80
 > Answer: **(c)** Column Z: $5/(1+2+5)=5/8\approx0.63$.
 
-```python
-# rows: true class, columns: predicted class; change the counts
-M = [[36, 4], [12, 8]]
-names = ["cat", "dog"]
-total = sum(sum(row) for row in M)
-print("accuracy", round(sum(M[i][i] for i in range(len(M))) / total, 3))
-for i, name in enumerate(names):
-    recall = M[i][i] / sum(M[i])
-    precision = M[i][i] / sum(row[i] for row in M)
-    f1 = 2 * precision * recall / (precision + recall)
-    print(name, "recall", round(recall, 3), "precision", round(precision, 3), "F1", round(f1, 3))
-```
-
 #### Check answers · Recall goes along the row, precision along the column
 
 5. **(b)** Row A: $24/(24+6)=0.8$.
@@ -287,6 +278,7 @@ for i, name in enumerate(names):
    (C) The recall of A is higher than the recall of B
    (D) The error rate is $\frac{7}{30}$
    Answer: A, C, D
+   Hint: Write the table first, with the correct cell of each class. Recall divides along a row and precision down a column.
    Solution: **Correct cells.** A: $40-4=36$. B: $20-10=10$. **(A)** $46/60=23/30$: true. **(B)** A: $36/46\approx0.78$; B: $10/14\approx0.71$: false. **(C)** $36/40=0.9$ and $10/20=0.5$: true. **(D)** $14/60=7/30$: true. Answer **(A), (C), (D)**.
 1b. [MSQ] 25 items of class A and 50 items of class B are classified. 10 items of A were predicted as B, and 5 items of B were predicted as A. Which of the following statements is/are correct?
    (A) The accuracy is $\frac34$
@@ -297,13 +289,16 @@ for i, name in enumerate(names):
    Solution: **Correct cells.** A: $25-10=15$. B: $50-5=45$. **(A)** $60/75=4/5$: false. **(B)** B: $45/55\approx0.82$; A: $15/20=0.75$: true. **(C)** $15/25=0.6$ and $45/50=0.9$: false. **(D)** 55 and 20: true. Answer **(B), (D)**.
 2. [NAT] A program marks 30 emails as spam, and 24 of them really are spam. It misses 26 other spam emails. The F1 score of the class spam is ______ . (Rounded off to two decimal places)
    Answer: 0.60
+   Hint: You need the precision and the recall. Which total counts the emails that were marked, and which counts the spam emails that exist?
    Solution: **Precision.** $24/30=0.8$. **Recall.** $24/(24+26)=0.48$. **F1.** $\frac{2\cdot0.8\cdot0.48}{1.28}=\frac{0.768}{1.28}=\mathbf{0.60}$.
 2b. [NAT] A program marks 40 emails as spam, and 30 of them really are spam. It misses 20 other spam emails. The F1 score of the class spam is ______ . (Rounded off to two decimal places)
    Answer: 0.67
    Solution: **Precision.** $30/40=0.75$. **Recall.** $30/(30+20)=0.6$. **F1.** $\frac{2\cdot0.75\cdot0.6}{1.35}=\frac{0.9}{1.35}\approx\mathbf{0.67}$.
 3. [NAT] 50 of 200 emails are spam. For the class spam, the recall is 0.9 and the precision is 0.75. The accuracy of the classifier is ______ . (Rounded off to two decimal places)
    Answer: 0.90
+   Hint: Fill the row of spam from the recall. Then use the precision to find how many emails were called spam.
    Solution: **Row spam.** $0.9\cdot50=45$ are found, 5 are missed. **Column spam.** $45/0.75=60$ emails were called spam, so 15 normal emails are among them. **Mistakes.** $5+15=20$. **Accuracy.** $180/200=\mathbf{0.90}$.
+   ![The table of the 200 emails, with the two mistakes framed.](assets/sol-spam.png)
 3b. [NAT] 60 of 300 emails are spam. For the class spam, the recall is 0.8 and the precision is 0.6. The accuracy of the classifier is ______ . (Rounded off to two decimal places)
    Answer: 0.85
    Solution: **Row spam.** $0.8\cdot60=48$ are found, 12 are missed. **Column spam.** $48/0.6=80$ emails were called spam, so 32 normal emails are among them. **Mistakes.** $12+32=44$. **Accuracy.** $256/300\approx\mathbf{0.85}$.
@@ -313,6 +308,7 @@ for i, name in enumerate(names):
    (C) The accuracy is 0.95 and the recall of the positive class is 1
    (D) The accuracy is 0.5 and the recall of the positive class is 0
    Answer: A
+   Hint: Look at what a program that never says "positive" does with the positive items, and at what share of all items it still gets right.
    Solution: **Accuracy.** All negative items are right: 0.95. **Recall of positive.** No positive item is found: 0. Answer **(A)**.
 4b. [MCQ] 8% of the items are positive. A program always says "positive". Which statement about the positive class is correct?
    (A) The recall is 0.08 and the precision is 1

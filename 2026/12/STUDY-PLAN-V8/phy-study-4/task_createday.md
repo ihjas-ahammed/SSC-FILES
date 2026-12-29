@@ -168,3 +168,10 @@ For any written solution (kept outside the student PDFs), first write down the t
 ## Keep the create-day files in step
 
 There are three create-day files: this one, [GATE DA](../../STUDY-PLAN-GATE-V1/dec/stage1/task_createday.md) and [Semester VI](../task_createday.md). When you improve a rule here and it is a general teaching, figure, layout or tooling rule, add it to the other two in the same change, adapted to their courses, and tell the user which files changed. Also check the other two for an improvement that this file lacks. Leave course-specific rules (question scheduling, day size, practice counts, course quotas) where they are.
+
+## Page rules from GATE Week 5, Day 1 (2026-12-28)
+
+- **An auto pin, once.** When a question names a table or a figure that has scrolled out of view, the page pins it by itself, once for each one. A closed pin stays closed. On a phone it sits above the bottom bar.
+- **A retry asks for no confidence dot**, where the page has confidence dots.
+- **Maths in interactive graphs is typeset** (title, read-out, curve names), not painted on the canvas as letters.
+- **A code box that shows tables lets the student edit them and add new ones** with the controls of the page, with a Reset.

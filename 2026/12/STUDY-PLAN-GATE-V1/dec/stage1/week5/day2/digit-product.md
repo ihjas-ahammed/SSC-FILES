@@ -99,14 +99,16 @@ A **digit split** is ==a way to put all prime factors into the digits, so that e
 
 ![Blocks with the marks of one factor each go into three cups; one cup gets a plain 1.](assets/teach-cups.jpg)
 
-> [look] Three digits with the product 63
-> $$\begin{aligned}&63=\qa{3}\cdot\qa{3}\cdot\qb{7} &&\text{only primes}\\ &\qa{3}\cdot\qb{7}=21>9 &&\text{so 7 stays alone}\\ &\qa{3},\ \qa{3},\ \qb{7} &&\text{first split}\\ &\qc{1},\ \qa{9},\ \qb{7} &&\text{second split, }3\cdot3=9\end{aligned}$$
+> [look] Why 5 and 7 are digits of their own
+> Let $\qb{p}$ be 5 or 7, and let $\qb{p}$ divide the digit product. A prime that divides a product divides one of its factors, so one digit is a multiple of $\qb{p}$. A second multiple is already too large for a digit:
+> $$2\cdot\qb{p}\ge 2\cdot 5=10>9.$$
+> So this digit is $\qb{p}$ itself. Only the factors 2 and 3 can share a digit.
 > <->
-> ![Two rows of three boxes: 3, 3, 7 and 1, 9, 7.](assets/setup-split.png)
+> ![Two rows of three boxes: 2, 9, 7 and 3, 6, 7.](assets/setup-split.png)
 > <#>
-> Digit sums: [[a:3]] + [[a:3]] + [[b:7]] = 13 and [[c:1]] + [[a:9]] + [[b:7]] = 17.
+> $126=\qa{2}\cdot\qa{3}\cdot\qa{3}\cdot\qb{7}$. The 7 stays alone, and the other factors give [[c:2, 9]] or [[a:3, 6]]. The digit sums are 18 and 16.
 >
-> The digit 7 can never join another factor: $2\cdot7=14$ is already too large. The same is true for **5**.
+> Write every split of the 2s and 3s before you add: the **digit sum** can differ.
 
 > [check 7]
 > The digit product of a two-digit number is 42. What is its digit sum?
@@ -210,18 +212,6 @@ A **zero digit** needs care: ==it makes the whole digit product 0, and it cannot
 > (a) 2, 3, 4  (b) 2, 2, 6  (c) 1, 4, 6  (d) 1, 3, 8
 > Answer: **(b)** $2\cdot2\cdot6=24$ and $2+2+6=10$.
 
-```python
-# all three-digit numbers with a given digit product
-target = 24
-splits = {}
-for n in range(100, 1000):
-    a, b, c = n // 100, n // 10 % 10, n % 10
-    if a * b * c == target:
-        splits.setdefault(tuple(sorted((a, b, c))), []).append(n)
-for digits, numbers in sorted(splits.items()):
-    print(digits, "sum", sum(digits), numbers)
-```
-
 #### Check answers · Take the product apart
 
 5. **(c)** $84=2\cdot42=2\cdot2\cdot21=2\cdot2\cdot3\cdot7$. The numbers 4, 14, 21 and 42 are not prime.
@@ -237,6 +227,7 @@ for digits, numbers in sorted(splits.items()):
    (C) 13
    (D) 21
    Answer: A
+   Hint: Write the product as a product of primes. Then ask which primes can share one digit.
    Solution: **Primes.** $105=3\cdot5\cdot7$. **Digits.** No two of them can join, because $3\cdot5=15>9$. So the digits are 3, 5, 7. **Sum.** $3+5+7=15$. Answer **(A)**.
 1b. [MCQ] The product of the digits of a three-digit number is 315. The sum of its digits is
    (A) 19
@@ -247,6 +238,7 @@ for digits, numbers in sorted(splits.items()):
    Solution: **Primes.** $315=3\cdot3\cdot5\cdot7$: four factors for three places. **Digits.** Only $3\cdot3=9$ can join. So the digits are 5, 7, 9. **Sum.** $5+7+9=21$. Answer **(D)**.
 2. [NAT] The number of three-digit numbers whose digits have the product 30 is ______ .
    Answer: 12
+   Hint: First find every set of three digits with this product. Then count the orders of each set.
    Solution: **Primes.** $30=2\cdot3\cdot5$. **Splits.** 2, 3, 5 and 1, 5, 6. **Arrangements.** Both splits have three different digits: $6+6=\mathbf{12}$.
 2b. [NAT] The number of three-digit numbers whose digits have the product 45 is ______ .
    Answer: 9
@@ -257,6 +249,7 @@ for digits, numbers in sorted(splits.items()):
    (C) There are 12 such numbers
    (D) Every such number is even
    Answer: A, C
+   Hint: List all splits in order, the smallest digit first, before you judge any statement.
    Solution: **Splits.** 1, 2, 8 (sum 11); 1, 4, 4 (sum 9); 2, 2, 4 (sum 8). **(A)** true. **(B)** three different sums: false. **(C)** $6+3+3=12$: true. **(D)** 281 is odd: false. Answer **(A), (C)**.
 3b. [MSQ] The product of the digits of a three-digit number is 50. Which of the following statements is/are correct?
    (A) The digit sum is 12
@@ -267,7 +260,9 @@ for digits, numbers in sorted(splits.items()):
    Solution: **Split.** $50=2\cdot5\cdot5$, and nothing can join: only 2, 5, 5. **(A)** $2+5+5=12$: true. **(B)** 255, 525, 552: true. **(C)** false. **(D)** true. Answer **(A), (B), (D)**.
 4. [NAT] The product of the digits of a three-digit number is 48. The largest possible digit sum is ______ .
    Answer: 15
+   Hint: List all splits of the product into three digits and write the sum beside each one.
    Solution: **Splits.** 1, 6, 8 (15); 2, 3, 8 (13); 2, 4, 6 (12); 3, 4, 4 (11). The largest sum is $\mathbf{15}$.
+   ![The four splits of 48 with their digit sums.](assets/sol-splits48.png)
 4b. [NAT] The product of the digits of a three-digit number is 72. The smallest possible digit sum is ______ .
    Answer: 13
    Solution: **Splits.** 1, 8, 9 (18); 2, 4, 9 (15); 2, 6, 6 (14); 3, 3, 8 (14); 3, 4, 6 (13). The smallest sum is $\mathbf{13}$.

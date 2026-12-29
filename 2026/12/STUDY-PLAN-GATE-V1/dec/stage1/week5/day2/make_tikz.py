@@ -36,38 +36,70 @@ FIGS["gate-tree"] = r"""
 FIGS["setup-tree"] = r"""
 \tikzset{bx/.style={draw=ink,line width=1.1pt,rounded corners=2pt,minimum height=6.5mm,inner xsep=5pt,fill=white,font=\sffamily\small}}
 \node[bx] (a) at (0,0) {all};\node[bx] (s) at (2.7,1.1) {sick};\node[bx] (h) at (2.7,-1.1) {healthy};
-\draw[ln] (a.east)--(s.west) node[midway,above left=-2pt,text=qa] {$0.2$};\draw[ln] (a.east)--(h.west) node[midway,below left=-2pt] {$0.8$};
+\draw[ln] (a.east)--(s.west) node[midway,above left=-2pt,text=qa] {$0.04$};\draw[ln] (a.east)--(h.west) node[midway,below left=-2pt] {$0.96$};
 \foreach \n/\y/\t/\c in {sp/1.65/{$+$}/qb,sn/0.55/{$-$}/grey,hp/-0.55/{$+$}/qc,hn/-1.65/{$-$}/grey} {\node[draw=\c,circle,line width=1.2pt,minimum size=6.5mm,inner sep=0pt,text=\c] (\n) at (5.6,\y) {\t};}
-\draw[ln,qb] (s.east)--(sp) node[midway,above] {$0.9$};\draw[ln,grey] (s.east)--(sn) node[midway,below] {$0.1$};
-\draw[ln,qc] (h.east)--(hp) node[midway,above] {$0.15$};\draw[ln,grey] (h.east)--(hn) node[midway,below] {$0.85$};
-\node[anchor=west,text=qb] at (6.1,1.65) {$0.18$};\node[anchor=west,text=qc] at (6.1,-0.55) {$0.12$};
-\draw[qd,line width=1.2pt] (7.1,1.75)--(7.3,1.75)--(7.3,-0.65)--(7.1,-0.65);\node[anchor=west,text=qd] at (7.4,0.55) {$0.30$};
+\draw[ln,qb] (s.east)--(sp) node[midway,above] {$0.75$};\draw[ln,grey] (s.east)--(sn) node[midway,below] {$0.25$};
+\draw[ln,qc] (h.east)--(hp) node[midway,above] {$0.125$};\draw[ln,grey] (h.east)--(hn) node[midway,below] {$0.875$};
+\node[anchor=west,text=qb] at (6.1,1.65) {$0.03$};\node[anchor=west,text=qc] at (6.1,-0.55) {$0.12$};
+\draw[qd,line width=1.2pt] (7.1,1.75)--(7.3,1.75)--(7.3,-0.65)--(7.1,-0.65);\node[anchor=west,text=qd] at (7.4,0.55) {$0.15$};
 """
 
 # recall: the row; precision: the column
 FIGS["setup-row-column"] = r"""
-\foreach \r/\c/\v/\f in {0/0/36/straw,0/1/4/white,1/0/12/white,1/1/8/sea} {\draw[tile,fill=\f] (\c*1.3,-\r*0.9) rectangle +(1.3,-0.9);\node at (\c*1.3+0.65,-\r*0.9-0.45) {$\v$};}
-\node[lab,anchor=base] at (0.65,0.25) {“cat”};\node[lab,anchor=base] at (1.95,0.25) {“dog”};
-\node[lab,anchor=east] at (-0.15,-0.45) {cat};\node[lab,anchor=east] at (-0.15,-1.35) {dog};
+\foreach \r/\c/\v/\f in {0/0/21/straw,0/1/7/white,1/0/3/white,1/1/49/sea} {\draw[tile,fill=\f] (\c*1.3,-\r*0.9) rectangle +(1.3,-0.9);\node at (\c*1.3+0.65,-\r*0.9-0.45) {$\v$};}
+\node[lab,anchor=base] at (0.65,0.25) {“spam”};\node[lab,anchor=base] at (1.95,0.25) {“normal”};
+\node[lab,anchor=east] at (-0.15,-0.45) {spam};\node[lab,anchor=east] at (-0.15,-1.35) {normal};
 \draw[qb,line width=1.8pt] (-0.05,0.05) rectangle (2.65,-0.95);\draw[qc,line width=1.8pt] (-0.12,0.1) rectangle (1.35,-1.87);
-\node[anchor=west,text=qb] at (2.75,-0.45) {row: $40$};\node[anchor=north,text=qc] at (0.62,-1.95) {column: $48$};
+\node[anchor=west,text=qb] at (2.75,-0.45) {row: $28$};\node[anchor=north,text=qc] at (0.62,-1.95) {column: $24$};
 """
 
 # row minima of the move table
 FIGS["setup-minima"] = r"""
-\foreach \r/\a/\b/\c in {0/7/2/9,1/8/-1/3,2/4/6/5} {\foreach \k/\v in {0/\a,1/\b,2/\c} {\draw[tile,fill=sea!60] (\k*0.95,-\r*0.75) rectangle +(0.95,-0.75);\node at (\k*0.95+0.475,-\r*0.75-0.375) {$\v$};}
+\foreach \r/\a/\b/\c in {0/16/12/14,1/22/9/15,2/13/11/18} {\foreach \k/\v in {0/\a,1/\b,2/\c} {\draw[tile,fill=sea!60] (\k*0.95,-\r*0.75) rectangle +(0.95,-0.75);\node at (\k*0.95+0.475,-\r*0.75-0.375) {$\v$};}
   \pgfmathtruncatemacro{\n}{\r+1}\node[anchor=east] at (-0.15,-\r*0.75-0.375) {$\n$};}
 \foreach \k in {0,1,2} {\pgfmathtruncatemacro{\n}{\k+1}\node at (\k*0.95+0.475,0.3) {$\n$};}
-\foreach \r/\k/\v/\c in {0/1/2/qa,1/1/-1/qb,2/0/4/qc} {\draw[\c,line width=1.9pt] (\k*0.95+0.06,-\r*0.75-0.06) rectangle +(0.83,-0.63);
+\foreach \r/\k/\v/\c in {0/1/12/qa,1/1/9/qb,2/1/11/qc} {\draw[\c,line width=1.9pt] (\k*0.95+0.06,-\r*0.75-0.06) rectangle +(0.83,-0.63);
   \draw[->,\c,line width=1pt] (2.95,-\r*0.75-0.375)--(3.5,-\r*0.75-0.375);\node[anchor=west,text=\c] at (3.55,-\r*0.75-0.375) {$\v$};}
-\node[anchor=west,text=qd,lab] at (4.25,-1.875) {largest: strategy 3};
+\node[anchor=west,text=qd,lab] at (4.25,-0.375) {largest: strategy 1};
 """
 
-# two splits of 63
+# two splits of 126
 FIGS["setup-split"] = r"""
-\foreach \r/\a/\b/\c/\u/\v/\w/\s in {0/3/3/7/qa/qa/qb/13,1/1/9/7/qc/qa/qb/17} {
+\foreach \r/\a/\b/\c/\u/\v/\w/\s in {0/2/9/7/qa/qc/qb/18,1/3/6/7/qa/qa/qb/16} {
   \foreach \k/\d/\q in {0/\a/\u,1/\b/\v,2/\c/\w} {\draw[tile,fill=sea!60] (\k*1.05,-\r*1.05) rectangle +(0.78,-0.78);\node[text=\q,font=\large] at (\k*1.05+0.39,-\r*1.05-0.39) {$\d$};}
-  \node[anchor=west] at (3.15,-\r*1.05-0.39) {product $63$, sum $\s$};}
+  \node[anchor=west] at (3.15,-\r*1.05-0.39) {product $126$, sum $\s$};}
+"""
+
+
+# solution: negative results among 1000 people
+FIGS["sol-negative"] = r"""
+\tikzset{bx/.style={draw=ink,line width=1.1pt,minimum height=7mm,inner xsep=5pt,fill=white,font=\sffamily\small}}
+\node[bx] (a) at (0,0) {1000};\node[bx] (s) at (3,0.9) {sick 250};\node[bx] (h) at (3,-0.9) {healthy 750};
+\node[bx,fill=straw] (sn) at (6.6,0.9) {$-$ : 40};\node[bx,fill=sea] (hn) at (6.6,-0.9) {$-$ : 660};
+\draw[ln] (a.east)--(s.west);\draw[ln] (a.east)--(h.west);\draw[ln,qb] (s)--(sn) node[midway,above] {$0.16$};\draw[ln,qa] (h)--(hn) node[midway,above] {$0.88$};
+\node[anchor=west,text=qd] at (8,0) {$40/700$};
+"""
+
+FIGS["sol-spam"] = r"""
+\foreach \r/\c/\v/\f in {0/0/45/sea,0/1/5/straw,1/0/15/straw,1/1/135/sea} {\draw[tile,fill=\f] (\c*1.4,-\r*0.9) rectangle +(1.4,-0.9);\node at (\c*1.4+0.7,-\r*0.9-0.45) {$\v$};}
+\node[lab,anchor=base] at (0.7,0.25) {“spam”};\node[lab,anchor=base] at (2.1,0.25) {“normal”};
+\node[lab,anchor=east] at (-0.15,-0.45) {spam};\node[lab,anchor=east] at (-0.15,-1.35) {normal};
+\node[anchor=west] at (2.95,-0.45) {$50$};\node[anchor=west] at (2.95,-1.35) {$150$};\node[anchor=north] at (0.7,-1.9) {$60$};\node[anchor=north] at (2.1,-1.9) {$140$};
+"""
+
+FIGS["sol-levels"] = r"""
+\tikzset{nd/.style={draw=ink,line width=1.1pt,minimum size=7.5mm,inner sep=1pt,fill=white}}
+\node[nd,fill=sea] (r) at (0,0) {6};\node[nd] (a) at (-2.8,-1.3) {4};\node[nd,fill=sea] (b) at (2.8,-1.3) {6};
+\node[nd] (c) at (-4.2,-2.6) {7};\node[nd] (d) at (-1.4,-2.6) {4};\node[nd,fill=sea] (e) at (1.4,-2.6) {6};\node[nd] (f) at (4.2,-2.6) {9};
+\foreach \x/\y in {r/a,r/b,a/c,a/d,b/e,b/f} \draw[ln] (\x)--(\y);
+\foreach \n/\t in {c/{2, 7},d/{4, 1},e/{5, 6},f/{9, 3}} \node[anchor=north,text=grey] at (\n.south) {\t};
+\node[anchor=west,lab] at (5.1,0) {MAX};\node[anchor=west,lab] at (5.1,-1.3) {MIN};\node[anchor=west,lab] at (5.1,-2.6) {MAX};
+"""
+
+FIGS["sol-splits48"] = r"""
+\foreach \r/\a/\b/\c/\s/\f in {0/1/6/8/15/straw,1/2/3/8/13/white,2/2/4/6/12/white,3/3/4/4/11/white} {
+  \foreach \k/\d in {0/\a,1/\b,2/\c} {\draw[tile,fill=\f] (\k*0.9,-\r*0.85) rectangle +(0.7,-0.7);\node at (\k*0.9+0.35,-\r*0.85-0.35) {$\d$};}
+  \node[anchor=west] at (2.8,-\r*0.85-0.35) {sum $\s$};}
 """
 
 

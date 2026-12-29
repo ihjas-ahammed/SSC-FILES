@@ -2,17 +2,11 @@
 
 Week 5, Day 2 is a **web day**. The book is the interactive reader in `reader/`. It was made on 24 December 2026, **while Week 4 Day 3 was still open**, so it is not hosted. No textbook PDF was built; build one only on request.
 
-## When Week 4 is finished
+## Hosted on 29 December 2026
 
-Week 5 Day 1 must be finished first (see its `task.md`). Then run these steps in `week5/day2/`:
+Brought to the newest rules that day from the Day 1 review (`../day1/day1_review.md`) and hosted at `/gate/today/`: the mechanics of Day 1 (hint and second try, confidence dots, number fields that calculate), rules 51 to 54, four Just look boxes as proofs with their own numbers, a hint for every problem, one solution figure in each reading, and no Python box (no question used Python). Rule 52 has nothing to do here: the day has no SQL.
 
-1. **Write the Day 1 review.** `python3 draft_review.py ../day1 --write` reads the cloud (GET only) and writes `../day1/day1_review.md`. Replace each TODO with the idea that was missed.
-2. **Move the `+createday` items** into `../../task_createday.md`, and the general ones into `STUDY-PLAN-V8/task_createday.md` and `STUDY-PLAN-V8/phy-study-4/task_createday.md`.
-3. **Adjust this day:** apply the new rules of the Week 4 reviews in `build_reader.py`, `reader_day.js` and the four readings.
-4. **Build and check:** `python3 build_reader.py`, then the tests below. Everything that belongs to one day stands in the `CFG` block of `test_reader.js`.
-5. **Host:** in `2026/12/deploy-december.sh` set `GATE_TODAY` to `week5/day2`, add `week5/day1` at the end of `GATE_ARCHIVE` and change the two comment lines at the top. Deploy, then check `/gate/today/` and `/gate/week5/day1/`.
-
-The page has its own progress key (`gate_w5d2_v1`) and cloud path (`gate_week5_day2`).
+**Next day:** write this day's review with `python3 draft_review.py ../day2 --write` (run it in `week5/day3/`), move the Createday notes, bring `../day3` up to date from this folder, then set `GATE_TODAY` to `week5/day3` and add `week5/day2` to `GATE_ARCHIVE` in `2026/12/deploy-december.sh`.
 
 ## Sources
 
@@ -30,9 +24,9 @@ The style is in `textbook-designs/style.txt`: plasticine relief, tomato red only
 - `cues-1.png` to `cues-4.png`, 36 terms (`cue_plan.json` gives the order). `cues-4.png` came out in four rows instead of three; `REDRAWN` and `joined()` in `make_assets.py` take its cells from there;
 - `teach-A.png`: four teaching pictures. Its first run left an empty file, so `run_images.sh` now asks for a file that is not empty.
 
-`make_assets.py` crops each cell. `make_tikz.py` draws the five exact figures. The four interactive graphs are drawn by `reader_day.js` from their formulas.
+`make_assets.py` crops each cell. `make_tikz.py` draws the nine exact figures (the GATE tree, four `setup-`, four `sol-`). The four interactive graphs are drawn by `reader_day.js` from their formulas.
 
 ## Checks
 
-- `WORKERS=3 NODE_PATH=~/.cache/review-html/node_modules node test_reader.js "file://$PWD/reader/index.html" "$PWD/build/reader-shots" phone` (and `desktop`; side by side about two minutes): 20 of 20 parts on 24 December 2026. It never reaches the cloud database.
+- `CHROME=/opt/pw-browsers/chromium WORKERS=2 NODE_PATH=~/.cache/review-html/node_modules node test_reader.js "file://$PWD/reader/index.html" "$PWD/build/reader-shots" phone` (and `desktop`): 24 of 24 parts on 29 December 2026. It never reaches the cloud database.
 - `shots_phone.js`: phone screenshots with the real web fonts, widths and field sizes: no problems.

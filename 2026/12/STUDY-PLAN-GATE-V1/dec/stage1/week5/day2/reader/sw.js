@@ -61,7 +61,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  var isShell = rel === 'tex-svg.js' || SHELL.some(function (s) { return s.replace('./', '') === rel; });
+  var isShell = rel === 'tex-svg.js' || rel === 'sql-asm.js' || SHELL.some(function (s) { return s.replace('./', '') === rel; });
   if (isShell) {
     event.respondWith(
       caches.match(req).then(function (hit) {

@@ -157,11 +157,14 @@ The table is the same calculation as **Bayes' formula**: ==the wanted path divid
 ![Two paths lead to one flag; one of them is coloured.](assets/term-cues/bayes-formula.jpg)
 
 > [look] From three known numbers to the answer
-> $$\begin{aligned}&\qa{0.2}\cdot\qb{0.9}=\qb{0.18} &&\text{sick and positive}\\ &0.8\cdot\qc{0.15}=\qc{0.12} &&\text{healthy and positive}\\ &P(+)=\qb{0.18}+\qc{0.12}=\qd{0.30} &&\text{all positive}\\ &P(\text{sick}\mid+)=\frac{\qb{0.18}}{\qd{0.30}}=0.6 &&\text{the wanted share}\end{aligned}$$
+> Let the base rate be $\qa{p}$, the sensitivity $\qb{s}$ and the false positive rate $\qc{f}$. A positive result is reached on two paths: the person is sick and positive, or healthy and positive.
+> $$P(+)=\qa{p}\,\qb{s}+(1-\qa{p})\,\qc{f}.$$
+> The question asks for the sick among the positive people, so we divide the first path by both paths:
+> $$P(\text{sick}\mid+)=\frac{\qa{p}\,\qb{s}}{\qa{p}\,\qb{s}+(1-\qa{p})\,\qc{f}}.$$
 > <->
 > ![A tree with two branches, sick and healthy; each splits into positive and negative.](assets/setup-tree.png)
 > <#>
-> In 1000 people: [[b:180]] of [[d:300]] positive people are sick.
+> Base rate [[a:0.04]], sensitivity [[b:0.75]], false positive rate [[c:0.125]]. Of 1000 people, [[b:30]] sick and [[c:120]] healthy people are positive, so [[b:30]] of [[d:150]] positive people are sick: 0.2.
 >
 > **Multiply** along each path, **add** the paths that end in +, then **divide**.
 
@@ -218,17 +221,6 @@ A second test starts where the first one ended. The **updated base rate** is ==t
 > (a) 0.49  (b) 0.28  (c) 0.70  (d) 0.58
 > Answer: **(d)** $\frac{0.28\cdot0.7}{0.28\cdot0.7+0.72\cdot0.2}=\frac{0.196}{0.340}\approx0.58$.
 
-```python
-# Bayes for a test: change the three numbers and run it again
-base, sens, fpr = 0.2, 0.9, 0.15
-sick_pos = base * sens
-healthy_pos = (1 - base) * fpr
-total = sick_pos + healthy_pos
-print("all positive:", round(total, 4))
-print("sick, given positive:", round(sick_pos / total, 4))
-print("sick, given negative:", round(base * (1 - sens) / (1 - total), 4))
-```
-
 #### Check answers · Count 1000 people
 
 5. **(b)** 100 people are sick, and $0.7\cdot100=70$ of them are positive.
@@ -240,13 +232,16 @@ print("sick, given negative:", round(base * (1 - sens) / (1 - total), 4))
 
 1. [NAT] Line A makes 60% of all parts of a factory, and 3% of its parts are defective. Line B makes 40%, and 8% of its parts are defective. One part is taken at random and is defective. The probability that line B made it is ______ . (Rounded off to two decimal places)
    Answer: 0.64
+   Hint: Follow each line to a defective part: its share of the parts times its share of defects. Then ask which share of all these paths belongs to line B.
    Solution: **Paths to "defective".** Line A: $0.6\cdot0.03=0.018$. Line B: $0.4\cdot0.08=0.032$. **All defective parts.** $0.018+0.032=0.050$. **Divide.** $0.032/0.050=\mathbf{0.64}$.
 1b. [NAT] Line A makes 70% of all parts of a factory, and 2% of its parts are defective. Line B makes 30%, and 7% of its parts are defective. One part is taken at random and is defective. The probability that line B made it is ______ . (Rounded off to two decimal places)
    Answer: 0.60
    Solution: **Paths to "defective".** Line A: $0.7\cdot0.02=0.014$. Line B: $0.3\cdot0.07=0.021$. **All defective parts.** $0.035$. **Divide.** $0.021/0.035=\mathbf{0.60}$.
 2. [NAT] A disease has the base rate 0.25. A test has the sensitivity 0.84 and the specificity 0.88. A person gets a negative result. The probability that this person has the disease is ______ . (Rounded off to two decimal places)
    Answer: 0.06
+   Hint: The group you divide by is named by the result. Count the sick and the healthy people who get a negative result among 1000.
    Solution: **1000 people.** 250 are sick, and $0.16\cdot250=40$ of them are negative. 750 are healthy, and $0.88\cdot750=660$ of them are negative. **Divide by all negative people.** $40/700\approx\mathbf{0.06}$.
+   ![A tree for 1000 people: the sick and the healthy, and in each group the negative results.](assets/sol-negative.png)
 2b. [NAT] A disease has the base rate 0.2. A test has the sensitivity 0.85 and the specificity 0.9. A person gets a negative result. The probability that this person has the disease is ______ . (Rounded off to two decimal places)
    Answer: 0.04
    Solution: **1000 people.** 200 are sick, and $0.15\cdot200=30$ of them are negative. 800 are healthy, and $0.9\cdot800=720$ of them are negative. **Divide by all negative people.** $30/750=\mathbf{0.04}$.
@@ -256,6 +251,7 @@ print("sick, given negative:", round(base * (1 - sens) / (1 - total), 4))
    (C) $P(+)=0.124$
    (D) $P(\text{sick}\mid -)<0.01$
    Answer: A, C, D
+   Hint: Fill the count table first: the sick and the healthy people, then the two results in each row. Judge each statement from the table only.
    Solution: **Counts.** 100 sick: 96 positive, 4 negative. 1900 healthy: 152 positive, 1748 negative. **(A)** $152>96$: true. **(B)** $96/248\approx0.39$: false; 0.96 is the sensitivity. **(C)** $248/2000=0.124$: true. **(D)** $4/1752\approx0.002$: true. Answer **(A), (C), (D)**.
 3b. [MSQ] 1000 people take a test. The base rate is 0.5, the sensitivity 0.7 and the specificity 0.9. The counts agree exactly with these shares. Which of the following statements is/are correct?
    (A) $P(+)=0.4$
@@ -270,6 +266,7 @@ print("sick, given negative:", round(base * (1 - sens) / (1 - total), 4))
    (C) 0.9
    (D) 0.01
    Answer: B
+   Hint: A share of one half means that two counts are equal. Write both paths to a positive result with the base rate $p$.
    Solution: **One half** means that both paths to a positive result are equal: $0.9\,p=0.1\,(1-p)$. So $p=0.1$. Answer **(B)**.
 4b. [MCQ] A test has the sensitivity 0.8 and the false positive rate 0.2. For which base rate is $P(\text{sick}\mid +)$ exactly $\frac12$?
    (A) 0.8
