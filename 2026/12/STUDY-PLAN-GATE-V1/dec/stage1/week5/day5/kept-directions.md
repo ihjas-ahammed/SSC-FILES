@@ -88,12 +88,15 @@ The **lost part** is ==$v-Av$: it is perpendicular to every $u_i$.== The two par
 
 ![A slanted arrow and its shadow on a flat floor.](assets/teach-shadow.jpg)
 
-> [look] What two directions keep
-> $$\begin{aligned}&A=\qa{u_1u_1^T}+\qb{u_2u_2^T} &&\text{orthonormal in }\mathbb R^4\\ &v=\qa{3u_1}+\qb{2u_2}+\qc{4w} &&w\text{ is perpendicular to both}\\ &Av=\qa{3u_1}+\qb{2u_2} &&\text{the kept part}\\ &v-Av=\qc{4w} &&\text{the lost part}\\ &A(Av)=\qa{3u_1}+\qb{2u_2} &&\text{nothing more is lost}\end{aligned}$$
+> [look] The kept part keeps its coordinates
+> Let $u_1,\dots,u_k$ be orthonormal. Take the coordinates $\qa{c_i}=u_i^Tv$ and call the rest $\qc{r}=v-\sum_i\qa{c_i}u_i$. Then $u_j^T\qc{r}=\qa{c_j}-\qa{c_j}=0$ for every $j$: the rest is perpendicular to all $u_j$. The matrix works out the coordinates and adds the pieces:
+> $$Av=\sum_i u_i\,(u_i^Tv)=\sum_i\qa{c_i}u_i.$$
+> So $\qc{r}$ is the lost part. The kept part has the same coordinates $\qa{c_i}$ again, and a second step gives
+> $$A(Av)=\sum_i\qa{c_i}u_i=Av,\qquad A\qc{r}=0.$$
 > <->
 > ![A plane with the directions u1 and u2; an arrow v, its kept part in the plane and its lost part upright.](assets/setup-kept.png)
 > <#>
-> $w$ is a unit vector too: $\lVert v\rVert^2=\qa9+\qb4+\qc{16}=29$, and $\lVert Av\rVert^2=13$.
+> Let $A=u_1u_1^T+u_2u_2^T$ in $\mathbb R^4$ and $v=\qa{3}u_1+\qa{2}u_2+\qc{4}w$, with a unit vector $w$ perpendicular to both. Then $Av=\qa{3}u_1+\qa{2}u_2$ and $v-Av=\qc{4}w$. Squared lengths: $9+4=13$ is kept, $16$ is lost, and $13+16=29$ is $\lVert v\rVert^2$.
 >
 > **Inside** the kept directions $A$ changes nothing. **Perpendicular** to them $A$ gives 0.
 
@@ -210,23 +213,6 @@ A **symmetric matrix** has $S^T=S$. ==Its singular values are the absolute value
 > (a) 1, −5  (b) 5, 1  (c) 25, 1  (d) 1, 0
 > Answer: **(b)** Take the absolute values: 5 and 1. A singular value is never negative.
 
-```python
-# kept part and lost part of v; change v
-u1 = [1/3, 2/3, 2/3]
-u2 = [2/3, 1/3, -2/3]
-v = [3, 3, 3]
-def dot(a, b):
-    return sum(x * y for x, y in zip(a, b))
-def keep(v):
-    c1, c2 = dot(u1, v), dot(u2, v)
-    return [c1 * a + c2 * b for a, b in zip(u1, u2)]
-p = keep(v)
-print("kept:", [round(x, 3) for x in p])
-print("lost:", [round(x - y, 3) for x, y in zip(v, p)])
-print("kept again:", [round(x, 3) for x in keep(p)])
-print("squared lengths:", round(dot(p, p), 3), "of", dot(v, v))
-```
-
 #### Check answers · A few directions together
 
 5. **(c)** $u_1^Tu_1+u_1^Tu_2=1+0$.
@@ -242,33 +228,41 @@ print("squared lengths:", round(dot(p, p), 3), "of", dot(v, v))
    (C) $Bu_1=u_1$
    (D) $AB=0$
    Answer: A, B, D
-   Solution: **$B$ keeps the lost part of $A$.** **(A)** $B$ is a projection too: right. **(B)** The complement has the dimension $8-3=5$: right. **(C)** $Bu_1=u_1-u_1=0$: wrong. **(D)** $A-A^2=0$: right. Answer **(A), (B), (D)**.
+   Hint: $B$ keeps exactly what $A$ loses. For each statement ask which directions stay and which go to 0.
+   Solution: **Idea.** $Bv=v-Av$, so $B$ keeps the lost part of $A$. **(A)** $B$ is a projection too: right. **(B)** The complement has the dimension $8-3=5$: right. **(C)** $Bu_1=u_1-u_1=0$: wrong. **(D)** $A-A^2=0$: right. Answer **(A), (B), (D)**.
 1b. [MSQ] $u_1,u_2$ are orthonormal in $\mathbb R^6$, $A=u_1u_1^T+u_2u_2^T$ and $C=I-2A$. Which statements are correct?
    (A) $C^2=I$
    (B) $C$ has an inverse
    (C) $Cu_1=u_1$
    (D) The trace of $C$ is 4
    Answer: A, B
-   Solution: **$C$ turns the kept directions round.** **(A)** $I-4A+4A^2=I$: right. **(B)** $C$ is its own inverse: right. **(C)** $Cu_1=u_1-2u_1=-u_1$: wrong. **(D)** $6-2\cdot2=2$: wrong. Answer **(A), (B)**.
+   Solution: **Idea.** $C$ turns the kept directions round and leaves the others. **(A)** $I-4A+4A^2=I$: right. **(B)** $C$ is its own inverse: right. **(C)** $Cu_1=u_1-2u_1=-u_1$: wrong. **(D)** $6-2\cdot2=2$: wrong. Answer **(A), (B)**.
 2. [NAT] $u_1=\frac13\begin{pmatrix}1\\2\\2\end{pmatrix}$, $u_2=\frac13\begin{pmatrix}2\\1\\-2\end{pmatrix}$, $A=u_1u_1^T+u_2u_2^T$ and $v=\begin{pmatrix}3\\3\\3\end{pmatrix}$. The value of $\lVert Av\rVert^2$ is ______ .
    Answer: 26
-   Solution: **Coordinates.** $u_1^Tv=5$ and $u_2^Tv=1$. **Kept part.** $5u_1+u_2$. **Squared length.** $25+1=\mathbf{26}$.
+   Hint: Work out the two coordinates first. The directions are perpendicular, so the squared lengths of the pieces add.
+   Solution: **Coordinates.** $u_1^Tv=\frac13(3+6+6)=5$ and $u_2^Tv=\frac13(6+3-6)=1$. **Kept part.** $Av=5u_1+u_2$. **Squared length.** The mixed products are 0:
+   $$\lVert Av\rVert^2=5^2+1^2=\mathbf{26}.$$
 2b. [NAT] $u_1=\frac13\begin{pmatrix}1\\2\\2\end{pmatrix}$, $u_2=\frac13\begin{pmatrix}2\\1\\-2\end{pmatrix}$, $A=u_1u_1^T+u_2u_2^T$ and $v=\begin{pmatrix}6\\0\\3\end{pmatrix}$. The value of $\lVert v-Av\rVert^2$ is ______ .
    Answer: 25
    Solution: **Coordinates.** $u_1^Tv=4$ and $u_2^Tv=2$. **Kept.** $16+4=20$. **All.** $36+0+9=45$. **Lost.** $45-20=\mathbf{25}$.
 3. [NAT] $u_1,u_2,u_3$ are orthonormal in $\mathbb R^6$ and $M=2u_1u_1^T+5u_2u_2^T+3u_3u_3^T$. The trace of $M^2$ is ______ .
    Answer: 38
-   Solution: **Eigenvalues of $M$.** 2, 5, 3 and three times 0. **Of $M^2$.** 4, 25, 9 and 0. **Sum.** $\mathbf{38}$.
-3b. [NAT] $u_1,u_2,u_3$ are orthonormal in $\mathbb R^5$ and $M=1u_1u_1^T-2u_2u_2^T+4u_3u_3^T$. The trace of $M^2$ is ______ .
+   Hint: What does $M$ do with $u_1$, and what does $M$ do with the result? The trace is the sum of the eigenvalues.
+   Solution: **Eigenvalues of $M$.** $Mu_1=2u_1$, $Mu_2=5u_2$, $Mu_3=3u_3$, and three times 0. **Eigenvalues of $M^2$.** Each direction is multiplied twice: 4, 25, 9 and three times 0. **Trace.** Add them:
+   $$4+25+9=\mathbf{38}.$$
+3b. [NAT] $u_1,u_2,u_3$ are orthonormal in $\mathbb R^5$ and $M=u_1u_1^T-2u_2u_2^T+4u_3u_3^T$. The trace of $M^2$ is ______ .
    Answer: 21
-   Solution: **Eigenvalues of $M$.** 1, −2, 4 and twice 0. **Of $M^2$.** 1, 4, 16 and 0. **Sum.** $\mathbf{21}$.
+   Solution: **Eigenvalues of $M$.** 1, −2, 4 and twice 0. **Eigenvalues of $M^2$.** 1, 4, 16 and twice 0. **Trace.** $1+4+16=\mathbf{21}$.
 4. [MCQ] $A$ is the projection sum of $k$ orthonormal vectors in $\mathbb R^{12}$, and the null space of $A$ has the dimension 7. What is the trace of $A$?
    (A) 7
    (B) 5
    (C) 12
    (D) 1
    Answer: B
-   Solution: **Lost directions.** $12-k=7$, so $k=5$. **Trace.** Each kept direction adds 1. Answer **(B)**.
+   Hint: The null space holds the lost directions. Kept and lost directions together fill the whole space.
+   Solution: **Lost directions.** The null space has the dimension $12-k=7$, so $k=5$.
+   ![Twelve boxes for the twelve eigenvalues: five times 1 and seven times 0.](assets/sol-kept.png)
+   **Trace.** Each kept direction adds 1, each lost one adds 0: the sum is 5. Answer **(B)**.
 4b. [MCQ] $A$ is the projection sum of orthonormal vectors in $\mathbb R^n$. Its trace is 4, and its null space has the dimension 5. What is $n$?
    (A) 4
    (B) 5

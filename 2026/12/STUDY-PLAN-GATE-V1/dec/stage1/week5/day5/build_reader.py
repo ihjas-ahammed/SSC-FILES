@@ -1,18 +1,19 @@
 """Build reader/index.html: Week 5, Day 5 as an interactive web reader (served at /gate/today/).
 
-The web page is the book (the PDFs are built only on request). The four readings (all-pairs.md,
-price-of-size.md, must-follow.md, same-base.md) and index.md are translated into the Week 2 review dialect and rendered by
+The web page is the book (the PDFs are built only on request). The four readings (size-of-group.md,
+floor-pieces.md, kept-directions.md, reach-the-middle.md) and index.md are translated into the Week 2 review dialect and rendered by
 ../../week2-review/build_review_html.py. That shared renderer is only patched from here, so /review/gate/
 does not change.
 
-New on top of the Week 4, Day 2 reader (from day3_review.md, now web rules 29-35 of task_createday.md):
+New on top of the Week 4, Day 2 reader (from day2_review.md, now web rules 29-35 of task_createday.md):
   * every graded answer is an entry in the attempt log (<CLOUD_PATH>/attempts); a retry adds one;
   * the formulas of a note are drawn (tex-svg.js, loaded only when a note holds a formula), with a live preview;
   * a note has its full width: tag, time, reset and delete stand in one line under it; its place can be hidden;
   * the code editor colours the script while it is typed;
   * the running timer is shared by all devices (gate_timer_run), so today's total is the same everywhere;
   * a Just look box shows each quantity in one colour: steps, a picture, a line with numbers, a closing sentence;
-  * SQL blocks. No rules card today: a card only when a set of rules is really needed.
+  * SQL boxes that run, with tables the student can change (rule 52). No rules card today: a card only when a set of
+    rules is really needed.
 
 Dialect translation:
   ## Previous-year question        :::exam (key from the GATE answer key in index.md: letters or a number)
@@ -36,6 +37,7 @@ Run: python3 build_reader.py      (writes reader/index.html, manifest, service w
 import json
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -54,11 +56,13 @@ import build_review_html as BRH    # noqa: E402
 
 # (file, course, GATE question, paper page) in reading order, as in index.md
 LESSONS = (
-    ("all-pairs", "Probability & Statistics", "GATE DA 2026 · Q.62", 39),
-    ("price-of-size", "Machine Learning", "GATE DA 2026 · Q.55", 36),
-    ("must-follow", "Artificial Intelligence", "GATE DA 2026 · Q.24", 16),
-    ("same-base", "General Aptitude", "GATE DA 2025 · Q.9", 8),
+    ("size-of-group", "Databases & Warehousing", "GATE DA 2026 · Q.51", 34),
+    ("floor-pieces", "Calculus & Optimization", "GATE DA 2025 · Q.41", 21),
+    ("kept-directions", "Linear Algebra", "GATE DA 2025 · Q.50", 27),
+    ("reach-the-middle", "Programming, Data Structures & Algorithms", "GATE DA 2025 · Q.27", 16),
 )
+# MSQs of the paper with only one right option: they still take several choices
+MSQ_ONE = ("GATE DA 2026 · Q.51", "GATE DA 2025 · Q.27")
 DAYNAME = "day5"
 BRAND = "Week 5 · Day 5"
 DAYLABEL = "W5D5"
@@ -193,13 +197,36 @@ def quote_box(body, answers, seen):
     out = [":::%s %s" % (kind, tag[4].strip())]
     for line in rest:
         pic = re.match(r"!\[(.*?)\]\((.*?)\)\s*$", line.strip())
-        if line.strip() in ("<->", "<==>", "<#>"):
+        gr = re.match(r"\[graph\] (\w+) (.+)$", line.strip())
+        if gr:      # a graph to drag, in the place of the picture
+            out += ["", ":::graph %s|%s" % (gr[1], gr[2]), "graph", ":::", ""]
+        elif line.strip() in ("<->", "<==>", "<#>"):
             out += ["", line.strip(), ""]
         elif pic:
             out += ["", "![%s](%s)" % (pic[1], figure_path(pic[2])), ""]
         else:
             out.append(line)
     return out + [":::"]
+
+
+def solution_rows(lines):
+    """A worked solution: each labelled step on its own line, displayed equations and a figure between them."""
+    out, text = [], []
+
+    def flush():
+        for row in re.split(r"\s+(?=\*\*(?:[^*]*[^*\s])?[.:?]\*\*|\*\*\([A-D]\)\*\*\s|Answer \*\*)", " ".join(text).strip()):
+            if row:
+                out.extend([":::srow" + (" fin" if row.startswith("Answer **") else ""), row, ":::"])
+        text.clear()
+    for ln in lines:
+        pic = re.match(r"!\[(.*?)\]\((.*?)\)\s*$", ln)
+        if pic or (ln.startswith("$$") and ln.endswith("$$")):
+            flush()
+            out.extend([":::lkfig", "![%s](%s)" % (pic[1], figure_path(pic[2])), ":::"] if pic else ["", ln, ""])
+        else:
+            text.append(ln)
+    flush()
+    return out
 
 
 def practice(lines):
@@ -209,7 +236,7 @@ def practice(lines):
     for line in lines:
         m = re.match(r"(\d+)(b?)\.\s+\[(MCQ|MSQ|NAT)\]\s+(.*)$", line)
         if m:
-            probs.append(dict(id=m[1] + m[2], kind=m[3], stem=[m[4]], opts=[], key=None, sol=[], where="stem"))
+            probs.append(dict(id=m[1] + m[2], kind=m[3], stem=[m[4]], opts=[], key=None, sol=[], hint="", where="stem"))
             continue
         if not probs or not line.strip():
             continue
@@ -220,6 +247,8 @@ def practice(lines):
         elif st.startswith("Answer:"):
             p["key"] = st[7:].strip()
             p["where"] = "answer"
+        elif st.startswith("Hint:"):
+            p["hint"] = st[5:].strip()
         elif st.startswith("Solution:"):
             p["sol"].append(st[9:].strip())
             p["where"] = "sol"
@@ -259,7 +288,11 @@ def practice(lines):
         out.append(":::%s %s|%s|%s|%s" % ("twinpq" if twin else "pq", p["kind"], key, "Practice %s" % k, ordered))
         for part in p["stem"]:
             out += part.split("\n") + [""]
-        out += p["opts"] + [":::", "", ":::ans Solution", " ".join(p["sol"]), ":::", ""]
+        out += p["opts"] + [":::", "", ":::ans Solution"] + solution_rows(p["sol"]) + [":::", ""]
+        if not twin:        # shown after a first wrong try, before the answer
+            if not p["hint"]:
+                sys.exit("practice %s needs a Hint: line" % p["id"])
+            out += [":::hint", p["hint"], ":::", ""]
     return out
 
 
@@ -343,51 +376,46 @@ def note_text(t):
 
 # a definition must stand on its own in the notes; these replace a clause that needs its paragraph
 FULL_DEF = {
-    "mean": r"The sum of all values divided by their number: $\bar x=\frac1n\sum x_i$",
-    "deviation": r"A value minus the mean: $d_i=x_i-\bar x$. All deviations together add to 0",
-    "sum of squares": r"All squared deviations added: $S=\sum(x_i-\bar x)^2$",
-    "square shortcut": r"$S=\sum x_i^2-n\,\bar x^2$: no single deviation is needed",
-    "ordered pair": "A first and a second place. (1, 2) and (2, 1) are two pairs, and (1, 1) counts too: n values give n² pairs",
-    "double sum": "A sum with one term for every ordered pair, like all cells of a square table",
-    "pair rule": r"$\sum_i\sum_j(x_i-x_j)^2=2nS$: the double sum of all squared differences is $2n$ times the sum of squares",
-    "variance": r"The mean of the squared deviations: $\frac Sn$",
-    "sample variance": r"$s^2=\frac{S}{n-1}$, used when the data are only a sample",
-    "half sum": r"Each pair taken once, with $i<j$. It is half of the double sum: $nS$",
-    "standard deviation": "The square root of the variance. It has the same unit as the values",
-    "weight vector": "The list of the weights of a linear model, one number for each input",
-    "prediction": r"$w^Tx$: each input times its weight, then all added",
-    "absolute error": r"The distance between the prediction and the true value: $|y_{pred}-y_{true}|$",
-    "mean absolute error": "The mean of the absolute errors of all items. For one item it is just its absolute error",
-    "squared error": r"$(y_{pred}-y_{true})^2$. Large errors count much more than small ones",
-    "regularizer": "A second part of the loss that depends only on the weights, not on the data. Large weights make it large",
-    "squared length": r"$\lVert w\rVert^2$: the sum of the squared weights, without a root",
-    "penalty weight": r"The number $\lambda$ in front of the regularizer. It says how expensive large weights are",
-    "regularized loss": r"The prediction error plus $\lambda\lVert w\rVert^2$. The training makes this sum small",
-    "shrinking": r"The larger $\lambda$ is, the closer the best weights come to 0",
-    "ridge formula": r"The best single weight for the squared error with a penalty: $w=\frac{\sum x_iy_i}{\sum x_i^2+\lambda}$",
-    "pull": r"The gradient $2\lambda w$ of the penalty. A training step goes against it, towards 0",
-    "world": r"One choice of true or false for every symbol. $n$ symbols give $2^n$ worlds",
-    "implication": r"$P\Rightarrow Q$: false only when $P$ is true and $Q$ is false",
-    "true worlds": "All worlds in which a sentence is true. A sentence that says more has fewer of them",
-    "entailment": r"$X\models Y$: every true world of $X$ is also a true world of $Y$",
-    "counterexample": r"A world in which $X$ is true and $Y$ is false. One is enough: then $X$ does not entail $Y$",
-    "knowledge base": "A list of sentences that are all taken as true, like one long and",
-    "valid sentence": "A sentence that is true in every world. Everything entails it",
-    "contradiction": "A sentence that is false in every world",
-    "contrapositive": r"$\lnot Q\Rightarrow\lnot P$ for $P\Rightarrow Q$: turned round, and both parts negated. True in the same worlds",
-    "indirect proof": "Add the opposite of the goal and show that no world is left. Then the goal must follow",
-    "empty premise": "A contradiction in the place of X. It has no true world, so it entails every sentence",
-    "base": r"The number that is multiplied: 2 in $2^5$",
-    "exponent": r"The small number at the top. It counts how many times the base is a factor: 5 in $2^5$",
-    "product rule": r"Same base, multiply: add the exponents, $a^m\cdot a^n=a^{m+n}$",
-    "power rule": r"A power of a power: multiply the exponents, $(a^m)^n=a^{mn}$",
-    "quotient rule": r"Same base, divide: subtract the exponents, $\frac{a^m}{a^n}=a^{m-n}$",
-    "negative exponent": r"One divided by the power: $a^{-n}=\frac{1}{a^n}$",
-    "common base": "Every number of the equation written as a power of the same small number",
-    "equal exponents": r"From $a^m=a^n$ follows $m=n$, for a base $a>0$ that is not 1",
-    "fractional exponent": r"A root: $a^{1/2}=\sqrt a$",
-    "block": r"A whole expression that is treated as one number, for example $x^2-x$",
-    "common exponent": "Two powers written with the same exponent. Then the larger base wins",
+    "group by clause": "`GROUP BY col` puts all rows with the same value in the column into one group",
+    "grouped table": "The result of a query with `GROUP BY`: exactly one row for each group",
+    "column alias": "A name for a result column, given with `AS`",
+    "visible column": "A column of the `GROUP BY` clause. After the grouping, every other column may only stand inside a function such as `COUNT` or `MAX`",
+    "derived table": "An inner query in the `FROM` clause. Its result is used like a table and gets a name",
+    "join back": "Compare the grouping column of the old table with the same column of the derived table. Every row then finds the one row of its own group",
+    "self-join count": "Join the table with itself on the grouping column, group by the key of the first copy and count the partners. The count is the size of the group",
+    "key group": "The group you get when you group by the key: every group has only one row",
+    "having clause": "`HAVING` tests whole groups, after the counting. `WHERE` tests single rows, before the grouping",
+    "null-skipping count": "`COUNT(column)` counts only the rows in which the column has a value; `COUNT(*)` counts all rows",
+    "floor function": r"$\lfloor x\rfloor$ is the largest whole number that is not above $x$",
+    "unit piece": r"All $x$ with the same floor: $\lfloor x\rfloor=k$ means $k\le x<k+1$",
+    "jump": r"The floor at a whole number $k$: from the left the limit is $k-1$, but the value at $k$ is $k$",
+    "probability density": r"A curve $f(x)\ge0$ whose area over a piece is the probability of that piece",
+    "rate": r"The number $\lambda$ in $\lambda e^{-\lambda x}$. It says how fast the curve falls; the mean is $\frac1\lambda$",
+    "tail": r"The probability of being at least $a$. For the exponential density: $P(X\ge a)=e^{-\lambda a}$",
+    "piece probability": r"The tail from $k$ minus the tail from $k+1$: $P(\lfloor X\rfloor=k)=e^{-\lambda k}-e^{-\lambda(k+1)}$",
+    "constant ratio": r"For an exponential variable each piece probability is the one before times $r=e^{-\lambda}$",
+    "log undo": r"$e^{\ln a}=a$, so $e^{-\ln a}=\frac1a$",
+    "outer product": r"The matrix $xx^T$: its entry in row $i$ and column $j$ is $x_ix_j$",
+    "coordinate": r"The number $u^Tv$ for a unit vector $u$: how far $v$ reaches in the direction $u$",
+    "orthonormal system": r"A set of unit vectors, any two of them perpendicular: $u_i^Tu_i=1$ and $u_i^Tu_j=0$",
+    "projection sum": r"The matrix $A=u_1u_1^T+\dots+u_ku_k^T$ of an orthonormal system. It keeps the directions $u_1,\dots,u_k$",
+    "kept part": r"$Av$ for a projection sum $A$: all that $v$ has in the directions $u_1,\dots,u_k$",
+    "lost part": r"$v-Av$ for a projection sum $A$: it is perpendicular to every $u_i$",
+    "repeated projection": r"$A^2=A$ for a projection sum $A$, because the kept part has nothing left to lose",
+    "orthogonal complement": r"The set of all vectors that are perpendicular to every $u_i$. In $\mathbb R^n$ it has the dimension $n-k$ for $k$ directions",
+    "zero eigenvalue": r"Some vector $v\ne0$ is sent to 0. Then the matrix has no inverse and its determinant is 0",
+    "trace": "The sum of the diagonal entries of a square matrix. It is also the sum of the eigenvalues",
+    "symmetric matrix": r"A matrix with $A^T=A$. Its singular values are the absolute values of its eigenvalues",
+    "array": "Items side by side in memory, all of the same size. The place of an item can be calculated",
+    "direct access": r"One step leads to any item, however long the array is: the time is $O(1)$",
+    "linked list": "Items anywhere in memory; each item only knows where the next one is",
+    "pointer": "The stored address of the next item",
+    "walk": r"Follow the pointers one by one from the first item. Item $k$ is $k-1$ steps away",
+    "sorted order": "Every item is at least as large as all items before it",
+    "lost half": r"The half in which the searched key $y$ cannot be: if the middle item is larger than $y$, all items to the right are too large as well",
+    "linear search": r"Compare $y$ with one item after another. It needs no order and up to $n$ comparisons",
+    "logarithm count": r"The number of times you can halve $n$ until 1 is left, about $\log_2n$",
+    "walk total": r"All steps of a binary search in a linked list together: about $\frac n2+\frac n4+\frac n8+\dots$, almost $n$",
 }
 
 
@@ -433,7 +461,7 @@ def reading(name, course, q, page, key):
             if where == "Previous-year question":
                 where = "exam"
                 kk = key[1]
-                qtype = "NAT" if re.fullmatch(r"-?\d+(?:\.\d+)?", kk) else ("MSQ" if "," in kk else "MCQ")
+                qtype = "NAT" if re.fullmatch(r"-?\d+(?:\.\d+)?", kk) else ("MSQ" if "," in kk or q in MSQ_ONE else "MCQ")
                 out.append(":::exam %s · %s · paper p. %d" % (q, qtype, page))
             elif where == "Practice":
                 out.append("### Practice")
@@ -651,7 +679,11 @@ class DayBook(BRH.Book):
             return group_tables(out)
         if kind == "exam":
             out = super().box(kind, args, items, ans)
-            # the review renderer marks an MSQ exam question as multi itself; a second mark here fell on check 1
+            # the review renderer marks an MSQ with several right options as multi itself; a second mark here fell on check 1
+            if args.startswith(MSQ_ONE):
+                if out.count('<div class="opts">') != 1:
+                    sys.exit("%s: options not found" % args)
+                out = out.replace('<div class="opts">', '<div class="opts multi">', 1)
             return group_tables(out)
         if kind == "pq":
             qtype, key, label, ordered = args.split("|")
@@ -717,9 +749,16 @@ class DayBook(BRH.Book):
             if not parts["steps"] or len(parts["num"]) < 2:
                 sys.exit("%s: a Just look box needs steps, a line with numbers and a closing sentence (%s)" % (self.sec_title, args))
             pic = '<div class="lkp">%s</div>' % self.render(parts["pic"]) if parts["pic"] else ""
-            return ('<div class="note look"><div class="nh">Just look · %s</div><div class="lookrow"><div class="lks">%s</div>%s</div>'
-                    '<div class="lookex"><b class="lkl">With numbers</b>%s</div><div class="lkend">%s</div></div>'
+            return ('<div class="note look"><div class="nh">Just look · %s</div>'
+                    '<div class="lks"><b class="lkpr">Proof.</b>%s<span class="qed" aria-label="end of proof">∎</span></div>%s'
+                    '<div class="lookex"><b class="lkl">Example</b>%s</div><div class="lkend">%s</div></div>'
                     % (self.inline(args), self.render(parts["steps"]), pic, self.render(parts["num"][:-1]), self.render(parts["num"][-1:])))
+        if kind == "hint":
+            return '<div class="phint" hidden><b>Hint</b>%s</div>' % self.render(items)
+        if kind == "srow":
+            return '<div class="solrow%s">%s</div>' % (" fin" if args == "fin" else "", self.render(items))
+        if kind == "lkfig":
+            return '<div class="lkp">%s</div>' % self.render(items)
         if kind in ("wdm", "ndm"):
             return '<div class="%s">%s</div>' % (kind, self.render(items))
         if kind == "card":
@@ -753,8 +792,37 @@ class DayBook(BRH.Book):
         return out
 
     def code(self, lang, body):
+        if lang == "sql" and "--!" in body:
+            return self.sqlbox(body)
         out = super().code(lang, body)
         return out.replace('<span class="lbl">text</span>', '<span class="lbl">SQL</span>', 1) if lang == "sql" else out
+
+    def sqlbox(self, body):
+        """```sql with lines '--! Table(col, col): v, v; v, v' -> a query that runs in the page on these tables."""
+        tabs, sql = [], []
+        for ln in body.split("\n"):
+            m = re.match(r"--!\s*(\w+)\(([^)]*)\):\s*(.*)$", ln)
+            if not m:
+                sql.append(ln)
+                continue
+            cols = [c.strip() for c in m[2].split(",")]
+            rows = [[None if v == "null" else int(v) if re.fullmatch(r"-?\d+", v) else float(v) if re.fullmatch(r"-?\d+\.\d+", v) else v
+                     for v in (x.strip() for x in r.split(","))] for r in m[3].strip().rstrip(";").split(";")]
+            if any(len(r) != len(cols) for r in rows):
+                sys.exit("SQL box: a row of %s does not have %d values" % (m[1], len(cols)))
+            tabs.append(dict(name=m[1], cols=cols, rows=rows))
+        sql = "\n".join(sql).strip()
+        db = sqlite3.connect(":memory:")            # the printed query must run
+        for t in tabs:
+            db.execute("CREATE TABLE %s (%s)" % (t["name"], ",".join(t["cols"])))
+            db.executemany("INSERT INTO %s VALUES (%s)" % (t["name"], ",".join("?" * len(t["cols"]))), t["rows"])
+        db.executescript(sql)
+        shown = "".join('<figure class="tcap in"><figcaption>%s</figcaption>%s</figure>' % (t["name"], self.table(
+            [t["cols"]] + [["null" if v is None else str(v) for v in r] for r in t["rows"]])) for t in tabs)
+        return ('<div class="ex sqlbox" data-lang="sql" data-db="%s"><div class="exh"><span class="lbl">SQL</span>'
+                '<button type="button" class="minibtn go" data-run>▶ Run</button></div><div class="tblrow">%s</div>'
+                '<pre class="hl"><code>%s</code></pre><script type="text/plain" class="src">%s</script><div class="out" hidden></div></div>'
+                % (BRH.html.escape(json.dumps(tabs, ensure_ascii=False), quote=True), shown, code_html("sql", sql), sql.replace("</", "<\\/")))
 
     def olist(self, data, plain):
         """Rules-card items: '**Name.** text. Example: ...' -> the example on its own line."""
@@ -785,46 +853,51 @@ BRH.code_html = code_html
 
 
 # ------------------------------------------------------------------ theme: Week 5, Day 5 identity
-# From textbook-designs/web-phone.png: cloisonne enamel. A pearl page, white cards with a thin edge and a row of small
-# enamel cells between gold wires along the top, a small enamel tile at each head, a plum title band and GATE panel, a pale
-# rose Just look box, saffron only for the inlay, progress and the main button, square corners. Right is green, wrong
-# is a clear red. Lora headings, Work Sans body, DM Mono labels.
-FONTS = ("https://fonts.googleapis.com/css2?family=Lora:wght@600;700"
-         "&family=Work+Sans:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap")
-LIGHT_BAR, DARK_BAR = "#EDEAEF", "#160F17"
+# From textbook-designs/web-phone.png: a linocut print. Cool white page with a breath of green, white cards with a thin pine
+# line that a knife has cut a little unevenly along the top, a small block cut into pieces at each head, a deep pine title
+# band and GATE panel, a warm sand Just look box, brick red only for the loose piece, progress and the main button, square
+# corners. A wrong answer is plum, so it is never taken for the brick accent. Aleo headings, Public Sans body, Sometype
+# Mono labels.
+FONTS = ("https://fonts.googleapis.com/css2?family=Aleo:wght@600;700"
+         "&family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Sometype+Mono:wght@400;700&display=swap")
+LIGHT_BAR, DARK_BAR = "#EEF3EA", "#0E1713"
 
-LIGHT = """
-  --red-rgb:180,22,34; --blue-rgb:86,30,79; --green-rgb:26,104,60; --amber-rgb:26,104,60;
-  --teal-rgb:26,104,60; --coral-rgb:196,32,44; --mustard-rgb:154,75,0; --navy-rgb:75,26,69;
-  --navy:#4B1A45; --on-navy:#FEFBFE; --navy-hi:#FFD08A;
-  --exam-bg:#4B1A45; --exam-ink:#FEFBFE; --exam-rule:rgba(255,208,138,.5);
-  --ink-rgb:46,29,44;
-  --void:#EDEAEF; --paper:#F8F6F9; --bench:#FFFEFF; --panel:#E9E1EA; --panel2:#D9CDDB;
-  --rule:#AC9DB0; --rule-soft:#E3DCE5;
-  --ink:#2E1D2C; --dim:#5C4A5A; --faint:#6F5E6D;
-  --code-bg:#F5F1F6; --code-line:#E8E0EA; --plate:#FDFDFD; --lead:#C0B0C2; --stitch:#D8CCDA;
-  --tealbg:#E4F0E7; --mustbg:#FBEEF0; --coralbg:#FBE0E1; --navybg:#EBDDE9;
-  --pv:#4B1A45; --pm:#D592A4; --pa:#E98A0C;
-  --qa:#9A4B00; --qb:#A3265C; --qc:#2B5FA3; --qd:#5B3FA0;
+LIGHT = r"""
+  --red-rgb:134,24,92; --blue-rgb:10,67,45; --green-rgb:20,94,58; --amber-rgb:112,58,18;
+  --teal-rgb:52,118,80; --coral-rgb:150,34,104; --mustard-rgb:160,48,36; --navy-rgb:10,67,45;
+  --navy:#0A432D; --on-navy:#F7FAF3; --navy-hi:#F6E0B6;
+  --exam-bg:#0A432D; --exam-ink:#F7FAF3; --exam-rule:rgba(246,224,182,.5);
+  --ink-rgb:22,40,32;
+  --void:#EEF3EA; --paper:#F7FAF3; --bench:#FFFFFE; --panel:#DCE6D9; --panel2:#CBD9C9;
+  --rule:#8FA596; --rule-soft:#D8E2D6;
+  --ink:#16281F; --dim:#44594D; --faint:#5C7165;
+  --code-bg:#F1F5EC; --code-line:#DFE7DB; --plate:#FDFDFD; --lead:#3F6F57; --stitch:#C3D2C2;
+  --tealbg:#E2EEE1; --mustbg:#F9F0DF; --coralbg:#F5DFEC; --navybg:#DBE8DA;
+  --pv:#0A432D; --pm:#7FA58C; --pa:#A03024;
+  --qa:#B02A1C; --qb:#0F6B45; --qc:#2A5CA0; --qd:#7A3E93;
+  --stamp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.500 2.200L7.400 1.600L7 7.200L1.800 7ZM1.700 9L7.100 9.200L7.300 14.400L2 14.100ZM9 9.100L14 8.900L14.200 14L9.200 14.500Z' fill='%230A432D'/%3E%3Cpath d='M9.600 .8L15.200 1.300L14.800 6.700L9.200 6.900Z' fill='%23A03024'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='6' viewBox='0 0 240 6'%3E%3Cpath d='M0 0H240V3.200L231 2.600L222 3.400L210 2.200L199 2.800L187 1.600L176 2.400L164 3.300L153 2.500L141 3.100L130 2L118 2.700L107 1.700L95 2.600L84 3.400L72 2.400L61 2.900L49 1.800L38 2.500L26 3.300L15 2.300L7 2.900L0 3.200Z' fill='%23F7FAF3'/%3E%3Cpath d='M0 3.200L7 2.900L15 2.300L26 3.300L38 2.500L49 1.800L61 2.900L72 2.400L84 3.400L95 2.600L107 1.700L118 2.700L130 2L141 3.100L153 2.500L164 3.300L176 2.400L187 1.600L199 2.800L210 2.200L222 3.400L231 2.600L240 3.200V5L229 4.300L214 4.900L201 4.200L183 4L168 5L150 4.200L133 4.300L119 4.600L104 3.700L90 4.700L74 4.500L58 4.500L44 3.800L28 4.900L12 4.200L0 5Z' fill='%233F6F57'/%3E%3C/svg%3E");
   --shadow:none;
   --on-accent:#FFFFFF;
   color-scheme:light;
 """
-DARK = """
-  --red-rgb:255,158,158; --blue-rgb:236,198,230; --green-rgb:146,214,166; --amber-rgb:146,214,166;
-  --teal-rgb:146,214,166; --coral-rgb:255,124,128; --mustard-rgb:255,176,84; --navy-rgb:236,198,230;
-  --navy:#5E2757; --on-navy:#FEF8FD; --navy-hi:#FFD08A;
-  --exam-bg:#4A2145; --exam-ink:#FBF3FA; --exam-rule:rgba(255,208,138,.42);
-  --ink-rgb:240,230,240;
-  --void:#160F17; --paper:#1E1520; --bench:#261B28; --panel:#39293B; --panel2:#47344A;
-  --rule:#7C667F; --rule-soft:#392B3B;
-  --ink:#F0E6F0; --dim:#CBB8CB; --faint:#A793A8;
-  --code-bg:#1A121C; --code-line:#2C202E; --plate:#FDFDFD; --lead:#6A536D; --stitch:#533F56;
-  --tealbg:#213A2A; --mustbg:#37222E; --coralbg:#4E1F28; --navybg:#472F49;
-  --pv:#E3B4DB; --pm:#B07A92; --pa:#FFAE4A;
-  --qa:#FFC27A; --qb:#FF9DC4; --qc:#A5C5FF; --qd:#C9B5FF;
+DARK = r"""
+  --red-rgb:240,158,208; --blue-rgb:156,214,180; --green-rgb:144,212,170; --amber-rgb:236,206,150;
+  --teal-rgb:96,174,128; --coral-rgb:228,116,180; --mustard-rgb:240,124,102; --navy-rgb:156,214,180;
+  --navy:#1F5C41; --on-navy:#F5FAF2; --navy-hi:#F6E0B6;
+  --exam-bg:#1A4E37; --exam-ink:#F3F9F1; --exam-rule:rgba(246,224,182,.42);
+  --ink-rgb:226,238,229;
+  --void:#0E1713; --paper:#141F1A; --bench:#192621; --panel:#24352D; --panel2:#2F443A;
+  --rule:#5A7767; --rule-soft:#283A31;
+  --ink:#E3EEE6; --dim:#B0C4B7; --faint:#8CA396;
+  --code-bg:#111C17; --code-line:#1E2C25; --plate:#FDFDFD; --lead:#4F7A64; --stitch:#38523F;
+  --tealbg:#1D3629; --mustbg:#2D2A1C; --coralbg:#421F35; --navybg:#264334;
+  --pv:#8CCBA3; --pm:#6FA886; --pa:#F07C66;
+  --qa:#FF9E8E; --qb:#8FDCB0; --qc:#A3CBFF; --qd:#DDB2F0;
+  --stamp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.500 2.200L7.400 1.600L7 7.200L1.800 7ZM1.700 9L7.100 9.200L7.300 14.400L2 14.100ZM9 9.100L14 8.900L14.200 14L9.200 14.500Z' fill='%239CD6B4'/%3E%3Cpath d='M9.600 .8L15.200 1.300L14.800 6.700L9.200 6.900Z' fill='%23F07C66'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  --edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='6' viewBox='0 0 240 6'%3E%3Cpath d='M0 0H240V3.200L231 2.600L222 3.400L210 2.200L199 2.800L187 1.600L176 2.400L164 3.300L153 2.500L141 3.100L130 2L118 2.700L107 1.700L95 2.600L84 3.400L72 2.400L61 2.900L49 1.800L38 2.500L26 3.300L15 2.300L7 2.900L0 3.200Z' fill='%23141F1A'/%3E%3Cpath d='M0 3.200L7 2.900L15 2.300L26 3.300L38 2.500L49 1.800L61 2.900L72 2.400L84 3.400L95 2.600L107 1.700L118 2.700L130 2L141 3.100L153 2.500L164 3.300L176 2.400L187 1.600L199 2.800L210 2.200L222 3.400L231 2.600L240 3.200V5L229 4.300L214 4.900L201 4.200L183 4L168 5L150 4.200L133 4.300L119 4.600L104 3.700L90 4.700L74 4.500L58 4.500L44 3.800L28 4.900L12 4.200L0 5Z' fill='%234F7A64'/%3E%3C/svg%3E");
   --shadow:none;
-  --on-accent:#2B1400;
+  --on-accent:#2A0A05;
   color-scheme:dark;
 """
 THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){%s}}\n"
@@ -832,9 +905,9 @@ THEME_CSS = (":root{%s}\n@media (prefers-color-scheme:dark){:root:not([data-them
 :root{
   --teal:rgb(var(--teal-rgb)); --coral:rgb(var(--coral-rgb)); --mustard:rgb(var(--mustard-rgb));
   --accent-rgb:var(--blue-rgb); --accent:var(--blue);
-  --f-d:'Lora',Georgia,'Times New Roman',serif;
-  --f-b:'Work Sans','Segoe UI',Verdana,Arial,sans-serif;
-  --f-m:'DM Mono',Consolas,'SF Mono',Menlo,monospace;
+  --f-d:'Aleo',Rockwell,Georgia,serif;
+  --f-b:'Public Sans','Segoe UI',Verdana,Arial,sans-serif;
+  --f-m:'Sometype Mono',Consolas,'SF Mono',Menlo,monospace;
 }
 /* square corners everywhere; a round dot only for a single-choice option */
 *,*::before,*::after{border-radius:0!important}
@@ -848,7 +921,7 @@ body{font-size:calc(1.06rem*var(--fs))}
 #ringp{stroke:var(--mustard)}
 .masthead .kick{display:inline-block;background:var(--exam-bg);color:var(--exam-ink);padding:.26rem .65rem;
   font-family:var(--f-m);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 .55rem}
-.masthead h1{position:relative;background:var(--navy);color:var(--on-navy);font-family:var(--f-d);font-weight:600;letter-spacing:0;
+.masthead h1{position:relative;background:var(--navy);color:var(--on-navy);font-family:var(--f-d);font-weight:700;letter-spacing:0;
   padding:.7rem .9rem .75rem;margin:0 0 1.1rem;font-size:clamp(1.45rem,5.6vw,2.4rem);border:0;border-bottom:5px solid var(--mustard)}
 .masthead h1 em{font-style:normal;color:var(--navy-hi)}
 .mh .mt b{font-family:var(--f-d);font-weight:700;color:var(--blue)}
@@ -863,7 +936,7 @@ body{font-size:calc(1.06rem*var(--fs))}
 .th h4{font-family:var(--f-d);font-weight:700;color:var(--blue)}
 h5{display:inline-block;font-family:var(--f-d);font-weight:700;font-size:.98rem;background:var(--navy);color:var(--on-navy);padding:.2rem .65rem;border-bottom:1px solid var(--navy-hi)}
 b.term{color:rgb(var(--green-rgb))} b.lab{color:var(--blue)} b.warnm{color:rgb(var(--red-rgb))}
-/* the GATE question: a plum panel with white cards inside */
+/* the GATE question: a deep pine panel with white cards inside */
 .wg.exam{border:1px solid var(--exam-rule);outline:3px solid var(--exam-bg);background:var(--exam-bg);color:var(--exam-ink);box-shadow:none}
 .wg.exam .wh{background:transparent;border-bottom:1px solid var(--exam-rule)}
 .wg.exam .wh .tag,.wg.exam .wh .ttl{color:var(--navy-hi)}
@@ -1021,6 +1094,9 @@ img,svg{-webkit-touch-callout:none}
 /* interactive graphs: only the graph and its legend */
 .igraph{margin:.9rem 0;border:1px solid var(--rule);border-top:4px solid var(--teal);background:var(--bench);padding:.5rem .65rem .6rem;max-width:34rem}
 .igraph .ig-h b{font-family:var(--f-d);font-weight:700;color:var(--blue);font-size:1rem}
+.igraph .ig-tex{margin:.45rem 0 0;font-size:.86rem;line-height:1.5}
+.igraph .ig-hd{color:var(--dim)} .igraph .ig-rd{font-weight:700;min-height:1.5em}
+.igraph .ig-nm{display:flex;flex-wrap:wrap;gap:.1rem .9rem} .igraph .ig-nm i{display:inline-block;width:.55rem;height:.55rem;margin-right:.3rem}
 .igraph .ig-leg{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 0}
 .pin .igraph .ig-h{display:none}
 .igraph .ig-leg button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-family:var(--f-m);font-size:.78rem;padding:.22rem .55rem;cursor:pointer;min-height:2rem;touch-action:manipulation}
@@ -1237,16 +1313,15 @@ body.strip #pins{top:calc(var(--toph) + 12.5vh + .5rem)}
 /* >= stays two signs in SQL and Python: the code font would join them to one */
 :root{font-variant-ligatures:common-ligatures} code,pre,textarea,.ex,.ex *,.edhl,.edhl *{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 .wg.exam .wb>p code{color:var(--exam-ink);background:rgba(255,255,255,.16)}
-/* enamel: a thin edge, a row of enamel cells between gold wires along the top, and a small tile at the left of each head */
+/* a print: a thin line, cut a little unevenly along the top, and a small block in pieces at the left of each head */
 .wg.check,.wg.prac,.note.see,.note.look,.note.card,.igraph,.ex,.wg.exam,.evalbar,.sd-sec,.set-card{border:1.5px solid var(--lead)}
-.wg.check,.wg.prac,.note.see,.note.look,.igraph,.ex{border-top:5px solid transparent;background-image:repeating-linear-gradient(90deg,var(--pm) 0 30px,#D8B66A 30px 32px,var(--pv) 32px 48px,#D8B66A 48px 50px,var(--lead) 50px 80px,#D8B66A 80px 82px)!important;
-  background-size:100% 5px!important;background-repeat:no-repeat!important;background-position:0 0!important;background-origin:border-box!important;background-clip:border-box!important}
+.wg.check,.wg.prac,.note.see,.note.look,.igraph,.ex{border-top:6px solid transparent;background-image:var(--edge);background-size:240px 6px;background-repeat:repeat-x;background-position:0 0;background-origin:border-box;background-clip:border-box}
 .wg.exam{border-color:var(--exam-bg);outline:0}
 .wg .wh::before,.note .nh::before,.igraph .ig-h::before,.ex .exh::before,.sd-h::before{content:'';display:inline-block;flex:none;width:.95rem;height:.95rem;vertical-align:-.16rem;margin-right:.5rem;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%234B1A45'/%3E%3Ccircle cx='8' cy='8' r='5.6' fill='%23D27A92' stroke='%23D8B66A' stroke-width='1.2'/%3E%3Ccircle cx='6.6' cy='8.6' r='2.4' fill='%23F29A1F' stroke='%23D8B66A' stroke-width='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.wg.exam .wh::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%23F6E9F1'/%3E%3Ccircle cx='8' cy='8' r='5.6' fill='%23D27A92' stroke='%23B98F3A' stroke-width='1.2'/%3E%3Ccircle cx='6.6' cy='8.6' r='2.4' fill='%23F29A1F' stroke='%23B98F3A' stroke-width='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  background:var(--stamp)}
+.wg.exam .wh::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.500 2.200L7.400 1.600L7 7.200L1.800 7ZM1.700 9L7.100 9.200L7.300 14.400L2 14.100ZM9 9.100L14 8.900L14.200 14L9.200 14.500Z' fill='%23F7FAF3'/%3E%3Cpath d='M9.600 .8L15.200 1.300L14.800 6.700L9.200 6.900Z' fill='%23F08A72'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .masthead h1{border:0;margin-bottom:0;padding-bottom:1.15rem}
-.masthead h1::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.45rem;height:5px;background:repeating-linear-gradient(90deg,var(--pm) 0 30px,#D8B66A 30px 32px,var(--pa) 32px 44px,#D8B66A 44px 46px,var(--panel2) 46px 76px,#D8B66A 76px 78px)}
+.masthead h1::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.45rem;height:4px;background:linear-gradient(90deg,var(--pa) 0 31%,transparent 31% 32.500%,var(--pm) 32.500% 58%,transparent 58% 59.500%,var(--pm) 59.500% 82%,transparent 82% 83.500%,var(--pm) 83.500%)}
 .masthead{padding-bottom:1.1rem}
 .hero{aspect-ratio:auto;background:#FDFDFD;border:1.5px solid var(--lead);box-shadow:none} .hero img{height:auto}
 .wg .wh,.ex .exh{border-bottom:1px solid var(--stitch)}
@@ -1256,8 +1331,8 @@ table.ref th{font-family:var(--f-b);font-size:.86rem} table.wraph th{max-width:7
 .seep:has(>.tblwrap){flex:0 1 auto;max-width:100%}
 .ua span svg{max-height:1.5em;width:auto;vertical-align:middle}
 .wg.check .wh .tag,.wg.prac .wh .tag,.wg.check.msq .wh .tag{background:none;color:rgb(var(--blue-rgb));padding:0}
-.note.see{background:var(--bench)} .note.look{background:var(--mustbg)}
-.note.look .nh,.note.see .nh{color:rgb(var(--green-rgb));display:flex;align-items:center} .note.look .nh{color:rgb(var(--amber-rgb))}
+.note.see{background-color:var(--bench)} .note.look{background-color:var(--mustbg)}
+.note.look .nh,.note.see .nh{color:rgb(var(--green-rgb));display:block;padding-left:1.5rem;text-indent:-1.5rem} .note.look .nh{color:rgb(var(--amber-rgb))}
 .note.look table.ref th,.note.see table.ref th,table.ref th{background:var(--navybg);color:var(--ink)}
 .wg.exam table.ref th{background:var(--navybg);color:var(--ink)}
 .igraph .ig-h{display:flex;align-items:center}
@@ -1323,23 +1398,73 @@ table.ref.cards td::before{font-family:var(--f-b);font-size:.74rem;letter-spacin
 .prog-leg i.f{border-top:2px dashed var(--mustard)}
 #progcard details{margin-top:.5rem} #progcard summary{cursor:pointer;color:var(--dim);font-size:.85rem}
 #progcard .tblwrap{max-height:14rem;overflow:auto}
-/* ===== Week 4, Day 4 and 5; Week 5, Day 2 to 3 ===== */
+/* ===== Week 4, Day 4 and 5; Week 5, Day 2 and 5 ===== */
 /* one colour for one quantity, in formulas and in words */
 .qa{color:var(--qa);fill:var(--qa)} .qb{color:var(--qb);fill:var(--qb)} .qc{color:var(--qc);fill:var(--qc)} .qd{color:var(--qd);fill:var(--qd)}
 span.qa,span.qb,span.qc,span.qd{font-weight:700}
 /* Just look: the steps, the picture, a line with numbers, the closing sentence */
-.lookrow{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
-.lks{flex:1 1 21rem;min-width:0} .lkp{flex:0 1 15rem;min-width:0;margin:0 auto}
-.lkp .fig{margin:.2rem auto}
+.lks{font-family:var(--f-b);line-height:1.65}
+.lks .lkpr{font-style:italic;margin-right:.35rem} .lks .lkpr+p{display:inline}
+.lks .dm{margin:.45rem 0;text-align:center}
+.lks .qed{display:block;text-align:right;line-height:1}
+.lkp{max-width:22rem;margin:.3rem auto} .lkp .fig{margin:.2rem auto}
 .lookex{margin:.55rem 0 0;padding:.45rem .7rem;background:var(--bench);border:1.5px solid var(--lead)}
 .lookex .lkl{display:block;font-family:var(--f-m);font-size:.66rem;letter-spacing:.03em;color:rgb(var(--amber-rgb))}
 .lookex p{margin:.2rem 0} .lkend{margin:.5rem 0 0;font-weight:700} .lkend p{margin:0}
 @media (max-width:640px){.lks{flex-basis:100%}.lkp{flex-basis:15rem}}
+.phint{margin:.55rem 0 0;padding:.5rem .7rem;border:1.5px dashed rgb(var(--amber-rgb));background:var(--mustbg)}
+.phint[hidden]{display:none} .phint>b{display:block;color:rgb(var(--amber-rgb));font-size:.8rem} .phint p{margin:.2rem 0}
+.wg.waiting details.reveal,.wg.waiting [data-tosol]{display:none}
+.again{margin:.5rem 0 0}
+.conf{display:inline-flex;gap:2px;margin-left:auto;align-self:center}
+.conf button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;display:grid;place-items:center}
+.conf i{width:16px;height:16px;background:radial-gradient(circle,transparent 4.5px,var(--c) 5px 7px,transparent 7.5px);opacity:.6}
+.conf button.on i{background:radial-gradient(circle,var(--c) 7px,transparent 7.5px);opacity:1}
+.conf [data-conf="r"]{--c:#d3362d} .conf [data-conf="y"]{--c:#d99a00} .conf [data-conf="g"]{--c:#1f9d55}
+.wg.locked .opt,.wg.locked .nat input{cursor:default}
+.wg.locked .nat input{opacity:.8}
+.unote{margin:.5rem 0 0}
+.unote>button{font:inherit;font-size:.78rem;border:1px solid var(--rule);background:none;color:var(--dim);padding:.25rem .55rem;cursor:pointer;touch-action:manipulation}
+.unote textarea{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;font:inherit;font-size:16px;min-height:3.6rem;padding:.45rem;border:1px solid var(--lead);background:var(--paper);color:var(--ink)}
 .ex[data-lang="sql"] pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .wg.exam .ex{color:var(--ink);margin:.6rem 0}
 code{font-family:var(--f-m);font-size:.84em}
 .wg .opt .ot code,.wg p code{overflow-wrap:anywhere}
 .nb:has(code){white-space:normal}
+.unote textarea{min-height:0;resize:none;overflow:hidden}
+.unote .nprev{margin:.3rem 0 0}
+/* a number field that calculates */
+.fxgo{font-family:var(--f-m);font-weight:700;min-width:2.4rem}
+.fxres{flex:none;max-width:45%;overflow:auto;align-self:center;font-family:var(--f-m);font-weight:700;color:rgb(var(--green-rgb));white-space:nowrap}
+.fxres::before{content:"= ";color:var(--dim);font-weight:400}
+.fxres.bad{color:rgb(var(--red-rgb))} .fxres.bad::before{content:""}
+.wg.exam .fxres,.wg.exam .fxres::before{color:var(--navy-hi)}
+.fxbar{display:flex;flex-wrap:wrap;gap:5px;margin:.35rem 0 .1rem;align-items:center}
+.fxbar button{min-width:2.35rem;min-height:2.35rem;padding:0 .45rem;font-family:var(--f-m);font-size:.95rem;border:1px solid var(--rule);background:var(--bench);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.fxbar .fxf{font-size:.72rem} .fxhelp{font-family:var(--f-m);font-size:.74rem;color:var(--dim)}
+.wg.exam .fxhelp{color:var(--exam-ink)}
+.conf.ask{animation:askdot .5s 2} @keyframes askdot{50%{background:rgba(var(--mustard-rgb),.45)}}
+.conf.fixed button{cursor:default} .conf.fixed button:not(.on){opacity:.35}
+/* SQL that runs: the tables, the query, the result */
+.sqlbox .tblrow{padding:.5rem .7rem .1rem} .sqlbox .tcap{margin:.2rem 0}
+.sqlbox table.ref{font-size:.82em} .sqlbox table.ref td,.sqlbox table.ref th{padding:.2rem .5rem}
+.sqlbox .edwrap textarea,.sqlbox .edhl{white-space:pre-wrap;overflow-wrap:anywhere} .sqlbox .edwrap .edhl code{white-space:pre-wrap;overflow-wrap:anywhere}
+.out.sqlout{white-space:normal} .sqln{margin:.25rem 0 0;font-size:.8rem;color:var(--dim)}
+/* the tables of an SQL box in work: every cell is a field, a cross takes out a row or a column */
+.tbed{flex:none;border:1px solid var(--rule);background:var(--paper);padding:.4rem;max-width:100%;overflow-x:auto}
+.tbed .tbh,.tbed .tbf{display:flex;gap:.35rem;align-items:center;margin:0 0 .35rem} .tbed .tbf{margin:.35rem 0 0}
+.tbed table{border-collapse:collapse} .tbed td,.tbed th{padding:0;border:1px solid var(--rule);background:var(--bench)} .tbed th{background:var(--navybg)}
+.tbed .bare{border:0;background:none}
+.tbed input{field-sizing:content;min-width:3rem;max-width:11rem;box-sizing:border-box;height:2.2rem;padding:0 .4rem;border:0;background:none;color:var(--ink);font-family:var(--f-m);font-size:16px}
+.tbed .tbh input{border:1px solid var(--rule);background:var(--bench);font-weight:700} .tbed th input{font-weight:700}
+.tbed input:focus{outline:2px solid rgb(var(--mustard-rgb));outline-offset:-2px} .tbed input::placeholder{color:var(--faint);font-style:italic}
+.tbx{border:0;background:none;color:rgb(var(--red-rgb));font-size:1rem;line-height:1;width:2.1rem;height:2rem;padding:0;cursor:pointer;touch-action:manipulation}
+.sqlbox .tblrow.edit{flex-direction:row;flex-wrap:wrap;gap:.6rem}
+.tbnew{align-self:center}
+.lkp .igraph{margin:0} .lkp:has(.igraph){max-width:30rem;width:100%}
+/* a worked solution: one step on one line, its figure beside it */
+.solrow{margin:.4rem 0;padding-left:.7rem;border-left:3px solid rgba(var(--teal-rgb),.5)}
+.solrow.fin{border-left-color:rgb(var(--mustard-rgb))}
 /* a note: the text has the full width; tag, time, place and icons stand in one line under it */
 .nitem{display:block}
 .nitem .nx{display:block}
@@ -1367,11 +1492,12 @@ code{font-family:var(--f-m);font-size:.84em}
 """
 
 # ------------------------------------------------------------------ the logo (an icon of the day's theme)
-# An enamel tile: a small saffron field wholly inside a rose one, each in its gold wire. Inside means: it follows.
+# A printing block cut into four pieces; one piece, in brick red, comes loose: work on one piece at a time.
 ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" fill="#4B1A45"/><rect x="5" y="5" width="54" height="54" fill="none" stroke="#D8B66A" stroke-width="2"/>
-<circle cx="32" cy="32" r="21" fill="#D27A92" stroke="#D8B66A" stroke-width="3"/>
-<circle cx="26" cy="35" r="9" fill="#F29A1F" stroke="#F3DCA4" stroke-width="2.500"/>
+<rect width="64" height="64" fill="#0A432D"/>
+<g fill="#F3F6EC"><path d="M10 14L30 12.500L29 33L10.500 32Z"/><path d="M10.500 36.500L29.500 37L30 55L11 54Z"/><path d="M34 37L52.500 36L52 54.500L34.500 55Z"/></g>
+<g stroke="#0A432D" stroke-width="1.800" fill="none"><path d="M13 18.500L26 17.500M13 23L22 22.500M13 27.500L18 27.200"/><path d="M14 50.500L27 51M14 46L22 46.400"/><path d="M38 51L49 50.500M42 46.500L49 46"/></g>
+<path d="M36.500 9.500L57 7.500L58 28L37.500 29.500Z" fill="#C2412F"/><path d="M41 14L53 12.800M42 18.500L50 17.800" stroke="#0A432D" stroke-width="1.800"/>
 </svg>"""
 
 
@@ -1381,7 +1507,7 @@ def write_icons():
                             (192, "icon-maskable-192.png", 1), (512, "icon-maskable-512.png", 1)):
         out = OUTDIR / name
         if pad:
-            subprocess.run(["magick", "-background", "#4B1A45", "-density", "600", str(OUTDIR / "icon.svg"),
+            subprocess.run(["magick", "-background", "#0A432D", "-density", "600", str(OUTDIR / "icon.svg"),
                             "-resize", "%dx%d" % (int(size * .8), int(size * .8)), "-gravity", "center",
                             "-extent", "%dx%d" % (size, size), str(out)], check=True)
         else:
@@ -1454,6 +1580,8 @@ def patch_page():
             ("var KEY='w2rev_v1';", "var KEY='%s';" % STORE_KEY),
             ("/gate_week2_review/universal.json", "/%s/universal.json" % CLOUD_PATH),
             ("dark?'#111013':'#F3EEE5'", "dark?'%s':'%s'" % (DARK_BAR, LIGHT_BAR)),
+            # the page's own save, come back from the cloud, is no news (it used to draw the page again and pull it up)
+            ("(remote.updatedAt||0)<=lastPushedAt)", "(remote.updatedAt||0)<=Math.max(lastPushedAt,S.updatedAt||0))"),
             ("/* ---------------- cue cards (Leitner", day_js() + "/* ---------------- cue cards (Leitner"),
         ]),
     ]
@@ -1473,12 +1601,12 @@ MANIFEST = """{
   "id": "%(scope)s",
   "name": "GATE Today · Week 5 Day 5",
   "short_name": "GATE Today",
-  "description": "Interactive GATE DA reading for Week 5, Day 5: the variance from all pairs, the price of large weights, what a sentence entails, and powers with one base.",
+  "description": "Interactive GATE DA reading for Week 5, Day 5: the size of a group next to every member, the floor of an exponential variable, a matrix that keeps some directions, and binary search in arrays and lists.",
   "start_url": "%(scope)s",
   "scope": "%(scope)s",
   "display": "standalone",
-  "background_color": "#EDEAEF",
-  "theme_color": "#4B1A45",
+  "background_color": "#EEF3EA",
+  "theme_color": "#0A432D",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -1496,6 +1624,7 @@ MANIFEST = """{
 
 
 TEX_JS = Path.home() / ".cache/review-html/node_modules/mathjax-full/es5/tex-svg.js"
+SQL_JS = Path.home() / ".cache/review-html/node_modules/sql.js/dist/sql-asm.js"      # npm i sql.js@1.13.0
 
 
 def cover_band():
@@ -1524,9 +1653,10 @@ def write_shell():
     a = "var isShell = SHELL.some("
     if sw.count(a) != 1:
         sys.exit("sw.js: expected one '%s'" % a)
-    sw = sw.replace(a, "var isShell = rel === 'tex-svg.js' || SHELL.some(")      # 2 MB: kept after its first use only
+    sw = sw.replace(a, "var isShell = rel === 'tex-svg.js' || rel === 'sql-asm.js' || SHELL.some(")      # 2 MB: kept after its first use only
     (OUTDIR / "sw.js").write_text(sw)
     shutil.copyfile(TEX_JS, OUTDIR / "tex-svg.js")
+    shutil.copyfile(SQL_JS, OUTDIR / "sql-asm.js")
     write_icons()
 
 

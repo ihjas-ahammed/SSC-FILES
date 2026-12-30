@@ -81,14 +81,18 @@ The **lost half** is ==the half in which the searched key $y$ cannot be: if the 
 
 ![A row with an arrow straight into the middle; below it a list with a path that hops along.](assets/teach-two-ways.jpg)
 
-> [look] One round of the search for 40
-> $$\begin{aligned}&\text{items }1\text{ to }15,\ \text{increasing} &&\text{the range}\\ &m=\qa{8} &&\text{the middle item}\\ &A[\qa8]=\qb{55}>\qc{40} &&\text{one comparison with }y\\ &\text{items }\qa8\text{ to }15\text{ are lost} &&\text{all of them are at least }\qb{55}\\ &\text{items }1\text{ to }7\text{ are left} &&15\to7\to3\to1\end{aligned}$$
+> [look] One comparison loses a half
+> Let $n$ items stand in increasing order, let $\qa{m}$ be the middle place and $\qc{y}$ the searched key. Suppose the middle item is larger than $\qc{y}$. In increasing order every place $i\ge\qa{m}$ holds an item that is at least as large:
+> $$A[i]\;\ge\;\qb{A[m]}\;>\;\qc{y}.$$
+> So $\qc{y}$ is at none of these places. If $\qb{A[m]}<\qc{y}$, the same is true for all places $i\le\qa{m}$. In both cases at most $\frac n2$ items are left. After $t$ such rounds at most
+> $$\frac{n}{2^t}$$
+> items are left, and the search is over when this is below 1. So about $\log_2n$ rounds are enough.
 > <->
-> ![Fifteen boxes; the middle one is marked, the right half is crossed out.](assets/setup-half.png)
+> ![Eleven boxes; the middle one is marked, the boxes to its right are crossed out.](assets/setup-half.png)
 > <#>
-> To get to item [[a:8]]: 1 step in an array, 7 steps in a linked list.
+> 11 items, $\qc{y}=\qc{58}$: the middle item is number [[a:6]] and has the value [[b:71]], so the items 6 to 11 are lost and 1 to 5 are left. The next ranges have at most 2 and 1 items. To reach item [[a:6]] from item 1 takes 1 step in an array and 5 steps in a linked list.
 >
-> **Two things** are needed for a fast round: the **order**, to lose a half, and **direct access**, to reach the middle.
+> **Two things** make a round fast: the **order**, to lose a half, and **direct access**, to reach the middle.
 
 > [check 5]
 > An array is in increasing order. The middle item is 55, and you look for 40. Where can 40 be?
@@ -206,26 +210,6 @@ In a linked list every round has to walk to the next middle item. The **walk tot
 > (a) $O(n\log n)$  (b) $O(n)$  (c) $O(\log n)$  (d) $O(n^2)$
 > Answer: **(a)** The larger part counts, and this is the sorting. For one search it does not pay.
 
-```python
-# the same search on an array and on a linked list; change n
-n = 1000
-y = n + 1                 # larger than every item 1, 2, ..., n
-low, high = 1, n
-rounds, steps, here = 0, 0, 1
-while low <= high:
-    mid = (low + high) // 2
-    steps += mid - here   # the walk in a linked list
-    here = mid
-    rounds += 1
-    if y > mid:
-        low = mid + 1
-    else:
-        high = mid - 1
-print("comparisons with y:", rounds)
-print("steps in the array:", rounds)
-print("steps in the linked list:", steps)
-```
-
 #### Check answers · What lets you throw away a half?
 
 5. **(b)** Everything to the right is at least 55.
@@ -241,6 +225,7 @@ print("steps in the linked list:", steps)
    (C) Find the first item that is at least 100 in an array of $n$ integers in increasing order
    (D) Reach the middle item of a linked list of $n$ integers in increasing order
    Answer: A, C
+   Hint: Ask two things for each task: does one look at the middle rule out a half, and do you get to the middle in one step?
    Solution: **(A)** Binary search with the comparison turned round: right. **(B)** Every item can be the largest one, so all must be read: wrong. **(C)** Each look at the middle still loses a half: right. **(D)** The walk has about $\frac n2$ steps: wrong. Answer **(A), (C)**.
 1b. [MSQ] For which tasks is the worst-case time $O(1)$ enough? The length $n$ is known.
    (A) Find the largest item in an array of $n$ integers in increasing order
@@ -251,19 +236,28 @@ print("steps in the linked list:", steps)
    Solution: **(A)** It is the last item, and an array has direct access: right. **(B)** Also the last item: right. **(C)** All items must be read: wrong. **(D)** You stand there already: right. Answer **(A), (B), (D)**.
 2. [NAT] A sorted linked list has 31 items, and $y$ is larger than all of them. The search starts at item 1. In each round it walks to the middle item of the range, and because $y$ is larger, it goes one step on to the first item of the new range. It stops at the last item. The total number of steps is ______ .
    Answer: 30
-   Solution: **Only forwards.** The search never goes back, because $y$ is always larger. **From item 1 to item 31.** $31-1=\mathbf{30}$ steps, but only 5 comparisons with $y$.
+   Hint: Follow the places that the search visits. Does it ever go back?
+   Solution: **Only forwards.** The search never goes back, because $y$ is always larger. **Places.** It stands at the items 1, 16, 17, 24, 25, 28, 29, 30 and 31. **Steps.** From item 1 to item 31 there are 30 pointers, but only 5 comparisons with $y$:
+   $$15+1+7+1+3+1+1+1=\mathbf{30}.$$
 2b. [NAT] A sorted linked list has 63 items, and $y$ is larger than all of them. The search starts at item 1. In each round it walks to the middle item of the range, and because $y$ is larger, it goes one step on to the first item of the new range. It stops at the last item. The total number of steps is ______ .
    Answer: 62
-   Solution: **Only forwards.** The search never goes back, because $y$ is always larger. **From item 1 to item 63.** $63-1=\mathbf{62}$ steps, but only 6 comparisons with $y$.
+   Solution: **Only forwards.** The search never goes back, because $y$ is always larger. **Steps.** From item 1 to item 63 there are $63-1=\mathbf{62}$ pointers, but only 6 comparisons with $y$.
 3. [NAT] The largest $n$ for which 5 comparisons with $y$ are always enough in a sorted array of $n$ items is ______ .
    Answer: 31
-   Solution: **Backwards.** One comparison settles 1 item. Each comparison more doubles the number and adds the middle item: 1, 3, 7, 15, 31. **Result.** $2^5-1=\mathbf{31}$.
+   Hint: Go backwards. How many items can one comparison settle, and how many can two?
+   Solution: **Backwards.** One comparison settles 1 item. One comparison more settles a middle item and such a range on each side: the number is doubled, plus 1.
+   ![Five rows of boxes with 1, 3, 7, 15 and 31 items; the middle item of each row is marked.](assets/sol-halves.png)
+   **Result.** After five comparisons:
+   $$2^5-1=\mathbf{31}.$$
 3b. [NAT] The largest $n$ for which 7 comparisons with $y$ are always enough in a sorted array of $n$ items is ______ .
    Answer: 127
    Solution: **Backwards.** One comparison settles 1 item. Each comparison more doubles the number and adds the middle item: 1, 3, 7, 15, 31, 63, 127. **Result.** $2^7-1=\mathbf{127}$.
 4. [NAT] An array has 1024 items in any order. Sorting it costs 10240 comparisons, and after that each search costs 11. Without sorting each search costs 1024. The smallest number of searches for which sorting first costs less in total is ______ .
    Answer: 11
-   Solution: **Compare.** $10240+11m<1024m$. **Solve.** $m>\frac{10240}{1013}\approx10.1$. **Whole number.** $\mathbf{11}$.
+   Hint: Write the total cost of $m$ searches in both ways, and find the first whole $m$ for which sorting costs less.
+   Solution: **Compare.** For $m$ searches sorting first costs less when $10240+11m<1024m$. **Solve.** Take $11m$ to the right:
+   $$m>\frac{10240}{1013}\approx10.1.$$
+   **Whole number.** The first one above this is $\mathbf{11}$.
 4b. [NAT] An array has 256 items in any order. Sorting it costs 2048 comparisons, and after that each search costs 9. Without sorting each search costs 256. The smallest number of searches for which sorting first costs less in total is ______ .
    Answer: 9
    Solution: **Compare.** $2048+9m<256m$. **Solve.** $m>\frac{2048}{247}\approx8.3$. **Whole number.** $\mathbf{9}$.

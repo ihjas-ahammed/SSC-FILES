@@ -108,11 +108,14 @@ The **piece probability** is ==$P(\lfloor X\rfloor=k)=P(k\le X<k+1)$: the tail f
 ![A falling curve; below it five bars that get lower.](assets/teach-curve-to-bars.jpg)
 
 > [look] From the curve to one piece
-> $$\begin{aligned}&P(\lfloor X\rfloor=\qa{k})=\int_{\qa k}^{\qa k+1}\qb{\lambda} e^{-\qb{\lambda} x}\,dx &&\text{area over one piece}\\ &=e^{-\qb\lambda\qa k}-e^{-\qb\lambda(\qa k+1)} &&\text{two tails}\\ &=e^{-\qb\lambda\qa k}\,(1-\qc{e^{-\lambda}}) &&\text{take out the common factor}\\ &=\qc{r}^{\qa k}\,(1-\qc{r}) &&\text{with }\qc{r=e^{-\lambda}}\end{aligned}$$
+> Let $X$ be exponential with the rate $\qb{\lambda}$, and let $\qa{k}\ge0$ be a whole number. The floor of $X$ is $\qa{k}$ exactly when $X$ lies in the piece from $\qa{k}$ to $\qa{k}+1$. The area over this piece is a difference of two tails:
+> $$P(\lfloor X\rfloor=\qa{k})=e^{-\qb{\lambda}\qa{k}}-e^{-\qb{\lambda}(\qa{k}+1)}.$$
+> The second tail is the first one times $e^{-\qb{\lambda}}$. Call this factor $\qc{r}$ and take out the common part:
+> $$P(\lfloor X\rfloor=\qa{k})=e^{-\qb{\lambda}\qa{k}}\,(1-\qc{r})=\qc{r}^{\,\qa{k}}\,(1-\qc{r}).$$
 > <->
-> ![A falling curve over the pieces from 0 to 4; the area from 2 to 3 is coloured.](assets/setup-piece.png)
+> ![A falling curve over the pieces from 0 to 6; the area from 3 to 4 is coloured.](assets/setup-piece.png)
 > <#>
-> Rate [[b:1]], piece [[a:2]]: $e^{-2}-e^{-3}=0.1353-0.0498=0.0855$.
+> Rate [[b:0.5]], piece [[a:3]]: the factor is $\qc{r}=e^{-0.5}=0.6065$, and $e^{-1.5}-e^{-2}=0.2231-0.1353=0.0878$. The short form gives the same: $0.2231\cdot(1-0.6065)=0.0878$.
 >
 > One **number** [[c:r]] is enough for all pieces. It depends only on the **rate**.
 
@@ -160,7 +163,7 @@ The probabilities of the pieces have a **constant ratio**: ==each one is the one
 
 ![Four squares, each half as high as the one before.](assets/term-cues/constant-ratio.jpg)
 
-The **log undo** makes $r$ simple: ==$e^{\ln a}=a$, so $e^{-\ln a}=\frac1a$.== A rate such as $\ln7$ looks strange, but it gives a plain fraction.
+The **log undo** makes $r$ simple: ==$e^{\ln a}=a$, so $e^{-\ln a}=\frac1a$.== A rate such as $\ln7$ looks unusual, but it gives a plain fraction.
 
 ![An arrow to the right and an arrow back.](assets/term-cues/log-undo.jpg)
 
@@ -211,20 +214,6 @@ The **log undo** makes $r$ simple: ==$e^{\ln a}=a$, so $e^{-\ln a}=\frac1a$.== A
 > (a) $\frac23$  (b) $\ln2$  (c) $\ln\frac32$  (d) $\ln3$
 > Answer: **(d)** $1-r=\frac23$, so $r=\frac13=e^{-\ln3}$.
 
-```python
-# the floor of many random numbers; change the rate
-import random, math
-rate = math.log(2)
-n = 20000
-count = [0, 0, 0, 0, 0]
-for _ in range(n):
-    x = random.expovariate(rate)
-    if x < 5:
-        count[math.floor(x)] += 1
-for k in range(5):
-    print("piece", k, "counted", round(count[k] / n, 3), "formula", round(0.5 ** k * 0.5, 3))
-```
-
 #### Check answers · The chance of one piece
 
 5. **(a)** The rate is one divided by the mean.
@@ -236,36 +225,46 @@ for k in range(5):
 
 1. [NAT] $X$ is exponential with mean $\frac1{\ln8}$, and $Y=\lfloor X\rfloor$. Then $P(Y=1)$ is ______ . (Round off to three decimal places)
    Answer: 0.109
-   Solution: **Rate.** $\lambda=\ln8$. **Factor.** $r=e^{-\ln8}=\frac18$. **Piece 1.** $\frac18\cdot\frac78=\frac7{64}=\mathbf{0.109}$.
+   Hint: First find the rate from the mean, then the factor from one piece to the next.
+   Solution: **Rate.** One divided by the mean: $\lambda=\ln8$. **Factor.** $r=e^{-\ln8}=\frac18$. **Piece 1.** The tail from 1 minus the tail from 2:
+   $$P(Y=1)=r\,(1-r)=\tfrac18\cdot\tfrac78=\tfrac7{64}=\mathbf{0.109}.$$
 1b. [NAT] $X$ is exponential with mean $\frac1{\ln5}$, and $Y=\lfloor X\rfloor$. Then $P(Y=2)$ is ______ . (Round off to three decimal places)
    Answer: 0.032
    Solution: **Rate.** $\lambda=\ln5$. **Factor.** $r=\frac15$. **Piece 2.** $\frac1{25}\cdot\frac45=\frac4{125}=\mathbf{0.032}$.
 2. [NAT] The value of $\int_0^4\lfloor x\rfloor\,dx$ is ______ .
    Answer: 6
-   Solution: **Cut** at 1, 2 and 3. **Pieces.** The values are 0, 1, 2 and 3, each over the length 1. **Sum.** $0+1+2+3=\mathbf{6}$.
+   Hint: The floor is constant between two whole numbers. Cut the integral at the whole numbers.
+   Solution: **Cut.** At 1, 2 and 3. **Pieces.** On each piece the area is a rectangle of the width 1, and its height is the floor.
+   ![Four steps from 0 to 4; the rectangles below them have the areas 0, 1, 2 and 3.](assets/sol-steps.png)
+   **Sum.** Add the four rectangles:
+   $$0+1+2+3=\mathbf{6}.$$
 2b. [NAT] The value of $\int_{-2}^{4}\lfloor x\rfloor\,dx$ is ______ .
    Answer: 3
-   Solution: **Cut** at every whole number. **Pieces.** The values are −2, −1, 0, 1, 2 and 3, each over the length 1. **Sum.** $\mathbf{3}$.
+   Solution: **Cut.** At every whole number. **Pieces.** The values are −2, −1, 0, 1, 2 and 3, each over the length 1. **Sum.** The −2 and the −1 cancel 2 and 1, and 0 adds nothing: $\mathbf{3}$.
 3. [MCQ] $X$ is exponential with rate $\ln3$. What is the probability that $\lfloor X\rfloor$ is even?
    (A) $\frac12$
    (B) $\frac23$
    (C) $\frac34$
    (D) $\frac14$
    Answer: C
-   Solution: **Factor.** $r=\frac13$. **Even pieces** 0, 2, 4, …: $\frac23\left(1+\frac19+\frac1{81}+\dots\right)$. **Series.** $\frac23\cdot\frac98=\frac34$. Answer **(C)**.
+   Hint: Compare each odd piece with the even piece before it. All pieces together give 1.
+   Solution: **Factor.** $r=e^{-\ln3}=\frac13$. **Pairs of pieces.** The pieces 1, 3, 5, … are the pieces 0, 2, 4, … times $\frac13$. So the odd pieces have together $\frac13$ of the probability $E$ of the even pieces. **All pieces.** Even and odd together give 1:
+   $$E+\tfrac13E=1,\qquad E=\tfrac34.$$
+   Answer **(C)**.
 3b. [MCQ] $X$ is exponential with rate $\ln2$. What is the probability that $\lfloor X\rfloor$ is odd?
    (A) $\frac13$
    (B) $\frac12$
    (C) $\frac23$
    (D) $\frac14$
    Answer: A
-   Solution: **Factor.** $r=\frac12$. **Odd pieces** 1, 3, 5, …: $\frac14\left(1+\frac14+\frac1{16}+\dots\right)$. **Series.** $\frac14\cdot\frac43=\frac13$. Answer **(A)**.
+   Solution: **Factor.** $r=e^{-\ln2}=\frac12$. **Pairs of pieces.** The odd pieces have together $\frac12$ of the probability $E$ of the even pieces. **All pieces.** $E+\frac12E=1$, so $E=\frac23$, and the odd pieces have the rest: $\frac13$. Answer **(A)**.
 4. [MSQ] Let $f(x)=x-\lfloor x\rfloor$ for real $x$. Which statements are correct?
    (A) $f(x+1)=f(x)$ for every $x$
    (B) $0\le f(x)<1$ for every $x$
    (C) $f$ is continuous at $x=2$
    (D) $f(-0.25)=0.25$
    Answer: A, B
+   Hint: $f(x)$ is the distance from $x$ to the left end of its piece. Test each statement inside a piece and at a whole number.
    Solution: **(A)** Both parts grow by 1: right. **(B)** $f$ is the distance to the left end of the piece: right. **(C)** From the left the limit is 1, but $f(2)=0$: wrong. **(D)** $-0.25-(-1)=0.75$: wrong. Answer **(A), (B)**.
 4b. [MSQ] Let $g(x)=\lfloor x\rfloor+\lfloor-x\rfloor$ for real $x$. Which statements are correct?
    (A) $g(3)=0$

@@ -6,16 +6,29 @@ Consider a table Employee(EmpID, TeamID), where the column EmpID (ID of an emplo
 
 We want to display the size of the team (denoted as TeamSize) in which each employee is a member by using SQL. As an example, the desired output for the given Employee table is also shown in tabular form.
 
-| EmpID | TeamID | Output: EmpID | TeamSize |
-| --- | --- | --- | --- |
-| 1 | 8 | 1 | 3 |
-| 2 | 8 | 2 | 3 |
-| 3 | 8 | 3 | 3 |
-| 4 | 7 | 4 | 2 |
-| 5 | 7 | 5 | 2 |
-| 6 | 9 | 6 | 1 |
-
 Which of the following is/are correct?
+
+**Employee**
+
+| EmpID | TeamID |
+| --- | --- |
+| 1 | 8 |
+| 2 | 8 |
+| 3 | 8 |
+| 4 | 7 |
+| 5 | 7 |
+| 6 | 9 |
+
+**Output**
+
+| EmpID | TeamSize |
+| --- | --- |
+| 1 | 3 |
+| 2 | 3 |
+| 3 | 3 |
+| 4 | 2 |
+| 5 | 2 |
+| 6 | 1 |
 
 - (A) `SELECT E.EmpID, B.TeamSize FROM Employee AS E, (SELECT TeamID, COUNT(TeamID) AS TeamSize FROM Employee GROUP BY TeamID) AS B WHERE E.TeamID = B.TeamID`
 - (B) `SELECT A.EmpID, COUNT(B.TeamID) AS TeamSize FROM Employee AS A, Employee AS B WHERE A.TeamID = B.TeamID AND A.EmpID = B.EmpID GROUP BY A.EmpID`
@@ -195,14 +208,18 @@ The **self-join count** does the same without a derived table: ==join the table 
 
 ![One disc is joined to all three discs of its set.](assets/term-cues/self-join-count.jpg)
 
-> [look] The partners of one song
-> $$\begin{aligned}&\qa{\text{A.id}=2},\ \text{album Sea} &&\text{one song of the first copy}\\ &\text{B.id}\in\{\qb{2},\,\qb{6}\} &&\text{same album in the second copy}\\ &\text{pairs: }(\qa2,\qb2),\ (\qa2,\qb6) &&\text{rows after the join}\\ &\text{group }\qa{\text{A.id}=2}:\ \qc{2}\text{ rows} &&\text{the size of Sea}\end{aligned}$$
+> [look] The count is the size of the group
+> Take one row of the first copy, with the key $\qa{i}$ and the group $\qb{g}$. Let $\qc{k}$ rows of the table have the group $\qb{g}$. The join condition compares only the group, so the row $\qa{i}$ is paired with each of these rows and with no other row:
+> $$\text{pairs of row }\qa{i}\;=\;\qc{k}.$$
+> `GROUP BY A.id` puts exactly these pairs into one group, and the count of this group is
+> $$n(\qa{i})=\qc{k}\ge1.$$
+> It is never 0, because the row $\qa{i}$ itself is one of the $\qc{k}$ rows.
 > <->
-> ![Two copies of the ids; lines join every id to the ids of the same album.](assets/setup-partners.png)
+> ![Two copies of five seats; lines join every seat to the seats of the same room.](assets/setup-partners.png)
 > <#>
-> The song [[a:4]] has only one partner, itself: the count is [[c:1]]. A song of Sun has four partners.
+> The seats 1, 2, 3, 4, 5 are in the rooms K, L, K, K, L. Seat [[a:2]] is paired with the seats [[b:2]] and [[b:5]], so its count is [[c:2]]. Each seat of room K gets the count 3.
 >
-> **Compare only the album.** With `A.id = B.id` as well, only the pair with itself is left, and **every count is 1**.
+> **Compare only the group.** With `A.id = B.id` as well, only the pair with itself is left, and **every count is 1**.
 
 > [check 8 msq]
 > Which statements about this query are true?
@@ -257,7 +274,7 @@ A **key group** ==has only one row: when you group by the key, every group has t
 
 The **HAVING clause** ==tests whole groups, after the counting.== `WHERE` tests single rows, before the grouping.
 
-![A sieve lets only one heap through.](assets/term-cues/having-clause.jpg)
+![Three heaps above a bar with a gap; only the heap of three goes through.](assets/term-cues/having-clause.jpg)
 
 > [graph] pairs How many rows does the self-join make?
 
@@ -333,16 +350,17 @@ A **NULL-skipping count** is ==`COUNT(column)`: it counts only the rows in which
 > (a) It gives an error.  (b) It returns 21 rows.  (c) It returns 3 rows.  (d) It returns 7 rows.
 > Answer: **(d)** The column `album` of the derived table is called `a`, and the condition uses this name.
 
-```python
-# group first, then join back; change the albums
-album = ["Sun", "Sea", "Sun", "Ice", "Sun", "Sea", "Sun"]
-size = {}
-for a in album:
-    size[a] = size.get(a, 0) + 1
-print("groups:", size)
-for i in range(len(album)):
-    print("song", i + 1, album[i], "size", size[album[i]])
-print("rows of the self-join:", sum(n * n for n in size.values()))
+Change the grouping column, the function or the table, and run the query again.
+
+```sql
+--! Song(id, album, len): 1, Sun, 4; 2, Sea, 3; 3, Sun, 5; 4, Ice, 4; 5, Sun, 2; 6, Sea, 6; 7, Sun, 4
+SELECT A.id, A.album, B.n
+FROM Song AS A,
+  (SELECT album, COUNT(*) AS n
+   FROM Song
+   GROUP BY album) AS B
+WHERE A.album = B.album
+ORDER BY A.id;
 ```
 
 #### Check answers · Give the count back to every member
@@ -370,7 +388,9 @@ print("rows of the self-join:", sum(n * n for n in size.values()))
    `SELECT A.item, B.n FROM Stock AS A, (SELECT shelf, COUNT(*) AS n FROM Stock GROUP BY shelf) AS B WHERE A.shelf = B.shelf AND B.n >= 2`
 
    Answer: 6
-   Solution: **Groups.** P 4, Q 2, R 1, S 1. **Kept.** The items of P and Q. **Count.** $4+2=\mathbf{6}$.
+   Hint: Write the size of every shelf first. Then ask which items still have a row after the size is tested.
+   Solution: **Groups.** P 4, Q 2, R 1, S 1. **Kept.** The sizes 4 and 2 pass the test. Every item of P and of Q gives one row. **Count.** Add the members of these two shelves:
+   $$4+2=\mathbf{6}.$$
 1b. [NAT] The number of rows returned by the query is ______ .
 
    | item | shelf |
@@ -402,7 +422,11 @@ print("rows of the self-join:", sum(n * n for n in size.values()))
    `SELECT COUNT(*) FROM Shop AS A, Shop AS B WHERE A.city = B.city`
 
    Answer: 14
-   Solution: **Groups.** U 3, V 2, W 1. **Pairs in a group** of size $k$: $k\cdot k$. **Sum.** $9+4+1=\mathbf{14}$.
+   Hint: A shop is paired with every shop of its own city, and with itself too. Count the pairs city by city.
+   Solution: **Groups.** U 3, V 2, W 1. **Pairs.** In a city with $k$ shops each of the $k$ rows meets $k$ partners, so the city gives $k\cdot k$ rows.
+   ![A grid of all pairs of shops; the pairs of one city form a square: 3 by 3, 2 by 2 and 1 by 1.](assets/sol-pairs.png)
+   **Sum.** Add the three squares:
+   $$9+4+1=\mathbf{14}.$$
 2b. [NAT] The number that the query returns is ______ .
 
    | id | city |
@@ -417,13 +441,14 @@ print("rows of the self-join:", sum(n * n for n in size.values()))
    `SELECT COUNT(*) FROM Shop AS A, Shop AS B WHERE A.city = B.city AND A.id < B.id`
 
    Answer: 7
-   Solution: **Groups.** U 4, V 2. **Each pair once,** and nobody with itself: $\frac{k(k-1)}2$. **Sum.** $6+1=\mathbf{7}$.
+   Solution: **Groups.** U 4, V 2. **Each pair once.** Nobody is paired with itself, and `A.id < B.id` keeps one of the two orders: $\frac{k(k-1)}2$ rows. **Sum.** $6+1=\mathbf{7}$.
 3. [MSQ] The table Emp(id, team, pay) has the key id and holds no NULL. Each employee shall be shown with the total pay of the own team. Which queries are correct?
    (A) `SELECT A.id, B.t FROM Emp AS A, (SELECT team, SUM(pay) AS t FROM Emp GROUP BY team) AS B WHERE A.team = B.team`
    (B) `SELECT A.id, SUM(B.pay) AS t FROM Emp AS A, Emp AS B WHERE A.team = B.team GROUP BY A.id`
    (C) `SELECT id, SUM(pay) AS t FROM Emp GROUP BY id`
    (D) `SELECT A.id, SUM(A.pay) AS t FROM Emp AS A, Emp AS B WHERE A.team = B.team GROUP BY A.id`
    Answer: A, B
+   Hint: Ask two things for each query: whose pay is added, and over which rows?
    Solution: **(A)** The derived table is joined back: right. **(B)** The pay of all partners is added: right. **(C)** These are key groups, so only the own pay appears: wrong. **(D)** The own pay is added once for each partner: wrong. Answer **(A), (B)**.
 3b. [MSQ] The table Emp(id, team, pay) has the key id and holds no NULL. Each employee shall be shown with the largest pay of the own team. Which queries are correct?
    (A) `SELECT A.id, MAX(A.pay) AS m FROM Emp AS A, Emp AS B WHERE A.team = B.team GROUP BY A.id`
@@ -447,7 +472,8 @@ print("rows of the self-join:", sum(n * n for n in size.values()))
    `SELECT B.n, COUNT(*) FROM (SELECT team, COUNT(*) AS n FROM Emp GROUP BY team) AS B GROUP BY B.n`
 
    Answer: 2
-   Solution: **First grouping.** K 2, L 2, M 1, N 1, O 1. **Second grouping** by the size: the sizes are 2 and 1. **Rows.** $\mathbf{2}$.
+   Hint: Write the result of the inner query as a small table. The outer query groups this table by its number column.
+   Solution: **First grouping.** K 2, L 2, M 1, N 1, O 1. **Second grouping.** The outer query groups by `n`, and `n` has only the values 2 and 1. **Rows.** One row for each value: $\mathbf{2}$.
 4b. [NAT] The number of rows returned by the query is ______ .
 
    | id | team |
@@ -463,7 +489,7 @@ print("rows of the self-join:", sum(n * n for n in size.values()))
    `SELECT B.n, COUNT(*) FROM (SELECT team, COUNT(*) AS n FROM Emp GROUP BY team) AS B GROUP BY B.n`
 
    Answer: 3
-   Solution: **First grouping.** K 3, M 2, L 1, O 1. **Second grouping** by the size: the sizes are 3, 2 and 1. **Rows.** $\mathbf{3}$.
+   Solution: **First grouping.** K 3, M 2, L 1, O 1. **Second grouping.** The outer query groups by `n`, and `n` has the values 3, 2 and 1. **Rows.** One row for each value: $\mathbf{3}$.
 
 #### Check answers · Where the count goes wrong
 

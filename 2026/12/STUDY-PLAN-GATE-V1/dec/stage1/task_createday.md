@@ -230,7 +230,7 @@ The day is published as an interactive web reader at `/gate/today/`. It replaces
 50. **A graph in a Just look box can be dragged** when a number changes the picture (tiles for a sum, a curve that is lifted). In Markdown: `[graph] id title` in place of the picture. The title names the graph and holds no instruction.
 
 51. **An auto pin, once** (Week 5, Day 1 review, for this rule and rules 52-54). When a question names a table or a figure that has scrolled out of view, the page pins it by itself. It does this only once for each one, so a pin that the student closed stays closed. On a phone the pin sits above the bottom bar, not over the question.
-52. **The SQL box edits and makes tables** with the controls of the page: change a cell, add or remove a row or a column, and add a new table, then run the query on them. Reset brings the printed tables back. Build this on the next day that has SQL.
+52. **The SQL box edits and makes tables** with the controls of the page: change a cell, add or remove a row or a column, and add a new table, then run the query on them. Reset brings the printed tables back. Built in Week 5, Day 5 (`reader_day.js`, "the tables of an SQL box can be changed"); copy it to every day with SQL.
 53. **A retry asks for no confidence dot.** The second try of a problem, a twin, and a topic that was retried never hold the page for a dot.
 54. **Maths in interactive graphs is typeset.** The title, the read-out and the curve names stand above the plot as text, with the symbols drawn by MathJax, not as letters painted on the canvas.
 

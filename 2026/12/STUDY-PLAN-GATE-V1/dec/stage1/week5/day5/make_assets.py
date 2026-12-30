@@ -1,6 +1,6 @@
-"""Crop the GPT Image sheets and draw the exact diagrams for Week 5, Day 4.
+"""Crop the GPT Image sheets and draw the exact diagrams for Week 5, Day 5.
 
-Run: python3 make_assets.py
+Run: python3 make_assets.py [pictures | tikz [figure ...]]      (the two parts do not depend on each other)
 Sheets come from textbook-designs/ (Codex GPT Image, prompts in p_*.txt; cue cell order in cue_plan.json).
 Exact figures are written by make_tikz.py as assets/*.tikz.tex and compiled here with XeLaTeX.
 Outputs go to assets/ and assets/term-cues/; a contact sheet of every crop goes to
@@ -15,36 +15,40 @@ removed first, and the cell is then trimmed against its own background.
 from pathlib import Path
 import json
 import subprocess
+import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 DAY = Path(__file__).resolve().parent
 DESIGNS = DAY / "textbook-designs"
 ASSETS = DAY / "assets"
 CUES = ASSETS / "term-cues"
 SANS = Path("/usr/share/texmf-dist/fonts/opentype/public/inter/Inter-SemiBold.otf")
-INK, TEAL, RASP = "#2E1D2C", "#8A4300", "#4B1A45"
+INK, TEAL, RASP = "#1F2B24", "#0F6B45", "#B02A1C"
 
 LABELS = {
-    "mean": "the point of balance", "deviation": "how far from the mean", "sum-of-squares": "add the squares", "square-shortcut": "the short way", "ordered-pair": "there and back: two pairs",
-    "double-sum": "all cells; the grey ones are 0", "pair-rule": "all pairs give one S", "variance": "one share of S", "sample-variance": "divide by one less", "half-sum": "each pair once",
-    "standard-deviation": "back to a length", "weight-vector": "one number per input", "prediction": "multiply, then add", "absolute-error": "the gap", "mean-absolute-error": "the mean of the gaps",
-    "squared-error": "large ones count more", "regularizer": "a price for the size", "squared-length": "a square on the vector", "penalty-weight": "how expensive?", "regularized-loss": "error plus price",
-    "shrinking": "closer and closer to 0", "ridge-formula": "one more part below", "pull": "back towards 0", "world": "four choices", "implication": "only one case is blocked",
-    "true-worlds": "true in three of four", "entailment": "wholly inside", "counterexample": "one is enough", "knowledge-base": "all of them are true", "valid-sentence": "true everywhere",
-    "contradiction": "true nowhere", "contrapositive": "turned and negated", "indirect-proof": "the opposite does not fit", "empty-premise": "nothing inside to fail", "base": "what is multiplied",
-    "exponent": "how many times", "product-rule": "add the exponents", "power-rule": "groups of equal size", "quotient-rule": "take away", "negative-exponent": "one divided by it",
-    "common-base": "the same small number", "equal-exponents": "equally high", "fractional-exponent": "the side of the square", "block": "keep it closed", "common-exponent": "equally many factors",
+    "group-by-clause": "same value, same group", "grouped-table": "one row for each group", "column-alias": "a name for the column", "derived-table": "a result used as a table",
+    "visible-column": "only this one is seen", "join-back": "every row finds its group", "self-join-count": "count the partners", "key-group": "always one alone",
+    "having-clause": "whole groups pass or not", "null-skipping-count": "three of four are counted",
+    "floor-function": "down to the next step", "unit-piece": "all of it has one floor", "jump": "up at a whole number", "probability-density": "area is probability", "rate": "large rate, steep fall",
+    "tail": "all from a on", "piece-probability": "one piece of the area", "constant-ratio": "always the same factor", "log-undo": "there and back",
+    "outer-product": "column times row", "coordinate": "how far along the line", "orthonormal-system": "length 1, right angle", "projection-sum": "add the pieces", "kept-part": "what stays on the floor",
+    "lost-part": "the upright rest", "repeated-projection": "nothing more is lost", "trace": "add the diagonal", "zero-eigenvalue": "sent to 0", "orthogonal-complement": "at a right angle to all",
+    "symmetric-matrix": "a mirror at the diagonal",
+    "array": "side by side", "direct-access": "one step to any item", "linked-list": "each one knows the next", "pointer": "where the next one is", "walk": "one after another",
+    "sorted-order": "never lower than before", "lost-half": "cannot be here", "linear-search": "look at each one", "logarithm-count": "halve until 1 is left", "walk-total": "the ways added",
 }
-# slug -> (sheet, rows, cols, (row, col)) for cells that do not stand in the grid of the plan
-REDRAWN = {"mean": ("cues-fix", 2, 2, (0, 0)), "squared-length": ("cues-fix", 2, 2, (0, 1))}
-MIRRORED = set()
+# slug -> (sheet, rows, cols, (row, col)) for the pictures that are drawn exactly (make_exact.py): the image model got their geometry wrong
+REDRAWN = {"floor-function": ("cues-exact", 3, 3, (0, 0)), "tail": ("cues-exact", 3, 3, (0, 1)), "piece-probability": ("cues-exact", 3, 3, (0, 2)),
+           "orthonormal-system": ("cues-exact", 3, 3, (1, 0)), "orthogonal-complement": ("cues-exact", 3, 3, (1, 1)),
+           "group-by-clause": ("cues-exact", 3, 3, (2, 0)), "having-clause": ("cues-exact", 3, 3, (2, 1))}
 
 # teaching panels: name -> (sheet, rows, cols, (row, col), caption, colour)
 TEACH = {
-    "teach-two-towers": ("teach-A", 2, 2, (0, 1), "same error, smaller price", TEAL),
-    "teach-inside": ("teach-A", 2, 2, (1, 0), "X inside Y: Y follows from X", TEAL),
-    "teach-carry-block": ("teach-A", 2, 2, (1, 1), "carry the closed box over", TEAL),
+    "teach-tags": ("teach-A", 2, 2, (0, 0), "one tag for each pile", RASP),
+    "teach-curve-to-bars": ("teach-A", 2, 2, (0, 1), "one bar for each piece", TEAL),
+    "teach-shadow": ("cues-exact", 3, 3, (1, 2), "the shadow is the kept part", RASP),
+    "teach-two-ways": ("teach-A", 2, 2, (1, 1), "one step, or one after another", TEAL),
 }
 
 
@@ -181,8 +185,6 @@ def make_cues(shots):
         print(name, "cuts x", xs, "y", ys)
         for i, slug in enumerate(slugs):
             art = redrawn(slug) if slug in REDRAWN else cell_art(sheet, xs, ys, i // n, i % n)
-            if slug in MIRRORED:
-                art = ImageOps.mirror(art)
             out = labelled(art, LABELS.get(slug, slug.replace("-", " ")), INK)
             out.save(CUES / f"{slug}.jpg", quality=86, optimize=True)
             shots.append(out)
@@ -226,20 +228,28 @@ def tikz_one(source):
     pymupdf.open(ASSETS / f"{stem}.pdf")[0].get_pixmap(dpi=200).save(ASSETS / f"{stem}.png")
 
 
-def tikz_figures():
+def tikz_figures(names=()):
     from concurrent.futures import ProcessPoolExecutor
+    subprocess.run(["python3", str(DAY / "make_tikz.py")], check=True)
     with ProcessPoolExecutor(4) as ex:
-        list(ex.map(tikz_one, sorted(ASSETS.glob("*.tikz.tex"))))
+        list(ex.map(tikz_one, [f for f in sorted(ASSETS.glob("*.tikz.tex")) if not names or f.name.split(".")[0] in names]))
 
 
-def main():
+def pictures():
     CUES.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["python3", str(DESIGNS / "make_exact.py")], check=True)
     shots = []
     make_cues(shots)
     make_teaching(shots)
     contact(shots)
-    subprocess.run(["python3", str(DAY / "make_tikz.py")], check=True)
-    tikz_figures()
+
+
+def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what in ("all", "pictures"):
+        pictures()
+    if what in ("all", "tikz"):
+        tikz_figures(sys.argv[2:])
 
 
 if __name__ == "__main__":

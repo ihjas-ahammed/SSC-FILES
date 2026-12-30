@@ -468,7 +468,7 @@ C6 = sp.eye(6) - 2 * A6
 
 def scaled(q):
     n = int(re.search(r"mathbb R\^(\d+)", q["body"])[1])
-    cs = [int(c) for c in re.findall(r"([+-]?\d+)u_\du_\d\^T", q["body"])]
+    cs = [int(c if c.strip("+-") else c + "1") for c in re.findall(r"([+-]?\d*)u_\du_\d\^T", q["body"])]
     assert len(cs) == 3
     M = sum((c * u * u.T for c, u in zip(cs, ortho(n))), sp.zeros(n, n))
     return int((M * M).trace())
@@ -676,7 +676,9 @@ def questions_text(name):
 def exam_keys():
     t = questions_text("size-of-group")
     good = []
-    printed = [(int(r[0]), int(r[1]), int(r[3])) for r in tables(t)[0][2]]
+    emp, out = (tables(t)[k][2] for k in (0, 1))         # the two tables of the paper, side by side
+    assert [r[0] for r in emp] == [r[0] for r in out]
+    printed = [(int(r[0]), int(r[1]), int(s[1])) for r, s in zip(emp, out)]
     data = [[(i, k) for i, k, _ in printed]] + [[(i, rnd.randint(1, 4)) for i in range(1, rnd.randint(5, 10))] for _ in range(40)]
     want = lambda d: [(i, sum(k2 == k for _, k2 in d)) for i, k in d]
     assert want(data[0]) == [(i, s) for i, _, s in printed]
