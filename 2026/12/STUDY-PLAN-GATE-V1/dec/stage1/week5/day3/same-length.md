@@ -125,7 +125,15 @@ The **inverse** of an orthogonal matrix costs nothing: ==from $A^TA=I$ follows $
 ![A stick is turned, mirrored and moved; its length mark stays the same.](assets/teach-same-stick.jpg)
 
 > [look] The test product of a turn
-> $$\begin{aligned}&A=\begin{pmatrix}\qa{0.6}&\qb{-0.8}\\\qa{0.8}&\qb{0.6}\end{pmatrix} &&\text{two columns}\\ &\qa{0.6}^2+\qa{0.8}^2=\qc{1} &&\text{length of column 1}\\ &(\qb{-0.8})^2+\qb{0.6}^2=\qc{1} &&\text{length of column 2}\\ &\qa{0.6}\cdot(\qb{-0.8})+\qa{0.8}\cdot\qb{0.6}=\qd{0} &&\text{perpendicular}\\ &A^TA=\begin{pmatrix}\qc{1}&\qd{0}\\\qd{0}&\qc{1}\end{pmatrix}=I &&\text{orthogonal}\end{aligned}$$
+> Take the matrix with two columns
+> $$A=\begin{pmatrix}\qa{0.6}&\qb{-0.8}\\\qa{0.8}&\qb{0.6}\end{pmatrix}.$$
+> Each column has the length 1:
+> $$\qa{0.6}^2+\qa{0.8}^2=\qc{1},\qquad(\qb{-0.8})^2+\qb{0.6}^2=\qc{1}.$$
+> The two columns are perpendicular:
+> $$\qa{0.6}\cdot(\qb{-0.8})+\qa{0.8}\cdot\qb{0.6}=\qd{0}.$$
+> These four numbers are the entries of the test product:
+> $$A^TA=\begin{pmatrix}\qc{1}&\qd{0}\\\qd{0}&\qc{1}\end{pmatrix}=I.$$
+> So $A$ is orthogonal.
 > <->
 > ![Two perpendicular arrows of length 1 inside a circle; they are the columns.](assets/setup-columns.png)
 > <#>
@@ -212,19 +220,6 @@ A **unit-size eigenvalue** is ==an eigenvalue $\lambda$ with $|\lambda|=1$; all 
 > (a) $A+I$  (b) $\frac12A$  (c) $A-A^T$  (d) $A^T$
 > Answer: **(d)** $A^T=A^{-1}$ does the step back, and it keeps lengths too.
 
-```python
-# the test product of a 2x2 matrix; change the angle or the entries
-from math import cos, sin, radians
-t = radians(30)
-A = [[cos(t), -sin(t)], [sin(t), cos(t)]]
-for i in range(2):
-    print([round(sum(A[k][i] * A[k][j] for k in range(2)), 6) for j in range(2)])
-x = [3, 4]
-y = [A[0][0] * x[0] + A[0][1] * x[1], A[1][0] * x[0] + A[1][1] * x[1]]
-print("length before:", (x[0]**2 + x[1]**2) ** 0.5)
-print("length after: ", round((y[0]**2 + y[1]**2) ** 0.5, 6))
-```
-
 #### Check answers · Turn, mirror, shuffle
 
 5. **(b)** Right becomes up.
@@ -240,6 +235,7 @@ print("length after: ", round((y[0]**2 + y[1]**2) ** 0.5, 6))
    (C) $Ax=b$ has exactly one solution for every $b$
    (D) The trace of $A$ is $n$
    Answer: A, C
+   Hint: Keeping every length means one matrix equation. Test each statement on a turn.
    Solution: **Test product.** $A^TA=I$. **(A)** These are the entries of $A^TA$: true. **(B)** The turn by 90° is not symmetric: false. **(C)** $A$ has full rank: true. **(D)** The turn by 90° has the trace 0: false. Answer **(A), (C)**.
 1b. [MSQ] A real $n\times n$ matrix $A$ satisfies $\lVert Ax\rVert=2\lVert x\rVert$ for all $x\in\mathbb R^n$. Which of the following statements is/are ALWAYS correct?
    (A) $A^TA=4I$
@@ -250,12 +246,15 @@ print("length after: ", round((y[0]**2 + y[1]**2) ** 0.5, 6))
    Solution: **Half of it.** $\frac12A$ is orthogonal. **(A)** $A^TA=2^2I$: true. **(B)** Only 0 becomes 0: true. **(C)** $Ax=\lambda x$ gives $|\lambda|=2$: true. **(D)** The determinant can also be $-2^n$, as for a mirror times 2: false. Answer **(A), (B), (C)**.
 2. [NAT] $\begin{pmatrix}a&0.8\\-0.8&b\end{pmatrix}$ is orthogonal and $a>0$. The value of $a+b$ is ______ .
    Answer: 1.2
+   Hint: Each column has length 1, and the two columns are perpendicular.
    Solution: **Length of column 1.** $a^2+0.64=1$, so $a=0.6$. **Right angle.** $0.8a-0.8b=0$, so $b=a$. **Sum.** $0.6+0.6=\mathbf{1.2}$.
+   ![Two perpendicular columns of length 1.](assets/sol-columns.png)
 2b. [NAT] $\begin{pmatrix}a&0.96\\-0.96&b\end{pmatrix}$ is orthogonal and $a>0$. The value of $a+b$ is ______ .
    Answer: 0.56
    Solution: **Length of column 1.** $a^2+0.9216=1$, so $a=0.28$. **Right angle.** $0.96a-0.96b=0$, so $b=a$. **Sum.** $0.28+0.28=\mathbf{0.56}$.
 3. [NAT] $Q$ is a 3×3 orthogonal matrix, $\lVert x\rVert=3$, $\lVert y\rVert=4$ and $x^Ty=5$. The value of $\lVert Q(x+y)\rVert^2$ is ______ .
    Answer: 35
+   Hint: An orthogonal matrix keeps lengths, so it drops out. Expand the square of the sum.
    Solution: **Drop $Q$.** $\lVert Q(x+y)\rVert=\lVert x+y\rVert$. **Expand.** $\lVert x\rVert^2+2x^Ty+\lVert y\rVert^2=9+10+16=\mathbf{35}$.
 3b. [NAT] $Q$ is a 3×3 orthogonal matrix, $\lVert x\rVert=2$, $\lVert y\rVert=5$ and $x^Ty=3$. The value of $\lVert Q(x-y)\rVert^2$ is ______ .
    Answer: 23
@@ -266,6 +265,7 @@ print("length after: ", round((y[0]**2 + y[1]**2) ** 0.5, 6))
    (C) 16
    (D) 8
    Answer: D
+   Hint: What can a column of length 1 look like with whole numbers? Count the choices column by column.
    Solution: **Columns of length 1** with whole numbers have one entry $\pm1$ and one 0. **Column 1:** 4 choices. **Column 2** is perpendicular to it: 2 choices. $4\cdot2=8$. Answer **(D)**.
 4b. [MCQ] How many 4×4 diagonal matrices are orthogonal?
    (A) 4

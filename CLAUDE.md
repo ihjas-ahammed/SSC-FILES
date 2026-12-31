@@ -20,4 +20,4 @@ The repo had one extra branch (`gate-v3-cloud`) that was merged into `main` and 
 ## GATE V1 days made ahead (30 December 2026)
 
 - In `2026/12/STUDY-PLAN-GATE-V1/dec/stage1/week5/`. Hosted: Day 2 at `/gate/today/`, Day 1 at `/gate/week5/day1/`. Finished, not hosted: Days 3 to 7; each has a `task.md` with the steps for hosting. The next draft is Week 6 Day 1 (AI, Machine Learning, Probability and Aptitude stand at 12 questions, the other four courses at 13). The owner asked on 30 December for more drafts, without hosting.
-- Only the next day is brought to the newest rules and hosted. Days 3 and 4 still have the older mechanics. Days 5, 6 and 7 follow the web rules up to 54, and the SQL box of Day 5 has the table editor of rule 52: copy that to Day 3 first.
+- **Never update a draft** until it is the next day to be hosted or the user asks for it (31 December). Day 3 was brought to rules 55 and 56 on 31 December and is ready but **not hosted yet** (steps in its `task.md`). Day 4 still has the older mechanics. Days 5, 6 and 7 follow the web rules up to 54, and the SQL box of Day 5 has the table editor of rule 52: copy that to Day 3 first.

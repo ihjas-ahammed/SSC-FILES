@@ -146,7 +146,15 @@ The **call stack** ==holds all calls that have started and are not finished yet;
 ![A staircase down to a block and up again; at each step of the way up something is added.](assets/teach-down-up.jpg)
 
 > [look] Down the chain, up with the values
-> $$\begin{aligned}&\qa{5}\to\qa{4}\to\qa{2}\to\qa{1}\to\qa{0} &&\text{the inputs, down}\\ &m(\qa{0})=\qb{0} &&\text{the stopping case}\\ &m(\qa{1})=4+\qb{0}=\qb{4} &&\text{odd: add }b\\ &m(\qa{2})=2\cdot\qb{4}=\qb{8},\ \ m(\qa{4})=\qb{16} &&\text{even: double}\\ &m(\qa{5})=4+\qb{16}=\qb{20} &&\text{odd: add }b\end{aligned}$$
+> The inputs go down until the stopping case:
+> $$\qa{5}\to\qa{4}\to\qa{2}\to\qa{1}\to\qa{0},\qquad m(\qa{0})=\qb{0}.$$
+> The input 1 is odd, so $b=4$ is added:
+> $$m(\qa{1})=4+\qb{0}=\qb{4}.$$
+> The inputs 2 and 4 are even, so the value doubles twice:
+> $$m(\qa{2})=\qb{8},\qquad m(\qa{4})=\qb{16}.$$
+> The input 5 is odd, so 4 is added once more:
+> $$m(\qa{5})=4+\qb{16}=\qb{20}.$$
+> So the value of $m(5,4)$ is $\qb{20}$.
 > <->
 > ![Five boxes 5, 4, 2, 1, 0 with arrows down at the left and values at the arrows up at the right.](assets/setup-chain.png)
 > <#>
@@ -270,7 +278,9 @@ m(5, 4)
    `r(a, b)` gives back `b` if `a == 0`; it gives back `3*r((a-1)//2, b)` if `a` is odd; otherwise it gives back `b + r(a-1, b)`.
 
    Answer: 72
+   Hint: Write the chain of inputs down to 0 first. Then work the values back up.
    Solution: **Down.** 11, 5, 2, 1, 0. **Up.** $r(0)=2$, $r(1)=3\cdot2=6$, $r(2)=2+6=8$, $r(5)=3\cdot8=24$, $r(11)=3\cdot24=\mathbf{72}$.
+   ![The inputs of the calls down and the values up.](assets/sol-chain.png)
 1b. [NAT] The value of `r(9, 1)` is ______ .
 
    `r(a, b)` gives back `b` if `a == 0`; it gives back `3*r((a-1)//2, b)` if `a` is odd; otherwise it gives back `b + r(a-1, b)`.
@@ -279,6 +289,7 @@ m(5, 4)
    Solution: **Down.** 9, 4, 3, 1, 0. **Up.** $r(0)=1$, $r(1)=3$, $r(3)=9$, $r(4)=1+9=10$, $r(9)=3\cdot10=\mathbf{30}$.
 2. [NAT] `m(a, b)` gives back 0 if `a == 0`, `b + m(a-1, b)` if `a` is odd, and `2*m(a//2, b)` otherwise. The number of calls that `m(100, 7)` makes, the first call included, is ______ .
    Answer: 10
+   Hint: Write only the first input of each call, down to 0, and count them.
    Solution: **Inputs.** 100, 50, 25, 24, 12, 6, 3, 2, 1, 0. **Count.** $\mathbf{10}$.
 2b. [NAT] `m(a, b)` gives back 0 if `a == 0`, `b + m(a-1, b)` if `a` is odd, and `2*m(a//2, b)` otherwise. The number of calls that `m(75, 7)` makes, the first call included, is ______ .
    Answer: 11
@@ -289,6 +300,7 @@ m(5, 4)
    (C) `w(w(s))` is equal to `s` for every string `s`
    (D) `w(s)` is equal to `s` for every string `s`
    Answer: A, B, C
+   Hint: Work out what w does to a two-letter string. Then count one call for every input.
    Solution: **What it computes.** The first letter goes to the end each time, so the string is reversed. **(A)** true. **(B)** The inputs are "abc", "bc", "c" and "": true. **(C)** Reversed twice is the old string: true. **(D)** false for "abc". Answer **(A), (B), (C)**.
 3b. [MSQ] `v(s)` gives back `True` if the string `s` has fewer than 2 letters, otherwise `s[0] == s[-1] and v(s[1:-1])`. (`s[1:-1]` is the string without its first and last letter; `and` does not look at its right side when the left side is false.) Which of the following statements is/are correct?
    (A) `v("abba")` gives back `True`
@@ -303,6 +315,7 @@ m(5, 4)
    (C) 7
    (D) 13
    Answer: C
+   Hint: Start with z(0), z(1) and z(2), and build each next value from earlier ones.
    Solution: **Upwards.** $z(0)=0$, $z(1)=1$, $z(2)=2$, $z(3)=2+0=2$, $z(4)=2+1=3$, $z(5)=3+2=5$, $z(6)=5+2=7$. Answer **(C)**.
 4b. [MCQ] `z(n)` gives back `n` if `n < 3`, otherwise `z(n-1) + z(n-3)`. What is `z(7)`?
    (A) 8

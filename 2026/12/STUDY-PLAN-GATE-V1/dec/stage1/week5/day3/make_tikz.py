@@ -67,6 +67,40 @@ FIGS["setup-chain"] = r"""
 """
 
 
+FIGS["sol-stock"] = r"""
+\foreach \v/\L/\S/\c [count=\i] in {4/5/0/qa,4/5/0/qa,6/4/2/qa,9/1/3/grey,9/1/3/grey,9/1/3/grey,15/0/6/grey} {
+  \node[tile,draw=\c,text=\c,minimum size=8mm] at (\i*1.05,0) {$\v$};\node[text=qb] at (\i*1.05,-0.8) {$\L$};\node[text=qc] at (\i*1.05,-1.45) {$\S$};}
+\node[lab,anchor=east] at (0.45,0) {qty};\node[lab,text=qb,anchor=east] at (0.45,-0.8) {larger};\node[lab,text=qc,anchor=east] at (0.45,-1.45) {smaller};
+"""
+
+FIGS["sol-ratio"] = r"""
+\begin{scope}[x=4.2cm,y=1.7cm]
+\draw[->,line width=0.9pt] (-1.1,0)--(1.15,0) node[anchor=north] {$x$};\draw[->,line width=0.9pt] (0,-0.1)--(0,2.5);
+\draw[qc,line width=1pt,dash pattern=on 4pt off 3pt] (-1,2)--(1,2) node[anchor=west] {$2$};
+\draw[qb,line width=1.7pt] plot[domain=0.08:1,samples=60] (\x,{ln(1+\x*\x)/(1-cos(deg(\x)))});
+\draw[qb,line width=1.7pt] plot[domain=-1:-0.08,samples=60] (\x,{ln(1+\x*\x)/(1-cos(deg(\x)))});
+\draw[qa,line width=1.3pt] (0,2) circle [radius=1.6mm];
+\end{scope}
+"""
+
+FIGS["sol-columns"] = r"""
+\begin{scope}[scale=2.1]
+\draw[grey,line width=0.8pt] (0,0) circle (1);\draw[->,line width=0.8pt] (-1.2,0)--(1.4,0);\draw[->,line width=0.8pt] (0,-1.2)--(0,1.3);
+\draw[->,qa,line width=2pt] (0,0)--(0.6,-0.8);\draw[->,qb,line width=2pt] (0,0)--(0.8,0.6);
+\node[text=qa,anchor=north west] at (0.6,-0.8) {$(0.6,\,-0.8)$};\node[text=qb,anchor=south west] at (0.8,0.6) {$(0.8,\,0.6)$};
+\end{scope}
+"""
+
+FIGS["sol-chain"] = r"""
+\foreach \i/\a/\v in {0/11/72,1/5/24,2/2/8,3/1/6,4/0/2} {
+  \node[draw=qa,line width=1.3pt,minimum size=8mm,inner sep=0pt,text=qa,fill=sea!45] (d\i) at (0,-\i*1.1) {$\a$};
+  \node[draw=qb,line width=1.3pt,minimum size=8mm,inner sep=0pt,text=qb,fill=white] (u\i) at (2.6,-\i*1.1) {$\v$};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4} {\draw[->,qa,line width=1.2pt] (d\i)--(d\j);\draw[->,qb,line width=1.2pt] (u\j)--(u\i);}
+\draw[->,line width=1.2pt] (d4)--(u4);
+\node[lab,text=qa,anchor=south] at (0,0.5) {inputs};\node[lab,text=qb,anchor=south] at (2.6,0.5) {values};
+"""
+
+
 def main():
     ASSETS.mkdir(exist_ok=True)
     for name, body in FIGS.items():

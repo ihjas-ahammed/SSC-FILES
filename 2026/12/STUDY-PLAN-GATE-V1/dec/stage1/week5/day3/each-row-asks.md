@@ -116,7 +116,13 @@ The **rank** of a row is ==its larger count plus 1.== Edo has rank 1, Dia rank 2
 ![A staircase of blocks; from the marked step two arrows go to the higher and to the lower steps.](assets/teach-two-sides.jpg)
 
 > [look] Two counts for one outer row
-> $$\begin{aligned}&\text{values: }3,\ 3,\ \qa{7},\ 9,\ 11,\ 14 &&\text{the outer row is }\qa{7}\\ &\qb{L}=\qb{3} &&\text{larger: 9, 11, 14}\\ &\qc{S}=\qc{2} &&\text{smaller: 3, 3}\\ &\qb{3}\ge\qc{2} &&\text{so the row 7 is kept}\end{aligned}$$
+> Take the values $3,3,\qa{7},9,11,14$ and let the outer row be $\qa{7}$. The inner query with `<` counts the values above 7, which are 9, 11 and 14:
+> $$\qb{L}=\qb{3}.$$
+> The inner query with `>` counts the values below 7, which are 3 and 3:
+> $$\qc{S}=\qc{2}.$$
+> The outer row passes exactly when the first count is at least the second:
+> $$\qb{3}\ge\qc{2}.$$
+> So the row with 7 is kept.
 > <->
 > ![Six dots on a number line; the dots right of 7 and the dots left of 7 are framed.](assets/setup-counts.png)
 > <#>
@@ -320,17 +326,12 @@ The **group size** of a row can be found in the same way: it is ==the number of 
 > (a) 6  (b) 1  (c) 5  (d) 0
 > Answer: **(d)** No value is above 25, so the same test is false for all six rows.
 
-```python
-# the two counts for every outer row; change the numbers
-km = [12, 8, 8, 15, 20, 10]
-kept = 0
-for a in km:
-    larger = sum(b > a for b in km)
-    smaller = sum(b < a for b in km)
-    if larger >= smaller:
-        kept += 1
-    print(a, "larger", larger, "smaller", smaller, "kept" if larger >= smaller else "")
-print("rows returned:", kept)
+```sql
+--! Account(AccNo, Balance): A1, 900; A2, 400; A3, 700; A4, 400; A5, 200; A6, 700
+SELECT A.AccNo,
+  (SELECT COUNT(*) FROM Account AS B WHERE A.Balance < B.Balance) AS larger,
+  (SELECT COUNT(*) FROM Account AS C WHERE A.Balance > C.Balance) AS smaller
+FROM Account AS A;
 ```
 
 #### Check answers · Count the larger ones
@@ -357,7 +358,9 @@ print("rows returned:", kept)
    `SELECT A.item FROM Stock AS A WHERE (SELECT COUNT(*) FROM Stock AS B WHERE A.qty < B.qty) >= (SELECT COUNT(*) FROM Stock AS C WHERE A.qty > C.qty)`
 
    Answer: 3
+   Hint: Sort the quantities. For each value, write how many are larger and how many are smaller.
    Solution: **Sorted.** 4, 4, 6, 9, 9, 9, 15. **Counts (larger, smaller).** 4: 5 and 0. 6: 4 and 2. 9: 1 and 3. 15: 0 and 6. **Kept.** Both rows with 4 and the row with 6: $\mathbf{3}$.
+   ![The seven quantities in order with the larger and smaller counts.](assets/sol-stock.png)
 1b. [NAT] The table Stock has one row for each item. The number of rows returned by the query is ______ .
 
    | item | qty |
@@ -387,6 +390,7 @@ print("rows returned:", kept)
    `SELECT A.id FROM Score AS A WHERE (SELECT COUNT(DISTINCT B.v) FROM Score AS B WHERE B.v > A.v) = 1`
 
    Answer: 2
+   Hint: List the different values from large to small. Find the value with one different value above it, then count its rows.
    Solution: **Different values.** 9, 7, 5. **Exactly one larger value** has the 7: only the 9 is larger, and it counts once. **Rows with 7.** The ids 2 and 3: $\mathbf{2}$.
 2b. [NAT] In SQL, `COUNT(DISTINCT x)` counts equal values only once. The number of rows returned by the query is ______ .
 
@@ -410,6 +414,7 @@ print("rows returned:", kept)
    (C) `A.pay = (SELECT MAX(B.pay) FROM Emp AS B)`
    (D) `(SELECT COUNT(*) FROM Emp AS B WHERE B.team = A.team AND B.pay > A.pay) = 0`
    Answer: A, B, D
+   Hint: Ask for each condition: whose pay is it compared with, the own team or the whole table?
    Solution: **(A)** Nobody in the same team has more: right. **(B)** The pay is the maximum of its own team: right. **(C)** The outer reference is missing: this is the maximum of the whole table, wrong. **(D)** The number of better paid people in the team is 0: right. Answer **(A), (B), (D)**.
 3b. [MSQ] The table Emp(id, team, pay) has the key id and holds no NULL. Which conditions after `SELECT A.id FROM Emp AS A WHERE` list exactly the employees who are not alone in their team?
    (A) `EXISTS (SELECT * FROM Emp AS B WHERE B.team = A.team)`
@@ -427,6 +432,7 @@ print("rows returned:", kept)
    (C) The customers without an order above 100
    (D) The customers whose orders are all above 100
    Answer: C
+   Hint: Say what the inner query returns for one customer. Then think of a customer without any order.
    Solution: **Inner query.** The orders above 100 of this customer. **NOT EXISTS.** There is none. A customer without any order is listed too, but not only such customers. Answer **(C)**.
 4b. [MCQ] Customer has the key cid, and each row of Orders names one customer in its column cid. What does the query list?
 

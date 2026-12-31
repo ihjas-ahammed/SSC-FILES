@@ -175,3 +175,9 @@ There are three create-day files: this one, [GATE DA](../../STUDY-PLAN-GATE-V1/d
 - **A retry asks for no confidence dot**, where the page has confidence dots.
 - **Maths in interactive graphs is typeset** (title, read-out, curve names), not painted on the canvas as letters.
 - **A code box that shows tables lets the student edit them and add new ones** with the controls of the page, with a Reset.
+
+## Rules from the GATE Week 5, Day 2 review (31 December 2026)
+
+- **Drafts are changed only on their day.** A day or module made ahead is not updated until it is the next one to be hosted, or the user asks for it by name. Then bring only that one to the newest rules, including the moves from the latest review.
+- **A graph says why it is there.** One short plain sentence above an interactive graph says what to look for; other writing on it is short; a graph that needs more explaining is left out.
+- **Least confidence is explained, even when right.** After evaluation, a right answer with the lowest confidence dot also shows its explanation.

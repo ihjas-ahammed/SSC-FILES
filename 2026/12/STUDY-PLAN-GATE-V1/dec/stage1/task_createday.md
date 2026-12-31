@@ -15,6 +15,10 @@ When the user says only "create next day", do all of this without further questi
 3. Choose the next four questions, then write, illustrate, build and test the next day with the new rules applied.
 4. Host it at `/gate/today/`, archive the finished day, check both live links, and report once at the end.
 
+### Drafts are changed only on their day
+
+A day made ahead is a draft. **Never update a draft** until it is the next day to be hosted, or the user asks for that day by name. When it becomes the next day, bring that one day, and no other, up to the newest create-day rules, which include the moves from the latest day review (user, 31 December 2026). A new rule is written here; it is not copied into the other drafts.
+
 ## Schedule the questions in rounds (Weeks 1–2)
 
 - Days 1–2 work through rank 1 in each discipline, Days 3–4 through rank 2, Days 5–6 through rank 3, and so on. A rank refers to a discipline’s numbered list in the Stage 1 plan. The GATE question number identifies the question in its paper.
@@ -233,6 +237,9 @@ The day is published as an interactive web reader at `/gate/today/`. It replaces
 52. **The SQL box edits and makes tables** with the controls of the page: change a cell, add or remove a row or a column, and add a new table, then run the query on them. Reset brings the printed tables back. Built in Week 5, Day 5 (`reader_day.js`, "the tables of an SQL box can be changed"); copy it to every day with SQL.
 53. **A retry asks for no confidence dot.** The second try of a problem, a twin, and a topic that was retried never hold the page for a dot.
 54. **Maths in interactive graphs is typeset.** The title, the read-out and the curve names stand above the plot as text, with the symbols drawn by MathJax, not as letters painted on the canvas.
+
+55. **A graph says why it is there** (Week 5, Day 2 review, for this rule and rule 56). Keep an interactive graph simple to use. Above it, write one short sentence in plain words that says why the graph is there (what to look for). Keep every other writing on it short. A graph that needs more explaining than this is left out. The sentence gives the purpose; it is not a list of instructions (rule 14).
+56. **Least confidence is explained, even when right.** After the evaluation of a topic, a question that was right but carries the lowest confidence dot (red) also shows its answer and explanation, below the wrong ones. It stays counted as right and gets no twin.
 
 ### Test and host
 

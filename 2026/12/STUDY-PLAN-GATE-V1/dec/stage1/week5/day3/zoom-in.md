@@ -116,7 +116,13 @@ A **small model** of a function is ==the first term of the function that is not 
 ![Two small pieces, one going up and one going down, are laid end to end.](assets/teach-add-pieces.jpg)
 
 > [look] One logarithm, two pieces
-> $$\begin{aligned}&\ln\left((1+\qa{3x^2})\cos2x\right) &&\text{a product inside}\\ &=\ln(1+\qa{3x^2})+\ln(\cos2x) &&\text{a sum outside}\\ &\approx\qa{3x^2}-\qb{\tfrac{(2x)^2}{2}} &&\text{two small models}\\ &=\qa{3x^2}-\qb{2x^2}=\qc{1}\cdot x^2 &&\text{divide by }x^2\end{aligned}$$
+> The logarithm of a product is a sum of logarithms:
+> $$\ln\left((1+\qa{3x^2})\cos2x\right)=\ln(1+\qa{3x^2})+\ln(\cos2x).$$
+> Near 0 each piece has a small model:
+> $$\ln(1+\qa{3x^2})+\ln(\cos2x)\approx\qa{3x^2}-\qb{\tfrac{(2x)^2}{2}}.$$
+> Add the numbers in front of $x^2$:
+> $$\qa{3x^2}-\qb{2x^2}=\qc{1}\cdot x^2.$$
+> So the logarithm divided by $x^2$ goes to $\qc{1}$.
 > <->
 > ![A curve through 0 with its parabola; near 0 the two lie on each other.](assets/setup-zoom.png)
 > <#>
@@ -205,15 +211,6 @@ A power whose base goes to 1 and whose exponent grows without bound is hard to s
 > (a) 0  (b) 1  (c) $\frac12$  (d) 2
 > Answer: **(c)** The limit is $a-\frac12$.
 
-```python
-# put smaller and smaller x into the quotient
-import math
-def q(x):
-    return math.log((1 + 3 * x * x) * math.cos(2 * x)) / x**2
-for x in [1/2, 1/4, 1/10, 1/100, 1/1000]:
-    print("x =", x, "  quotient =", round(q(x), 5))
-```
-
 #### Check answers · Split the logarithm, then use small models
 
 5. **(a)** The product becomes a sum, and the power 2 comes to the front.
@@ -225,12 +222,14 @@ for x in [1/2, 1/4, 1/10, 1/100, 1/1000]:
 
 1. [NAT] The value of $\displaystyle\lim_{x\to0}\frac{\ln\left((1+3x^2)\cos4x\right)}{x^2}$ is ______ .
    Answer: -5
+   Hint: Split the logarithm of the product into two logarithms. Use the small model of each.
    Solution: **Split.** $\ln(1+3x^2)+\ln(\cos4x)$. **Small models.** $3x^2$ and $-\frac{(4x)^2}{2}=-8x^2$. **Add.** $3-8=\mathbf{-5}$.
 1b. [NAT] The value of $\displaystyle\lim_{x\to0}\frac{\ln\left((1+5x^2)\cos2x\right)}{x^2}$ is ______ .
    Answer: 3
    Solution: **Split.** $\ln(1+5x^2)+\ln(\cos2x)$. **Small models.** $5x^2$ and $-\frac{(2x)^2}{2}=-2x^2$. **Add.** $5-2=\mathbf{3}$.
 2. [NAT] The value of $\displaystyle\lim_{x\to0}\frac{e^{x^2}-\cos x}{x^2}$ is ______ .
    Answer: 1.5
+   Hint: Put -1 and +1 between the two terms. Each part has a small model.
    Solution: **Put 1 between.** $e^{x^2}-\cos x=(e^{x^2}-1)+(1-\cos x)$. **Small models.** $x^2$ and $\frac{x^2}{2}$. **Add.** $1+\frac12=\mathbf{1.5}$.
 2b. [NAT] The value of $\displaystyle\lim_{x\to0}\frac{e^{2x^2}-\cos2x}{x^2}$ is ______ .
    Answer: 4
@@ -241,7 +240,9 @@ for x in [1/2, 1/4, 1/10, 1/100, 1/1000]:
    (C) $q(x)\to\frac12$ when $x\to0$
    (D) After one round of the slope rule the new quotient has the 0/0 form again
    Answer: A, B, D
+   Hint: Check the form first. Then replace each part by its small model, and apply the slope rule once by hand.
    Solution: **(A)** $\ln1=0$ and $1-\cos0=0$: true. **(B)** The small models give $\frac{x^2}{x^2/2}=2$: true. **(C)** false. **(D)** The new quotient is $\frac{2x/(1+x^2)}{\sin x}$, and both parts go to 0: true. Answer **(A), (B), (D)**.
+   ![The quotient settles at the height 2 near 0.](assets/sol-ratio.png)
 3b. [MSQ] Let $q(x)=\frac{x-\sin x}{x(1-\cos x)}$ for $x$ close to 0, $x\ne0$. Which of the following statements is/are correct?
    (A) $q(x)\to\frac13$ when $x\to0$
    (B) $q(x)\to0$ when $x\to0$
@@ -255,6 +256,7 @@ for x in [1/2, 1/4, 1/10, 1/100, 1/1000]:
    (C) $e^{1/2}$
    (D) $e^2$
    Answer: D
+   Hint: Take the logarithm of the power. Find its limit, then go back with the exponential.
    Solution: **Logarithm.** $\frac{\ln(1+x^2)}{1-\cos x}$. **Small models.** $\frac{x^2}{x^2/2}=2$. **Back.** $e^2$. Answer **(D)**.
 4b. [MCQ] What is $\displaystyle\lim_{x\to0}(\cos x)^{1/\ln(1+x^2)}$?
    (A) $e^{-1/2}$
