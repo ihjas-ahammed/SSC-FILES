@@ -14,11 +14,11 @@ The days before it must be hosted first (see their `task.md`). Then run these st
 
 The page has its own progress key (`gate_w5d3_v1`) and cloud path (`gate_week5_day3`).
 
-## Brought up to date on 31 December 2026, not yet hosted
+## Brought up to date on 31 December 2026, hosted
 
 The Day 2 review is written (`../day2/day2_review.md`), its two Createday notes are rules 55 and 56, and this day follows the rules up to 56: the engine of Day 5 with this day's readings, colours and graphs, hints, proof boxes, one solution figure in each reading, an SQL box at the end of the database reading, Python only in the last reading. The browser test passed 24 of 24 parts, and this day's cloud path was still empty.
 
-**Left to do, only hosting:** in `2026/12/deploy-december.sh` set `GATE_TODAY` to `week5/day3`, add `week5/day2` at the end of `GATE_ARCHIVE`, change the two comment lines at the top, deploy (ihjas.two account), and check `/gate/today/` and `/gate/week5/day2/`.
+**Hosted** on 31 December 2026 at `/gate/today/`; Day 2 moved to `/gate/week5/day2/`. The browser test passed 24 of 24 parts again against the live page.
 
 ## Sources
 
