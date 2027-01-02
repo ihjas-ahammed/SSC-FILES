@@ -121,7 +121,14 @@ A **knowledge base** is ==a list of sentences that are all taken as true: it is 
 ![A small lit field inside a larger lit field on a board.](assets/teach-inside.jpg)
 
 > [look] Test one entailment
-> $$\begin{aligned}&X=\qa{P},\quad Y=\qb{P\lor Q} &&\text{does }X\text{ entail }Y?\\ &\qa{\{11,\,10\}} &&\text{true worlds of }X\\ &\qb{\{11,\,10,\,01\}} &&\text{true worlds of }Y\\ &\qa{\{11,\,10\}}\subseteq\qb{\{11,\,10,\,01\}} &&\text{the first lies inside}\\ &\text{so }X\models Y &&\text{no counterexample}\end{aligned}$$
+> Does $X=\qa{\lnot Q}$ entail $Y=\qb{\lnot(P\land Q)}$? List the worlds $PQ$ in which $X$ is true:
+> $$\qa{\{10,\,00\}}.$$
+> The sentence $Y$ is false only when both symbols are true. So its true worlds are all but 11:
+> $$\qb{\{10,\,01,\,00\}}.$$
+> Every world of the first list also stands in the second one:
+> $$\qa{\{10,\,00\}}\subseteq\qb{\{10,\,01,\,00\}}.$$
+> So no world makes $X$ true and $Y$ false. There is no counterexample, and this means
+> $$X\models Y.$$
 > <->
 > ![Four worlds as squares; the frame of X lies inside the frame of Y.](assets/setup-worlds.png)
 > <#>
@@ -155,7 +162,7 @@ A **contradiction** is ==false in every world.== An example is $P\land(P\Rightar
 
 ![Four dark lamps inside one ring.](assets/term-cues/contradiction.jpg)
 
-> [graph] worlds Drag through the eight worlds of P, Q and R
+> [graph] worlds Two sentences in the eight worlds of P, Q and R
 
 > [check 9]
 > Which sentence is valid?
@@ -214,21 +221,6 @@ An **empty premise** is ==a contradiction in the place of $X$: it has no true wo
 > (a) Nothing  (b) It rains.  (c) It does not rain.  (d) It rained before.
 > Answer: **(c)** This is the contrapositive: not wet, so no rain.
 
-```python
-# look for a counterexample in all worlds; change X and Y
-from itertools import product
-def X(p, q, r):
-    return p and (not p or q)      # P and (P => Q)
-def Y(p, q, r):
-    return q or r
-found = 0
-for w in product([True, False], repeat=3):
-    if X(*w) and not Y(*w):
-        found += 1
-        print("counterexample:", w)
-print("X entails Y" if found == 0 else "X does not entail Y")
-```
-
 #### Check answers · Does Y follow?
 
 5. **(b)** $P$ is true, so "$P$ or $R$" is true, whatever $R$ is.
@@ -244,6 +236,7 @@ print("X entails Y" if found == 0 else "X does not entail Y")
    (C) $\lnot Q$
    (D) $R\Rightarrow Q$
    Answer: A, B, D
+   Hint: Find all worlds that fit the knowledge base. Test each option in every one of them, also for both values of $R$.
    Solution: **True worlds.** $P$ and $Q$ are true, $R$ is free. **(A)** true in both. **(B)** $Q$ is enough. **(C)** false. **(D)** The back part is true, so the implication is true. Answer **(A), (B), (D)**.
 1b. [MSQ] The knowledge base holds $P\lor Q$ and $\lnot Q$. Which of the following sentences does it entail?
    (A) $P$
@@ -254,6 +247,7 @@ print("X entails Y" if found == 0 else "X does not entail Y")
    Solution: **True worlds.** $P$ is true, $Q$ is false, $R$ is free. **(A)** true. **(B)** $Q$ is false: no. **(C)** The front part is false, so the implication is true. **(D)** false. Answer **(A), (C)**.
 2. [NAT] The number of worlds of $P$, $Q$ and $R$ in which both $P\Rightarrow Q$ and $Q\Rightarrow R$ are true is ______ .
    Answer: 4
+   Hint: Ask what a true symbol forces on the symbols after it. Then list the worlds.
    Solution: **Once true, always true:** after a true symbol the next ones must be true. **Worlds** $PQR$: 111, 011, 001, 000. **Count.** $\mathbf{4}$.
 2b. [NAT] The number of worlds of $P$, $Q$ and $R$ in which $P\lor Q\lor R$ is true and $P\land Q$ is false is ______ .
    Answer: 5
@@ -264,6 +258,7 @@ print("X entails Y" if found == 0 else "X does not entail Y")
    (C) $P\land R$
    (D) $\lnot P$
    Answer: B
+   Hint: List the true worlds of both sentences together. One world is enough to rule out an option.
    Solution: **True worlds.** 111, 011, 001, 000. **(B)** In 111 the back part is true, in the others $P$ is false: always true. **(A)** fails in 011, **(C)** in 000, **(D)** in 111. Answer **(B)**.
 3b. [MCQ] Which sentence follows from $P\Rightarrow R$ and $Q\Rightarrow R$ together?
    (A) $R$
@@ -274,7 +269,9 @@ print("X entails Y" if found == 0 else "X does not entail Y")
    Solution: **(D)** If one of $P$, $Q$ is true, its own implication gives $R$. **(A)**, **(B)** and **(C)** fail in the world 000. Answer **(D)**.
 4. [NAT] There are four symbols. $X$ is true in 5 worlds, $X$ entails $Y$, and $Y$ is not valid. The largest number of worlds in which $Y$ can be true is ______ .
    Answer: 15
+   Hint: How many worlds are there in all? What does "not valid" ask for?
    Solution: **All worlds.** $2^4=16$. **Not valid** means false in at least one world, and this world must lie outside $X$, which is possible. **Largest.** $16-1=\mathbf{15}$.
+   ![Sixteen worlds: five in the frame of X, fifteen in the frame of Y, one outside.](assets/sol-nested.png)
 4b. [NAT] There are four symbols. $X$ is true in 5 worlds, $X$ entails $Y$, and $Y$ does not entail $X$. The smallest number of worlds in which $Y$ can be true is ______ .
    Answer: 6
    Solution: **Inside.** $Y$ is true in all 5 worlds of $X$. **Not back** means $Y$ has at least one more. **Smallest.** $5+1=\mathbf{6}$.

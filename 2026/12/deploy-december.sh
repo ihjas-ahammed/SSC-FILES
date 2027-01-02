@@ -22,7 +22,8 @@
 #   /nanoscience/assignment-1/                nano-papers-game/index.html (Nanoscience & Technology assignment
 #                                             papers quiz game, single static HTML file).
 #   /miles/                                   the Miles web app: build/web of the miles repo
-#                                             (build it there with tool/build_web.sh, base href /miles/)
+#                                             (build it there with tool/build_web.sh, base href /miles/). Pull Miles and compare its
+#                                             version.json with the live one first: an old build here puts an old Miles online.
 #   /review/gate/                             the current weekly review app: STUDY-PLAN-GATE-V1/dec/stage1/week4-review/app/
 #                                             (build it with build_review_app.py there; PWA manifest, service worker, icons)
 #   /review/gate-3/                           the Week 3 review app: STUDY-PLAN-GATE-V1/dec/stage1/week3-review/app/, moved off
@@ -32,8 +33,8 @@
 #                                             scope and cache prefix, so the apps do not clear each other's caches.
 #   /gate/today/                              the current GATE day's interactive reader: <day>/reader/ (build it with
 #                                             build_reader.py in that day's folder) + any PDFs it links.
-#                                             GATE_TODAY names the day folder (now week5/day3); change it for a new day.
-#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2 to week5/day2). Each copy
+#                                             GATE_TODAY names the day folder (now week5/day4); change it for a new day.
+#   /gate/week<W>/day<N>/                     earlier days' readers, listed in GATE_ARCHIVE (now week3/day2 to week5/day3). Each copy
 #                                             gets its own manifest scope and service-worker cache name, so it does
 #                                             not clash with /gate/today/; saved answers stay (each day has its own key).
 #                                             From Week 3, Day 3 the reader is the book: textbook PDFs only on request.
@@ -172,8 +173,8 @@ grep -q "'w2rev-gate-" "$PUB/review/gate-2/sw.js" "$PUB/week/review/sw.js" && { 
 
 # GATE today: the current day's interactive reader (same app family as /review/gate/) and any PDFs it links.
 GATE_DAYS="$HERE/STUDY-PLAN-GATE-V1/dec/stage1"
-GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week5/day3}"
-GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2 week3/day3 week3/day4 week4/day1 week4/day2 week4/day3 week4/day4 week5/day1 week5/day2}"
+GATE_TODAY="${GATE_TODAY:-$GATE_DAYS/week5/day4}"
+GATE_ARCHIVE="${GATE_ARCHIVE:-week3/day2 week3/day3 week3/day4 week4/day1 week4/day2 week4/day3 week4/day4 week5/day1 week5/day2 week5/day3}"
 [ -f "$GATE_TODAY/reader/index.html" ] || { echo "missing $GATE_TODAY/reader/index.html (run build_reader.py there)" >&2; exit 1; }
 mkdir -p "$PUB/gate/today"
 for f in index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png; do

@@ -130,11 +130,18 @@ A **fractional exponent** is ==a root: $a^{1/2}=\sqrt a$ and $a^{1/3}=\sqrt[3]{a
 ![A big shape is taken as one closed box and carried over to another place.](assets/teach-carry-block.jpg)
 
 > [look] Take the whole block
-> $$\begin{aligned}&5^{x^2}=25\cdot5^{x} &&\text{given; asked: }\tfrac{3^{x^2}}{3^x}\\ &5^{x^2}=5^{\qa{2}}\cdot5^{x}=5^{\qa{2}+x} &&\text{one base}\\ &x^2=\qa{2}+x &&\text{equal exponents}\\ &\qb{x^2-x}=\qa{2} &&\text{this block is known}\\ &\tfrac{3^{x^2}}{3^x}=3^{\qb{x^2-x}}=3^{\qa{2}}=\qc{9} &&\text{put it in}\end{aligned}$$
+> Given is $10^{x^2}=\frac{100}{10^x}$. Asked is $6^{x^2}\cdot6^x$. First write the right side with the base 10:
+> $$10^{x^2}=\frac{10^{\qa{2}}}{10^x}=10^{\qa{2}-x}.$$
+> The powers of 10 only grow with the exponent, so two equal powers have equal exponents:
+> $$x^2=\qa{2}-x.$$
+> Add $x$ on both sides. The block on the left is now known:
+> $$\qb{x^2+x}=\qa{2}.$$
+> The question asks for a power with the same block as its exponent:
+> $$6^{x^2}\cdot6^x=6^{\qb{x^2+x}}=6^{\qa{2}}=\qc{36}.$$
 > <->
-> ![The curves of the two exponents, x squared and x plus 2, meet at −1 and at 2.](assets/setup-exponents.png)
+> ![The curves of the two exponents, x squared and 2 minus x, meet at −2 and at 1.](assets/setup-exponents.png)
 > <#>
-> Check: $x=2$ gives $\frac{3^4}{3^2}=9$, and $x=-1$ gives $\frac{3^1}{3^{-1}}=9$. Both give [[c:9]].
+> Check: $x=1$ gives $6\cdot6=36$, and $x=-2$ gives $6^4\cdot6^{-2}=36$. Both give [[c:36]].
 >
 > You do **not need** $x$. Look for the **block** that the question asks for.
 
@@ -211,18 +218,6 @@ To compare two powers with different bases, make a **common exponent**: ==write 
 > (a) 0  (b) 2  (c) 1  (d) 3
 > Answer: **(c)** $x^2-2x+1=(x-1)^2=0$ only for $x=1$.
 
-```python
-# both solutions give the same value of the block
-def solve(b, c):          # x*x = b*x + c
-    root = (b * b + 4 * c) ** 0.5
-    return (b - root) / 2, (b + root) / 2
-
-for x in solve(1, 2):     # 5^(x*x) = 25 * 5^x
-    print("x =", x)
-    print("  left ", 5 ** (x * x), " right", 25 * 5 ** x)
-    print("  3^(x*x) / 3^x =", 3 ** (x * x) / 3 ** x)
-```
-
 #### Check answers · One base on both sides
 
 5. **(d)** $32=2^5$.
@@ -234,12 +229,14 @@ for x in solve(1, 2):     # 5^(x*x) = 25 * 5^x
 
 1. [NAT] A real number $x$ satisfies $2^{x^2}=8\cdot4^{x}$. The value of $\frac{3^{x^2}}{(3^{x})^2}$ is ______ .
    Answer: 27
+   Hint: Write everything with the base 2. Look for the block that the question needs.
    Solution: **One base.** $2^{x^2}=2^{3+2x}$. **Block.** $x^2-2x=3$. **Asked.** $3^{x^2-2x}=3^3=\mathbf{27}$.
 1b. [NAT] A real number $x$ satisfies $5^{x^2}=25\cdot125^{x}$. The value of $\frac{2^{x^2}}{(2^{x})^3}$ is ______ .
    Answer: 4
    Solution: **One base.** $5^{x^2}=5^{2+3x}$. **Block.** $x^2-3x=2$. **Asked.** $2^{x^2-3x}=2^2=\mathbf{4}$.
 2. [NAT] $4^{x}\cdot8^{x-1}=128$. The value of $x$ is ______ .
    Answer: 2
+   Hint: Write 4, 8 and 128 with one base. Then compare the exponents.
    Solution: **One base.** $2^{2x}\cdot2^{3x-3}=2^7$. **Exponents.** $5x-3=7$. **Solve.** $x=\mathbf{2}$.
 2b. [NAT] $9^{x}\cdot27^{x-2}=3^9$. The value of $x$ is ______ .
    Answer: 3
@@ -250,6 +247,7 @@ for x in solve(1, 2):     # 5^(x*x) = 25 * 5^x
    (C) $8^a=27$
    (D) $2^{-a}=\frac13$
    Answer: A, C, D
+   Hint: Write each power with the help of $2^a$, then put in 3.
    Solution: **(A)** $(2^a)^2=9$: true. **(B)** $2^a\cdot2=6$: false. **(C)** $(2^a)^3=27$: true. **(D)** $\frac{1}{2^a}=\frac13$: true. Answer **(A), (C), (D)**.
 3b. [MSQ] $3^b=5$. Which of the following statements is/are correct?
    (A) $3^{b+1}=15$
@@ -264,7 +262,9 @@ for x in solve(1, 2):     # 5^(x*x) = 25 * 5^x
    (C) $3^{40}$
    (D) $7^{20}$
    Answer: B
+   Hint: Write all four numbers with the same exponent.
    Solution: **Common exponent 10.** $64^{10}$, $125^{10}$, $81^{10}$, $49^{10}$. The largest base is 125. Answer **(B)**.
+   ![Four columns with the heights 64, 125, 81 and 49.](assets/sol-bases.png)
 4b. [MCQ] Which number is the smallest?
    (A) $3^{30}$
    (B) $2^{45}$

@@ -181,3 +181,9 @@ There are three create-day files: this one, [GATE DA](../../STUDY-PLAN-GATE-V1/d
 - **Drafts are changed only on their day.** A day or module made ahead is not updated until it is the next one to be hosted, or the user asks for it by name. Then bring only that one to the newest rules, including the moves from the latest review.
 - **A graph says why it is there.** One short plain sentence above an interactive graph says what to look for; other writing on it is short; a graph that needs more explaining is left out.
 - **Least confidence is explained, even when right.** After evaluation, a right answer with the lowest confidence dot also shows its explanation.
+
+## Rules from the GATE Week 5, Day 3 review (2 January 2027)
+
+- **All code has its colours.** A program is never shown as plain text, also when the student does not run it; code inside a sentence, a check or a problem is coloured too.
+- **A line-by-line quest in place of a program to run.** Where the exam question uses program code, the reading ends with a program that the student builds one line at a time, from its algorithm or an example of input and output (based on a previous-year question or a textbook example). A wrong line shows a hint first; the finished program can be run.
+- **No step left out in a proof.** A rule that the student must use gets its full proof in a Just look box, not only its statement.

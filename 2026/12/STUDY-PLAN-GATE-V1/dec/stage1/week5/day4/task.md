@@ -14,6 +14,12 @@ The days before it must be hosted first (see their `task.md`). Then run these st
 
 The page has its own progress key (`gate_w5d4_v1`) and cloud path (`gate_week5_day4`).
 
+## Brought up to date on 2 January 2027, hosted
+
+The Day 3 review is written (`../day3/day3_review.md`), its two Createday notes are rules 57 and 58, and this day follows the rules up to 57: the engine of Day 3 with this day's readings, colours and graphs, hints, one solution figure in each reading, typeset maths in the graphs, no Python box. Each Just look box is a full proof with its own numbers, and the ridge formula has one too (the review asked for more proof). Rule 58, the line-by-line quest, does not apply: no question of this day has program code.
+
+**Hosted** on 2 January 2027 at `/gate/today/`; Day 3 moved to `/gate/week5/day3/`. The browser test passed 24 of 24 parts on the built page and again on the live page, and this day's cloud path was still empty.
+
 ## Sources
 
 The index lists the official question, the books and the pages of each reading. The readings name no book.
@@ -31,7 +37,7 @@ The style is in `textbook-designs/style.txt`: cloisonné enamel, saffron only fo
 - `cues-1.png` to `cues-5.png`, 45 terms (`cue_plan.json` gives the order). `cues-fix.png` has two cells drawn again: the balance of the mean and the square on the vector (`REDRAWN` in `make_assets.py`);
 - `teach-A.png`: three of its four pictures are used. Its first cell joined only neighbours, not every two points, so that picture is drawn exactly instead (`setup-threads`).
 
-`make_assets.py` crops each cell. `make_tikz.py` draws the five exact figures. The four interactive graphs are drawn by `reader_day.js` from their formulas.
+`make_assets.py` crops each cell. `make_tikz.py` draws the nine exact figures (five in the topics, four in the solutions). The four interactive graphs are drawn by `reader_day.js` from their formulas.
 
 ## Checks
 

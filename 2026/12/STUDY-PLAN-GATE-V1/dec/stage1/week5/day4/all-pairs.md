@@ -114,11 +114,20 @@ The **pair rule** joins the two ways: ==the double sum of all squared difference
 ![Five points, every two of them joined; beside it the same five points, each joined only to the mean.](assets/setup-threads.png)
 
 > [look] Why the pairs know the sum of squares
-> $$\begin{aligned}&x_i-x_j=\qa{d_i}-\qb{d_j} &&\text{the mean cancels}\\ &(x_i-x_j)^2=\qa{d_i^2}-2\,\qa{d_i}\qb{d_j}+\qb{d_j^2} &&\text{square it}\\ &\textstyle\sum_i\sum_j\qa{d_i^2}=n\,\qc{S},\ \ \sum_i\sum_j\qb{d_j^2}=n\,\qc{S} &&\text{each square comes }n\text{ times}\\ &\textstyle\sum_i\sum_j\qa{d_i}\qb{d_j}=\qd{0} &&\text{the deviations add to 0}\\ &\textstyle\sum_i\sum_j(x_i-x_j)^2=2n\,\qc{S} &&\text{add the parts}\end{aligned}$$
+> Write $d_i=x_i-\bar x$ for the deviations. The mean cancels in every difference:
+> $$x_i-x_j=(x_i-\bar x)-(x_j-\bar x)=\qa{d_i}-\qb{d_j}.$$
+> Square it:
+> $$(x_i-x_j)^2=\qa{d_i^2}-2\,\qa{d_i}\qb{d_j}+\qb{d_j^2}.$$
+> Now add over all ordered pairs. For a fixed $i$ there are $n$ choices of $j$, so every square comes $n$ times:
+> $$\sum_i\sum_j\qa{d_i^2}=n\,\qc{S},\qquad\sum_i\sum_j\qb{d_j^2}=n\,\qc{S}.$$
+> In the middle part take $d_i$ out of the inner sum. What is left is the sum of all deviations, and this is 0:
+> $$\sum_i\sum_j\qa{d_i}\qb{d_j}=\sum_i\qa{d_i}\Big(\sum_j\qb{d_j}\Big)=\sum_i\qa{d_i}\cdot\qd{0}=\qd{0}.$$
+> Only the two outer parts stay:
+> $$\sum_i\sum_j(x_i-x_j)^2=2n\,\qc{S}.$$
 > <->
-> ![The values 1, 3, 8 on a line with their mean 4; the difference of 8 and 1 is made of two deviations.](assets/setup-pairs.png)
+> ![The values 14, 17, 29 on a line with their mean 20; the difference of 29 and 14 is made of two deviations.](assets/setup-pairs.png)
 > <#>
-> For 1, 3, 8: $S=$ [[c:26]], and the double sum is $2\cdot3\cdot26=156$.
+> For 14, 17, 29 the mean is 20 and $S=36+9+81=$ [[c:126]]. The pairs give $2\cdot(9+225+144)=756$, and $2\cdot3\cdot126=756$ too.
 >
 > The **double sum** knows nothing about the mean. The **pair rule** still gives you $S$.
 
@@ -214,19 +223,6 @@ The **standard deviation** $s$ is ==the square root of the variance.== It has th
 > (a) It increases by 49.  (b) It stays the same.  (c) It increases by 7.  (d) It is multiplied by 7.
 > Answer: **(b)** The mean increases by 7 as well, so no deviation changes.
 
-```python
-# two ways to the same number; change the data
-x = [1, 3, 8]
-n = len(x)
-mean = sum(x) / n
-S = sum((a - mean) ** 2 for a in x)
-pairs = sum((a - b) ** 2 for a in x for b in x)
-print("sum of squares:", S)
-print("double sum:", pairs)
-print("divided by 2n:", pairs / (2 * n))
-print("sample variance:", S / (n - 1))
-```
-
 #### Check answers · Compare every value with every value
 
 5. **(a)** Four rows with four cells each.
@@ -238,12 +234,14 @@ print("sample variance:", S / (n - 1))
 
 1. [NAT] A data set has $n=50$ values, and $\frac{1}{1000}\sum_i\sum_j(x_i-x_j)^2=98$. The value of $\frac{1}{49}\sum_i(x_i-\bar x)^2$ is ______ .
    Answer: 20
+   Hint: Multiply to get the double sum alone. Then the pair rule gives $S$.
    Solution: **Double sum.** $1000\cdot98=98000$. **Pair rule.** $S=\frac{98000}{2\cdot50}=980$. **Divide.** $\frac{980}{49}=\mathbf{20}$.
 1b. [NAT] A data set has $n=20$ values, and $\frac{1}{400}\sum_i\sum_j(x_i-x_j)^2=57$. The value of $\frac{1}{19}\sum_i(x_i-\bar x)^2$ is ______ .
    Answer: 30
    Solution: **Double sum.** $400\cdot57=22800$. **Pair rule.** $S=\frac{22800}{2\cdot20}=570$. **Divide.** $\frac{570}{19}=\mathbf{30}$.
 2. [NAT] A sample of 5 values has $\sum x_i=30$ and $\sum x_i^2=210$. Its sample variance is ______ .
    Answer: 7.5
+   Hint: Find the mean first. Then use the square shortcut.
    Solution: **Mean.** $\frac{30}{5}=6$. **Shortcut.** $S=210-5\cdot36=30$. **Divide by $n-1$.** $\frac{30}{4}=\mathbf{7.5}$.
 2b. [NAT] A sample of 6 values has $\sum x_i=12$ and $\sum x_i^2=54$. Its sample variance is ______ .
    Answer: 6
@@ -254,6 +252,7 @@ print("sample variance:", S / (n - 1))
    (C) $\sum_i(x_i-\bar x)=0$
    (D) $\sum_i\sum_j(x_i-x_j)=0$
    Answer: A, C, D
+   Hint: For (A) compare the two divisors. For (B) look at the sign of a square. For (C) and (D) write out the sum for two values.
    Solution: **(A)** $S>0$, and a smaller divisor gives a larger number: true. **(B)** A sum of squares is never negative: false. **(C)** The deviations add to 0: true. **(D)** Without the square, $(i,j)$ and $(j,i)$ cancel: true. Answer **(A), (C), (D)**.
 3b. [MSQ] The sample variance of $n\ge2$ values is 0. Which of the following statements is/are ALWAYS correct?
    (A) All values are equal
@@ -268,7 +267,9 @@ print("sample variance:", S / (n - 1))
    (C) $n(n-1)s^2$
    (D) $2(n-1)s^2$
    Answer: B
+   Hint: Write $S$ with the help of $s^2$. Then use the pair rule.
    Solution: **Sum of squares.** $S=(n-1)s^2$. **Pair rule.** $2nS=2n(n-1)s^2$. Answer **(B)**.
+   ![A square table of pairs: the diagonal is 0, and the other cells have the mean 2s².](assets/sol-cells.png)
 4b. [MCQ] $s^2$ is the sample variance of $n$ values. What is $\sum_{i<j}(x_i-x_j)^2$?
    (A) $(n-1)s^2$
    (B) $2n(n-1)s^2$

@@ -14,6 +14,169 @@
    Week 5 Day 4: only the four graphs are new (squared distances from a point, error and price, the eight worlds of three
    symbols, the exponents of two sides); a dot graph can have named rows and columns (yname, tname) and big dots. */
 
+/* ---------- confidence dots, second try, notes under a box ---------- */
+function confOf(w){var r=S.q['cf-'+w.id];return r&&r.c?r.c:'';}
+function locked(w){return confOf(w)==='g';}
+function isFinal(w){if(isTwin(w))return twinGraded(w);var tu=scopeOf(w);return !!(tu&&evaluatedT(tu)&&!waiting(w));}
+function waiting(w){var r=S.q[w.id];return !!(r&&r.w);}
+function rightNow(w){return !waiting(w)&&isRight(w,answerOf(w));}
+function paintConf(w){
+  var h=$('.wh',w);if(!h)return;var c=$('.conf',h);
+  if(!c){c=document.createElement('span');c.className='conf';c.setAttribute('role','group');c.setAttribute('aria-label','How sure are you');
+    c.innerHTML=[['r','Not sure'],['y','Half sure'],['g','Sure: lock my answer']].map(function(x){
+      return '<button type="button" data-conf="'+x[0]+'" title="'+x[1]+'" aria-label="'+x[1]+'"><i></i></button>';}).join('');
+    h.insertBefore(c,$('.sc',h));}
+  var v=confOf(w);$$('button',c).forEach(function(b){b.classList.toggle('on',b.dataset.conf===v);b.setAttribute('aria-pressed',b.dataset.conf===v?'true':'false');});
+  w.classList.toggle('locked',v==='g');var fin=isFinal(w);c.classList.toggle('fixed',fin);c.classList.remove('ask');$$('button',c).forEach(function(b){b.disabled=fin;});
+  var inp=$('.nat input',w);if(inp&&v==='g')inp.disabled=true;}
+function phint(w){var n=w.nextElementSibling;if(n&&n.classList.contains('phint'))return n;return $('.phint',w);}
+function paintAgain(w){
+  var wait=waiting(w),h=phint(w),bar=$('.again',w);
+  w.classList.toggle('waiting',wait);
+  if(h){if(h.parentNode!==$('.wb',w))$('.wb',w).appendChild(h);h.hidden=!wait;}
+  if(!wait){if(bar)bar.remove();return;}
+  if(!bar){bar=document.createElement('div');bar.className='again';bar.innerHTML='<button type="button" class="btn primary" data-again="1">Check again</button>';$('.wb',w).insertBefore(bar,$('.wb>.unote',w));}
+  msg(w,(answerOf(w)?'✗ Not yet. ':'✗ Not answered. ')+'Read the hint and try once more. The answer stays closed.','badc');}
+function unoteId(el){
+  if(el.classList.contains('wg'))return 'u-'+el.id;
+  var u=el.closest('.unit');return 'u-'+u.dataset.s+'-b'+$$('.note',u).indexOf(el);}
+function addNoteBoxes(root){
+  $$('.wg.exam,.wg.prac,.note.see,.note.look,.note.card',root).forEach(function(el){
+    if(el.classList.contains('twin')||el.closest('.wronglist'))return;
+    var box=$('.unote',el),id=unoteId(el),n=NOTES[id],text=n&&!n.del?n.text:'';
+    if(!box){box=document.createElement('div');box.className='unote';box.dataset.u=id;
+      box.innerHTML='<button type="button" data-unote="1">✎ Note</button>';(el.classList.contains('wg')?$('.wb',el):el).appendChild(box);}
+    var ta=$('textarea',box);
+    if(!ta&&text)ta=unoteField(box);
+    if(ta&&ta!==document.activeElement)ta.value=text;if(ta){preview(ta);growTa(ta);}});}
+function unoteField(box){var ta=document.createElement('textarea');ta.setAttribute('aria-label','Note for the review');ta.placeholder='A note for the review';box.appendChild(ta);$('button',box).hidden=true;return ta;}
+/* the field is as high as its text; it never scrolls inside */
+function growTa(ta){if(!ta.offsetParent)return;var y=window.pageYOffset;ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px';if(window.pageYOffset!==y)window.scrollTo(0,y);}
+window.addEventListener('resize',function(){$$('.unote textarea').forEach(growTa);});
+document.addEventListener('input',function(e){
+  var box=e.target.closest&&e.target.closest('.unote');if(!box)return;
+  preview(e.target);growTa(e.target);
+  var id=box.dataset.u,text=e.target.value,n=NOTES[id],el=box.closest('.wg,.note'),u=el.closest('.unit'),tu=el.closest('.tunit');
+  if(!n){if(!text.trim())return;
+    var at=el.matches('.wg')?label(el).replace(/ \/ \d+/,''):txt($('.nh',el));
+    n=NOTES[id]={id:id,tag:'review',sid:u.dataset.s,sec:secName(u.dataset.s),topic:tu?txt($('.th h4',tu)):'',
+      pos:{t:tu?+tu.dataset.t:0,at:shortT(at,60),f:0,y:Math.round(window.pageYOffset)},day:'__DAYLABEL__',t:Date.now()};}
+  n.text=text;n.del=text.trim()?0:1;n.u=Date.now();saveNotesLocal();pushNote(id);paintNotes();});
+document.addEventListener('click',function(e){
+  var add=e.target.closest('[data-unote]');if(add){unoteField(add.closest('.unote')).focus();return;}
+  var cf=e.target.closest('[data-conf]');if(cf){var w=cf.closest('.wg'),v=cf.dataset.conf;
+    if(isFinal(w))return;                                             /* graded: the dot is part of the record */
+    if(locked(w)){toast('Green: this answer is locked');return;}
+    if(v==='g'&&!answerOf(w)){toast('Choose your answer first, then green');return;}
+    S.q['cf-'+w.id]={c:confOf(w)===v?'':v};save(true);paintConf(w);return;}
+  var ag=e.target.closest('[data-again]');if(ag){var q=ag.closest('.wg'),c=answerOf(q);
+    if(!c){msg(q,q.dataset.nat?'Type your answer first.':'Choose an answer first.','badc');return;}
+    var hint=listHint(q,c);if(hint){msg(q,hint,'badc');return;}
+    S.q[q.id]={c:c,ok:isRight(q,c)?1:0,n:2};S.lab[q.id]=label(q);logAttempts([q]);save(true);
+    restoreIn($('.ubody>.in',q.closest('.unit')));paint();return;}
+});
+
+/* ---------- a number field that calculates like a cell of a table program: "=" starts a formula ---------- */
+var FX={
+  SUM:function(a){return a.reduce(function(x,y){return x+y;},0);},PRODUCT:function(a){return a.reduce(function(x,y){return x*y;},1);},
+  AVERAGE:function(a){return FX.SUM(a)/need(a,1,1e9);},MAX:function(a){need(a,1,1e9);return Math.max.apply(0,a);},MIN:function(a){need(a,1,1e9);return Math.min.apply(0,a);},
+  COUNT:function(a){return a.length;},ABS:function(a){need(a,1);return Math.abs(a[0]);},SQRT:function(a){need(a,1);return Math.sqrt(a[0]);},
+  POWER:function(a){need(a,2);return Math.pow(a[0],a[1]);},EXP:function(a){need(a,1);return Math.exp(a[0]);},LN:function(a){need(a,1);return Math.log(a[0]);},
+  LOG10:function(a){need(a,1);return FX.LOG([a[0],10]);},LOG2:function(a){need(a,1);return FX.LOG([a[0],2]);},
+  LOG:function(a){need(a,1,2);var b=a.length>1?a[1]:10,v=Math.log(a[0])/Math.log(b),r=Math.round(v);return Math.abs(v-r)<1e-12?r:v;},
+  FACT:function(a){need(a,1);var n=Math.floor(a[0]),p=1;if(n<0||n>170)throw '#NUM!';for(var i=2;i<=n;i++)p*=i;return p;},
+  COMBIN:function(a){need(a,2);var n=Math.floor(a[0]),k=Math.floor(a[1]);if(n<0||k<0||k>n)throw '#NUM!';k=Math.min(k,n-k);var p=1;for(var i=1;i<=k;i++)p=p*(n-k+i)/i;return Math.round(p);},
+  PERMUT:function(a){need(a,2);var n=Math.floor(a[0]),k=Math.floor(a[1]);if(n<0||k<0||k>n)throw '#NUM!';for(var p=1,i=0;i<k;i++)p*=n-i;return p;},
+  ROUND:function(a){need(a,1,2);var m=Math.pow(10,a[1]||0),v=Math.abs(a[0])*m;return (a[0]<0?-1:1)*Math.round(v+1e-9)/m;},
+  INT:function(a){need(a,1);return Math.floor(a[0]);},MOD:function(a){need(a,2);if(!a[1])throw '#DIV/0!';return a[0]-a[1]*Math.floor(a[0]/a[1]);},
+  SIN:function(a){need(a,1);return Math.sin(a[0]);},COS:function(a){need(a,1);return Math.cos(a[0]);},TAN:function(a){need(a,1);return Math.tan(a[0]);},
+  STDEVP:function(a){return Math.sqrt(FX.VARP(a));},VARP:function(a){var m=FX.AVERAGE(a);return FX.SUM(a.map(function(x){return (x-m)*(x-m);}))/a.length;},
+  STDEV:function(a){return Math.sqrt(FX.VAR(a));},VAR:function(a){need(a,2,1e9);return FX.VARP(a)*a.length/(a.length-1);},
+  PI:function(a){need(a,0);return Math.PI;}};
+var FXARG={LOG:'number, base',COMBIN:'n, k',PERMUT:'n, k',POWER:'number, power',ROUND:'number, digits',MOD:'number, divisor',PI:'',SQRT:'number',ABS:'number',EXP:'number',LN:'number',LOG10:'number',LOG2:'number',FACT:'n',INT:'number',SIN:'radians',COS:'radians',TAN:'radians'};
+function need(a,lo,hi){if(a.length<lo||a.length>(hi==null?lo:hi))throw a.length<lo?'…':'#VALUE!';return a.length;}
+function fxClean(s){return String(s||'').replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/√\s*\(/g,'SQRT(').replace(/√\s*([\d.]+)/g,'SQRT($1)').replace(/π/g,'PI()');}
+function fxEval(src){   /* -> a number, or throws '…' (not finished), '#NAME?', '#VALUE!', '#DIV/0!' or '#NUM!'. Order as in a table program: %, then the sign, then ^, then * and /, then + and - */
+  var t=fxClean(src).replace(/^\s*=/,'').match(/\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+|[A-Za-z][A-Za-z0-9]*|\S/g)||[],i=0;
+  function fin(v){if(v!==v||Math.abs(v)===Infinity)throw '#NUM!';return v;}
+  function add(){var v=mul();while(t[i]==='+'||t[i]==='-'){var o=t[i++],r=mul();v=o==='+'?v+r:v-r;}return fin(v);}
+  function mul(){var v=pow();while(t[i]==='*'||t[i]==='/'){var o=t[i++],r=pow();if(o==='/'&&r===0)throw '#DIV/0!';v=o==='*'?v*r:v/r;}return fin(v);}
+  function pow(){var v=sign();while(t[i]==='^'){i++;v=Math.pow(v,sign());}return fin(v);}
+  function sign(){if(t[i]==='-'){i++;return -sign();}if(t[i]==='+'){i++;return sign();}var v=atom();while(t[i]==='%'){i++;v/=100;}return v;}
+  function atom(){var x=t[i++];if(x==null)throw '…';
+    if(/^[\d.]/.test(x)){var n=+x;if(n!==n)throw '#VALUE!';if(t[i]!=null&&/^[\d.A-Za-z(]/.test(t[i]))throw '#VALUE!';return n;}
+    if(x==='('){var v=add();if(t[i]==null)throw '…';if(t[i++]!==')')throw '#VALUE!';if(t[i]==='('||/^[\dA-Za-z]/.test(t[i]||''))throw '#VALUE!';return v;}
+    if(/^[A-Za-z]/.test(x)){var f=FX[x.toUpperCase()];if(t[i]==null&&!f)throw Object.keys(FX).some(function(k){return k.indexOf(x.toUpperCase())===0;})?'…':'#NAME?';
+      if(!f)throw '#NAME?';if(t[i]==null)throw '…';if(t[i++]!=='(')throw '#NAME?';
+      var a=[];if(t[i]===')'){i++;return fin(f(a));}
+      for(;;){a.push(add());if(t[i]==null)throw '…';var c=t[i++];if(c===')')break;if(c!==','&&c!==';')throw '#VALUE!';}
+      return fin(f(a));}
+    throw '#VALUE!';}
+  var v=add();if(i<t.length)throw t[i]===')'?'#VALUE!':'#VALUE!';return v;}
+function isFx(s){return /^\s*=/.test(String(s||''));}
+function fxTry(s){try{return {v:fxEval(s)};}catch(e){if(typeof e!=='string')e='#VALUE!';return {e:e};}}
+function fxShow(v){var r=Math.abs(v)>=1e12||(v&&Math.abs(v)<1e-6)?v.toExponential(6).replace(/\.?0+e/,'e'):String(+v.toFixed(8));return r.replace('-','−');}
+function fxSplit(s){var out=[''],d=0;String(s).split('').forEach(function(ch){if(ch==='(')d++;if(ch===')')d--;if(!d&&(ch===','||ch===';'))out.push('');else out[out.length-1]+=ch;});return out;}
+function num(s){s=String(s);if(isFx(s)){var r=fxTry(s);return r.e?NaN:r.v;}
+  s=s.replace(/−/g,'-').replace(/,/g,'').trim();var m=s.match(/^(-?\d*\.?\d+)\s*\/\s*(\d*\.?\d+)$/);return m?(+m[1])/(+m[2]):parseFloat(s);}
+/* what the student sees: the result beside the field, and under it the signs and functions for a phone keypad */
+var FXKEYS=['+','−','×','÷','^','(',')',',','√('],FXFUN=['COMBIN','FACT','LOG2','LN','EXP','SUM','MAX','ROUND'];
+function fxPaint(w){
+  var inp=$('.nat input',w);if(!inp)return;var nat=$('.nat',w),v=inp.value,on=isFx(v)&&!inp.disabled,res=$('.fxres',nat),bar=$('.fxbar',w);
+  if(!$('.fxgo',nat)){var b=document.createElement('button');b.type='button';b.className='minibtn fxgo';b.dataset.fxgo='1';b.title='Calculate here: start with =';b.setAttribute('aria-label','Start a formula');b.textContent='=';inp.insertAdjacentElement('afterend',b);}
+  $('.fxgo',nat).hidden=inp.disabled||isFx(v);
+  if(isFx(v)){if(!res){res=document.createElement('output');res.className='fxres';inp.insertAdjacentElement('afterend',res);}
+    var parts=w.dataset.list?fxSplit(v):[v],bad=false;
+    res.textContent=parts.map(function(p,k){var r=fxTry(k&&!isFx(p)?'='+p:p);if(r.e)bad=r.e;return r.e||fxShow(r.v);}).join(', ');res.classList.toggle('bad',!!bad&&bad!=='…');}
+  else if(res)res.remove();
+  if(!on){if(bar)bar.remove();return;}
+  if(!bar){bar=document.createElement('div');bar.className='fxbar';nat.insertAdjacentElement('afterend',bar);}
+  var at=inp.selectionStart==null?v.length:inp.selectionStart,word=(v.slice(0,at).match(/[A-Za-z][A-Za-z0-9]*$/)||[''])[0].toUpperCase();
+  var hit=word?Object.keys(FX).filter(function(k){return k.indexOf(word)===0;}):[],inside=(v.slice(0,at).match(/([A-Za-z][A-Za-z0-9]*)\([^()]*$/)||[])[1];
+  var fs=hit.length?hit:FXFUN,html=(hit.length?'':FXKEYS.map(function(k){return '<button type="button" data-fxk="'+k+'">'+k+'</button>';}).join(''))+
+    fs.map(function(k){return '<button type="button" class="fxf" data-fxk="'+k+'('+(k==='PI'?')':'')+'"'+(word?' data-cut="'+word.length+'"':'')+'>'+k+'</button>';}).join('')+
+    (inside&&FX[inside.toUpperCase()]?'<span class="fxhelp">'+inside.toUpperCase()+'('+(FXARG[inside.toUpperCase()]||'number, number, …')+')</span>':'');
+  if(bar._h!==html){bar.innerHTML=html;bar._h=html;}}
+function fxPut(inp,t,cut){var a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd,s=a-(cut||0);
+  inp.value=inp.value.slice(0,s)+t+inp.value.slice(b);inp.focus({preventScroll:true});try{inp.setSelectionRange(s+t.length,s+t.length);}catch(_){}
+  inp.dispatchEvent(new Event('input',{bubbles:true}));}
+document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('[data-fxk],[data-fxgo]'))e.preventDefault();});   /* the field keeps the focus and the keypad stays */
+document.addEventListener('click',function(e){
+  var k=e.target.closest('[data-fxk]');if(k){fxPut($('.nat input',k.closest('.wg')),k.dataset.fxk,+k.dataset.cut||0);return;}
+  var g=e.target.closest('[data-fxgo]');if(g){var inp=$('.nat input',g.closest('.wg')),v=inp.value;inp.setSelectionRange(0,v.length);fxPut(inp,'='+v);}});
+document.addEventListener('keyup',function(e){if(e.target.matches&&e.target.matches('.wg.q .nat input')&&/^Arrow|Home|End/.test(e.key))fxPaint(e.target.closest('.wg'));});
+
+/* ---------- no scrolling past an answer without a dot ---------- */
+var HANDSCROLL=0,LASTY=window.pageYOffset;
+['wheel','touchmove'].forEach(function(ev){window.addEventListener(ev,function(e){if(!(e.target.closest&&e.target.closest('#side,#pins,#gcalc,textarea,.igraph')))HANDSCROLL=Date.now();},{passive:true,capture:true});});
+window.addEventListener('keydown',function(e){if(/^(ArrowDown|PageDown|End| )$/.test(e.key)&&!(e.target.matches&&e.target.matches('input,textarea,button,select')))HANDSCROLL=Date.now();},true);
+function needsDot(w){return hasKey(w)&&!isTwin(w)&&!waiting(w)&&!S.q['rt-'+w.id]&&!!answerOf(w)&&!confOf(w)&&!isFinal(w);}
+/* the first answered question without a dot in the open topic: its head stays on the screen */
+function dotGate(){
+  var u=$('.unit.open');if(!u||!$('#view-read').classList.contains('on'))return null;
+  var qs=$$('.lead .wg.q,.tunit.open .wg.q',u);
+  for(var i=0;i<qs.length;i++){var w=qs[i];if(w.offsetParent&&needsDot(w))return w;}
+  return null;}
+window.addEventListener('scroll',function(){
+  var y=window.pageYOffset,from=LASTY;LASTY=y;var now=Date.now();
+  if(y<=from||now-HANDSCROLL>700)return;HANDSCROLL=now;                              /* the run-out of a swipe counts as the same swipe */
+  var w=dotGate();if(!w)return;
+  var max=w.getBoundingClientRect().top+y-topOff()-4;if(y<=max+1||from>max+40)return;   /* the reader was past it already: leave the page alone */
+  var h=document.documentElement;h.style.overflow='hidden';window.scrollTo(0,max);LASTY=max;setTimeout(function(){h.style.overflow='';},90);
+  var c=$('.conf',w);if(c){c.classList.remove('ask');void c.offsetWidth;c.classList.add('ask');}
+  if(now-(dotGate._t||0)>2500){dotGate._t=now;toast('How sure are you? Choose a dot to go on');}
+},{passive:true});
+
+/* ---------- the page stays where it is when something above or around the reader is drawn again ---------- */
+function keepPlace(fn){
+  var el=null,line=topOff()+8,a=document.activeElement&&document.activeElement.closest?document.activeElement.closest('.wg'):null;
+  if(a&&a.getBoundingClientRect().bottom>line&&a.getBoundingClientRect().top<window.innerHeight)el=a;
+  if(!el){var all=$$('.unit.open .tunit.open .wg.q,.unit.open .lead .wg.q,.unit.open .tunit.open .note,.unit.open .tunit.open p,.unit.open .tunit.open .evalbar');
+    for(var i=0;i<all.length;i++){var r=all[i].getBoundingClientRect();if(r.height&&r.bottom>line&&r.top<window.innerHeight&&(!el||all[i].id||all[i].closest('.wg.twin'))){el=all[i].closest('.wg.twin')||all[i];if(r.top>=line-2||el.id)break;}}}
+  var was=el?el.getBoundingClientRect().top:0,out=fn();
+  if(el&&el.isConnected){var d=el.getBoundingClientRect().top-was;if(Math.abs(d)>1){window.scrollBy(0,d);LASTY=window.pageYOffset;}}
+  return out;}
+
 /* ---------- evaluate each topic ---------- */
 function lastTopic(unit){var ts=$$('.tunit',unit);return ts.length?ts[ts.length-1]:null;}
 function scopeOf(w){var tu=w.closest('.tunit');if(tu)return tu;var u=w.closest('.unit');return u?lastTopic(u):null;}
@@ -29,6 +192,7 @@ function topicQs(tu){
 }
 function answerOf(w){var r=S.q[w.id];return r&&r.c?String(r.c):'';}
 function listVals(s){
+  if(isFx(s))return fxSplit(s).map(function(x){return num(isFx(x)?x:'='+x);});
   s=String(s||'').replace(/[−–]/g,'-').replace(/[{}()\[\]]/g,' ').replace(/\b[a-z]\s*=\s*/gi,' ').replace(/\band\b/gi,',');
   return s.split(/[,;\s]+/).filter(function(x){return x!=='';}).map(function(x){return num(x);});}
 function listRight(c,key,ordered){
@@ -46,12 +210,14 @@ function isRight(w,c){
 function savedMsg(w){return 'Answer saved. It is checked when you evaluate'+(w.classList.contains('exam')?' your GATE answer.':' this topic.');}
 function pick(opt){
   var w=opt.closest('.wg');if(!w)return;
+  if(locked(w))return;
   if(isTwin(w)){twinPick(w,opt);return;}
-  var tu=scopeOf(w);if(tu&&evaluatedT(tu))return;
+  var tu=scopeOf(w);if(tu&&evaluatedT(tu)&&!waiting(w))return;
   var box=opt.closest('.opts');
   if(box.classList.contains('multi'))opt.classList.toggle('sel');
   else $$('.opt',box).forEach(function(o){o.classList.toggle('sel',o===opt);});
   var c=$$('.opt.sel',box).map(function(o){return o.dataset.o;}).join('');
+  if(waiting(w)){S.q[w.id]={c:c,w:1};save();return;}
   S.q[w.id]={c:c};save();
   msg(w,c?savedMsg(w)+(box.classList.contains('multi')?' MSQ: choose every right option.':''):'','saved');
   if(tu)evalBar(tu);
@@ -65,20 +231,22 @@ function listHint(w,v){
   if(a.length===n&&a.every(isFinite))return '';
   return 'Write '+n+' numbers as '+'abcdef'.slice(0,n).split('').join(',')+(w.dataset.ordered?', in this order.':'.');}
 function natSave(w,v){
+  if(locked(w))return;
   if(isTwin(w)){if(twinGraded(w))return;S.q[w.id]={c:String(v||'').trim()};save();msg(w,listHint(w,v),'saved');return;}
+  if(waiting(w)){S.q[w.id]={c:String(v||'').trim(),w:1};save();return;}
   var tu=scopeOf(w);if(tu&&evaluatedT(tu))return;
   S.q[w.id]={c:String(v||'').trim()};save();
   msg(w,String(v||'').trim()?(listHint(w,v)||savedMsg(w)):'','saved');
   if(tu)evalBar(tu);
 }
-document.addEventListener('input',function(e){if(e.target.matches('.wg.q .nat input')){natSave(e.target.closest('.wg'),e.target.value);}});
+document.addEventListener('input',function(e){if(e.target.matches('.wg.q .nat input')){natSave(e.target.closest('.wg'),e.target.value);fxPaint(e.target.closest('.wg'));}});
 function natKeyText(w){if(w.dataset.list)return w.dataset.nat.split(',').join(', ');return w.dataset.lo&&w.dataset.lo!==w.dataset.hi?w.dataset.lo+' to '+w.dataset.hi:w.dataset.nat;}
 function showNat(w,c){
   var inp=$('.nat input',w),ok=isRight(w,c);
   if(inp){inp.value=c;inp.disabled=true;inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok);}
   w.classList.add('marked');
   msg(w,ok?'✓ Correct':(c?'✗ Not quite. The answer is '+natKeyText(w)+'.':'✗ Not answered. The answer is '+natKeyText(w)+'.'),ok?'good':'badc');
-  score(w,ok);openReveal(w);
+  score(w,ok);openReveal(w);fxPaint(w);
 }
 function restoreIn(root){
   $$('.wg.q.twin',root).forEach(paintTwin);
@@ -90,7 +258,7 @@ function restoreIn(root){
     var inp=$('.nat input',w);if(inp){inp.disabled=false;inp.classList.remove('ok','no');inp.value=c;}
     var qm=$('.qmsg',w);if(qm){qm.textContent='';qm.className='qmsg';}
     var sc=$('.wh .sc',w);if(sc){sc.textContent='';sc.className='sc';}
-    if(ev){
+    if(ev&&!waiting(w)){
       if(w.dataset.nat){showNat(w,c);return;}
       grade(w,c?c.split(''):[],true);
       if(!c)msg(w,'✗ Not answered. The answer is '+keyOf(w).split('').map(function(x){return '('+x+')';}).join(' and ')+'.','badc');
@@ -98,6 +266,8 @@ function restoreIn(root){
     }
     if(c){$$('.opt',w).forEach(function(o){o.classList.toggle('sel',c.indexOf(o.dataset.o)>=0);});msg(w,savedMsg(w),'saved');}
   });
+  $$('.wg.q',root).forEach(function(w){if(!isTwin(w))paintAgain(w);paintConf(w);if(w.dataset.nat)fxPaint(w);});
+  addNoteBoxes(root);
   $$('.trynew',root).forEach(paintSelf);
   var tus=root.classList&&root.classList.contains('tunit')?[root]:$$('.tunit',root);
   tus.forEach(evalBar);
@@ -106,10 +276,10 @@ function restoreIn(root){
 /* ---------- twins: the same question with new values, inside the wrong-answer card, graded on its own ---------- */
 function twinGraded(w){var r=S.q[w.id];return !!(r&&r.g);}
 function twinPick(w,opt){
-  if(twinGraded(w))return;var box=opt.closest('.opts');
+  if(twinGraded(w)||locked(w))return;var box=opt.closest('.opts');
   if(box.classList.contains('multi'))opt.classList.toggle('sel');
   else $$('.opt',box).forEach(function(o){o.classList.toggle('sel',o===opt);});
-  S.q[w.id]={c:$$('.opt.sel',box).map(function(o){return o.dataset.o;}).join('')};save();msg(w,'','');}
+  S.q[w.id]={c:$$('.opt.sel',box).map(function(o){return o.dataset.o;}).join('')};save();if($('.qmsg',w).textContent)msg(w,'\u00a0','');}
 function paintTwin(w){
   var c=answerOf(w),g=twinGraded(w),bar=$('.twinbar',w);
   if(!bar){bar=document.createElement('div');bar.className='twinbar';var qm=$('.qmsg',w);qm.parentNode.insertBefore(bar,qm.nextSibling);}
@@ -123,6 +293,7 @@ function paintTwin(w){
     bar.innerHTML='<button type="button" class="btn" data-twinre="1">Clear and try again</button>';}
   else{if(c)$$('.opt',w).forEach(function(o){o.classList.toggle('sel',c.indexOf(o.dataset.o)>=0);});
     bar.innerHTML='<button type="button" class="btn primary" data-twingo="1">Check my answer</button>';}
+  paintConf(w);if(w.dataset.nat)fxPaint(w);
 }
 function twinsHome(root){$$('.wg.twin',root).forEach(function(w){var h=document.querySelector('.twinhome[data-for="'+w.dataset.twin+'"]');if(h)h.appendChild(w);});}
 function twinOf(w){var u=w.closest('.unit');return u?$('.twinhome[data-for="'+w.id+'"] .wg.twin',u):null;}
@@ -131,18 +302,18 @@ document.addEventListener('click',function(e){
     if(!c){msg(w,w.dataset.nat?'Type your answer first.':'Choose an answer first.','');return;}
     var hint=listHint(w,c);if(hint){msg(w,hint,'');return;}
     S.q[w.id]={c:c,g:1,r:isRight(w,c)?1:0};logAttempts([w]);save(true);paintTwin(w);return;}
-  var r=e.target.closest('[data-twinre]');if(r){var w2=r.closest('.wg');S.q[w2.id]={c:''};save(true);paintTwin(w2);}
+  var r=e.target.closest('[data-twinre]');if(r){var w2=r.closest('.wg');S.q[w2.id]={c:''};delete S.q['cf-'+w2.id];save(true);paintTwin(w2);}
 });
 function syncExam(u){var t=lastTopic(u);u.classList.toggle('exev',!!(t&&evaluatedT(t)));}
 function stemPreview(w){var p=$('.wb>p',w);return p?p.innerHTML.replace(/<(\/?)(b|a|button)\b[^>]*>/g,'<$1span>'):'';}   /* with its formulas; the line is cut by the page */
 function wrongCard(w){
   var c=answerOf(w),key=w.dataset.nat||keyOf(w),wb=$('.wb',w),stem=[];
   [].forEach.call(wb.children,function(n){
-    if(n.matches('.opts,.qmsg,details,.nat,.btn,button,[data-tosol]'))return;
+    if(n.matches('.opts,.qmsg,details,.nat,.btn,button,[data-tosol],.phint,.again,.unote'))return;
     stem.push(n.outerHTML);});
   var body='';
   if(w.dataset.nat){
-    body='<div class="wnat"><span class="you"><b>Yours</b>'+(c?esc(c):'<i>not answered</i>')+'</span><span class="key"><b>Answer</b>'+esc(natKeyText(w))+'</span></div>';
+    body='<div class="wnat"><span class="you"><b>Yours</b>'+(c?esc(c)+(isFx(c)?' = '+(w.dataset.list?listVals(c).map(fxShow).join(', '):fxShow(num(c))):''):'<i>not answered</i>')+'</span><span class="key"><b>Answer</b>'+esc(natKeyText(w))+'</span></div>';
   }else{
     body='<div class="wopts">'+$$('.opt',w).map(function(o){var v=o.dataset.o,isK=key.indexOf(v)>=0,isC=c.indexOf(v)>=0,ot=$('.ot',o);
       return '<div class="wo'+(isK?' k':'')+(isC?' c':'')+'"><span class="bub">'+esc(v.toUpperCase())+'</span><span class="ot">'+(ot?ot.innerHTML:'')+'</span>'+
@@ -165,25 +336,35 @@ function evalBar(tu){
   if(!bar){bar=document.createElement('div');bar.className='evalbar';
     var nx=$('.nexttopic',inn);
     if(isGate){inn.insertBefore(bar,inn.firstChild);}else if(nx)inn.insertBefore(bar,nx);else inn.appendChild(bar);}
-  twinsHome(bar);
   var left=qs.filter(function(w){return !answerOf(w);}),ans=qs.length-left.length;
   var isPrac=!!$('.wg.prac',tu);
   var what=isGate?'your answer to the GATE question at the top of this section':ans+' of '+qs.length+(isPrac?' practice questions':' checks')+' answered in this topic';
+  /* the same score and the same list: draw only the twins again, so nothing under the reader is taken out and put back */
+  var sig=ev?JSON.stringify(qs.map(function(w){var r=S.q[w.id]||{};return [w.id,r.c||'',r.w?1:0,confOf(w)];})):'';
+  if(ev&&bar._sig===sig){$$('.wg.twin',bar).forEach(paintTwin);return;}
+  twinsHome(bar);
+  var tall=bar.offsetHeight;bar.style.minHeight='';bar._sig=sig;
   if(!ev){
     bar.innerHTML='<div class="evh">'+(isGate?'Evaluate the GATE question':isPrac?'Evaluate the practice questions':'Evaluate this topic')+'</div><p>'+
       (isGate?(ans?'Your answer is saved: ':'Not answered yet: ')+what+'.':what+'. The answers'+(isPrac?' and worked solutions':'')+' open after you evaluate.')+'</p>'+
       '<button type="button" class="btn primary" data-evalt="'+topicKey(tu)+'">'+(isGate?'Evaluate my GATE answer':isPrac?'Evaluate practice':'Evaluate topic')+'</button>'+
       (left.length?'<div class="unans"><div class="ua-h">'+(left.length===1?'1 question not answered yet':left.length+' questions not answered yet')+'</div>'+
         left.map(function(w){return '<button type="button" class="ua" data-gotoq="'+w.id+'"><b>'+esc(label(w).replace(/^GATE question · /,'GATE · ').split(' · paper')[0])+'</b><span>'+stemPreview(w)+'</span><i>Go to ▴</i></button>';}).join('')+'</div>':'');
+    /* a list that gets shorter under the reader would pull the page up */
+    if(tall)bar.style.minHeight=tall+'px';
   }else{
-    var ok=qs.filter(function(w){return isRight(w,answerOf(w));}).length;
-    var bad=qs.filter(function(w){return !isRight(w,answerOf(w));});
+    var ok=qs.filter(rightNow).length,again=qs.filter(waiting);
+    var bad=qs.filter(function(w){return !waiting(w)&&!isRight(w,answerOf(w));});
     bar.innerHTML='<div class="evh">'+(isGate?'GATE question':isPrac?'Practice score':'Topic score')+'</div><p class="evscore"><b>'+ok+' / '+qs.length+'</b> correct'+
       (left.length?' · '+left.length+' not answered':'')+'</p>'+
+      (again.length?'<p class="againline">'+(again.length===1?'1 question waits':again.length+' questions wait')+' for a second try. Each has a hint.</p>':'')+
       '<button type="button" class="btn" data-reevalt="'+topicKey(tu)+'">Clear my answers and try again</button>'+
       (bad.length?'<div class="wronglist"><div class="wl-h">'+(bad.length===1?'1 question to look at again':bad.length+' questions to look at again')+'</div>'+
         bad.map(wrongCard).join('')+'</div>':'');
-    $$('.wronglist>.wrong',bar).forEach(function(card,k){var t=twinOf(bad[k]);if(t){card.appendChild(t);paintTwin(t);}});
+    /* right, but marked "not sure": the answer is explained too */
+    var least=qs.filter(function(w){return !waiting(w)&&isRight(w,answerOf(w))&&confOf(w)==='r';});
+    if(least.length)bar.insertAdjacentHTML('beforeend','<div class="wronglist least"><div class="wl-h">'+(least.length===1?'1 right answer you were not sure of':least.length+' right answers you were not sure of')+'</div>'+least.map(wrongCard).join('')+'</div>');
+    $$('.wronglist:not(.least)>.wrong',bar).forEach(function(card,k){var t=twinOf(bad[k]);if(t){card.appendChild(t);paintTwin(t);}});
     schedule(bar);
   }
 }
@@ -200,7 +381,7 @@ function logAttempts(ws){
     seen[w.id]=(seen[w.id]||0)+1;
     o[id]=ATT[id]={id:id,q:w.id,sid:u?u.dataset.s:'',sec:u?secName(u.dataset.s):'',topic:tu?txt($('.th h4',tu)):'',
       k:isTwin(w)?'twin':w.classList.contains('exam')?'exam':w.classList.contains('prac')?'prac':'check',
-      c:c,key:w.dataset.nat||keyOf(w),ok:isRight(w,c)?1:0,n:seen[w.id],t:now,day:'__DAYLABEL__'};});
+      c:c,val:isFx(c)?listVals(c).map(function(x){return isFinite(x)?+x.toPrecision(12):'?';}).join(','):null,conf:confOf(w),key:w.dataset.nat||keyOf(w),ok:isRight(w,c)?1:0,n:seen[w.id],t:now,day:'__DAYLABEL__'};});
   saveAtt();pushAtt(o);}
 function pullAtt(){
   if(navigator.onLine===false)return;
@@ -219,6 +400,8 @@ function evaluateTopic(k,btn){
     btn.parentNode.insertBefore(p,btn);return;}
   qs.forEach(function(w){var c=answerOf(w);S.q[w.id]={c:c,ok:isRight(w,c)?1:0};S.lab[w.id]=label(w);});
   logAttempts(qs);
+  /* a practice problem that is wrong on the first try: a hint and a second try, the answer stays closed */
+  qs.forEach(function(w){var r=S.q[w.id];if(w.classList.contains('prac')&&!r.ok&&phint(w)){r.w=1;delete S.q['cf-'+w.id];}});
   S.q[k]={c:'ev',t:Date.now()};
   save(true);var u=tu.closest('.unit');restoreIn($('.ubody>.in',u));paint();noteProgress();
   setTimeout(function(){var b=$('.evalbar',tu);if(b)scrollTo_(b);},40);
@@ -226,7 +409,7 @@ function evaluateTopic(k,btn){
 function retryTopic(k,btn){
   if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Tap again to clear this topic';return;}
   var tu=topicByKey(k);if(!tu)return;
-  topicQs(tu).forEach(function(w){S.q[w.id]={c:''};delete S.lab[w.id];if(S.q[w.id+'t'])S.q[w.id+'t']={c:''};});
+  topicQs(tu).forEach(function(w){S.q['rt-'+w.id]={c:'1'};S.q[w.id]={c:''};delete S.lab[w.id];delete S.q['cf-'+w.id];delete S.q['cf-'+w.id+'t'];if(S.q[w.id+'t'])S.q[w.id+'t']={c:''};});
   S.q[k]={c:''};
   save(true);var u=tu.closest('.unit');restoreIn($('.ubody>.in',u));paint();
 }
@@ -237,6 +420,16 @@ document.addEventListener('click',function(e){
   var g=e.target.closest('[data-gotoq]');if(g){var q=document.getElementById(g.dataset.gotoq);if(q){var tu=q.closest('.tunit');
     if(tu&&!tu.classList.contains('open')){tu.classList.add('open');syncOpenUI(tu);}scrollTo_(q);flash(q);}return;}
 });
+
+function refreshAfterSync(){   /* news from the cloud: draw again, and the reader sees no jump */
+  keepPlace(function(){
+    paint();resume();
+    $$('.unit.open .ubody>.in').forEach(function(inn){if(inn.dataset.ok)restoreIn(inn);});
+    BOOK.parts.forEach(function(p,pi){var m=$('#part-'+pi);if(m&&S.open['p'+pi])toggle(m,true);});
+    syncOpenUI();});
+  if($('#view-cards')&&$('#view-cards').classList.contains('on'))deck();
+  if($('#view-saved')&&$('#view-saved').classList.contains('on'))savedView();
+  paintSync();}
 
 /* ---------- topic-level progress ---------- */
 var TOPICS=null,DONE_N=0,DONE_TOT=0;
@@ -336,6 +529,23 @@ function fill(unit){
   setupCode(inn);
   paint();
 }
+
+/* ---------- auto pin: a question names a table or a figure that is scrolled away; pin it, but only once ---------- */
+var APKEY=KEY+'_autopin',apT=null;
+function autoPin(){
+  var u=$('.unit.open');if(!u||!$('#view-read').classList.contains('on'))return;
+  var done={};try{done=JSON.parse(localStorage.getItem(APKEY)||'{}')||{};}catch(_){}
+  $$('.tunit.open .wg.q',u).forEach(function(w){
+    if(w.classList.contains('twin')||!w.offsetParent)return;
+    var r=w.getBoundingClientRect(),stem=$('.wb',w);if(r.top<topOff()||r.top>window.innerHeight*0.8||!stem||$('.tblwrap,.fig',stem))return;
+    var m=stem.textContent.match(/\b(?:table|tree|figure|diagram)\b(?=[^.?]*\babove\b)|\b(?:this|the(?: same| move)?) (?:table|tree|figure|diagram)\b/i);if(!m)return;
+    var sel=/table/i.test(m[0])?'.tblwrap':'.fig';
+    var before=$$(sel,w.closest('.tunit')).filter(function(f){return !f.closest('.wg')&&f.offsetParent&&(f.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING);});
+    var el=before[before.length-1];if(!el||el.getBoundingClientRect().bottom>topOff())return;
+    var key=u.dataset.s+':'+w.closest('.tunit').dataset.t+':'+sel+before.length;if(done[key])return;
+    done[key]=1;try{localStorage.setItem(APKEY,JSON.stringify(done));}catch(_){}
+    pinIt(el);var p=$('#pins .pin');if(p){freePin(p);p.style.top=Math.max(0,window.innerHeight-p.offsetHeight-76)+'px';}});}
+window.addEventListener('scroll',function(){clearTimeout(apT);apT=setTimeout(autoPin,250);},{passive:true});
 
 /* ---------- long-press to pin; drag and resize the pins ---------- */
 var PIN_SEL='.fig:not(.pending),.cue .cimg,.tblwrap,.dm,.pin-me';
@@ -654,13 +864,20 @@ function expog(m,b,x0){function clip(f){return function(x){var v=f(x);return v>1
   return lineg({curves:[['left: x²',clip(function(x){return x*x;}),'must'],['right: '+(m===1?'x':fmt4(m)+'x')+(b<0?' − '+(-b):' + '+b),clip(R),'teal']],xr:[-4,4],yr:[-2,10],x0:x0,step:0.1,ticks:[-4,-2,0,2,4],ylab:[-2,0,2,4,6,8,10],
     read:function(x){var p=x*x,q=R(x);return 'x = '+fmt4(x)+':  '+fmt4(p)+' and '+fmt4(q)+(Math.abs(p-q)<1e-9?'  equal':'');}});}
 var GRAPHS={
-  spread:{head:'move c: where is the sum smallest?',fns:{'1, 3, 8':spreadg([1,3,8],7,110,[0,25,50,75,100]),'4, 5, 6':spreadg([4,5,6],7,110,[0,25,50,75,100]),'0, 0, 9':spreadg([0,0,9],7,190,[0,50,100,150])}},
-  ridge:{head:'move w: where is the sum of error and price smallest?',fns:{'λ = 0.2':ridgeg(0.2),'λ = 1':ridgeg(1),'λ = 2':ridgeg(2)}},
-  worlds:{head:'each column is one world; the digits are P, Q, R',fns:{'X: P and Q,  Y: P or R':worldg(function(p,q){return p&&q;},function(p,q,r){return p||r;}),
+  spread:{head:'See which point has the smallest sum of squared distances.',fns:{'1, 3, 8':spreadg([1,3,8],7,110,[0,25,50,75,100]),'4, 5, 6':spreadg([4,5,6],7,110,[0,25,50,75,100]),'0, 0, 9':spreadg([0,0,9],7,190,[0,50,100,150])}},
+  ridge:{head:'See which weight makes error plus price smallest.',fns:{'λ = 0.2':ridgeg(0.2),'λ = 1':ridgeg(1),'λ = 2':ridgeg(2)}},
+  worlds:{head:'Look for a world where X is true and Y is false.',fns:{'X: P and Q,  Y: P or R':worldg(function(p,q){return p&&q;},function(p,q,r){return p||r;}),
     'X: P or Q,  Y: Q':worldg(function(p,q){return p||q;},function(p,q){return q;}),'X: P and R,  Y: if Q then R':worldg(function(p,q,r){return p&&r;},function(p,q,r){return !q||r;})}},
-  exponents:{head:'the two sides are equal where the curves meet',fns:{'5^(x²) = 25 · 5^x':expog(1,2,1),'2^(x²) = 8 · 2^(−2x)':expog(-2,3,0),'3^(x²) = 3^(x − 2)':expog(1,-2,1)}}
+  exponents:{head:'See at which x both sides have the same exponent.',fns:{'5^(x²) = 25 · 5^x':expog(1,2,1),'2^(x²) = 8 · 2^(−2x)':expog(-2,3,0),'3^(x²) = 3^(x − 2)':expog(1,-2,1)}}
 };
-var GPAD={l:36,r:12,t:62,b:24};
+var GPAD={l:36,r:12,t:14,b:24};
+/* the title, the read-out, the curve names and the legend as typeset maths */
+var GTEX={
+  spread:[[/^S = (.+)$/,'$S$ = $&'],[/^c = /,'$c$ = ']],
+  ridge:[[/^λ = (.+)$/,'$\\lambda=$&$'],[/^w = /,'$w$ = ']],
+  worlds:[[/where X is/,'where $X$ is'],[/and Y is/,'and $Y$ is'],[/:  X /,':  $X$ '],[/,  Y /,',  $Y$ '],[/^X: P and Q,  Y: P or R$/,'$X=P\\land Q$, $Y=P\\lor R$'],[/^X: P or Q,  Y: Q$/,'$X=P\\lor Q$, $Y=Q$'],[/^X: P and R,  Y: if Q then R$/,'$X=P\\land R$, $Y=Q\\Rightarrow R$']],
+  exponents:[[/which x both/,'which $x$ both'],[/^x = /,'$x$ = '],[/^left: x²$/,'left: $x^2$'],[/^right: (.+)$/,'right: $$&$'],[/^5\^.*$/,'$5^{x^2}=25\\cdot5^x$'],[/^2\^.*$/,'$2^{x^2}=8\\cdot2^{-2x}$'],[/^3\^.*$/,'$3^{x^2}=3^{x-2}$']]};
+function gtex(id,s){(GTEX[id]||[]).forEach(function(r){s=s.replace(r[0],function(m,g){return r[1].replace('$&',function(){return (g||'').replace('−','-');});});});return s;}
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';}
 function fmt4(v){return (Math.abs(v)<5e-5?'0':(+v.toFixed(2)).toString()).replace('-','−');}
 function paintLeg(g){$$('.ig-leg [data-fn]',g).forEach(function(b){b.classList.toggle('on',b.dataset.fn===g._st.fn);});}
@@ -669,7 +886,7 @@ function initGraphs(root){
     if(g.dataset.ok)return;var spec=GRAPHS[g.dataset.g];if(!spec)return;g.dataset.ok='1';
     var names=Object.keys(spec.fns),leg=$('.ig-leg',g);
     if(!g._st||!g._st.fn||!spec.fns[g._st.fn])g._st={fn:names[0],x:spec.fns[names[0]].x0};
-    leg.innerHTML=names.map(function(n){return '<button type="button" data-fn="'+n+'">'+n+'</button>';}).join('');
+    leg.innerHTML=names.map(function(n){return '<button type="button" data-fn="'+n+'">'+tx(gtex(g.dataset.g,n))+'</button>';}).join('');texify(leg);
     paintLeg(g);
     leg.addEventListener('click',function(e){var b=e.target.closest('[data-fn]');if(!b)return;
       g._st.fn=b.dataset.fn;g._st.x=spec.fns[b.dataset.fn].x0;paintLeg(g);drawGraph(g);});
@@ -695,7 +912,6 @@ function drawGraph(g){
   var x0=g._st.x=+Math.max(F.xr[0],Math.min(F.xr[1],Math.round(g._st.x/st)*st)).toFixed(4);
   if(F.kind==='dots')x0=g._st.x=Math.max(F.xr[0]+1,Math.min(F.xr[1]-1,x0));
   var X=function(x){return pad.l+(x-F.xr[0])/(F.xr[1]-F.xr[0])*(W-pad.l-pad.r);},Y=function(y){return H-pad.b-(y-F.yr[0])/(F.yr[1]-F.yr[0])*(H-pad.t-pad.b);};
-  function put(t,x,y,font,col){var s=font[1];do{c.font=font[0]+s+'px '+face;s-=0.5;}while(c.measureText(t).width>W-x-4&&s>9);c.fillStyle=col;c.fillText(t,x,y);}
   c.strokeStyle=hair;c.lineWidth=1;c.beginPath();F.ylab.forEach(function(v){c.moveTo(pad.l,Math.round(Y(v))+.5);c.lineTo(W-pad.r,Math.round(Y(v))+.5);});c.globalAlpha=.55;c.stroke();c.globalAlpha=1;
   c.strokeStyle=ink;c.beginPath();c.moveTo(X(x0),pad.t);c.lineTo(X(x0),H-pad.b);c.stroke();
   var names=F.kind==='dots'?F.names:F.curves.map(function(q){return [q[0],q[2]];});
@@ -704,11 +920,11 @@ function drawGraph(g){
       for(var i=0,N=F.n||240,pen=false;i<=N;i++){var x=F.xr[0]+i/N*(F.xr[1]-F.xr[0]),y=q[1](x);if(y!==y){pen=pen&&F.xr[0]<0;continue;}if(pen)c.lineTo(X(x),Y(y));else c.moveTo(X(x),Y(y));pen=true;}c.stroke();c.setLineDash([]);});
     F.curves.forEach(function(q){if(q[1](x0)!==q[1](x0))return;c.fillStyle=COL[q[2]];c.strokeStyle=paper;c.lineWidth=2;c.beginPath();c.arc(X(x0),Y(q[1](x0)),5,0,7);c.fill();c.stroke();});
   }else F.pts.forEach(function(p){var on=p[0]===x0;c.fillStyle=COL[p[2]];c.beginPath();c.arc(X(p[0]),Y(p[1]),F.big?F.big+(on?1.5:0):on?4.5:F.xr[1]-F.xr[0]>120?2.2:3,0,7);c.fill();if(on){c.strokeStyle=ink;c.lineWidth=2;c.stroke();}});
-  /* what the axes show, the bold read-out, the names of the curves in one line, the ticks */
-  c.textAlign='left';put(spec.head,8,15,['',12],dim);
-  g._st.read=F.read(x0);put(g._st.read,8,33,['bold ',13],ink);
-  var fs=12.5,gap=16,wide;do{fs-=0.5;c.font='bold '+fs+'px '+face;wide=names.reduce(function(s,n){return s+c.measureText(n[0]).width+12+gap;},-gap);}while(wide>W-16&&fs>9);
-  var lx=8;names.forEach(function(n){c.fillStyle=COL[n[1]];c.fillRect(lx,42,8,8);if(n[1]==='off')c.fillStyle=dim;c.fillText(n[0],lx+12,50);lx+=c.measureText(n[0]).width+12+gap;});
+  /* what the axes show, the bold read-out and the names of the curves stand above the plot, so that maths can be typeset */
+  g._st.read=F.read(x0);
+  var box=$('.ig-tex',g);if(!box){box=document.createElement('div');box.className='ig-tex';box.innerHTML='<div class="ig-hd"></div><div class="ig-rd"></div><div class="ig-nm"></div>';g.insertBefore(box,cv);}
+  var html=[tx(gtex(g.dataset.g,spec.head)),tx(gtex(g.dataset.g,g._st.read)),names.map(function(n){return '<span><i style="background:'+COL[n[1]]+'"></i>'+tx(gtex(g.dataset.g,n[0]))+'</span>';}).join('')];
+  [].forEach.call(box.children,function(el,k){if(el._h!==html[k]){el._h=html[k];el.innerHTML=html[k];texify(el);}});
   c.font='11px '+face;c.fillStyle=dim;c.textAlign='center';
   F.ticks.forEach(function(t){c.fillText(F.tname?F.tname(t):fmt4(t),Math.min(X(t),W-12),H-8);});
   c.textAlign='right';F.ylab.forEach(function(v){c.fillText(F.yname?F.yname[v]:fmt4(v),pad.l-5,Y(v)+4);});c.textAlign='left';
@@ -1141,14 +1357,79 @@ function paintProg(){
 document.addEventListener('click',function(e){if(e.target.closest('#nav [data-view="settings"]'))setTimeout(function(){pullProg();paintProg();},80);});
 window.addEventListener('resize',paintProg);
 
-/* ---------- every Python box can be edited and reset ---------- */
+/* ---------- SQL runs in the page: each Run starts from fresh copies of the box's tables ---------- */
+var SQLP=null;
+function sqlLoad(){if(!SQLP)SQLP=new Promise(function(ok,no){
+  var sc=document.createElement('script');sc.src='sql-asm.js';sc.onload=function(){window.initSqlJs().then(ok,no);};sc.onerror=function(){SQLP=null;no(new Error('SQL could not load. Check the connection and tap Run again.'));};document.head.appendChild(sc);});
+  return SQLP;}
+function sqlTable(r,max){var n=r.values.length;return '<div class="tblwrap"><table class="ref matrix"><thead><tr>'+r.columns.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+  r.values.slice(0,max).map(function(v){return '<tr>'+v.map(function(x){return '<td>'+(x===null?'<i>null</i>':esc(String(x)))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div><p class="sqln">'+n+(n===1?' row':' rows')+(n>max?', the first '+max+' are shown':'')+'</p>';}
+function runSql(ex,btn){
+  var src=$('script.src',ex).textContent.replace(/<\\\//g,'</'),out=$('.out',ex),T=JSON.parse(ex.dataset.db);
+  out.hidden=false;out.className='out';if(!window.initSqlJs)out.textContent='Loading SQL…';btn.disabled=true;
+  sqlLoad().then(function(SQL){btn.disabled=false;var db=new SQL.Database();
+    try{T.forEach(function(t){db.run('CREATE TABLE "'+t.name+'" ('+t.cols.map(function(c){return '"'+c+'"';}).join(',')+')');
+        t.rows.forEach(function(r){db.run('INSERT INTO "'+t.name+'" VALUES ('+r.map(function(){return '?';}).join(',')+')',r);});});
+      var res=[],st;for(st of db.iterateStatements(src)){var cols=st.getColumnNames(),v=[];while(st.step())v.push(st.get());if(cols.length)res.push({columns:cols,values:v});}
+      out.classList.add('sqlout');out.innerHTML=res.length?res.map(function(r){return sqlTable(r,100);}).join(''):'(no result table)';
+    }catch(e){out.className='out err';out.textContent=String(e&&e.message||e);}
+    db.close();
+  }).catch(function(e){btn.disabled=false;out.className='out err';out.textContent=String(e&&e.message||e);});}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ex[data-db] [data-run]');if(!b)return;e.stopPropagation();e.preventDefault();runSql(b.closest('.ex'),b);},true);
+var SQK=/^(?:select|from|where|and|or|not|in|exists|all|any|some|as|group|by|having|order|asc|desc|distinct|union|intersect|except|join|inner|left|right|full|outer|natural|on|using|is|null|like|between|case|when|then|else|end|limit|offset|with|insert|into|values|update|set|delete|create|table|cross)$/i;
+function sqlHl(v){return v.replace(/(--[^\n]*)|('(?:''|[^'])*'?)|(\b\d[\d.]*)|([A-Za-z_]\w*)|([\s\S])/g,function(m,c,s,n,w){
+  return c||s||n?'<span class="'+(c?'c1':s?'s1':'mi')+'">'+esc(m)+'</span>':w&&SQK.test(w)?'<span class="k">'+w+'</span>':esc(m);});}
+
+/* ---------- the tables of an SQL box can be changed: cells, names, rows, columns, new tables. They are kept on the device; Reset brings the printed ones back ---------- */
+var TBKEY=KEY+'_tabs',TABS={};try{TABS=JSON.parse(localStorage.getItem(TBKEY)||'{}')||{};}catch(_){}
+function saveTabs(ex,T){var id=ex.dataset.py;if(T){TABS[id]=T;ex.dataset.db=JSON.stringify(T);}else{delete TABS[id];ex.dataset.db=ex._db;}
+  try{localStorage.setItem(TBKEY,JSON.stringify(TABS));}catch(_){}
+  var o=$('.out',ex);if(o){o.hidden=true;o.textContent='';}paintCode(ex);}
+function cellVal(s){s=s.trim();return s===''||/^null$/i.test(s)?null:/^-?\d+(\.\d+)?$/.test(s)?+s:s;}
+function nameVal(s,d){s=s.trim().replace(/\W+/g,'_');return /^[A-Za-z_]/.test(s)?s:s?'t'+s:d;}
+function freeName(p,used){var k=1,u=used.map(function(x){return x.toLowerCase();});while(u.indexOf((p+k).toLowerCase())>=0)k++;return p+k;}
+function tabEdit(t,i){
+  var inp=function(k,v,l){return '<input type="text" size="4" autocomplete="off" autocapitalize="off" spellcheck="false" data-tb="'+k+'" value="'+esc(v===null?'':String(v))+'"'+(v===null?' placeholder="null"':'')+' aria-label="'+esc(l)+'">';};
+  var x=function(a,l){return '<button type="button" class="tbx" tabindex="-1" data-tbdo="'+a+'" aria-label="'+esc(l)+'" title="'+esc(l)+'">✕</button>';};
+  return '<div class="tbed"><div class="tbh">'+inp(i+',n',t.name,'Table name')+x('t,'+i,'Remove the table '+t.name)+'</div><table><thead><tr>'+
+    t.cols.map(function(c,k){return '<th>'+inp(i+',h,'+k,c,'Column name')+'</th>';}).join('')+'<td class="bare"></td></tr></thead><tbody>'+
+    t.rows.map(function(r,j){return '<tr>'+r.map(function(v,k){return '<td>'+inp(i+','+j+','+k,v,t.cols[k]+', row '+(j+1))+'</td>';}).join('')+'<td class="bare">'+x('r,'+i+','+j,'Remove row '+(j+1))+'</td></tr>';}).join('')+
+    '<tr>'+t.cols.map(function(c,k){return '<td class="bare">'+(t.cols.length>1?x('c,'+i+','+k,'Remove the column '+c):'')+'</td>';}).join('')+'<td class="bare"></td></tr></tbody></table>'+
+    '<div class="tbf"><button type="button" class="minibtn" data-tbdo="R,'+i+'">+ Row</button><button type="button" class="minibtn" data-tbdo="C,'+i+'">+ Column</button></div></div>';}
+function tabShow(t){return '<figure class="tcap in"><figcaption>'+esc(t.name)+'</figcaption><div class="tblwrap"><table class="ref matrix"><thead><tr>'+t.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+  t.rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+(v===null?'null':esc(String(v)))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div></figure>';}
+function paintTabs(ex){
+  var row=$('.tblrow',ex),ed=!!ex._ted,T=JSON.parse(ex.dataset.db),b=$('[data-tbedit]',ex);
+  row.classList.toggle('edit',ed);b.textContent=ed?'Done':'Tables';b.setAttribute('aria-pressed',ed?'true':'false');
+  row.innerHTML=ed?T.map(tabEdit).join('')+'<button type="button" class="minibtn tbnew" data-tbdo="T">+ Table</button>':TABS[ex.dataset.py]?T.map(tabShow).join(''):ex._row;}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-tbedit]');if(b){var ex=b.closest('.ex');ex._ted=!ex._ted;paintTabs(ex);return;}
+  var d=e.target.closest('[data-tbdo]');if(!d)return;
+  var x=d.closest('.ex'),T=JSON.parse(x.dataset.db),a=d.dataset.tbdo.split(','),t=T[+a[1]],foc=null;
+  if(a[0]==='T'){T.push({name:freeName('T',T.map(function(q){return q.name;})),cols:['id','value'],rows:[[1,null]]});foc=(T.length-1)+',n';}
+  else if(a[0]==='t')T.splice(+a[1],1);
+  else if(a[0]==='R'){t.rows.push(t.cols.map(function(){return null;}));foc=a[1]+','+(t.rows.length-1)+',0';}
+  else if(a[0]==='r')t.rows.splice(+a[2],1);
+  else if(a[0]==='C'){t.cols.push(freeName('c',t.cols));t.rows.forEach(function(r){r.push(null);});foc=a[1]+',h,'+(t.cols.length-1);}
+  else if(a[0]==='c'){t.cols.splice(+a[2],1);t.rows.forEach(function(r){r.splice(+a[2],1);});}
+  saveTabs(x,T);paintTabs(x);var f=foc&&$('[data-tb="'+foc+'"]',x);if(f){f.focus({preventScroll:true});f.select();}});
+document.addEventListener('input',function(e){
+  var i=e.target;if(!i.matches||!i.matches('[data-tb]'))return;var x=i.closest('.ex'),T=JSON.parse(x.dataset.db),a=i.dataset.tb.split(','),t=T[+a[0]];
+  if(a[1]==='n')t.name=nameVal(i.value,t.name);else if(a[1]==='h')t.cols[+a[2]]=nameVal(i.value,t.cols[+a[2]]);else t.rows[+a[1]][+a[2]]=cellVal(i.value);
+  saveTabs(x,T);});
+document.addEventListener('change',function(e){   /* a name shows what is really used */
+  var i=e.target;if(!i.matches||!i.matches('[data-tb]'))return;var a=i.dataset.tb.split(','),t=JSON.parse(i.closest('.ex').dataset.db)[+a[0]];
+  if(a[1]==='n')i.value=t.name;else if(a[1]==='h')i.value=t.cols[+a[2]];else i.placeholder=t.rows[+a[1]][+a[2]]===null?'null':'';});
+
+/* ---------- every Python and SQL box can be edited and reset ---------- */
 var CKEY=KEY+'_code',CODE={};try{CODE=JSON.parse(localStorage.getItem(CKEY)||'{}')||{};}catch(_){}
 function setupCode(root){
   var u=root.closest('.unit'),sid=u?u.dataset.s:'';
-  $$('.ex[data-lang="python"]',root).forEach(function(ex,k){
+  $$('.ex[data-lang="python"],.ex[data-db]',root).forEach(function(ex,k){
     var src=$('script.src',ex),id=sid+'-py'+k;if(!src||ex.dataset.py)return;ex.dataset.py=id;ex._src=src.textContent.replace(/<\\\//g,'</');
     var run=$('[data-run]',ex),mk=function(t,a){var b=document.createElement('button');b.type='button';b.className='minibtn';b.textContent=t;b.dataset[a]='1';run.parentNode.insertBefore(b,run);};
-    mk('Edit','pyedit');mk('Reset','pyreset');
+    if(ex.dataset.db){mk('Tables','tbedit');ex._db=ex.dataset.db;ex._row=$('.tblrow',ex).innerHTML;if(TABS[id])ex.dataset.db=JSON.stringify(TABS[id]);}
+    mk('Edit','pyedit');mk('Reset','pyreset');if(ex.dataset.db)paintTabs(ex);
     if(CODE[id]!=null)openCode(ex,CODE[id]);else paintCode(ex);});}
 /* the colours of the printed script while typing: the same classes (k ow nb nf mi s1 c1) */
 var PYK=/^(?:False|None|True|as|assert|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|lambda|nonlocal|pass|raise|return|try|while|with|yield)$/,
@@ -1158,18 +1439,19 @@ function pyHl(v){var def=false;
     if(w){var cl=def?'nf':/^(?:and|in|is|not|or)$/.test(w)?'ow':PYK.test(w)?'k':PYB.test(w)?'nb':'';def=w==='def'||w==='class';return cl?'<span class="'+cl+'">'+w+'</span>':w;}
     if(c||s||n){def=false;return '<span class="'+(c?'c1':s?'s1':'mi')+'">'+esc(m)+'</span>';}
     return esc(m);});}
-function paintHl(ta){var c=ta.parentNode.querySelector('.edhl code');c.innerHTML=pyHl(ta.value)+'\n';c.style.transform='translate('+(-ta.scrollLeft)+'px,'+(-ta.scrollTop)+'px)';}
+function paintHl(ta){var c=ta.parentNode.querySelector('.edhl code');c.innerHTML=(ta.closest('.ex').dataset.db?sqlHl:pyHl)(ta.value)+'\n';c.style.transform='translate('+(-ta.scrollLeft)+'px,'+(-ta.scrollTop)+'px)';}
 document.addEventListener('scroll',function(e){var t=e.target;if(t.matches&&t.matches('.edwrap textarea'))$('.edhl code',t.parentNode).style.transform='translate('+(-t.scrollLeft)+'px,'+(-t.scrollTop)+'px)';},true);
-function paintCode(ex){var ed=!!$('textarea',ex);$('[data-pyedit]',ex).hidden=ed;$('[data-pyreset]',ex).hidden=!ed;$('pre:not(.edhl)',ex).hidden=ed;}
+function paintCode(ex){var ed=!!$('textarea',ex);$('[data-pyedit]',ex).hidden=ed;$('[data-pyreset]',ex).hidden=!ed&&!TABS[ex.dataset.py];$('pre:not(.edhl)',ex).hidden=ed;}
 function openCode(ex,v){
-  var ta=$('textarea',ex);if(!ta){ta=document.createElement('textarea');ta.spellcheck=false;ta.setAttribute('autocapitalize','off');ta.setAttribute('autocomplete','off');ta.setAttribute('aria-label','Python code');
+  var ta=$('textarea',ex);if(!ta){ta=document.createElement('textarea');ta.spellcheck=false;ta.setAttribute('autocapitalize','off');ta.setAttribute('autocomplete','off');ta.setAttribute('aria-label',ex.dataset.db?'SQL query':'Python code');
     var wr=document.createElement('div'),pr=$('pre',ex);wr.className='edwrap';wr.innerHTML='<pre class="hl edhl" aria-hidden="true"><code></code></pre>';wr.appendChild(ta);pr.parentNode.insertBefore(wr,pr);}
   ta.value=v;ta.rows=Math.min(24,v.split('\n').length+1);$('script.src',ex).textContent=v;paintHl(ta);paintCode(ex);return ta;}
 function saveCode(ex,v){var id=ex.dataset.py;if(v===null)delete CODE[id];else CODE[id]=v;try{localStorage.setItem(CKEY,JSON.stringify(CODE));}catch(_){}}
 document.addEventListener('click',function(e){
   var ed=e.target.closest('[data-pyedit]');if(ed){var ex=ed.closest('.ex');openCode(ex,ex._src).focus();return;}
   var rs=e.target.closest('[data-pyreset]');if(rs){var x=rs.closest('.ex'),ta=$('textarea',x);if(ta)ta.parentNode.remove();$('script.src',x).textContent=x._src;saveCode(x,null);
-    var o=$('.out',x);if(o){o.hidden=true;o.textContent='';}paintCode(x);toast('The original code is back');}});
+    if(x.dataset.db){x._ted=false;saveTabs(x,null);paintTabs(x);}
+    var o=$('.out',x);if(o){o.hidden=true;o.textContent='';}paintCode(x);toast(x.dataset.db?'The original query and tables are back':'The original code is back');}});
 document.addEventListener('input',function(e){var ex=e.target.closest&&e.target.closest('.ex[data-py]');if(ex&&e.target.matches('textarea')){$('script.src',ex).textContent=e.target.value;paintHl(e.target);saveCode(ex,e.target.value);}});
 document.addEventListener('keydown',function(e){if(e.key!=='Tab'||!e.target.matches||!e.target.matches('.ex textarea'))return;e.preventDefault();
   var t=e.target,a=t.selectionStart;t.value=t.value.slice(0,a)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=a+4;t.dispatchEvent(new Event('input',{bubbles:true}));});

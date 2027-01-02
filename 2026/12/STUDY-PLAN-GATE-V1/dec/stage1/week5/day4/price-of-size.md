@@ -122,11 +122,18 @@ The **regularized loss** is ==the prediction error plus the penalty: $\text{erro
 ![Two towers with the same lower block; the upper block of one is smaller.](assets/teach-two-towers.jpg)
 
 > [look] One loss, two parts
-> $$\begin{aligned}&w=[2,\,-1]^T,\ x=[3,\,1]^T,\ y_{true}=1,\ \lambda=\qd{0.3} &&\text{given}\\ &y_{pred}=2\cdot3-1\cdot1=\qa{5} &&\text{prediction}\\ &|\qa{5}-1|=\qb{4} &&\text{absolute error}\\ &\lVert w\rVert^2=4+1=\qc{5} &&\text{squared length}\\ &\qb{4}+\qd{0.3}\cdot\qc{5}=5.5 &&\text{error plus price}\end{aligned}$$
+> Take $w=[-2,\,2]^T$, $x=[1,\,4]^T$, $y_{true}=13$ and $\lambda=\qd{0.7}$. The prediction is
+> $$y_{pred}=-2\cdot1+2\cdot4=\qa{6}.$$
+> The absolute error is its distance to the true value:
+> $$|\qa{6}-13|=\qb{7}.$$
+> The squared length needs only the weights:
+> $$\lVert w\rVert^2=(-2)^2+2^2=\qc{8}.$$
+> The loss is the error plus the price:
+> $$\qb{7}+\qd{0.7}\cdot\qc{8}=12.6.$$
 > <->
 > ![The weight vector as an arrow in the plane; circles around 0 show equal squared length.](assets/setup-weights.png)
 > <#>
-> Half the weights, $w=[1,\,-0.5]^T$: prediction 2.5, error 1.5, squared length 1.25, loss $1.5+0.375=1.875$.
+> Half the weights, $w=[-1,\,1]^T$: prediction 3, error 10, squared length 2, loss $10+1.4=11.4$. The error is larger, and the loss is still smaller.
 >
 > Work out the **two parts** alone, and **add** them at the end.
 
@@ -163,11 +170,26 @@ Without a penalty the training looks only at the error. With a penalty it looks 
 
 ![Three arrows from one point, each shorter than the one before.](assets/term-cues/shrinking.jpg)
 
-> [graph] ridge Error, price and their sum for one weight
-
 For one single weight and the squared error, the **ridge formula** gives the best weight: ==$w=\frac{\sum x_iy_i}{\sum x_i^2+\lambda}$.== With $\lambda=0$ it is the ordinary least-squares weight.
 
 ![A fraction shown as one block on top and two blocks below.](assets/term-cues/ridge-formula.jpg)
+
+> [look] Why λ stands below the line
+> The loss of one weight $w$ is the sum of the squared errors plus the price:
+> $$L(w)=\sum_i(y_i-wx_i)^2+\qc{\lambda}w^2.$$
+> Take the derivative, item by item:
+> $$L'(w)=-2\sum_ix_i(y_i-wx_i)+2\qc{\lambda}w.$$
+> At the best weight the derivative is 0. Divide by 2 and bring every part with $w$ to one side:
+> $$w\Big(\qb{\sum_ix_i^2}+\qc{\lambda}\Big)=\qa{\sum_ix_iy_i}.$$
+> Divide by the bracket:
+> $$w=\frac{\qa{\sum_ix_iy_i}}{\qb{\sum_ix_i^2}+\qc{\lambda}}.$$
+> The second derivative is $2\left(\sum_ix_i^2+\lambda\right)>0$, so the loss is smallest there, not largest.
+> <->
+> [graph] ridge Error, price and their sum for one weight
+> <#>
+> The graph shows one item with $x=1$ and $y=3$. For $\lambda=1$ the best weight is $\frac{3}{1+1}=1.5$.
+>
+> A larger $\lambda$ makes only the **bottom** larger, so the weight becomes **smaller**, but never 0.
 
 > [check 9]
 > $\sum x_iy_i=12$, $\sum x_i^2=4$ and $\lambda=2$. What is the best weight?
@@ -218,17 +240,6 @@ The **pull** of the penalty is ==its gradient $2\lambda w$: a training step goes
 > (a) $[1,\,-0.5]^T$  (b) $[2,\,-1]^T$  (c) $[4,\,-2]^T$  (d) $[2,\,1]^T$
 > Answer: **(b)** $2\cdot0.25\cdot w=0.5\,w$.
 
-```python
-# error plus price for one item; change w, x, y or lam
-w, x, y, lam = [2, -1], [3, 1], 1, 0.3
-pred = sum(a * b for a, b in zip(w, x))
-error = abs(pred - y)
-size = sum(a * a for a in w)
-print("prediction:", pred)
-print("error:", error, " price:", round(lam * size, 4))
-print("loss:", round(error + lam * size, 4))
-```
-
 #### Check answers · Add a price for the size of w
 
 5. **(b)** $4+9=13$.
@@ -240,12 +251,14 @@ print("loss:", round(error + lam * size, 4))
 
 1. [NAT] $y_{pred}=w^Tx$ with $w=[1,\,-2]^T$ and $x=[2,\,3]^T$. The true value is $y_{true}=x_1+x_2$, the error is the absolute error, and the regularizer $\lVert w\rVert^2$ has the weight 0.1. The regularized loss is ______ .
    Answer: 9.5
+   Hint: Work out the error and the price alone. The true value comes from the input, not from the weights.
    Solution: **Prediction.** $2-6=-4$. **Error.** $|-4-5|=9$. **Penalty.** $0.1\cdot5=0.5$. **Sum.** $9+0.5=\mathbf{9.5}$.
 1b. [NAT] $y_{pred}=w^Tx$ with $w=[2,\,-5]^T$ and $x=[1,\,1]^T$. The true value is $y_{true}=2x_1-x_2$, the error is the absolute error, and the regularizer $\lVert w\rVert^2$ has the weight 0.3. The regularized loss is ______ .
    Answer: 12.7
    Solution: **Prediction.** $2-5=-3$. **Error.** $|-3-1|=4$. **Penalty.** $0.3\cdot29=8.7$. **Sum.** $4+8.7=\mathbf{12.7}$.
 2. [NAT] The points $(x,y)$ are $(1,3)$, $(2,4)$ and $(3,8)$, and $\lambda=6$. The weight $w$ that makes $\sum(y_i-wx_i)^2+\lambda w^2$ smallest is ______ .
    Answer: 1.75
+   Hint: Use the ridge formula. Make a column for $xy$ and one for $x^2$.
    Solution: **Top.** $3+8+24=35$. **Bottom.** $1+4+9+6=20$. **Divide.** $\frac{35}{20}=\mathbf{1.75}$.
 2b. [NAT] The points $(x,y)$ are $(1,2)$, $(2,6)$ and $(4,5)$, and $\lambda=4$. The weight $w$ that makes $\sum(y_i-wx_i)^2+\lambda w^2$ smallest is ______ .
    Answer: 1.36
@@ -256,6 +269,7 @@ print("loss:", round(error + lam * size, 4))
    (C) For $\lambda=4$ the best weight is 0
    (D) The best weight is positive for every $\lambda\ge0$
    Answer: A, B, D
+   Hint: Write the best weight as a quotient that holds $\lambda$. Then put in each value.
    Solution: **Ridge formula** with $x=2$, $y=6$: $w=\frac{12}{4+\lambda}$. **(A)** 3: true. **(B)** 2: true. **(C)** 1.5: false. **(D)** The quotient is never 0 or negative: true. Answer **(A), (B), (D)**.
 3b. [MSQ] The loss is $L(w)=(8-4w)^2+\lambda w^2$ with one weight $w$ and $\lambda\ge0$. Which of the following statements is/are correct?
    (A) For $\lambda=16$ the best weight is 1
@@ -270,7 +284,9 @@ print("loss:", round(error + lam * size, 4))
    (C) $[2,\,2]^T$
    (D) $[5,\,-1]^T$
    Answer: C
+   Hint: The errors are equal. Compare the squared lengths.
    Solution: **Only the penalty differs.** $\lVert w\rVert^2$ is 16, 10, 8 and 26. The smallest is 8. Answer **(C)**.
+   ![The four weight vectors lie on one line; the circle around 0 touches the line at (2, 2).](assets/sol-line.png)
 4b. [MCQ] For $x=[2,\,1]^T$ and $y_{true}=5$, all four weight vectors have the error 0. Which one has the smallest regularized loss for $\lambda=0.1$?
    (A) $[2,\,1]^T$
    (B) $[1,\,3]^T$
